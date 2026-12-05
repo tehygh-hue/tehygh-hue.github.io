@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://tehygh-hue.github.io/pawcalorie/sitemap.xml
+Sitemap: https://tehygh-hue.github.io/us-tax-calc/sitemap.xml
