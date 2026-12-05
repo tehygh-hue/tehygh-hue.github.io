@@ -639,10 +639,10 @@
     var o = readInputs();
     var m = model(o);
 
-    // keep 401(k) percentage in sync when the amount is edited directly
-    var impliedPct = m.gross > 0 ? (m.k401 / m.gross) * 100 : 0;
-    if (document.activeElement === k401) {
-      pctK.value = impliedPct.toFixed(impliedPct % 1 === 0 ? 0 : 1);
+    // keep the 401(k) percentage honest unless the user is typing in it right now
+    if (document.activeElement !== pctK) {
+      var g0 = m.gross;
+      pctK.value = g0 > 0 ? (m.k401 / g0 * 100).toFixed(1).replace(/\.0$/, "") : "0";
     }
 
     // headline
@@ -810,10 +810,6 @@
     var p = clamp(num(pctK), 0, 100);
     k401.value = Math.round(num(salary) * p / 100);
     render();
-  });
-  k401.addEventListener("blur", function () {
-    var g = num(salary);
-    pctK.value = g > 0 ? ((num(k401) / g) * 100).toFixed(1).replace(/\.0$/, "") : "0";
   });
 
   stateSel.addEventListener("change", function () {
