@@ -452,7 +452,7 @@
     </ul>
 
     <h2>Why the monthly number is not just salary ÷ 12</h2>
-    <p>Withholding tables smooth the year across pay periods, so a salary of $85,000 feels like $7,083 a month gross but lands closer to $5,600–$6,100 depending on state and contributions. The three figures above — monthly, biweekly and weekly — use the cash you actually receive, not the gross. Retirement and HSA money is not lost, it is just moved, so the take-home number is deliberately the conservative one.</p>
+    <p>Withholding tables smooth the year across pay periods, so a salary of $85,000 feels like $7,083 a month gross but lands near $5,700 with no state tax, $5,290 in a 6% state like California, and about $5,040 once a 5% 401(k) is set aside. The three figures above — monthly, biweekly and weekly — use the cash you actually receive, not the gross. Retirement and HSA money is not lost, it is just moved, so the take-home number is deliberately the conservative one.</p>
 
     <h2>Where the biggest savings hide</h2>
     <p>The three cards above are ordered by how much they usually return per dollar contributed. A 401(k) dollar saves your federal marginal rate plus your state rate. An HSA dollar saved through payroll adds the 7.65% FICA on top, which makes it the cheapest dollar of tax relief available to a W-2 employee. Tax-loss harvesting is different: it is worth a real amount of tax but capped at $3,000 of ordinary income a year, so it is a December move rather than a January one.</p>
@@ -592,6 +592,7 @@
     return {
       gross: gross, k401: k, hsa: h, std: std, ordinaryOffset: ordinaryOffset,
       ti: ti, federal: federal, ss: ss, mediBase: mediBase, addl: addl, fica: fica,
+      ficaWages: ficaWages,
       state: state, net: net, totalTax: federal + fica + state,
       marginal: marginalRate(ti, status),
       carryforward: Math.max(0, Math.max(0, o.tlh) - TLH_ORDINARY_CAP)
@@ -759,7 +760,7 @@
       hints.push("HSA: " + money(m.hsa) + " is above the " + (o.status === "mfj" ? "family" : "self-only") +
         " limit of " + money(hsaCap) + " for 2026. The excess is taxable unless withdrawn.");
     }
-    if (ficaWages > SS_BASE) {
+    if (m.ficaWages > SS_BASE) {
       hints.push("Social Security tax stops at " + money(SS_BASE) + " of wages, so the 6.2% is capped at " + money(SS_RATE * SS_BASE) + ".");
     }
     if (m.addl > 0) {
