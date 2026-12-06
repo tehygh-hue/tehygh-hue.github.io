@@ -310,8 +310,9 @@ window.FM = (function(){
     var b = FM.bmr(+$('i-weight').value, +$('i-height').value, +$('i-age').value, $('i-sex').value);
     var t = FM.tdee(+$('i-weight').value, +$('i-height').value, +$('i-age').value, $('i-sex').value, +$('i-act').value);
     $('i-tdee').textContent = Math.round(t).toLocaleString('en-US') + ' kcal';
-    $('i-detail').textContent = 'BMR ' + Math.round(b) + ' kcal · 20% deficit ' + Math.round(t*0.8) +
-      ' kcal · 10% surplus ' + Math.round(t*1.1) + ' kcal';
+    var nf = function(x){ return Math.round(x).toLocaleString('en-US'); };
+    $('i-detail').textContent = 'BMR ' + nf(b) + ' kcal · 20% deficit ' + nf(t*0.8) +
+      ' kcal · 10% surplus ' + nf(t*1.1) + ' kcal';
   }
   els.forEach(function(el){ el.addEventListener('input', run); el.addEventListener('change', run); });
   run();
