@@ -105,6 +105,9 @@ a.card p{margin:.35rem 0 0;color:var(--muted);font-size:.94rem}
 .btn.secondary{background:transparent;color:var(--ink);border-color:var(--line)}
 .btn.secondary:hover{border-color:var(--accent);filter:none}
 .btn:disabled{opacity:.55;cursor:not-allowed}
+a.card.product{display:flex;flex-direction:column;gap:.2rem}
+a.card.product .price{margin-top:.7rem;font-weight:800;color:var(--accent)}
+a.card.product h3{margin-bottom:.15rem}
 .btn-row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
 .pill{display:inline-block;font-size:.78rem;font-weight:700;padding:.2rem .55rem;border-radius:999px;
   background:var(--accent-soft);color:var(--accent)}
@@ -228,6 +231,15 @@ footer.site-foot a:hover{color:var(--accent)}
     <div class="card"><h3>No queue</h3><p>A server upload waits for bandwidth twice — up and down. A local
       conversion is limited only by your own CPU.</p></div>
     <div class="card"><h3>No sign-up</h3><p>No email, no trial, no monthly limit. The page is the product.</p></div>
+  </div>
+</section>
+<section class="section">
+  <h2>From the same desk</h2>
+  <p style="color:var(--muted);max-width:44rem">Short paid PDFs on Gumroad, written with the same numbers these tools use.
+  The tools stay free; these are optional.</p>
+  <div class="grid g2">
+    <a class="card product" href="https://tehygh.gumroad.com/l/year-end-tax-moves-playbook" target="_blank" rel="noopener sponsored"><span class="kicker">Gumroad</span><h3>5 Year-End Tax Moves Playbook</h3><p>401(k) top-ups, HSA timing, loss harvesting and the withholding check — about $2,400 in a 24% bracket.</p><span class="price">US$6.99 →</span></a>
+    <a class="card product" href="https://tehygh.gumroad.com/l/money-traps-playbook" target="_blank" rel="noopener sponsored"><span class="kicker">Gumroad</span><h3>5 Money Traps Playbook</h3><p>The fees, subscriptions and dead accounts that quietly eat a paycheck, and the ten-minute fix for each.</p><span class="price">US$6.99 →</span></a>
   </div>
 </section>
 <section class="section"><h2>Questions people ask</h2><details><summary>Are my files uploaded anywhere?</summary><p>No. Every tool on this site runs in your browser with JavaScript. Images are read straight into an HTML canvas, converted there, and downloaded from memory — no file ever leaves your device, which also makes the tools work offline once the page has loaded.</p></details><details><summary>Is there a file size limit?</summary><p>The limit is your device's memory rather than a server policy. Photos of 10–25 MP convert comfortably on a phone; files above about 100 MB may be slow on older devices.</p></details><details><summary>Do the tools work on a phone?</summary><p>Yes. The layout is responsive and the image tools use the phone's own decoder, so HEIC photos that the browser can display work too.</p></details><details><summary>Why are there no accounts or uploads?</summary><p>Because the tools do the work locally. That removes the storage cost, the privacy question and the waiting time at once.</p></details></section>
