@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paycheck Lab — 2026 take-home pay, debt and mortgage calculators</title>
+<meta name="description" content="Free 2026 US paycheck calculator: federal and state tax, FICA and 401(k) on any salary, plus credit-card payoff and mortgage calculators.">
+<link rel="canonical" href="https://tehygh-hue.github.io/paycheck-lab/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#1e4ed8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Paycheck Lab">
+<meta property="og:title" content="Paycheck Lab — 2026 take-home pay, debt and mortgage calculators">
+<meta property="og:description" content="Free 2026 US paycheck calculator: federal and state tax, FICA and 401(k) on any salary, plus credit-card payoff and mortgage calculators.">
+<meta property="og:url" content="https://tehygh-hue.github.io/paycheck-lab/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Paycheck Lab — 2026 take-home pay, debt and mortgage calculators">
+<meta name="twitter:description" content="Free 2026 US paycheck calculator: federal and state tax, FICA and 401(k) on any salary, plus credit-card payoff and mortgage calculators.">
+<link rel="icon" href="/paycheck-lab/favicon.svg" type="image/svg+xml">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4142537581424114" crossorigin="anonymous"></script>
+<style>
+:root{
+  --bg:#f7f8fb; --card:#ffffff; --ink:#0f1424; --muted:#596180;
+  --line:#e3e6ef; --accent:#1e4ed8; --accent-soft:#e8edff;
+  --accent-ink:#fff; --radius:16px;
+  --shadow:0 1px 2px rgba(16,20,36,.04), 0 8px 24px -12px rgba(16,20,36,.12);
+  --maxw:1120px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0a0d17; --card:#121728; --ink:#e8ebf5; --muted:#9aa3bd;
+    --line:#242b42; --accent:#7d9bff; --accent-soft:#1a2244;
+    --accent-ink:#0a0a12;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 30px -14px rgba(0,0,0,.7);
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.65 "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{line-height:1.18;letter-spacing:-.02em;margin:0 0 .6rem}
+h1{font-size:clamp(1.85rem,4.2vw,2.9rem);font-weight:800}
+h2{font-size:clamp(1.3rem,2.4vw,1.7rem);font-weight:700;letter-spacing:-.015em}
+h3{font-size:1.08rem;font-weight:700;letter-spacing:-.01em}
+p{margin:0 0 1rem}
+a{color:var(--accent);text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+small{font-size:.86rem;color:var(--muted)}
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+
+/* ---------- header ---------- */
+.site-head{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid var(--line)}
+.site-head .bar{max-width:var(--maxw);margin:0 auto;padding:.7rem 1.15rem;display:flex;align-items:center;gap:1rem}
+.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--ink);font-weight:800;letter-spacing:-.02em}
+.brand .mark{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;
+  background:var(--accent);color:var(--accent-ink);font-size:.8rem;font-weight:800;letter-spacing:0}
+.brand-name{font-size:1.02rem}
+.nav{margin-left:auto;display:flex;gap:.15rem;flex-wrap:wrap;justify-content:flex-end}
+.nav a{color:var(--muted);text-decoration:none;font-size:.9rem;font-weight:600;padding:.4rem .55rem;border-radius:8px}
+.nav a:hover{color:var(--ink);background:var(--accent-soft)}
+.nav a[aria-current="page"]{color:var(--accent);background:var(--accent-soft)}
+@media (max-width:820px){
+  .site-head .bar{flex-wrap:wrap;gap:.4rem;padding:.6rem .9rem}
+  .nav{margin-left:0;width:100%;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{white-space:nowrap}
+}
+
+/* ---------- layout ---------- */
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 1.15rem}
+main{display:block}
+.hero{padding:3.2rem 0 1.6rem;max-width:60rem}
+.hero .eyebrow{display:inline-block;font-size:.76rem;font-weight:700;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--accent);background:var(--accent-soft);
+  padding:.28rem .6rem;border-radius:999px;margin-bottom:.9rem}
+.hero p.lead{font-size:1.08rem;color:var(--muted);max-width:44rem;margin-bottom:1.3rem}
+.hero-actions{display:flex;gap:.6rem;flex-wrap:wrap}
+.section{padding:1.6rem 0}
+.section > h2{margin-top:0}
+.grid{display:grid;gap:1rem}
+.g2{grid-template-columns:repeat(auto-fit,minmax(19rem,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(11.5rem,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.15rem 1.2rem;box-shadow:var(--shadow)}
+.card h3{margin-top:0}
+a.card{display:block;text-decoration:none;color:inherit;transition:border-color .15s ease,transform .15s ease}
+a.card:hover{border-color:var(--accent);transform:translateY(-2px)}
+a.card .kicker{font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+a.card p{margin:.35rem 0 0;color:var(--muted);font-size:.94rem}
+.btn{display:inline-flex;align-items:center;gap:.45rem;background:var(--accent);color:var(--accent-ink);
+  text-decoration:none;font-weight:700;font-size:.95rem;padding:.62rem 1rem;border:1px solid transparent;
+  border-radius:10px;cursor:pointer;font-family:inherit;transition:filter .15s ease}
+.btn:hover{filter:brightness(1.08)}
+.btn.secondary{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.secondary:hover{border-color:var(--accent);filter:none}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn-row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.pill{display:inline-block;font-size:.78rem;font-weight:700;padding:.2rem .55rem;border-radius:999px;
+  background:var(--accent-soft);color:var(--accent)}
+.note{font-size:.86rem;color:var(--muted);background:var(--accent-soft);border-radius:10px;padding:.7rem .85rem}
+.callout{border-left:3px solid var(--accent);padding:.2rem 0 .2rem .9rem;color:var(--muted);margin:1.2rem 0}
+
+/* ---------- forms / tools ---------- */
+.tool{display:grid;gap:1.4rem;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:start}
+@media (max-width:900px){.tool{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.2rem;box-shadow:var(--shadow)}
+.panel h2{font-size:1.05rem;margin-bottom:1rem}
+.field{margin-bottom:.9rem}
+.field:last-child{margin-bottom:0}
+label,.label{display:block;font-size:.86rem;font-weight:700;margin-bottom:.3rem}
+.hint{font-size:.78rem;color:var(--muted);margin-top:.25rem;display:block}
+input[type=number],input[type=text],input[type=search],select,textarea{
+  width:100%;padding:.58rem .7rem;border:1px solid var(--line);border-radius:9px;
+  background:var(--bg);color:var(--ink);font:inherit;font-size:.95rem;font-variant-numeric:tabular-nums}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem}
+@media (max-width:560px){.row,.row3{grid-template-columns:1fr}}
+.seg{display:inline-flex;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{font:inherit;font-size:.86rem;font-weight:600;border:0;background:transparent;color:var(--muted);
+  padding:.4rem .7rem;border-radius:7px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.result{font-variant-numeric:tabular-nums}
+.big-number{font-size:clamp(2rem,5vw,2.8rem);font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:.2rem 0 .1rem}
+.result-line{display:flex;justify-content:space-between;gap:1rem;padding:.5rem 0;border-bottom:1px solid var(--line);font-size:.94rem}
+.result-line:last-child{border-bottom:0}
+.result-line .k{color:var(--muted)}
+.result-line .v{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.result-line.total{font-weight:800}
+.result-line.total .v{font-size:1.05rem}
+.kv-grid{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.kv{background:var(--bg);border-radius:10px;padding:.6rem .7rem}
+.kv .k{display:block;font-size:.76rem;color:var(--muted);font-weight:600}
+.kv .v{font-size:1.05rem;font-weight:800;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--line)}
+th{font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.nums td:not(:first-child),.nums th:not(:first-child){text-align:right}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.85rem 1rem;margin-bottom:.6rem}
+details summary{font-weight:700;cursor:pointer;font-size:.97rem}
+details p{margin:.6rem 0 0;color:var(--muted);font-size:.94rem}
+details[open] summary{margin-bottom:.1rem}
+.breadcrumbs{font-size:.84rem;color:var(--muted);padding-top:1rem}
+.breadcrumbs a{color:var(--muted)}
+hr{border:0;border-top:1px solid var(--line);margin:2rem 0}
+
+/* ---------- footer ---------- */
+footer.site-foot{margin-top:3.5rem;border-top:1px solid var(--line);background:var(--card)}
+footer.site-foot .cols{max-width:var(--maxw);margin:0 auto;padding:2rem 1.15rem 1.2rem;
+  display:grid;gap:1.6rem;grid-template-columns:1.4fr 1fr 1fr 1fr}
+@media (max-width:760px){footer.site-foot .cols{grid-template-columns:1fr 1fr}}
+footer.site-foot h4{font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:.5rem}
+footer.site-foot a{display:block;color:var(--ink);text-decoration:none;font-size:.9rem;padding:.15rem 0}
+footer.site-foot a:hover{color:var(--accent)}
+.legal{max-width:var(--maxw);margin:0 auto;padding:0 1.15rem 2rem;color:var(--muted);font-size:.82rem}
+.prose{max-width:46rem}
+.prose h2{margin-top:2.2rem}
+.prose h3{margin-top:1.6rem}
+.prose ul,.prose ol{padding-left:1.2rem;margin:0 0 1rem}
+.prose li{margin-bottom:.35rem}
+.prose table{margin:1rem 0}
+.prose code{background:var(--accent-soft);padding:.1rem .3rem;border-radius:5px;font-size:.88em}
+</style>
+
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","name":"Paycheck Lab","url":"https://tehygh-hue.github.io/paycheck-lab/","description":"US take-home pay, paycheck, debt payoff and mortgage calculators for 2026."},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much of my salary do I actually take home?","acceptedAnswer":{"@type":"Answer","text":"For a single filer with no 401(k) contribution, take-home pay is usually 68–78% of gross salary depending on the state. Federal income tax, FICA (7.65%) and state income tax come out first. In a state with no income tax, a $75,000 salary nets about $61,600; in California the same salary nets closer to $58,650, and in Oregon about $55,600."}},{"@type":"Question","name":"Is this calculator using 2026 tax rules?","acceptedAnswer":{"@type":"Answer","text":"Yes. The federal brackets and standard deduction ($16,100 single / $32,200 married filing jointly) come from IRS Revenue Procedure 2025-32 for tax year 2026. FICA uses the 2026 Social Security wage base of $184,500 and the 2026 401(k) elective deferral limit of $24,500."}},{"@type":"Question","name":"Why is my real paycheck smaller than this estimate?","acceptedAnswer":{"@type":"Answer","text":"Three common reasons: local or city income tax (New York City, Philadelphia, Detroit and others), benefit deductions such as health premiums and garnishments, and state disability or paid-leave programs. Add those on top of the numbers here."}},{"@type":"Question","name":"Do 401(k) contributions reduce FICA too?","acceptedAnswer":{"@type":"Answer","text":"No. Pre-tax 401(k) deferrals reduce federal and most state income tax but they are still wages for Social Security and Medicare. Health insurance premiums through a Section 125 plan do reduce FICA."}}]}]</script>
+</head>
+<body>
+<header class="site-head"><div class="bar"><a class="brand" href="/paycheck-lab/"><span class="mark">PL</span><span class="brand-name">Paycheck Lab</span></a><nav class="nav" aria-label="Main"><a href="/paycheck-lab/paycheck-calculator.html">Take-home</a><a href="/paycheck-lab/paycheck-by-state.html">By state</a><a href="/paycheck-lab/debt-payoff-calculator.html">Debt payoff</a><a href="/paycheck-lab/mortgage-calculator.html">Mortgage</a><a href="/paycheck-lab/guides/federal-tax-brackets-2026.html">Guides</a></nav></div></header>
+
+<main class="wrap">
+<section class="hero">
+  <span class="eyebrow">2026 tax year</span>
+  <h1>What your salary really pays you</h1>
+  <p class="lead">Paycheck Lab turns a gross salary into a real monthly number — federal brackets,
+    FICA and your state's income tax, using the 2026 IRS tables. Then it shows what a credit card
+    balance or a mortgage actually costs at today's rates.</p>
+  <div class="hero-actions">
+    <a class="btn" href="/paycheck-lab/paycheck-calculator.html">Calculate my take-home pay</a>
+    <a class="btn secondary" href="/paycheck-lab/paycheck-by-state.html">Compare all 50 states</a>
+  </div>
+</section>
+
+<section class="panel" style="margin-top:1.2rem">
+  <div class="row3">
+    <div class="field">
+      <label for="q-gross">Gross salary (per year)</label>
+      <input id="q-gross" type="number" inputmode="numeric" value="75000" min="0" step="1000">
+    </div>
+    <div class="field">
+      <label for="q-state">State</label>
+      <select id="q-state"><option value="AL">Alabama</option><option value="AK">Alaska</option><option value="AZ">Arizona</option><option value="AR">Arkansas</option><option value="CA" selected>California</option><option value="CO">Colorado</option><option value="CT">Connecticut</option><option value="DE">Delaware</option><option value="FL">Florida</option><option value="GA">Georgia</option><option value="HI">Hawaii</option><option value="ID">Idaho</option><option value="IL">Illinois</option><option value="IN">Indiana</option><option value="IA">Iowa</option><option value="KS">Kansas</option><option value="KY">Kentucky</option><option value="LA">Louisiana</option><option value="ME">Maine</option><option value="MD">Maryland</option><option value="MA">Massachusetts</option><option value="MI">Michigan</option><option value="MN">Minnesota</option><option value="MS">Mississippi</option><option value="MO">Missouri</option><option value="MT">Montana</option><option value="NE">Nebraska</option><option value="NV">Nevada</option><option value="NH">New Hampshire</option><option value="NJ">New Jersey</option><option value="NM">New Mexico</option><option value="NY">New York</option><option value="NC">North Carolina</option><option value="ND">North Dakota</option><option value="OH">Ohio</option><option value="OK">Oklahoma</option><option value="OR">Oregon</option><option value="PA">Pennsylvania</option><option value="RI">Rhode Island</option><option value="SC">South Carolina</option><option value="SD">South Dakota</option><option value="TN">Tennessee</option><option value="TX">Texas</option><option value="UT">Utah</option><option value="VT">Vermont</option><option value="VA">Virginia</option><option value="WA">Washington</option><option value="WV">West Virginia</option><option value="WI">Wisconsin</option><option value="WY">Wyoming</option></select>
+    </div>
+    <div class="field">
+      <label for="q-status">Filing status</label>
+      <select id="q-status">
+        <option value="single">Single</option>
+        <option value="mfj">Married, filing jointly</option>
+        <option value="hoh">Head of household</option>
+      </select>
+    </div>
+  </div>
+  <div class="grid g4" style="margin-top:.4rem">
+    <div class="kv"><span class="k">Take-home / year</span><span class="v" id="q-year">—</span></div>
+    <div class="kv"><span class="k">Take-home / month</span><span class="v" id="q-month">—</span></div>
+    <div class="kv"><span class="k">Total tax</span><span class="v" id="q-tax">—</span></div>
+    <div class="kv"><span class="k">Effective rate</span><span class="v" id="q-eff">—</span></div>
+  </div>
+  <p class="hint" id="q-detail" style="margin-top:.8rem"></p>
+</section>
+
+<section class="section">
+  <h2>Calculators</h2>
+  <div class="grid g3">
+    <a class="card" href="/paycheck-lab/paycheck-calculator.html">
+      <span class="kicker">Paycheck</span><h3>Take-home pay calculator</h3>
+      <p>Salary to net pay with 401(k), pre-tax deductions, all 50 states and every pay frequency.</p>
+    </a>
+    <a class="card" href="/paycheck-lab/debt-payoff-calculator.html">
+      <span class="kicker">Debt</span><h3>Credit card payoff calculator</h3>
+      <p>See how many months a balance takes, what the interest costs, and what an APR increase does.</p>
+    </a>
+    <a class="card" href="/paycheck-lab/mortgage-calculator.html">
+      <span class="kicker">Housing</span><h3>Mortgage payment calculator</h3>
+      <p>Principal, interest, taxes and insurance — plus 15-year vs 30-year side by side.</p>
+    </a>
+    <a class="card" href="/paycheck-lab/salary-to-hourly.html">
+      <span class="kicker">Convert</span><h3>Salary to hourly</h3>
+      <p>Turn a salary into an hourly rate, or price a contract rate back into a yearly figure.</p>
+    </a>
+    <a class="card" href="/paycheck-lab/paycheck-by-state.html">
+      <span class="kicker">States</span><h3>Take-home pay by state</h3>
+      <p>One $75,000 salary, fifty different paychecks. Ranked table plus state detail pages.</p>
+    </a>
+    <a class="card" href="/paycheck-lab/guides/federal-tax-brackets-2026.html">
+      <span class="kicker">Guide</span><h3>2026 federal tax brackets</h3>
+      <p>The full bracket tables, standard deduction and the maths behind your marginal rate.</p>
+    </a>
+  </div>
+</section>
+
+<section class="section">
+  <h2>How the estimate is built</h2>
+  <div class="grid g3">
+    <div class="card"><h3>1. Gross to taxable</h3>
+      <p>Pre-tax 401(k) and Section 125 deductions come off first, then the federal standard deduction
+      for your filing status.</p></div>
+    <div class="card"><h3>2. Federal + state</h3>
+      <p>Each bracket is applied only to the income inside it. State brackets come from the 2026
+      schedules; nine states tax no wage income at all.</p></div>
+    <div class="card"><h3>3. FICA</h3>
+      <p>6.2% Social Security on the first $184,500 of wages and 1.45% Medicare on everything, plus the
+      0.9% additional Medicare tax over $200,000.</p></div>
+  </div>
+  <p class="note" style="margin-top:1rem">Estimates only. Local city tax, benefit premiums, wage
+  garnishments and state disability programs are not included — see the <a href="/paycheck-lab/terms.html">disclaimer</a>.</p>
+</section>
+<section class="section"><h2>Questions people ask</h2><details><summary>How much of my salary do I actually take home?</summary><p>For a single filer with no 401(k) contribution, take-home pay is usually 68–78% of gross salary depending on the state. Federal income tax, FICA (7.65%) and state income tax come out first. In a state with no income tax, a $75,000 salary nets about $61,600; in California the same salary nets closer to $58,650, and in Oregon about $55,600.</p></details><details><summary>Is this calculator using 2026 tax rules?</summary><p>Yes. The federal brackets and standard deduction ($16,100 single / $32,200 married filing jointly) come from IRS Revenue Procedure 2025-32 for tax year 2026. FICA uses the 2026 Social Security wage base of $184,500 and the 2026 401(k) elective deferral limit of $24,500.</p></details><details><summary>Why is my real paycheck smaller than this estimate?</summary><p>Three common reasons: local or city income tax (New York City, Philadelphia, Detroit and others), benefit deductions such as health premiums and garnishments, and state disability or paid-leave programs. Add those on top of the numbers here.</p></details><details><summary>Do 401(k) contributions reduce FICA too?</summary><p>No. Pre-tax 401(k) deferrals reduce federal and most state income tax but they are still wages for Social Security and Medicare. Health insurance premiums through a Section 125 plan do reduce FICA.</p></details></section>
+</main>
+<script>
+window.PL = (function(){
+  var D = {"fed":{"single":{"std":16100,"brackets":[[0,10],[12400,12],[50400,22],[105700,24],[201775,32],[256225,35],[640600,37]]},"mfj":{"std":32200,"brackets":[[0,10],[24800,12],[100800,22],[211400,24],[403550,32],[512450,35],[768700,37]]},"hoh":{"std":24150,"brackets":[[0,10],[17700,12],[67450,22],[105700,24],[201750,32],[256200,35],[640600,37]]}},"states":[{"name":"Alabama","abbr":"AL","type":"taxed","bs":[[0,2.0],[500.0,4.0],[3000.0,5.0]],"bm":[[0,2.0],[1000.0,4.0],[6000.0,5.0]],"ds":4500.0,"dm":11500.0},{"name":"Alaska","abbr":"AK","type":"none","bs":[],"bm":[],"ds":0,"dm":0},{"name":"Arizona","abbr":"AZ","type":"taxed","bs":[[0,2.5]],"bm":[[0,2.5]],"ds":8350.0,"dm":16700.0},{"name":"Arkansas","abbr":"AR","type":"taxed","bs":[[0,2.0],[4600.0,3.9]],"bm":[[0,2.0],[4600.0,3.9]],"ds":2470.0,"dm":4940.0},{"name":"California","abbr":"CA","type":"taxed","bs":[[0,1.0],[11079.0,2.0],[26264.0,4.0],[41452.0,6.0],[57542.0,8.0],[72724.0,9.3],[371479.0,10.3],[445771.0,11.3],[742953.0,12.3],[1000000.0,13.3]],"bm":[[0,1.0],[22158.0,2.0],[52528.0,4.0],[82904.0,6.0],[115084.0,8.0],[145448.0,9.3],[742958.0,10.3],[891542.0,11.3],[1000000.0,12.3],[1485906.0,13.3]],"ds":5540.0,"dm":11080.0},{"name":"Colorado","abbr":"CO","type":"taxed","bs":[[0,4.4]],"bm":[[0,4.4]],"ds":16100.0,"dm":32200.0},{"name":"Connecticut","abbr":"CT","type":"taxed","bs":[[0,2.0],[10000.0,4.5],[50000.0,5.5],[100000.0,6.0],[200000.0,6.5],[250000.0,6.9],[500000.0,6.99]],"bm":[[0,2.0],[20000.0,4.5],[100000.0,5.5],[200000.0,6.0],[400000.0,6.5],[500000.0,6.9],[1000000.0,6.99]],"ds":15000.0,"dm":24000.0},{"name":"Delaware","abbr":"DE","type":"taxed","bs":[[2000.0,2.2],[5000.0,3.9],[10000.0,4.8],[20000.0,5.2],[25000.0,5.55],[60000.0,6.6]],"bm":[[2000.0,2.2],[5000.0,3.9],[10000.0,4.8],[20000.0,5.2],[25000.0,5.55],[60000.0,6.6]],"ds":3250.0,"dm":6500.0},{"name":"Florida","abbr":"FL","type":"none","bs":[],"bm":[],"ds":0,"dm":0},{"name":"Georgia","abbr":"GA","type":"taxed","bs":[[0,4.99]],"bm":[[0,4.99]],"ds":15000,"dm":30000},{"name":"Hawaii","abbr":"HI","type":"taxed","bs":[[0,1.4],[9600.0,3.2],[14400.0,5.5],[19200.0,6.4],[24000.0,6.8],[36000.0,7.2],[48000.0,7.6],[125000.0,7.9],[175000.0,8.25],[225000.0,9.0],[275000.0,10.0],[325000.0,11.0]],"bm":[[0,1.4],[19200.0,3.2],[28800.0,5.5],[38400.0,6.4],[48000.0,6.8],[72000.0,7.2],[96000.0,7.6],[250000.0,7.9],[350000.0,8.25],[450000.0,9.0],[550000.0,10.0],[650000.0,11.0]],"ds":5544.0,"dm":11088.0},{"name":"Idaho","abbr":"ID","type":"taxed","bs":[[4811.0,5.3]],"bm":[[9622.0,5.3]],"ds":16100.0,"dm":32200.0},{"name":"Illinois","abbr":"IL","type":"taxed","bs":[[0,4.95]],"bm":[[0,4.95]],"ds":2925.0,"dm":5850.0},{"name":"Indiana","abbr":"IN","type":"taxed","bs":[[0,2.95]],"bm":[[0,2.95]],"ds":1000.0,"dm":2000.0},{"name":"Iowa","abbr":"IA","type":"taxed","bs":[[0,3.8]],"bm":[[0,3.8]],"ds":16100.0,"dm":32200.0},{"name":"Kansas","abbr":"KS","type":"taxed","bs":[[0,5.2],[23000.0,5.58]],"bm":[[0,5.2],[46000.0,5.58]],"ds":12765.0,"dm":26560.0},{"name":"Kentucky","abbr":"KY","type":"taxed","bs":[[0,3.5]],"bm":[[0,3.5]],"ds":3360.0,"dm":3360.0},{"name":"Louisiana","abbr":"LA","type":"taxed","bs":[[0,3.0]],"bm":[[0,3.0]],"ds":12875.0,"dm":25750.0},{"name":"Maine","abbr":"ME","type":"taxed","bs":[[0,5.8],[27399.0,6.75],[64849.0,7.15]],"bm":[[0,5.8],[54849.0,6.75],[129749.0,7.15]],"ds":13650.0,"dm":27300.0},{"name":"Maryland","abbr":"MD","type":"taxed","bs":[[0,2.0],[1000.0,3.0],[2000.0,4.0],[3000.0,4.75],[100000.0,5.0],[125000.0,5.25],[150000.0,5.5],[250000.0,5.75],[500000.0,6.25],[1000000.0,6.5]],"bm":[[0,2.0],[1000.0,3.0],[2000.0,4.0],[3000.0,4.75],[150000.0,5.0],[175000.0,5.25],[225000.0,5.5],[300000.0,5.75],[600000.0,6.25],[1200000.0,6.5]],"ds":6550.0,"dm":13100.0},{"name":"Massachusetts","abbr":"MA","type":"taxed","bs":[[0,5.0],[1083150.0,9.0]],"bm":[[0,5.0],[1083150.0,9.0]],"ds":4400.0,"dm":8800.0},{"name":"Michigan","abbr":"MI","type":"taxed","bs":[[0,4.25]],"bm":[[0,4.25]],"ds":5900.0,"dm":11800.0},{"name":"Minnesota","abbr":"MN","type":"taxed","bs":[[0,5.35],[33310.0,6.8],[109430.0,7.85],[203150.0,9.85]],"bm":[[0,5.35],[48700.0,6.8],[193480.0,7.85],[337930.0,9.85]],"ds":15300.0,"dm":30600.0},{"name":"Mississippi","abbr":"MS","type":"taxed","bs":[[10000.0,4.0]],"bm":[[10000.0,4.0]],"ds":8300.0,"dm":16600.0},{"name":"Missouri","abbr":"MO","type":"taxed","bs":[[1348.0,2.0],[2696.0,2.5],[4044.0,3.0],[5392.0,3.5],[6740.0,4.0],[8088.0,4.5],[9436.0,4.7]],"bm":[[1348.0,2.0],[2696.0,2.5],[4044.0,3.0],[5392.0,3.5],[6740.0,4.0],[8088.0,4.5],[9436.0,4.7]],"ds":16100.0,"dm":32200.0},{"name":"Montana","abbr":"MT","type":"taxed","bs":[[0,4.7],[47500.0,5.65]],"bm":[[0,4.7],[95000.0,5.65]],"ds":16100.0,"dm":32200.0},{"name":"Nebraska","abbr":"NE","type":"taxed","bs":[[0,2.46],[4130.0,3.51],[24760.0,4.55]],"bm":[[0,2.46],[8250.0,3.51],[49530.0,4.55]],"ds":8850.0,"dm":17700.0},{"name":"Nevada","abbr":"NV","type":"none","bs":[],"bm":[],"ds":0,"dm":0},{"name":"New Hampshire","abbr":"NH","type":"none","bs":[],"bm":[],"ds":0,"dm":0},{"name":"New Jersey","abbr":"NJ","type":"taxed","bs":[[0,1.4],[20000.0,1.75],[35000.0,3.5],[40000.0,5.53],[75000.0,6.37],[500000.0,8.97],[1000000.0,10.75]],"bm":[[0,1.4],[20000.0,1.75],[50000.0,2.45],[70000.0,3.5],[80000.0,5.53],[150000.0,6.37],[500000.0,8.97]],"ds":1000.0,"dm":2000.0},{"name":"New Mexico","abbr":"NM","type":"taxed","bs":[[0,1.5],[5500.0,3.2],[16500.0,4.3],[33500.0,4.7],[66500.0,4.9],[210000.0,5.9]],"bm":[[0,1.5],[8000.0,3.2],[25000.0,4.3],[50000.0,4.7],[100000.0,4.9],[315000.0,5.9]],"ds":16100.0,"dm":32200.0},{"name":"New York","abbr":"NY","type":"taxed","bs":[[0,3.9],[8500.0,4.4],[11700.0,5.15],[13900.0,5.4],[80650.0,5.9],[215400.0,6.85],[1077550.0,9.65],[5000000.0,10.3],[25000000.0,10.9]],"bm":[[0,3.9],[17150.0,4.4],[23600.0,5.15],[27900.0,5.4],[161550.0,5.9],[323200.0,6.85],[2155350.0,9.65],[5000000.0,10.3],[25000000.0,10.9]],"ds":8000.0,"dm":16050.0},{"name":"North Carolina","abbr":"NC","type":"taxed","bs":[[0,3.99]],"bm":[[0,3.99]],"ds":12750.0,"dm":25500.0},{"name":"North Dakota","abbr":"ND","type":"taxed","bs":[[48475.0,1.95],[244825.0,2.5]],"bm":[[80975.0,1.95],[298075.0,2.5]],"ds":16100.0,"dm":32200.0},{"name":"Ohio","abbr":"OH","type":"taxed","bs":[[26050.0,2.75]],"bm":[[26050.0,2.75]],"ds":2400.0,"dm":4800.0},{"name":"Oklahoma","abbr":"OK","type":"taxed","bs":[[3750.0,2.5],[4900.0,3.5],[7200.0,4.5]],"bm":[[7500.0,2.5],[9800.0,3.5],[14400.0,4.5]],"ds":7350.0,"dm":14700.0},{"name":"Oregon","abbr":"OR","type":"taxed","bs":[[0,4.75],[4550.0,6.75],[11400.0,8.75],[125000.0,9.9]],"bm":[[0,4.75],[9100.0,6.75],[22800.0,8.75],[250000.0,9.9]],"ds":2910.0,"dm":5820.0},{"name":"Pennsylvania","abbr":"PA","type":"taxed","bs":[[0,3.07]],"bm":[[0,3.07]],"ds":0,"dm":0},{"name":"Rhode Island","abbr":"RI","type":"taxed","bs":[[0,3.75],[82050.0,4.75],[186450.0,5.99]],"bm":[[0,3.75],[82050.0,4.75],[186450.0,5.99]],"ds":16450.0,"dm":32900.0},{"name":"South Carolina","abbr":"SC","type":"taxed","bs":[[0,0.0],[3640.0,3.0],[18230.0,6.0]],"bm":[[0,0.0],[3640.0,3.0],[18230.0,6.0]],"ds":8350.0,"dm":16700.0},{"name":"South Dakota","abbr":"SD","type":"none","bs":[],"bm":[],"ds":0,"dm":0},{"name":"Tennessee","abbr":"TN","type":"none","bs":[],"bm":[],"ds":0,"dm":0},{"name":"Texas","abbr":"TX","type":"none","bs":[],"bm":[],"ds":0,"dm":0},{"name":"Utah","abbr":"UT","type":"taxed","bs":[[0,4.5]],"bm":[[0,4.5]],"ds":966.0,"dm":1932.0},{"name":"Vermont","abbr":"VT","type":"taxed","bs":[[0,3.35],[49400.0,6.6],[119700.0,7.6],[249700.0,8.75]],"bm":[[0,3.35],[82500.0,6.6],[199450.0,7.6],[304000.0,8.75]],"ds":12950.0,"dm":25900.0},{"name":"Virginia","abbr":"VA","type":"taxed","bs":[[0,2.0],[3000.0,3.0],[5000.0,5.0],[17000.0,5.75]],"bm":[[0,2.0],[3000.0,3.0],[5000.0,5.0],[17000.0,5.75]],"ds":9680.0,"dm":19360.0},{"name":"Washington","abbr":"WA","type":"none","bs":[],"bm":[],"ds":0,"dm":0},{"name":"West Virginia","abbr":"WV","type":"taxed","bs":[[0,2.22],[10000.0,2.96],[25000.0,3.33],[40000.0,4.44],[60000.0,4.82]],"bm":[[0,2.22],[10000.0,2.96],[25000.0,3.33],[40000.0,4.44],[60000.0,4.82]],"ds":2000.0,"dm":4000.0},{"name":"Wisconsin","abbr":"WI","type":"taxed","bs":[[0,3.5],[15110.0,4.4],[51950.0,5.3],[332720.0,7.65]],"bm":[[0,3.5],[20150.0,4.4],[69260.0,5.3],[443630.0,7.65]],"ds":14660.0,"dm":27240.0},{"name":"Wyoming","abbr":"WY","type":"none","bs":[],"bm":[],"ds":0,"dm":0}],"ssBase":184500,"ssRate":0.062,"medRate":0.0145,"addlMed":0.009,"addlThr":{"single":200000,"hoh":200000,"mfj":250000},"k401":24500};
+  var byAbbr = {}; D.states.forEach(function(s){ byAbbr[s.abbr] = s; });
+  function brackets(taxable, br){
+    var t = 0;
+    for (var i=0;i<br.length;i++){
+      var floor = br[i][0], rate = br[i][1];
+      var ceil = (i+1<br.length) ? br[i+1][0] : Infinity;
+      if (taxable > floor) t += (Math.min(taxable, ceil) - floor) * rate / 100;
+    }
+    return t;
+  }
+  function marginal(taxable, br){
+    var r = 0;
+    for (var i=0;i<br.length;i++){ if (taxable > br[i][0]) r = br[i][1]; }
+    return r;
+  }
+  function calc(o){
+    o = o || {};
+    var gross = Math.max(0, +o.gross || 0);
+    var status = o.status || 'single';
+    var st = byAbbr[o.state] || byAbbr['TX'];
+    var pctDefer = Math.max(0, Math.min(100, +o.k401 || 0));
+    var deferral = Math.min(gross * pctDefer/100, D.k401);
+    var other = Math.max(0, +o.pretax || 0);
+    var pretax = deferral + other;
+    var f = D.fed[status];
+    var fedTaxable = Math.max(0, gross - pretax - f.std);
+    var fed = brackets(fedTaxable, f.brackets);
+    var ss = Math.min(gross, D.ssBase) * D.ssRate;
+    var med = gross * D.medRate;
+    var addl = Math.max(0, gross - D.addlThr[status]) * D.addlMed;
+    var fica = ss + med + addl;
+    var sd = (status === 'mfj') ? st.dm : st.ds;
+    var sBrackets = (status === 'mfj') ? st.bm : st.bs;
+    var stateTaxable = Math.max(0, gross - pretax - sd);
+    var state = (st.type === 'taxed') ? brackets(stateTaxable, sBrackets) : 0;
+    var net = gross - pretax - fed - state - fica;
+    return {
+      gross: gross, deferral: deferral, pretax: pretax, fedTaxable: fedTaxable,
+      fed: fed, fedMarginal: marginal(fedTaxable, f.brackets),
+      stateTaxable: stateTaxable, state: state,
+      stateMarginal: sBrackets.length ? marginal(stateTaxable, sBrackets) : 0,
+      fica: fica, ss: ss, med: med, addl: addl, net: net,
+      stateName: st.name, stateAbbr: st.abbr,
+      effective: gross ? (fed + state + fica) / gross * 100 : 0,
+      takeHomeRate: gross ? net / gross * 100 : 0
+    };
+  }
+  var usd0 = new Intl.NumberFormat('en-US', {style:'currency', currency:'USD', maximumFractionDigits:0});
+  var usd2 = new Intl.NumberFormat('en-US', {style:'currency', currency:'USD', minimumFractionDigits:2, maximumFractionDigits:2});
+  function money(v, dec){ return (dec === 2 ? usd2 : usd0).format(isFinite(v) ? v : 0); }
+  function pct(v, dec){ return (isFinite(v) ? v : 0).toFixed(dec === undefined ? 1 : dec) + '%'; }
+  return {data: D, calc: calc, brackets: brackets, marginal: marginal,
+          money: money, pct: pct, states: D.states};
+})();
+</script>
+<script>
+(function(){
+  var g = document.getElementById('q-gross'), st = document.getElementById('q-state'),
+      fs = document.getElementById('q-status');
+  function run(){
+    var r = PL.calc({gross: +g.value || 0, state: st.value, status: fs.value});
+    document.getElementById('q-year').textContent = PL.money(r.net);
+    document.getElementById('q-month').textContent = PL.money(r.net/12);
+    document.getElementById('q-tax').textContent = PL.money(r.fed + r.state + r.fica);
+    document.getElementById('q-eff').textContent = PL.pct(r.effective);
+    document.getElementById('q-detail').textContent =
+      'Federal ' + PL.money(r.fed) + ' · FICA ' + PL.money(r.fica) + ' · ' +
+      r.stateName + ' ' + PL.money(r.state) + ' · marginal federal rate ' + PL.pct(r.fedMarginal, 0);
+  }
+  [g, st, fs].forEach(function(el){ el.addEventListener('input', run); el.addEventListener('change', run); });
+  run();
+})();
+</script>
+
+<footer class="site-foot">
+  <div class="cols">
+    <div>
+      <a class="brand" href="/paycheck-lab/" style="margin-bottom:.6rem"><span class="mark">PL</span><span class="brand-name">Paycheck Lab</span></a>
+      <p style="color:var(--muted);font-size:.9rem;margin:.4rem 0 0">Take-home pay, debt and mortgage maths for US workers — 2026 tax rules.</p>
+      <p style="font-size:.9rem;margin:.7rem 0 0"><a href="mailto:tehygh2@gmail.com" style="display:inline">tehygh2@gmail.com</a></p>
+    </div>
+    <div><h4>Tools</h4><a href="/paycheck-lab/paycheck-calculator.html">Paycheck calculator</a><a href="/paycheck-lab/paycheck-by-state.html">Pay by state</a><a href="/paycheck-lab/salary-to-hourly.html">Salary to hourly</a><a href="/paycheck-lab/debt-payoff-calculator.html">Debt payoff</a><a href="/paycheck-lab/mortgage-calculator.html">Mortgage</a></div>
+    <div><h4>More</h4><a href="/paycheck-lab/paycheck-calculator.html">Take-home</a><a href="/paycheck-lab/paycheck-by-state.html">By state</a><a href="/paycheck-lab/debt-payoff-calculator.html">Debt payoff</a><a href="/paycheck-lab/mortgage-calculator.html">Mortgage</a><a href="/paycheck-lab/guides/federal-tax-brackets-2026.html">Guides</a><a href="/paycheck-lab/guides/federal-tax-brackets-2026.html">2026 tax brackets</a><a href="/paycheck-lab/guides/fica-explained.html">FICA explained</a></div>
+    <div><h4>Site</h4>
+      <a href="/paycheck-lab/about.html">About</a>
+      <a href="/paycheck-lab/privacy.html">Privacy policy</a>
+      <a href="/paycheck-lab/terms.html">Terms &amp; disclaimer</a>
+      <a href="/">All sites</a>
+      <a href="/fitmacro-calc/">FitMacro</a><a href="/tiny-web-tools/">Tiny Web Tools</a><a href="/sprout-printables/">Sprout Printables</a>
+    </div>
+  </div>
+  <div class="legal">
+    <p>&copy; 2026 Paycheck Lab. Paycheck Lab provides estimated calculations for planning. It is not tax, legal or financial advice.</p>
+  </div>
+</footer>
+</body>
+</html>

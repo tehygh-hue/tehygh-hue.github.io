@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Take-Home Pay Calculator 2026 — Salary After Federal, State &amp; FICA Tax</title>
+<meta name="description" content="Free 2026 paycheck calculator: see net pay from any salary with federal brackets, FICA and state income tax for all 50 states, plus 401(k) deductions.">
+<link rel="canonical" href="https://tehygh-hue.github.io/paycheck-lab/paycheck-calculator.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#1e4ed8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Paycheck Lab">
+<meta property="og:title" content="Take-Home Pay Calculator 2026 — Salary After Federal, State &amp; FICA Tax">
+<meta property="og:description" content="Free 2026 paycheck calculator: see net pay from any salary with federal brackets, FICA and state income tax for all 50 states, plus 401(k) deductions.">
+<meta property="og:url" content="https://tehygh-hue.github.io/paycheck-lab/paycheck-calculator.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Take-Home Pay Calculator 2026 — Salary After Federal, State &amp; FICA Tax">
+<meta name="twitter:description" content="Free 2026 paycheck calculator: see net pay from any salary with federal brackets, FICA and state income tax for all 50 states, plus 401(k) deductions.">
+<link rel="icon" href="/paycheck-lab/favicon.svg" type="image/svg+xml">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4142537581424114" crossorigin="anonymous"></script>
+<style>
+:root{
+  --bg:#f7f8fb; --card:#ffffff; --ink:#0f1424; --muted:#596180;
+  --line:#e3e6ef; --accent:#1e4ed8; --accent-soft:#e8edff;
+  --accent-ink:#fff; --radius:16px;
+  --shadow:0 1px 2px rgba(16,20,36,.04), 0 8px 24px -12px rgba(16,20,36,.12);
+  --maxw:1120px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0a0d17; --card:#121728; --ink:#e8ebf5; --muted:#9aa3bd;
+    --line:#242b42; --accent:#7d9bff; --accent-soft:#1a2244;
+    --accent-ink:#0a0a12;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 30px -14px rgba(0,0,0,.7);
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.65 "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{line-height:1.18;letter-spacing:-.02em;margin:0 0 .6rem}
+h1{font-size:clamp(1.85rem,4.2vw,2.9rem);font-weight:800}
+h2{font-size:clamp(1.3rem,2.4vw,1.7rem);font-weight:700;letter-spacing:-.015em}
+h3{font-size:1.08rem;font-weight:700;letter-spacing:-.01em}
+p{margin:0 0 1rem}
+a{color:var(--accent);text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+small{font-size:.86rem;color:var(--muted)}
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+
+/* ---------- header ---------- */
+.site-head{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid var(--line)}
+.site-head .bar{max-width:var(--maxw);margin:0 auto;padding:.7rem 1.15rem;display:flex;align-items:center;gap:1rem}
+.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--ink);font-weight:800;letter-spacing:-.02em}
+.brand .mark{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;
+  background:var(--accent);color:var(--accent-ink);font-size:.8rem;font-weight:800;letter-spacing:0}
+.brand-name{font-size:1.02rem}
+.nav{margin-left:auto;display:flex;gap:.15rem;flex-wrap:wrap;justify-content:flex-end}
+.nav a{color:var(--muted);text-decoration:none;font-size:.9rem;font-weight:600;padding:.4rem .55rem;border-radius:8px}
+.nav a:hover{color:var(--ink);background:var(--accent-soft)}
+.nav a[aria-current="page"]{color:var(--accent);background:var(--accent-soft)}
+@media (max-width:820px){
+  .site-head .bar{flex-wrap:wrap;gap:.4rem;padding:.6rem .9rem}
+  .nav{margin-left:0;width:100%;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{white-space:nowrap}
+}
+
+/* ---------- layout ---------- */
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 1.15rem}
+main{display:block}
+.hero{padding:3.2rem 0 1.6rem;max-width:60rem}
+.hero .eyebrow{display:inline-block;font-size:.76rem;font-weight:700;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--accent);background:var(--accent-soft);
+  padding:.28rem .6rem;border-radius:999px;margin-bottom:.9rem}
+.hero p.lead{font-size:1.08rem;color:var(--muted);max-width:44rem;margin-bottom:1.3rem}
+.hero-actions{display:flex;gap:.6rem;flex-wrap:wrap}
+.section{padding:1.6rem 0}
+.section > h2{margin-top:0}
+.grid{display:grid;gap:1rem}
+.g2{grid-template-columns:repeat(auto-fit,minmax(19rem,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(11.5rem,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.15rem 1.2rem;box-shadow:var(--shadow)}
+.card h3{margin-top:0}
+a.card{display:block;text-decoration:none;color:inherit;transition:border-color .15s ease,transform .15s ease}
+a.card:hover{border-color:var(--accent);transform:translateY(-2px)}
+a.card .kicker{font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+a.card p{margin:.35rem 0 0;color:var(--muted);font-size:.94rem}
+.btn{display:inline-flex;align-items:center;gap:.45rem;background:var(--accent);color:var(--accent-ink);
+  text-decoration:none;font-weight:700;font-size:.95rem;padding:.62rem 1rem;border:1px solid transparent;
+  border-radius:10px;cursor:pointer;font-family:inherit;transition:filter .15s ease}
+.btn:hover{filter:brightness(1.08)}
+.btn.secondary{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.secondary:hover{border-color:var(--accent);filter:none}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn-row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.pill{display:inline-block;font-size:.78rem;font-weight:700;padding:.2rem .55rem;border-radius:999px;
+  background:var(--accent-soft);color:var(--accent)}
+.note{font-size:.86rem;color:var(--muted);background:var(--accent-soft);border-radius:10px;padding:.7rem .85rem}
+.callout{border-left:3px solid var(--accent);padding:.2rem 0 .2rem .9rem;color:var(--muted);margin:1.2rem 0}
+
+/* ---------- forms / tools ---------- */
+.tool{display:grid;gap:1.4rem;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:start}
+@media (max-width:900px){.tool{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.2rem;box-shadow:var(--shadow)}
+.panel h2{font-size:1.05rem;margin-bottom:1rem}
+.field{margin-bottom:.9rem}
+.field:last-child{margin-bottom:0}
+label,.label{display:block;font-size:.86rem;font-weight:700;margin-bottom:.3rem}
+.hint{font-size:.78rem;color:var(--muted);margin-top:.25rem;display:block}
+input[type=number],input[type=text],input[type=search],select,textarea{
+  width:100%;padding:.58rem .7rem;border:1px solid var(--line);border-radius:9px;
+  background:var(--bg);color:var(--ink);font:inherit;font-size:.95rem;font-variant-numeric:tabular-nums}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem}
+@media (max-width:560px){.row,.row3{grid-template-columns:1fr}}
+.seg{display:inline-flex;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{font:inherit;font-size:.86rem;font-weight:600;border:0;background:transparent;color:var(--muted);
+  padding:.4rem .7rem;border-radius:7px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.result{font-variant-numeric:tabular-nums}
+.big-number{font-size:clamp(2rem,5vw,2.8rem);font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:.2rem 0 .1rem}
+.result-line{display:flex;justify-content:space-between;gap:1rem;padding:.5rem 0;border-bottom:1px solid var(--line);font-size:.94rem}
+.result-line:last-child{border-bottom:0}
+.result-line .k{color:var(--muted)}
+.result-line .v{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.result-line.total{font-weight:800}
+.result-line.total .v{font-size:1.05rem}
+.kv-grid{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.kv{background:var(--bg);border-radius:10px;padding:.6rem .7rem}
+.kv .k{display:block;font-size:.76rem;color:var(--muted);font-weight:600}
+.kv .v{font-size:1.05rem;font-weight:800;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--line)}
+th{font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.nums td:not(:first-child),.nums th:not(:first-child){text-align:right}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.85rem 1rem;margin-bottom:.6rem}
+details summary{font-weight:700;cursor:pointer;font-size:.97rem}
+details p{margin:.6rem 0 0;color:var(--muted);font-size:.94rem}
+details[open] summary{margin-bottom:.1rem}
+.breadcrumbs{font-size:.84rem;color:var(--muted);padding-top:1rem}
+.breadcrumbs a{color:var(--muted)}
+hr{border:0;border-top:1px solid var(--line);margin:2rem 0}
+
+/* ---------- footer ---------- */
+footer.site-foot{margin-top:3.5rem;border-top:1px solid var(--line);background:var(--card)}
+footer.site-foot .cols{max-width:var(--maxw);margin:0 auto;padding:2rem 1.15rem 1.2rem;
+  display:grid;gap:1.6rem;grid-template-columns:1.4fr 1fr 1fr 1fr}
+@media (max-width:760px){footer.site-foot .cols{grid-template-columns:1fr 1fr}}
+footer.site-foot h4{font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:.5rem}
+footer.site-foot a{display:block;color:var(--ink);text-decoration:none;font-size:.9rem;padding:.15rem 0}
+footer.site-foot a:hover{color:var(--accent)}
+.legal{max-width:var(--maxw);margin:0 auto;padding:0 1.15rem 2rem;color:var(--muted);font-size:.82rem}
+.prose{max-width:46rem}
+.prose h2{margin-top:2.2rem}
+.prose h3{margin-top:1.6rem}
+.prose ul,.prose ol{padding-left:1.2rem;margin:0 0 1rem}
+.prose li{margin-bottom:.35rem}
+.prose table{margin:1rem 0}
+.prose code{background:var(--accent-soft);padding:.1rem .3rem;border-radius:5px;font-size:.88em}
+</style>
+
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Take-Home Pay Calculator 2026","url":"https://tehygh-hue.github.io/paycheck-lab/paycheck-calculator.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the difference between gross and net pay?","acceptedAnswer":{"@type":"Answer","text":"Gross pay is the salary you agree to. Net pay is what lands in your account after pre-tax deductions, federal income tax, state income tax and FICA. On a $75,000 salary as a single filer in Texas, that is roughly $61,600 a year, or $5,133 a month."}},{"@type":"Question","name":"Should I use this or my employer's withholding tables?","acceptedAnswer":{"@type":"Answer","text":"Employers withhold using IRS Publication 15-T tables, which smooth your tax across pay periods and do not know about your other income. This calculator computes the annual liability, so the two can differ slightly; the annual figure here is what your return settles to."}},{"@type":"Question","name":"Does maxing a 401(k) lower my take-home pay that much?","acceptedAnswer":{"@type":"Answer","text":"Yes, but the money is still yours. At the $24,500 limit on a $100,000 salary, take-home pay drops by about $18,000 in the first year because contributions come out pre-tax — while roughly $5,400 of federal and state income tax is avoided."}},{"@type":"Question","name":"Why do some states show no state tax?","acceptedAnswer":{"@type":"Answer","text":"Alaska, Florida, Nevada, New Hampshire, South Dakota, Tennessee, Texas, Washington and Wyoming levy no tax on wage income. Washington does tax long-term capital gains above $278,000, which does not apply to a paycheck."}}]}]</script>
+</head>
+<body>
+<header class="site-head"><div class="bar"><a class="brand" href="/paycheck-lab/"><span class="mark">PL</span><span class="brand-name">Paycheck Lab</span></a><nav class="nav" aria-label="Main"><a href="/paycheck-lab/paycheck-calculator.html" aria-current="page">Take-home</a><a href="/paycheck-lab/paycheck-by-state.html">By state</a><a href="/paycheck-lab/debt-payoff-calculator.html">Debt payoff</a><a href="/paycheck-lab/mortgage-calculator.html">Mortgage</a><a href="/paycheck-lab/guides/federal-tax-brackets-2026.html">Guides</a></nav></div></header>
+
+<main class="wrap">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/paycheck-lab/">Paycheck Lab</a> / Take-home pay</nav>
+<section class="hero" style="padding-bottom:.6rem">
+  <h1>Take-home pay calculator (2026)</h1>
+  <p class="lead">Enter a salary and a state. You get federal tax bracket by bracket, FICA, your state's
+    income tax and the amount that actually reaches your account — annually, monthly or per paycheck.</p>
+</section>
+<div class="tool">
+  <section class="panel" aria-labelledby="inputs"><h2 id="inputs">Your salary</h2><div class="field">
+  <label for="gross">Gross salary per year</label>
+  <input id="gross" type="number" inputmode="decimal" value="75000" min="0" step="500">
+  <span class="hint">Before tax. For hourly work, multiply your rate by hours.</span>
+</div>
+<div class="row">
+  <div class="field">
+    <label for="status">Filing status</label>
+    <select id="status">
+      <option value="single">Single</option>
+      <option value="mfj">Married filing jointly</option>
+      <option value="hoh">Head of household</option>
+    </select>
+  </div>
+  <div class="field">
+    <label for="state">State</label>
+    <select id="state"><option value="AL">Alabama</option><option value="AK">Alaska</option><option value="AZ">Arizona</option><option value="AR">Arkansas</option><option value="CA" selected>California</option><option value="CO">Colorado</option><option value="CT">Connecticut</option><option value="DE">Delaware</option><option value="FL">Florida</option><option value="GA">Georgia</option><option value="HI">Hawaii</option><option value="ID">Idaho</option><option value="IL">Illinois</option><option value="IN">Indiana</option><option value="IA">Iowa</option><option value="KS">Kansas</option><option value="KY">Kentucky</option><option value="LA">Louisiana</option><option value="ME">Maine</option><option value="MD">Maryland</option><option value="MA">Massachusetts</option><option value="MI">Michigan</option><option value="MN">Minnesota</option><option value="MS">Mississippi</option><option value="MO">Missouri</option><option value="MT">Montana</option><option value="NE">Nebraska</option><option value="NV">Nevada</option><option value="NH">New Hampshire</option><option value="NJ">New Jersey</option><option value="NM">New Mexico</option><option value="NY">New York</option><option value="NC">North Carolina</option><option value="ND">North Dakota</option><option value="OH">Ohio</option><option value="OK">Oklahoma</option><option value="OR">Oregon</option><option value="PA">Pennsylvania</option><option value="RI">Rhode Island</option><option value="SC">South Carolina</option><option value="SD">South Dakota</option><option value="TN">Tennessee</option><option value="TX">Texas</option><option value="UT">Utah</option><option value="VT">Vermont</option><option value="VA">Virginia</option><option value="WA">Washington</option><option value="WV">West Virginia</option><option value="WI">Wisconsin</option><option value="WY">Wyoming</option></select>
+  </div>
+</div>
+<div class="row">
+  <div class="field">
+    <label for="k401">401(k) contribution (% of salary)</label>
+    <input id="k401" type="number" inputmode="decimal" value="0" min="0" max="100" step="0.5">
+    <span class="hint">The 2026 employee limit is $24,500; the calculator caps it there.</span>
+  </div>
+  <div class="field">
+    <label for="pretax">Other pre-tax deductions (per year)</label>
+    <input id="pretax" type="number" inputmode="decimal" value="0" min="0" step="100">
+    <span class="hint">Health premiums, HSA, dependent care FSA.</span>
+  </div>
+</div>
+<div class="field">
+  <label for="freq">Show take-home as</label>
+  <select id="freq">
+    <option value="12">Monthly</option>
+    <option value="24">Twice a month (semi-monthly)</option>
+    <option value="26" selected>Every two weeks (biweekly)</option>
+    <option value="52">Weekly</option>
+    <option value="2080">Hourly (40 h/week)</option>
+  </select>
+</div>
+  <p class="hint" style="margin-top:1rem">2026 figures: standard deduction $16,100 single / $32,200 joint,
+  Social Security wage base $184,500. <a href="/paycheck-lab/guides/federal-tax-brackets-2026.html">See the brackets</a>.</p>
+  </section>
+  <section class="panel result" aria-labelledby="results" aria-live="polite"><h2 id="results">After tax</h2><div class="big-number" id="net-freq">—</div>
+<p style="margin:0 0 .9rem;color:var(--muted)" id="net-freq-sub">per pay period, after tax</p>
+<div class="result-line total"><span class="k">Annual take-home</span><span class="v" id="net-year">—</span></div>
+<div class="result-line"><span class="k">Gross salary</span><span class="v" id="gross-out">—</span></div>
+<div class="result-line"><span class="k">Federal income tax</span><span class="v" id="fed">—</span></div>
+<div class="result-line"><span class="k">State income tax</span><span class="v" id="state-tax">—</span></div>
+<div class="result-line"><span class="k">Social Security (6.2%)</span><span class="v" id="ss">—</span></div>
+<div class="result-line"><span class="k">Medicare (1.45%)</span><span class="v" id="med">—</span></div>
+<div class="result-line" id="addl-row" hidden><span class="k">Additional Medicare (0.9%)</span><span class="v" id="addl">—</span></div>
+<div class="result-line"><span class="k">Pre-tax deductions</span><span class="v" id="pretax-out">—</span></div>
+<div class="result-line"><span class="k">Total tax</span><span class="v" id="tax-total">—</span></div>
+<div class="result-line"><span class="k">Effective tax rate</span><span class="v" id="eff">—</span></div>
+<div class="result-line"><span class="k">Marginal federal rate</span><span class="v" id="marg">—</span></div>
+<p class="hint" id="bracket-note" style="margin-top:.7rem"></p></section>
+</div>
+<section class="section"><h2>Questions people ask</h2><details><summary>What is the difference between gross and net pay?</summary><p>Gross pay is the salary you agree to. Net pay is what lands in your account after pre-tax deductions, federal income tax, state income tax and FICA. On a $75,000 salary as a single filer in Texas, that is roughly $61,600 a year, or $5,133 a month.</p></details><details><summary>Should I use this or my employer&#x27;s withholding tables?</summary><p>Employers withhold using IRS Publication 15-T tables, which smooth your tax across pay periods and do not know about your other income. This calculator computes the annual liability, so the two can differ slightly; the annual figure here is what your return settles to.</p></details><details><summary>Does maxing a 401(k) lower my take-home pay that much?</summary><p>Yes, but the money is still yours. At the $24,500 limit on a $100,000 salary, take-home pay drops by about $18,000 in the first year because contributions come out pre-tax — while roughly $5,400 of federal and state income tax is avoided.</p></details><details><summary>Why do some states show no state tax?</summary><p>Alaska, Florida, Nevada, New Hampshire, South Dakota, Tennessee, Texas, Washington and Wyoming levy no tax on wage income. Washington does tax long-term capital gains above $278,000, which does not apply to a paycheck.</p></details></section>
+<section class="section prose">
+  <h2>Reading the result</h2>
+  <p>Gross salary is not a promise of lifestyle; the gap between gross and net is what you plan around.
+  The calculation here runs in this order:</p>
+  <ol>
+    <li><strong>Pre-tax deductions.</strong> A 401(k) deferral and Section 125 benefits (health premiums, HSA,
+      dependent-care FSA) come out before income tax. 401(k) money stays subject to FICA.</li>
+    <li><strong>Federal income tax.</strong> The standard deduction for your filing status is subtracted and the
+      remaining taxable income is pushed through seven brackets.</li>
+    <li><strong>State income tax.</strong> State brackets, deductions and exemptions differ widely — from 0% in
+      Texas to 13.3% at the top in California.</li>
+    <li><strong>FICA.</strong> 6.2% Social Security up to the $184,500 wage base plus 1.45% Medicare on all wages,
+      with the extra 0.9% above $200,000 ($250,000 joint).</li>
+  </ol>
+  <h3>What is not included</h3>
+  <p>City and local income tax (New York City, Yonkers, Philadelphia, Detroit, several Ohio and Indiana
+  municipalities), state disability and paid-family-leave premiums (California SDI, New York PFL, Washington
+  PFML and similar), wage garnishments, union dues, and any employer benefit you pay for after tax. Those can
+  move take-home pay by a few hundred dollars a month.</p>
+  <p>For the year-by-year value of a 401(k) contribution, see
+  <a href="/paycheck-lab/guides/401k-contribution-limit-2026.html">the 2026 401(k) limit guide</a>.</p>
+</section>
+</main>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var gross=$('gross'), status=$('status'), state=$('state'), k=$('k401'), pre=$('pretax'), freq=$('freq');
+  function run(){
+    var r = PL.calc({gross:+gross.value||0, status:status.value, state:state.value,
+                     k401:+k.value||0, pretax:+pre.value||0});
+    var n = +freq.value;
+    var per = (n === 2080) ? r.net/2080 : r.net/n;
+    $('net-freq').textContent = PL.money(per);
+    $('net-freq-sub').textContent = (n === 2080) ? 'per hour, after tax'
+      : 'per pay period (' + (n === 26 ? '26 pay periods' : n === 24 ? '24 pay periods' :
+        n === 52 ? '52 weeks' : '12 months') + '), after tax';
+    $('net-year').textContent = PL.money(r.net);
+    $('gross-out').textContent = PL.money(r.gross);
+    $('fed').textContent = PL.money(r.fed);
+    $('state-tax').textContent = PL.money(r.state) + ' (' + r.stateName + ')';
+    $('ss').textContent = PL.money(r.ss);
+    $('med').textContent = PL.money(r.med);
+    $('addl').textContent = PL.money(r.addl);
+    $('addl-row').hidden = r.addl <= 0;
+    $('pretax-out').textContent = PL.money(r.pretax);
+    $('tax-total').textContent = PL.money(r.fed + r.state + r.fica);
+    $('eff').textContent = PL.pct(r.effective);
+    $('marg').textContent = PL.pct(r.fedMarginal, 0);
+    $('bracket-note').textContent = 'Taxable income after the standard deduction: ' +
+      PL.money(r.fedTaxable) + '. Each extra dollar of salary is taxed at ' + PL.pct(r.fedMarginal,0) +
+      ' federally plus 7.65% FICA' + (r.state > 0 ? ' plus ' + PL.pct(r.stateMarginal,2) + ' in ' + r.stateName : '') + '.';
+  }
+  [gross,status,state,k,pre,freq].forEach(function(el){
+    el.addEventListener('input', run); el.addEventListener('change', run); });
+  run();
+})();
+</script>
+
+<footer class="site-foot">
+  <div class="cols">
+    <div>
+      <a class="brand" href="/paycheck-lab/" style="margin-bottom:.6rem"><span class="mark">PL</span><span class="brand-name">Paycheck Lab</span></a>
+      <p style="color:var(--muted);font-size:.9rem;margin:.4rem 0 0">Take-home pay, debt and mortgage maths for US workers — 2026 tax rules.</p>
+      <p style="font-size:.9rem;margin:.7rem 0 0"><a href="mailto:tehygh2@gmail.com" style="display:inline">tehygh2@gmail.com</a></p>
+    </div>
+    <div><h4>Tools</h4><a href="/paycheck-lab/paycheck-calculator.html">Paycheck calculator</a><a href="/paycheck-lab/paycheck-by-state.html">Pay by state</a><a href="/paycheck-lab/salary-to-hourly.html">Salary to hourly</a><a href="/paycheck-lab/debt-payoff-calculator.html">Debt payoff</a><a href="/paycheck-lab/mortgage-calculator.html">Mortgage</a></div>
+    <div><h4>More</h4><a href="/paycheck-lab/paycheck-calculator.html">Take-home</a><a href="/paycheck-lab/paycheck-by-state.html">By state</a><a href="/paycheck-lab/debt-payoff-calculator.html">Debt payoff</a><a href="/paycheck-lab/mortgage-calculator.html">Mortgage</a><a href="/paycheck-lab/guides/federal-tax-brackets-2026.html">Guides</a><a href="/paycheck-lab/guides/federal-tax-brackets-2026.html">2026 tax brackets</a><a href="/paycheck-lab/guides/fica-explained.html">FICA explained</a></div>
+    <div><h4>Site</h4>
+      <a href="/paycheck-lab/about.html">About</a>
+      <a href="/paycheck-lab/privacy.html">Privacy policy</a>
+      <a href="/paycheck-lab/terms.html">Terms &amp; disclaimer</a>
+      <a href="/">All sites</a>
+      <a href="/fitmacro-calc/">FitMacro</a><a href="/tiny-web-tools/">Tiny Web Tools</a><a href="/sprout-printables/">Sprout Printables</a>
+    </div>
+  </div>
+  <div class="legal">
+    <p>&copy; 2026 Paycheck Lab. Paycheck Lab provides estimated calculations for planning. It is not tax, legal or financial advice.</p>
+  </div>
+</footer>
+</body>
+</html>
