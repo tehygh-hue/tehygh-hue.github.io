@@ -315,6 +315,7 @@ window.TW = {
     return Object.keys(v).reduce(function(a, k){ return a + 1 + countKeys(v[k]); }, 0);
   }
   function position(text, message){
+    if (/line \d+/.test(message)) return '';
     var m = /position (\d+)/.exec(message);
     if (!m) return '';
     var pos = +m[1], before = text.slice(0, pos).split('\n');

@@ -297,7 +297,6 @@ dialog if you want a file to send to a teacher.</p></section>
     var kind = $('kind').value, max = +$('range').value, count = +$('count').value;
     var title = $('title').value || 'Practice sheet';
     $('sheet-title').textContent = title;
-    document.title = title + ' — Sprout Printables';
     var body = $('sheet-body');
     if (kind === 'trace'){
       body.className = 'problems two';

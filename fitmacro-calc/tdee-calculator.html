@@ -206,9 +206,9 @@ footer.site-foot a:hover{color:var(--accent)}
 </div>
 <hr>
 <h3 style="font-size:.95rem">Macros at maintenance</h3>
-<div class="result-line"><span class="k">Protein (30%)</span><span class="v" id="t-p">—</span></div>
-<div class="result-line"><span class="k">Carbs (40%)</span><span class="v" id="t-c">—</span></div>
-<div class="result-line"><span class="k">Fat (30%)</span><span class="v" id="t-f">—</span></div>
+<div class="result-line"><span class="k">Protein (1.8 g/kg)</span><span class="v" id="t-p">—</span></div>
+<div class="result-line"><span class="k">Fat (25% of calories)</span><span class="v" id="t-f">—</span></div>
+<div class="result-line"><span class="k">Carbs (the rest)</span><span class="v" id="t-c">—</span></div>
 <p class="hint" style="margin-top:.6rem">Body-weight protein check: <span id="t-pcheck"></span></p></section>
 </div>
 <section class="section prose">
@@ -296,16 +296,18 @@ window.FM = (function(){
   function run(){
     var w = +$('weight').value, h = +$('height').value, a = +$('age').value, s = $('sex').value;
     var b = FM.bmr(w, h, a, s), t = b * (+$('act').value);
-    var m = FM.macros(t, {p:30, c:40, f:30});
+    var pGrams = w * 1.8;
+    var fGrams = t * 0.25 / 9;
+    var cGrams = Math.max(0, (t - pGrams*4 - fGrams*9) / 4);
     $('t-tdee').textContent = kcal(t).toLocaleString('en-US') + ' kcal';
     $('t-bmr').textContent = kcal(b) + ' kcal';
     $('t-cut').textContent = kcal(t*0.8) + ' kcal';
     $('t-bulk').textContent = kcal(t*1.1) + ' kcal';
     $('t-prot').textContent = Math.round(w*1.8) + ' g';
-    $('t-p').textContent = Math.round(m.protein) + ' g';
-    $('t-c').textContent = Math.round(m.carbs) + ' g';
-    $('t-f').textContent = Math.round(m.fat) + ' g';
-    var perKg = m.protein / w;
+    $('t-p').textContent = Math.round(pGrams) + ' g';
+    $('t-c').textContent = Math.round(cGrams) + ' g';
+    $('t-f').textContent = Math.round(fGrams) + ' g';
+    var perKg = pGrams / w;
     $('t-pcheck').textContent = perKg.toFixed(1) + ' g/kg — ' +
       (perKg < 1.6 ? 'below the 1.6 g/kg floor that protects muscle in a deficit'
        : perKg > 2.4 ? 'above 2.4 g/kg, which adds no further benefit for most people'

@@ -365,7 +365,7 @@ window.TW = {
       box.innerHTML = '';
       box.appendChild(canvas);
       last = canvas;
-      note.textContent = 'Version ' + qr.getModuleCount() + ' modules · ' + text.length + ' characters · ' +
+      note.textContent = qr.getModuleCount() + ' × ' + qr.getModuleCount() + ' modules · ' + text.length + ' characters · ' +
         total + ' × ' + total + ' px';
     } catch (err){
       box.innerHTML = '<span class="mono" style="color:#c33">Too much data for one QR code — shorten the text or lower the error correction.</span>';
