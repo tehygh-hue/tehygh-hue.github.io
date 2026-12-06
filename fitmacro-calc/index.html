@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FitMacro — TDEE, macro, fasting, BMI and 1RM calculators</title>
+<meta name="description" content="Free calorie and macro calculators built on Mifflin-St Jeor: TDEE, macro splits, protein, fasting timer, body fat, BMI, water intake and 1RM.">
+<link rel="canonical" href="https://tehygh-hue.github.io/fitmacro-calc/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#dd5603">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FitMacro">
+<meta property="og:title" content="FitMacro — TDEE, macro, fasting, BMI and 1RM calculators">
+<meta property="og:description" content="Free calorie and macro calculators built on Mifflin-St Jeor: TDEE, macro splits, protein, fasting timer, body fat, BMI, water intake and 1RM.">
+<meta property="og:url" content="https://tehygh-hue.github.io/fitmacro-calc/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="FitMacro — TDEE, macro, fasting, BMI and 1RM calculators">
+<meta name="twitter:description" content="Free calorie and macro calculators built on Mifflin-St Jeor: TDEE, macro splits, protein, fasting timer, body fat, BMI, water intake and 1RM.">
+<link rel="icon" href="/fitmacro-calc/favicon.svg" type="image/svg+xml">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4142537581424114" crossorigin="anonymous"></script>
+<style>
+:root{
+  --bg:#fbf8f5; --card:#ffffff; --ink:#181310; --muted:#6b615a;
+  --line:#eadfd6; --accent:#dd5603; --accent-soft:#ffefe2;
+  --accent-ink:#fff; --radius:16px;
+  --shadow:0 1px 2px rgba(16,20,36,.04), 0 8px 24px -12px rgba(16,20,36,.12);
+  --maxw:1120px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#12100e; --card:#1c1815; --ink:#f4ece7; --muted:#a9998e;
+    --line:#332a24; --accent:#ff9558; --accent-soft:#3a2317;
+    --accent-ink:#0a0a12;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 30px -14px rgba(0,0,0,.7);
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.65 "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{line-height:1.18;letter-spacing:-.02em;margin:0 0 .6rem}
+h1{font-size:clamp(1.85rem,4.2vw,2.9rem);font-weight:800}
+h2{font-size:clamp(1.3rem,2.4vw,1.7rem);font-weight:700;letter-spacing:-.015em}
+h3{font-size:1.08rem;font-weight:700;letter-spacing:-.01em}
+p{margin:0 0 1rem}
+a{color:var(--accent);text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+small{font-size:.86rem;color:var(--muted)}
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+
+/* ---------- header ---------- */
+.site-head{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid var(--line)}
+.site-head .bar{max-width:var(--maxw);margin:0 auto;padding:.7rem 1.15rem;display:flex;align-items:center;gap:1rem}
+.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--ink);font-weight:800;letter-spacing:-.02em}
+.brand .mark{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;
+  background:var(--accent);color:var(--accent-ink);font-size:.8rem;font-weight:800;letter-spacing:0}
+.brand-name{font-size:1.02rem}
+.nav{margin-left:auto;display:flex;gap:.15rem;flex-wrap:wrap;justify-content:flex-end}
+.nav a{color:var(--muted);text-decoration:none;font-size:.9rem;font-weight:600;padding:.4rem .55rem;border-radius:8px}
+.nav a:hover{color:var(--ink);background:var(--accent-soft)}
+.nav a[aria-current="page"]{color:var(--accent);background:var(--accent-soft)}
+@media (max-width:820px){
+  .site-head .bar{flex-wrap:wrap;gap:.4rem;padding:.6rem .9rem}
+  .nav{margin-left:0;width:100%;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{white-space:nowrap}
+}
+
+/* ---------- layout ---------- */
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 1.15rem}
+main{display:block}
+.hero{padding:3.2rem 0 1.6rem;max-width:60rem}
+.hero .eyebrow{display:inline-block;font-size:.76rem;font-weight:700;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--accent);background:var(--accent-soft);
+  padding:.28rem .6rem;border-radius:999px;margin-bottom:.9rem}
+.hero p.lead{font-size:1.08rem;color:var(--muted);max-width:44rem;margin-bottom:1.3rem}
+.hero-actions{display:flex;gap:.6rem;flex-wrap:wrap}
+.section{padding:1.6rem 0}
+.section > h2{margin-top:0}
+.grid{display:grid;gap:1rem}
+.g2{grid-template-columns:repeat(auto-fit,minmax(19rem,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(11.5rem,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.15rem 1.2rem;box-shadow:var(--shadow)}
+.card h3{margin-top:0}
+a.card{display:block;text-decoration:none;color:inherit;transition:border-color .15s ease,transform .15s ease}
+a.card:hover{border-color:var(--accent);transform:translateY(-2px)}
+a.card .kicker{font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+a.card p{margin:.35rem 0 0;color:var(--muted);font-size:.94rem}
+.btn{display:inline-flex;align-items:center;gap:.45rem;background:var(--accent);color:var(--accent-ink);
+  text-decoration:none;font-weight:700;font-size:.95rem;padding:.62rem 1rem;border:1px solid transparent;
+  border-radius:10px;cursor:pointer;font-family:inherit;transition:filter .15s ease}
+.btn:hover{filter:brightness(1.08)}
+.btn.secondary{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.secondary:hover{border-color:var(--accent);filter:none}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn-row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.pill{display:inline-block;font-size:.78rem;font-weight:700;padding:.2rem .55rem;border-radius:999px;
+  background:var(--accent-soft);color:var(--accent)}
+.note{font-size:.86rem;color:var(--muted);background:var(--accent-soft);border-radius:10px;padding:.7rem .85rem}
+.callout{border-left:3px solid var(--accent);padding:.2rem 0 .2rem .9rem;color:var(--muted);margin:1.2rem 0}
+
+/* ---------- forms / tools ---------- */
+.tool{display:grid;gap:1.4rem;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:start}
+@media (max-width:900px){.tool{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.2rem;box-shadow:var(--shadow)}
+.panel h2{font-size:1.05rem;margin-bottom:1rem}
+.field{margin-bottom:.9rem}
+.field:last-child{margin-bottom:0}
+label,.label{display:block;font-size:.86rem;font-weight:700;margin-bottom:.3rem}
+.hint{font-size:.78rem;color:var(--muted);margin-top:.25rem;display:block}
+input[type=number],input[type=text],input[type=search],select,textarea{
+  width:100%;padding:.58rem .7rem;border:1px solid var(--line);border-radius:9px;
+  background:var(--bg);color:var(--ink);font:inherit;font-size:.95rem;font-variant-numeric:tabular-nums}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem}
+@media (max-width:560px){.row,.row3{grid-template-columns:1fr}}
+.seg{display:inline-flex;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{font:inherit;font-size:.86rem;font-weight:600;border:0;background:transparent;color:var(--muted);
+  padding:.4rem .7rem;border-radius:7px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.result{font-variant-numeric:tabular-nums}
+.big-number{font-size:clamp(2rem,5vw,2.8rem);font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:.2rem 0 .1rem}
+.result-line{display:flex;justify-content:space-between;gap:1rem;padding:.5rem 0;border-bottom:1px solid var(--line);font-size:.94rem}
+.result-line:last-child{border-bottom:0}
+.result-line .k{color:var(--muted)}
+.result-line .v{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.result-line.total{font-weight:800}
+.result-line.total .v{font-size:1.05rem}
+.kv-grid{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.kv{background:var(--bg);border-radius:10px;padding:.6rem .7rem}
+.kv .k{display:block;font-size:.76rem;color:var(--muted);font-weight:600}
+.kv .v{font-size:1.05rem;font-weight:800;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--line)}
+th{font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.nums td:not(:first-child),.nums th:not(:first-child){text-align:right}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.85rem 1rem;margin-bottom:.6rem}
+details summary{font-weight:700;cursor:pointer;font-size:.97rem}
+details p{margin:.6rem 0 0;color:var(--muted);font-size:.94rem}
+details[open] summary{margin-bottom:.1rem}
+.breadcrumbs{font-size:.84rem;color:var(--muted);padding-top:1rem}
+.breadcrumbs a{color:var(--muted)}
+hr{border:0;border-top:1px solid var(--line);margin:2rem 0}
+
+/* ---------- footer ---------- */
+footer.site-foot{margin-top:3.5rem;border-top:1px solid var(--line);background:var(--card)}
+footer.site-foot .cols{max-width:var(--maxw);margin:0 auto;padding:2rem 1.15rem 1.2rem;
+  display:grid;gap:1.6rem;grid-template-columns:1.4fr 1fr 1fr 1fr}
+@media (max-width:760px){footer.site-foot .cols{grid-template-columns:1fr 1fr}}
+footer.site-foot h4{font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:.5rem}
+footer.site-foot a{display:block;color:var(--ink);text-decoration:none;font-size:.9rem;padding:.15rem 0}
+footer.site-foot a:hover{color:var(--accent)}
+.legal{max-width:var(--maxw);margin:0 auto;padding:0 1.15rem 2rem;color:var(--muted);font-size:.82rem}
+.prose{max-width:46rem}
+.prose h2{margin-top:2.2rem}
+.prose h3{margin-top:1.6rem}
+.prose ul,.prose ol{padding-left:1.2rem;margin:0 0 1rem}
+.prose li{margin-bottom:.35rem}
+.prose table{margin:1rem 0}
+.prose code{background:var(--accent-soft);padding:.1rem .3rem;border-radius:5px;font-size:.88em}
+</style>
+
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","name":"FitMacro","url":"https://tehygh-hue.github.io/fitmacro-calc/"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which TDEE formula does this use?","acceptedAnswer":{"@type":"Answer","text":"Mifflin-St Jeor, the equation most dietitians and research groups currently recommend for estimating resting energy expenditure. It is more accurate than the older Harris-Benedict equation for most adults. Activity is applied as a multiplier from 1.2 (sedentary) to 1.9 (very active)."}},{"@type":"Question","name":"How accurate are the numbers?","acceptedAnswer":{"@type":"Answer","text":"Within roughly 10% for most people. The formula estimates from weight, height, age and sex, so it cannot know your body composition or your non-exercise movement. Use the result as a starting point, then adjust after two to three weeks of real weight data."}},{"@type":"Question","name":"Should I use a deficit or a higher protein intake first?","acceptedAnswer":{"@type":"Answer","text":"Protein first. At 1.6–2.2 g per kg of body weight, appetite is easier to control and lean mass is protected, which makes any deficit easier to hold. A deficit larger than 20–25% mostly costs muscle."}},{"@type":"Question","name":"Is the fasting timer safe for everyone?","acceptedAnswer":{"@type":"Answer","text":"No. Intermittent fasting is not appropriate during pregnancy or breastfeeding, for people with a history of eating disorders, or for anyone on insulin or sulfonylureas without medical supervision. Talk to a clinician first if any of those apply."}}]}]</script>
+</head>
+<body>
+<header class="site-head"><div class="bar"><a class="brand" href="/fitmacro-calc/"><span class="mark">FM</span><span class="brand-name">FitMacro</span></a><nav class="nav" aria-label="Main"><a href="/fitmacro-calc/tdee-calculator.html">TDEE</a><a href="/fitmacro-calc/macro-calculator.html">Macros</a><a href="/fitmacro-calc/fasting-timer.html">Fasting</a><a href="/fitmacro-calc/one-rep-max-calculator.html">1RM</a><a href="/fitmacro-calc/guides/how-to-calculate-tdee.html">Guides</a></nav></div></header>
+
+<main class="wrap">
+<section class="hero">
+  <span class="eyebrow">Built on published formulas</span>
+  <h1>Calories and macros, without the guesswork</h1>
+  <p class="lead">FitMacro estimates what you burn (Mifflin-St Jeor), what to eat to change it, and when —
+    with a fasting timer that runs in the browser and a 1RM chart for the gym.</p>
+  <div class="hero-actions">
+    <a class="btn" href="/fitmacro-calc/tdee-calculator.html">Calculate my TDEE</a>
+    <a class="btn secondary" href="/fitmacro-calc/macro-calculator.html">Get my macros</a>
+  </div>
+</section>
+<section class="panel" style="margin-top:1.2rem">
+  <div class="row3">
+    <div class="field"><label for="i-sex">Sex</label>
+      <select id="i-sex"><option value="male">Male</option><option value="female">Female</option></select></div>
+    <div class="field"><label for="i-age">Age</label><input id="i-age" type="number" value="30" min="14" max="100"></div>
+    <div class="field"><label for="i-act">Activity</label><select id="i-act"><option value="1.2">Sedentary — desk job, little exercise</option><option value="1.375">Lightly active — 1–3 workouts a week</option><option value="1.55" selected>Moderately active — 3–5 workouts a week</option><option value="1.725">Very active — 6–7 workouts a week</option><option value="1.9">Extra active — physical job or two-a-days</option></select></div>
+  </div>
+  <div class="row3">
+    <div class="field"><label for="i-weight">Weight (kg)</label><input id="i-weight" type="number" value="75" step="0.5"></div>
+    <div class="field"><label for="i-height">Height (cm)</label><input id="i-height" type="number" value="175" step="0.5"></div>
+    <div class="field"><label>Maintenance calories</label>
+      <div class="kv" style="padding:.5rem .7rem"><span class="v" id="i-tdee">—</span></div></div>
+  </div>
+  <p class="hint" id="i-detail"></p>
+</section>
+<section class="section">
+  <h2>Calculators</h2>
+  <div class="grid g3">
+    <a class="card" href="/fitmacro-calc/tdee-calculator.html"><span class="kicker">Energy</span><h3>TDEE calculator</h3>
+      <p>BMR, maintenance calories and cut/bulk targets with macros for each.</p></a>
+    <a class="card" href="/fitmacro-calc/macro-calculator.html"><span class="kicker">Nutrition</span><h3>Macro calculator</h3>
+      <p>Protein, carbs and fat in grams across four split templates.</p></a>
+    <a class="card" href="/fitmacro-calc/protein-calculator.html"><span class="kicker">Nutrition</span><h3>Protein calculator</h3>
+      <p>Grams per day by goal and body weight, with food equivalents.</p></a>
+    <a class="card" href="/fitmacro-calc/fasting-timer.html"><span class="kicker">Timing</span><h3>Fasting timer</h3>
+      <p>16:8, 18:6, 20:4 or OMAD — a live countdown and eating window.</p></a>
+    <a class="card" href="/fitmacro-calc/one-rep-max-calculator.html"><span class="kicker">Strength</span><h3>1RM calculator</h3>
+      <p>Epley, Brzycki and Lombardi estimates plus a percentage chart.</p></a>
+    <a class="card" href="/fitmacro-calc/body-fat-calculator.html"><span class="kicker">Body</span><h3>Body fat calculator</h3>
+      <p>US Navy tape method with the category ranges for men and women.</p></a>
+    <a class="card" href="/fitmacro-calc/bmi-calculator.html"><span class="kicker">Body</span><h3>BMI calculator</h3>
+      <p>BMI, healthy weight range and why it misleads for lifters.</p></a>
+    <a class="card" href="/fitmacro-calc/water-intake-calculator.html"><span class="kicker">Hydration</span><h3>Water intake</h3>
+      <p>Daily litres from body weight, training time and climate.</p></a>
+    <a class="card" href="/fitmacro-calc/calorie-deficit-calculator.html"><span class="kicker">Plan</span><h3>Calorie deficit</h3>
+      <p>Weekly loss rate and the number of weeks to your target weight.</p></a>
+  </div>
+</section>
+<section class="section">
+  <h2>Popular guides</h2>
+  <div class="grid g2">
+    <a class="card" href="/fitmacro-calc/guides/how-to-calculate-tdee.html"><strong>How to calculate TDEE</strong>
+      <p>The formula, the multipliers, and how to correct an estimate that is off.</p></a>
+    <a class="card" href="/fitmacro-calc/guides/calorie-deficit-explained.html"><strong>The calorie deficit, explained</strong>
+      <p>How big a deficit should be, why the scale stalls, and what to change.</p></a>
+    <a class="card" href="/fitmacro-calc/guides/protein-per-day.html"><strong>How much protein per day</strong>
+      <p>Body weight, goal and age — the ranges that have evidence behind them.</p></a>
+    <a class="card" href="/fitmacro-calc/guides/bmr-vs-tdee.html"><strong>BMR vs TDEE</strong>
+      <p>Resting burn versus daily burn, and why the difference is your activity.</p></a>
+  </div>
+</section>
+<p class="note">Estimates from population formulas, not medical advice. Pregnancy, kidney disease, diabetes and
+eating-disorder history all change the answer — see the <a href="/fitmacro-calc/privacy.html">disclaimer</a>.</p>
+<section class="section"><h2>Questions people ask</h2><details><summary>Which TDEE formula does this use?</summary><p>Mifflin-St Jeor, the equation most dietitians and research groups currently recommend for estimating resting energy expenditure. It is more accurate than the older Harris-Benedict equation for most adults. Activity is applied as a multiplier from 1.2 (sedentary) to 1.9 (very active).</p></details><details><summary>How accurate are the numbers?</summary><p>Within roughly 10% for most people. The formula estimates from weight, height, age and sex, so it cannot know your body composition or your non-exercise movement. Use the result as a starting point, then adjust after two to three weeks of real weight data.</p></details><details><summary>Should I use a deficit or a higher protein intake first?</summary><p>Protein first. At 1.6–2.2 g per kg of body weight, appetite is easier to control and lean mass is protected, which makes any deficit easier to hold. A deficit larger than 20–25% mostly costs muscle.</p></details><details><summary>Is the fasting timer safe for everyone?</summary><p>No. Intermittent fasting is not appropriate during pregnancy or breastfeeding, for people with a history of eating disorders, or for anyone on insulin or sulfonylureas without medical supervision. Talk to a clinician first if any of those apply.</p></details></section>
+</main>
+<script>
+window.FM = (function(){
+  var ACT = [["Sedentary — desk job, little exercise", 1.2], ["Lightly active — 1–3 workouts a week", 1.375], ["Moderately active — 3–5 workouts a week", 1.55], ["Very active — 6–7 workouts a week", 1.725], ["Extra active — physical job or two-a-days", 1.9]];
+  function round(n, d){ var p = Math.pow(10, d||0); return Math.round(n*p)/p; }
+  function bmr(w, h, a, sex){
+    var base = 10*w + 6.25*h - 5*a;
+    return base + (sex === 'female' ? -161 : 5);
+  }
+  function tdee(w, h, a, sex, mult){ return bmr(w, h, a, sex) * (mult || 1.55); }
+  function bmi(w, h){ return w / Math.pow(h/100, 2); }
+  function bmiCat(v){
+    if (v < 18.5) return 'Underweight';
+    if (v < 25) return 'Healthy range';
+    if (v < 30) return 'Overweight';
+    return 'Obesity';
+  }
+  function navy(sex, heightCm, neckCm, waistCm, hipCm){
+    var h = heightCm/2.54, n = neckCm/2.54, w = waistCm/2.54, hp = (hipCm||0)/2.54;
+    if (sex === 'female'){
+      var den = 1.29579 - 0.35004*Math.log10(w + hp - n) + 0.22100*Math.log10(h);
+      return 495/den - 450;
+    }
+    var den2 = 1.0324 - 0.19077*Math.log10(w - n) + 0.15456*Math.log10(h);
+    return 495/den2 - 450;
+  }
+  function oneRM(weight, reps){
+    return {
+      epley: weight * (1 + reps/30),
+      brzycki: weight * 36 / (37 - reps),
+      lombardi: weight * Math.pow(reps, 0.1),
+      avg: (weight*(1 + reps/30) + weight*36/(37-reps) + weight*Math.pow(reps,0.1))/3
+    };
+  }
+  function macros(cal, split){
+    // split: {p:%, c:%, f:%} of calories
+    return {
+      protein: cal * split.p/100 / 4,
+      carbs: cal * split.c/100 / 4,
+      fat: cal * split.f/100 / 9
+    };
+  }
+  function water(weightKg, exerciseMin, climate){
+    var base = weightKg * 0.033;
+    var add = (exerciseMin/30) * 0.35;
+    var mult = climate === 'hot' ? 1.15 : climate === 'cold' ? 0.95 : 1;
+    return (base + add) * mult;
+  }
+  function weightLossWeeks(startKg, targetKg, weeklyLoss){
+    return weeklyLoss > 0 ? (startKg - targetKg) / weeklyLoss : Infinity;
+  }
+  return {ACT: ACT, round: round, bmr: bmr, tdee: tdee, bmi: bmi, bmiCat: bmiCat,
+          navy: navy, oneRM: oneRM, macros: macros, water: water,
+          weeks: weightLossWeeks};
+})();
+</script>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var els = ['i-sex','i-age','i-act','i-weight','i-height'].map($);
+  function run(){
+    var b = FM.bmr(+$('i-weight').value, +$('i-height').value, +$('i-age').value, $('i-sex').value);
+    var t = FM.tdee(+$('i-weight').value, +$('i-height').value, +$('i-age').value, $('i-sex').value, +$('i-act').value);
+    $('i-tdee').textContent = Math.round(t).toLocaleString('en-US') + ' kcal';
+    $('i-detail').textContent = 'BMR ' + Math.round(b) + ' kcal · 20% deficit ' + Math.round(t*0.8) +
+      ' kcal · 10% surplus ' + Math.round(t*1.1) + ' kcal';
+  }
+  els.forEach(function(el){ el.addEventListener('input', run); el.addEventListener('change', run); });
+  run();
+})();
+</script>
+
+<footer class="site-foot">
+  <div class="cols">
+    <div>
+      <a class="brand" href="/fitmacro-calc/" style="margin-bottom:.6rem"><span class="mark">FM</span><span class="brand-name">FitMacro</span></a>
+      <p style="color:var(--muted);font-size:.9rem;margin:.4rem 0 0">Calorie, macro and fasting calculators built on published formulas.</p>
+      <p style="font-size:.9rem;margin:.7rem 0 0"><a href="mailto:tehygh2@gmail.com" style="display:inline">tehygh2@gmail.com</a></p>
+    </div>
+    <div><h4>Tools</h4><a href="/fitmacro-calc/tdee-calculator.html">TDEE calculator</a><a href="/fitmacro-calc/macro-calculator.html">Macro calculator</a><a href="/fitmacro-calc/bmi-calculator.html">BMI calculator</a><a href="/fitmacro-calc/body-fat-calculator.html">Body fat</a><a href="/fitmacro-calc/protein-calculator.html">Protein</a><a href="/fitmacro-calc/water-intake-calculator.html">Water intake</a></div>
+    <div><h4>More</h4><a href="/fitmacro-calc/tdee-calculator.html">TDEE</a><a href="/fitmacro-calc/macro-calculator.html">Macros</a><a href="/fitmacro-calc/fasting-timer.html">Fasting</a><a href="/fitmacro-calc/one-rep-max-calculator.html">1RM</a><a href="/fitmacro-calc/guides/how-to-calculate-tdee.html">Guides</a><a href="/fitmacro-calc/guides/how-to-calculate-tdee.html">How to calculate TDEE</a><a href="/fitmacro-calc/guides/calorie-deficit-explained.html">Calorie deficit guide</a></div>
+    <div><h4>Site</h4>
+      <a href="/fitmacro-calc/about.html">About</a>
+      <a href="/fitmacro-calc/privacy.html">Privacy policy</a>
+      <a href="/fitmacro-calc/terms.html">Terms &amp; disclaimer</a>
+      <a href="/">All sites</a>
+      <a href="/paycheck-lab/">Paycheck Lab</a><a href="/tiny-web-tools/">Tiny Web Tools</a><a href="/sprout-printables/">Sprout Printables</a>
+    </div>
+  </div>
+  <div class="legal">
+    <p>&copy; 2026 FitMacro. FitMacro provides estimates from published formulas. It is not medical advice or a substitute for a clinician.</p>
+  </div>
+</footer>
+</body>
+</html>

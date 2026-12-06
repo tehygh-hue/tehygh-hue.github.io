@@ -3,86 +3,137 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PawCalorie &amp; small web tools — free calculators and quizzes</title>
-<meta name="description" content="Free browser tools: paw calorie and feeding calculators for dogs and cats, personal-finance calculators including a 2026 US take-home pay and tax savings calculator, a kids' dinosaur quiz, and a Korean home-goods guide for Brazil.">
+<title>Free calculators and tools — take-home pay, macros, image utilities, kids' worksheets</title>
+<meta name="description" content="Small independent web tools: US paycheck and tax calculators, fitness and macro calculators, browser-only image and developer utilities, and free kids' quizzes and printable worksheets.">
 <link rel="canonical" href="https://tehygh-hue.github.io/">
-<meta name="theme-color" content="#0f6b4f">
+<meta name="theme-color" content="#0f172a">
 <meta property="og:type" content="website">
-<meta property="og:title" content="PawCalorie &amp; small web tools">
-<meta property="og:description" content="Free calculators and quizzes that run in the browser: pet calories, money maths, a kids' quiz, and a K-home guide for Brazil.">
+<meta property="og:title" content="Free calculators and tools">
+<meta property="og:description" content="Take-home pay, macros, image utilities and kids' worksheets — free, no sign-up, mostly running entirely in your browser.">
 <meta property="og:url" content="https://tehygh-hue.github.io/">
-<link rel="icon" href="/pawcalorie/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/paycheck-lab/favicon.svg" type="image/svg+xml">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4142537581424114" crossorigin="anonymous"></script>
 <style>
   :root{
-    --bg:#f5faf7; --card:#ffffff; --ink:#17241f; --muted:#5b6b64;
-    --line:#dbe7e1; --brand:#0f6b4f; --brand-ink:#ffffff;
+    --bg:#f6f7f9; --card:#ffffff; --ink:#101828; --muted:#5b6478;
+    --line:#e4e7ec; --brand:#0f172a; --accent:#1e4ed8;
   }
   @media (prefers-color-scheme: dark){
-    :root{ --bg:#0e1512; --card:#16201b; --ink:#e8f1ec; --muted:#9db1a7;
-           --line:#27352e; --brand:#3fbf95; --brand-ink:#06231a; }
+    :root{ --bg:#0c0f16; --card:#141924; --ink:#e9edf5; --muted:#9aa4b8;
+           --line:#232a38; --brand:#e9edf5; --accent:#8aa4ff; }
   }
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--ink);
-       font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;}
-  .wrap{max-width:56rem;margin:0 auto;padding:3rem 1.25rem 4rem}
-  header h1{font-size:2rem;line-height:1.2;margin:0 0 .5rem}
-  header p.lead{margin:0;color:var(--muted);max-width:42rem}
-  h2{font-size:1.05rem;letter-spacing:.02em;text-transform:uppercase;color:var(--muted);
-     margin:2.75rem 0 0.9rem}
-  .grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+       font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+       -webkit-font-smoothing:antialiased}
+  .wrap{max-width:64rem;margin:0 auto;padding:3rem 1.25rem 4rem}
+  header h1{font-size:clamp(1.9rem,4vw,2.6rem);line-height:1.15;letter-spacing:-.03em;margin:0 0 .6rem}
+  header p.lead{margin:0;color:var(--muted);max-width:44rem;font-size:1.05rem}
+  h2{font-size:.82rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);
+     margin:2.8rem 0 .9rem;font-weight:700}
+  .grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
   a.card{display:block;text-decoration:none;color:inherit;background:var(--card);
-         border:1px solid var(--line);border-radius:.9rem;padding:1.15rem 1.2rem;
-         transition:transform .12s ease, border-color .12s ease}
-  a.card:hover{transform:translateY(-2px);border-color:var(--brand)}
-  a.card strong{display:block;font-size:1.05rem;margin-bottom:.3rem;color:var(--brand)}
-  a.card span{color:var(--muted);font-size:.94rem}
+         border:1px solid var(--line);border-radius:14px;padding:1.15rem 1.2rem;
+         transition:transform .12s ease,border-color .12s ease,box-shadow .12s ease}
+  a.card:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 8px 24px -16px rgba(16,24,40,.4)}
+  a.card .kicker{display:block;font-size:.72rem;font-weight:700;letter-spacing:.08em;
+         text-transform:uppercase;color:var(--accent);margin-bottom:.25rem}
+  a.card strong{display:block;font-size:1.05rem;margin-bottom:.3rem;letter-spacing:-.01em}
+  a.card span.desc{color:var(--muted);font-size:.93rem}
   footer{margin-top:3rem;padding-top:1.25rem;border-top:1px solid var(--line);
-         color:var(--muted);font-size:.9rem}
-  footer a{color:var(--brand)}
-  .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+         color:var(--muted);font-size:.88rem}
+  footer a{color:var(--accent)}
+  .note{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.9rem 1.1rem;
+        color:var(--muted);font-size:.9rem;margin-top:1.6rem}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <h1>Small web tools, free to use</h1>
-    <p class="lead">Calculators and quizzes that run entirely in your browser — no sign-up,
-       no app install. Each one is a small, focused site.</p>
+    <h1>Free calculators and tools</h1>
+    <p class="lead">Independent, no-sign-up tools that run in the browser. Money and tax maths for US salaries,
+      fitness calculations built on published formulas, image and developer utilities that never upload your
+      files, and free quizzes and worksheets for children.</p>
   </header>
 
-  <h2>Sites</h2>
+  <h2>Money &amp; tax</h2>
   <div class="grid">
-    <a class="card" href="/pawcalorie/">
-      <strong>PawCalorie</strong>
-      <span>Dog and cat calorie, feeding-portion, chocolate-toxicity and age calculators,
-        plus a directory of 53 breeds.</span>
-    </a>
-    <a class="card" href="/smartspark-tools/">
-      <strong>SmartSpark Tools</strong>
-      <span>Personal-finance calculators: subscription leak audit, compound interest,
-        and the 50/30/20 paycheck split.</span>
+    <a class="card" href="/paycheck-lab/">
+      <span class="kicker">Paycheck Lab</span>
+      <strong>Take-home pay, debt and mortgage</strong>
+      <span class="desc">2026 federal and state tax on any salary, credit-card payoff scenarios and a full
+        mortgage payment calculator — plus state-by-state and salary-by-salary pages.</span>
     </a>
     <a class="card" href="/us-tax-calc/">
-      <strong>US Take-Home &amp; Tax Savings Calculator</strong>
-      <span>Your 2026 paycheck after federal tax, FICA and state tax — plus what a 401(k),
-        HSA or year-end loss harvest saves you.</span>
+      <span class="kicker">US Tax Calc</span>
+      <strong>Take-home &amp; tax savings calculator</strong>
+      <span class="desc">A single-page calculator for federal tax, FICA and 401(k) savings.</span>
     </a>
-    <a class="card" href="/wondersprout-quiz/">
-      <strong>WonderSprout Kids</strong>
-      <span>A friendly picture quiz for young children — the T-Rex secret mission.</span>
-    </a>
-    <a class="card" href="/coreia-achados/">
-      <strong>coreia achados</strong>
-      <span>K-beauty, K-food and Korean home finds for Brazil, with an import-tax
-        calculator. (Em português.)</span>
+    <a class="card" href="/smartspark-tools/">
+      <span class="kicker">SmartSpark Tools</span>
+      <strong>Personal-finance calculators</strong>
+      <span class="desc">Subscription leak audit, compound interest and the 50/30/20 paycheck split.</span>
     </a>
   </div>
 
+  <h2>Health &amp; fitness</h2>
+  <div class="grid">
+    <a class="card" href="/fitmacro-calc/">
+      <span class="kicker">FitMacro</span>
+      <strong>Calories, macros and fasting</strong>
+      <span class="desc">TDEE and BMR from Mifflin-St Jeor, macro splits, protein targets, a fasting timer,
+        body fat, BMI, water intake and 1RM chart.</span>
+    </a>
+  </div>
+
+  <h2>Utilities</h2>
+  <div class="grid">
+    <a class="card" href="/tiny-web-tools/">
+      <span class="kicker">Tiny Web Tools</span>
+      <strong>Image, text and developer tools</strong>
+      <span class="desc">Compress, resize and convert images without uploading them; QR codes, JSON formatting,
+        word counting and a YouTube revenue calculator.</span>
+    </a>
+    <a class="card" href="/pawcalorie/">
+      <span class="kicker">PawCalorie</span>
+      <strong>Dog and cat calculators</strong>
+      <span class="desc">Calorie, feeding-portion, chocolate-toxicity and age calculators plus a breed
+        directory.</span>
+    </a>
+  </div>
+
+  <h2>For kids</h2>
+  <div class="grid">
+    <a class="card" href="/sprout-printables/">
+      <span class="kicker">Sprout Printables</span>
+      <strong>Quizzes and printable worksheets</strong>
+      <span class="desc">Space, dinosaur, times-table and sight-word quizzes, a printable worksheet maker and
+        illustrated activity packs.</span>
+    </a>
+    <a class="card" href="/wondersprout-quiz/">
+      <span class="kicker">WonderSprout Kids</span>
+      <strong>The T-Rex secret mission</strong>
+      <span class="desc">A picture quiz for young children built around the WonderSprout Kids episodes.</span>
+    </a>
+  </div>
+
+  <h2>In Portuguese</h2>
+  <div class="grid">
+    <a class="card" href="/coreia-achados/">
+      <span class="kicker">coreia achados</span>
+      <strong>K-beauty, K-food and home finds</strong>
+      <span class="desc">Korean products for Brazil, with an import-tax calculator.</span>
+    </a>
+  </div>
+
+  <p class="note">Everything here is informational. The financial, tax and fitness pages give estimates from
+  published formulas and 2026 tax tables — they are not professional, medical or veterinary advice.
+  Questions or corrections: <a href="mailto:tehygh2@gmail.com">tehygh2@gmail.com</a>.</p>
+
   <footer>
-    <p>Contact: <a href="mailto:tehygh2@gmail.com">tehygh2@gmail.com</a><br>
-       Pages here are informational tools, not professional, medical or veterinary advice.</p>
-    <p><a href="/pawcalorie/privacy.html">Privacy</a> · <a href="/pawcalorie/about.html">About</a></p>
+    <p><a href="/paycheck-lab/privacy.html">Privacy</a> ·
+       <a href="/paycheck-lab/about.html">About</a> ·
+       <a href="/paycheck-lab/terms.html">Terms</a></p>
   </footer>
 </div>
 </body>

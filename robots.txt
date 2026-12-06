@@ -1,5 +1,8 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://tehygh-hue.github.io/pawcalorie/sitemap.xml
-Sitemap: https://tehygh-hue.github.io/us-tax-calc/sitemap.xml
+Sitemap: https://tehygh-hue.github.io/sitemap.xml
+Sitemap: https://tehygh-hue.github.io/paycheck-lab/sitemap.xml
+Sitemap: https://tehygh-hue.github.io/fitmacro-calc/sitemap.xml
+Sitemap: https://tehygh-hue.github.io/tiny-web-tools/sitemap.xml
+Sitemap: https://tehygh-hue.github.io/sprout-printables/sitemap.xml
