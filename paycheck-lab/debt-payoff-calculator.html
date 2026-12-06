@@ -236,6 +236,63 @@ footer.site-foot a:hover{color:var(--accent)}
 </section>
 </main>
 <script>
+window.PL = (function(){
+  var D = {"fed":{"single":{"std":16100,"brackets":[[0,10],[12400,12],[50400,22],[105700,24],[201775,32],[256225,35],[640600,37]]},"mfj":{"std":32200,"brackets":[[0,10],[24800,12],[100800,22],[211400,24],[403550,32],[512450,35],[768700,37]]},"hoh":{"std":24150,"brackets":[[0,10],[17700,12],[67450,22],[105700,24],[201750,32],[256200,35],[640600,37]]}},"states":[{"name":"Alabama","abbr":"AL","type":"taxed","bs":[[0,2.0],[500.0,4.0],[3000.0,5.0]],"bm":[[0,2.0],[1000.0,4.0],[6000.0,5.0]],"ds":4500.0,"dm":11500.0},{"name":"Alaska","abbr":"AK","type":"none","bs":[],"bm":[],"ds":0,"dm":0},{"name":"Arizona","abbr":"AZ","type":"taxed","bs":[[0,2.5]],"bm":[[0,2.5]],"ds":8350.0,"dm":16700.0},{"name":"Arkansas","abbr":"AR","type":"taxed","bs":[[0,2.0],[4600.0,3.9]],"bm":[[0,2.0],[4600.0,3.9]],"ds":2470.0,"dm":4940.0},{"name":"California","abbr":"CA","type":"taxed","bs":[[0,1.0],[11079.0,2.0],[26264.0,4.0],[41452.0,6.0],[57542.0,8.0],[72724.0,9.3],[371479.0,10.3],[445771.0,11.3],[742953.0,12.3],[1000000.0,13.3]],"bm":[[0,1.0],[22158.0,2.0],[52528.0,4.0],[82904.0,6.0],[115084.0,8.0],[145448.0,9.3],[742958.0,10.3],[891542.0,11.3],[1000000.0,12.3],[1485906.0,13.3]],"ds":5540.0,"dm":11080.0},{"name":"Colorado","abbr":"CO","type":"taxed","bs":[[0,4.4]],"bm":[[0,4.4]],"ds":16100.0,"dm":32200.0},{"name":"Connecticut","abbr":"CT","type":"taxed","bs":[[0,2.0],[10000.0,4.5],[50000.0,5.5],[100000.0,6.0],[200000.0,6.5],[250000.0,6.9],[500000.0,6.99]],"bm":[[0,2.0],[20000.0,4.5],[100000.0,5.5],[200000.0,6.0],[400000.0,6.5],[500000.0,6.9],[1000000.0,6.99]],"ds":15000.0,"dm":24000.0},{"name":"Delaware","abbr":"DE","type":"taxed","bs":[[2000.0,2.2],[5000.0,3.9],[10000.0,4.8],[20000.0,5.2],[25000.0,5.55],[60000.0,6.6]],"bm":[[2000.0,2.2],[5000.0,3.9],[10000.0,4.8],[20000.0,5.2],[25000.0,5.55],[60000.0,6.6]],"ds":3250.0,"dm":6500.0},{"name":"Florida","abbr":"FL","type":"none","bs":[],"bm":[],"ds":0,"dm":0},{"name":"Georgia","abbr":"GA","type":"taxed","bs":[[0,4.99]],"bm":[[0,4.99]],"ds":15000,"dm":30000},{"name":"Hawaii","abbr":"HI","type":"taxed","bs":[[0,1.4],[9600.0,3.2],[14400.0,5.5],[19200.0,6.4],[24000.0,6.8],[36000.0,7.2],[48000.0,7.6],[125000.0,7.9],[175000.0,8.25],[225000.0,9.0],[275000.0,10.0],[325000.0,11.0]],"bm":[[0,1.4],[19200.0,3.2],[28800.0,5.5],[38400.0,6.4],[48000.0,6.8],[72000.0,7.2],[96000.0,7.6],[250000.0,7.9],[350000.0,8.25],[450000.0,9.0],[550000.0,10.0],[650000.0,11.0]],"ds":5544.0,"dm":11088.0},{"name":"Idaho","abbr":"ID","type":"taxed","bs":[[4811.0,5.3]],"bm":[[9622.0,5.3]],"ds":16100.0,"dm":32200.0},{"name":"Illinois","abbr":"IL","type":"taxed","bs":[[0,4.95]],"bm":[[0,4.95]],"ds":2925.0,"dm":5850.0},{"name":"Indiana","abbr":"IN","type":"taxed","bs":[[0,2.95]],"bm":[[0,2.95]],"ds":1000.0,"dm":2000.0},{"name":"Iowa","abbr":"IA","type":"taxed","bs":[[0,3.8]],"bm":[[0,3.8]],"ds":16100.0,"dm":32200.0},{"name":"Kansas","abbr":"KS","type":"taxed","bs":[[0,5.2],[23000.0,5.58]],"bm":[[0,5.2],[46000.0,5.58]],"ds":12765.0,"dm":26560.0},{"name":"Kentucky","abbr":"KY","type":"taxed","bs":[[0,3.5]],"bm":[[0,3.5]],"ds":3360.0,"dm":3360.0},{"name":"Louisiana","abbr":"LA","type":"taxed","bs":[[0,3.0]],"bm":[[0,3.0]],"ds":12875.0,"dm":25750.0},{"name":"Maine","abbr":"ME","type":"taxed","bs":[[0,5.8],[27399.0,6.75],[64849.0,7.15]],"bm":[[0,5.8],[54849.0,6.75],[129749.0,7.15]],"ds":13650.0,"dm":27300.0},{"name":"Maryland","abbr":"MD","type":"taxed","bs":[[0,2.0],[1000.0,3.0],[2000.0,4.0],[3000.0,4.75],[100000.0,5.0],[125000.0,5.25],[150000.0,5.5],[250000.0,5.75],[500000.0,6.25],[1000000.0,6.5]],"bm":[[0,2.0],[1000.0,3.0],[2000.0,4.0],[3000.0,4.75],[150000.0,5.0],[175000.0,5.25],[225000.0,5.5],[300000.0,5.75],[600000.0,6.25],[1200000.0,6.5]],"ds":6550.0,"dm":13100.0},{"name":"Massachusetts","abbr":"MA","type":"taxed","bs":[[0,5.0],[1083150.0,9.0]],"bm":[[0,5.0],[1083150.0,9.0]],"ds":4400.0,"dm":8800.0},{"name":"Michigan","abbr":"MI","type":"taxed","bs":[[0,4.25]],"bm":[[0,4.25]],"ds":5900.0,"dm":11800.0},{"name":"Minnesota","abbr":"MN","type":"taxed","bs":[[0,5.35],[33310.0,6.8],[109430.0,7.85],[203150.0,9.85]],"bm":[[0,5.35],[48700.0,6.8],[193480.0,7.85],[337930.0,9.85]],"ds":15300.0,"dm":30600.0},{"name":"Mississippi","abbr":"MS","type":"taxed","bs":[[10000.0,4.0]],"bm":[[10000.0,4.0]],"ds":8300.0,"dm":16600.0},{"name":"Missouri","abbr":"MO","type":"taxed","bs":[[1348.0,2.0],[2696.0,2.5],[4044.0,3.0],[5392.0,3.5],[6740.0,4.0],[8088.0,4.5],[9436.0,4.7]],"bm":[[1348.0,2.0],[2696.0,2.5],[4044.0,3.0],[5392.0,3.5],[6740.0,4.0],[8088.0,4.5],[9436.0,4.7]],"ds":16100.0,"dm":32200.0},{"name":"Montana","abbr":"MT","type":"taxed","bs":[[0,4.7],[47500.0,5.65]],"bm":[[0,4.7],[95000.0,5.65]],"ds":16100.0,"dm":32200.0},{"name":"Nebraska","abbr":"NE","type":"taxed","bs":[[0,2.46],[4130.0,3.51],[24760.0,4.55]],"bm":[[0,2.46],[8250.0,3.51],[49530.0,4.55]],"ds":8850.0,"dm":17700.0},{"name":"Nevada","abbr":"NV","type":"none","bs":[],"bm":[],"ds":0,"dm":0},{"name":"New Hampshire","abbr":"NH","type":"none","bs":[],"bm":[],"ds":0,"dm":0},{"name":"New Jersey","abbr":"NJ","type":"taxed","bs":[[0,1.4],[20000.0,1.75],[35000.0,3.5],[40000.0,5.53],[75000.0,6.37],[500000.0,8.97],[1000000.0,10.75]],"bm":[[0,1.4],[20000.0,1.75],[50000.0,2.45],[70000.0,3.5],[80000.0,5.53],[150000.0,6.37],[500000.0,8.97]],"ds":1000.0,"dm":2000.0},{"name":"New Mexico","abbr":"NM","type":"taxed","bs":[[0,1.5],[5500.0,3.2],[16500.0,4.3],[33500.0,4.7],[66500.0,4.9],[210000.0,5.9]],"bm":[[0,1.5],[8000.0,3.2],[25000.0,4.3],[50000.0,4.7],[100000.0,4.9],[315000.0,5.9]],"ds":16100.0,"dm":32200.0},{"name":"New York","abbr":"NY","type":"taxed","bs":[[0,3.9],[8500.0,4.4],[11700.0,5.15],[13900.0,5.4],[80650.0,5.9],[215400.0,6.85],[1077550.0,9.65],[5000000.0,10.3],[25000000.0,10.9]],"bm":[[0,3.9],[17150.0,4.4],[23600.0,5.15],[27900.0,5.4],[161550.0,5.9],[323200.0,6.85],[2155350.0,9.65],[5000000.0,10.3],[25000000.0,10.9]],"ds":8000.0,"dm":16050.0},{"name":"North Carolina","abbr":"NC","type":"taxed","bs":[[0,3.99]],"bm":[[0,3.99]],"ds":12750.0,"dm":25500.0},{"name":"North Dakota","abbr":"ND","type":"taxed","bs":[[48475.0,1.95],[244825.0,2.5]],"bm":[[80975.0,1.95],[298075.0,2.5]],"ds":16100.0,"dm":32200.0},{"name":"Ohio","abbr":"OH","type":"taxed","bs":[[26050.0,2.75]],"bm":[[26050.0,2.75]],"ds":2400.0,"dm":4800.0},{"name":"Oklahoma","abbr":"OK","type":"taxed","bs":[[3750.0,2.5],[4900.0,3.5],[7200.0,4.5]],"bm":[[7500.0,2.5],[9800.0,3.5],[14400.0,4.5]],"ds":7350.0,"dm":14700.0},{"name":"Oregon","abbr":"OR","type":"taxed","bs":[[0,4.75],[4550.0,6.75],[11400.0,8.75],[125000.0,9.9]],"bm":[[0,4.75],[9100.0,6.75],[22800.0,8.75],[250000.0,9.9]],"ds":2910.0,"dm":5820.0},{"name":"Pennsylvania","abbr":"PA","type":"taxed","bs":[[0,3.07]],"bm":[[0,3.07]],"ds":0,"dm":0},{"name":"Rhode Island","abbr":"RI","type":"taxed","bs":[[0,3.75],[82050.0,4.75],[186450.0,5.99]],"bm":[[0,3.75],[82050.0,4.75],[186450.0,5.99]],"ds":16450.0,"dm":32900.0},{"name":"South Carolina","abbr":"SC","type":"taxed","bs":[[0,0.0],[3640.0,3.0],[18230.0,6.0]],"bm":[[0,0.0],[3640.0,3.0],[18230.0,6.0]],"ds":8350.0,"dm":16700.0},{"name":"South Dakota","abbr":"SD","type":"none","bs":[],"bm":[],"ds":0,"dm":0},{"name":"Tennessee","abbr":"TN","type":"none","bs":[],"bm":[],"ds":0,"dm":0},{"name":"Texas","abbr":"TX","type":"none","bs":[],"bm":[],"ds":0,"dm":0},{"name":"Utah","abbr":"UT","type":"taxed","bs":[[0,4.5]],"bm":[[0,4.5]],"ds":966.0,"dm":1932.0},{"name":"Vermont","abbr":"VT","type":"taxed","bs":[[0,3.35],[49400.0,6.6],[119700.0,7.6],[249700.0,8.75]],"bm":[[0,3.35],[82500.0,6.6],[199450.0,7.6],[304000.0,8.75]],"ds":12950.0,"dm":25900.0},{"name":"Virginia","abbr":"VA","type":"taxed","bs":[[0,2.0],[3000.0,3.0],[5000.0,5.0],[17000.0,5.75]],"bm":[[0,2.0],[3000.0,3.0],[5000.0,5.0],[17000.0,5.75]],"ds":9680.0,"dm":19360.0},{"name":"Washington","abbr":"WA","type":"none","bs":[],"bm":[],"ds":0,"dm":0},{"name":"West Virginia","abbr":"WV","type":"taxed","bs":[[0,2.22],[10000.0,2.96],[25000.0,3.33],[40000.0,4.44],[60000.0,4.82]],"bm":[[0,2.22],[10000.0,2.96],[25000.0,3.33],[40000.0,4.44],[60000.0,4.82]],"ds":2000.0,"dm":4000.0},{"name":"Wisconsin","abbr":"WI","type":"taxed","bs":[[0,3.5],[15110.0,4.4],[51950.0,5.3],[332720.0,7.65]],"bm":[[0,3.5],[20150.0,4.4],[69260.0,5.3],[443630.0,7.65]],"ds":14660.0,"dm":27240.0},{"name":"Wyoming","abbr":"WY","type":"none","bs":[],"bm":[],"ds":0,"dm":0}],"ssBase":184500,"ssRate":0.062,"medRate":0.0145,"addlMed":0.009,"addlThr":{"single":200000,"hoh":200000,"mfj":250000},"k401":24500};
+  var byAbbr = {}; D.states.forEach(function(s){ byAbbr[s.abbr] = s; });
+  function brackets(taxable, br){
+    var t = 0;
+    for (var i=0;i<br.length;i++){
+      var floor = br[i][0], rate = br[i][1];
+      var ceil = (i+1<br.length) ? br[i+1][0] : Infinity;
+      if (taxable > floor) t += (Math.min(taxable, ceil) - floor) * rate / 100;
+    }
+    return t;
+  }
+  function marginal(taxable, br){
+    var r = 0;
+    for (var i=0;i<br.length;i++){ if (taxable > br[i][0]) r = br[i][1]; }
+    return r;
+  }
+  function calc(o){
+    o = o || {};
+    var gross = Math.max(0, +o.gross || 0);
+    var status = o.status || 'single';
+    var st = byAbbr[o.state] || byAbbr['TX'];
+    var pctDefer = Math.max(0, Math.min(100, +o.k401 || 0));
+    var deferral = Math.min(gross * pctDefer/100, D.k401);
+    var other = Math.max(0, +o.pretax || 0);
+    var pretax = deferral + other;
+    var f = D.fed[status];
+    var fedTaxable = Math.max(0, gross - pretax - f.std);
+    var fed = brackets(fedTaxable, f.brackets);
+    var ss = Math.min(gross, D.ssBase) * D.ssRate;
+    var med = gross * D.medRate;
+    var addl = Math.max(0, gross - D.addlThr[status]) * D.addlMed;
+    var fica = ss + med + addl;
+    var sd = (status === 'mfj') ? st.dm : st.ds;
+    var sBrackets = (status === 'mfj') ? st.bm : st.bs;
+    var stateTaxable = Math.max(0, gross - pretax - sd);
+    var state = (st.type === 'taxed') ? brackets(stateTaxable, sBrackets) : 0;
+    var net = gross - pretax - fed - state - fica;
+    return {
+      gross: gross, deferral: deferral, pretax: pretax, fedTaxable: fedTaxable,
+      fed: fed, fedMarginal: marginal(fedTaxable, f.brackets),
+      stateTaxable: stateTaxable, state: state,
+      stateMarginal: sBrackets.length ? marginal(stateTaxable, sBrackets) : 0,
+      fica: fica, ss: ss, med: med, addl: addl, net: net,
+      stateName: st.name, stateAbbr: st.abbr,
+      effective: gross ? (fed + state + fica) / gross * 100 : 0,
+      takeHomeRate: gross ? net / gross * 100 : 0
+    };
+  }
+  var usd0 = new Intl.NumberFormat('en-US', {style:'currency', currency:'USD', maximumFractionDigits:0});
+  var usd2 = new Intl.NumberFormat('en-US', {style:'currency', currency:'USD', minimumFractionDigits:2, maximumFractionDigits:2});
+  function money(v, dec){ return (dec === 2 ? usd2 : usd0).format(isFinite(v) ? v : 0); }
+  function pct(v, dec){ return (isFinite(v) ? v : 0).toFixed(dec === undefined ? 1 : dec) + '%'; }
+  return {data: D, calc: calc, brackets: brackets, marginal: marginal,
+          money: money, pct: pct, states: D.states};
+})();
+</script><script>
 (function(){
   var $=function(id){return document.getElementById(id);};
   var bal=$('bal'), apr=$('apr'), pay=$('pay'), minp=$('minpct'), hike=$('hike');
