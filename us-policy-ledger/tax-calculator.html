@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026 federal tax calculator — income tax, FICA and effective rate</title>
+<meta name="description" content="Free 2026 federal tax calculator using IRS Revenue Procedure 2025-32 brackets, the $16,100/$32,200 standard deduction and the $184,500 Social Security wage base. See your federal income tax, FICA and effective rate.">
+<link rel="canonical" href="https://tehygh-hue.github.io/us-policy-ledger/tax-calculator.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0E1928">
+<meta property="og:type" content="article">
+<meta property="og:title" content="2026 federal tax calculator">
+<meta property="og:description" content="Federal income tax and FICA on any 2026 salary, with the official brackets and standard deduction.">
+<meta property="og:url" content="https://tehygh-hue.github.io/us-policy-ledger/tax-calculator.html">
+<link rel="icon" href="/us-policy-ledger/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/us-policy-ledger/style.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4142537581424114" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"2026 Federal Tax Calculator",
+ "url":"https://tehygh-hue.github.io/us-policy-ledger/tax-calculator.html",
+ "applicationCategory":"FinanceApplication","operatingSystem":"Any",
+ "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+ "description":"Calculates 2026 federal income tax and FICA from a salary using IRS brackets and the standard deduction."}
+</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/us-policy-ledger/">US Policy <span>Ledger</span></a>
+  <nav class="site">
+    <a href="/us-policy-ledger/">Ledger</a>
+    <a href="/us-policy-ledger/budget.html">Budget</a>
+    <a href="/us-policy-ledger/tax-calculator.html" aria-current="page">Tax calculator</a>
+    <a href="/us-policy-ledger/debt.html">Debt service</a>
+    <a href="/us-policy-ledger/sources.html">Sources</a>
+  </nav>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <div class="eyebrow">2026 tax year · IRS Rev. Proc. 2025-32</div>
+  <h1>What the federal government takes</h1>
+  <p class="lead">Enter a salary to see federal income tax, FICA and your effective rate on the 2026 schedule. No sign-up; the calculation runs in your browser and nothing is sent anywhere.</p>
+</div></div>
+
+<main class="wrap">
+<section>
+  <div class="grid2">
+    <form class="calc" id="calc" onsubmit="return false">
+      <label for="status">Filing status</label>
+      <select id="status">
+        <option value="single">Single</option>
+        <option value="mfj">Married filing jointly</option>
+      </select>
+      <div class="row">
+        <div>
+          <label for="wages">Gross annual wages</label>
+          <input id="wages" type="number" min="0" step="1000" value="100000" inputmode="numeric">
+        </div>
+        <div>
+          <label for="k401">Traditional 401(k)</label>
+          <input id="k401" type="number" min="0" step="500" value="0" inputmode="numeric">
+        </div>
+      </div>
+      <label for="hsa">Payroll HSA (skips FICA too)</label>
+      <input id="hsa" type="number" min="0" step="500" value="0" inputmode="numeric">
+      <div class="result">
+        <div class="small" style="text-transform:uppercase;letter-spacing:.08em">Take-home before state tax</div>
+        <div class="big" id="net">—</div>
+        <table>
+          <tbody>
+            <tr><td>Taxable income after standard deduction</td><td class="num" id="taxable">—</td></tr>
+            <tr><td>Federal income tax</td><td class="num" id="fed">—</td></tr>
+            <tr><td>Social Security (6.2%, capped at $184,500)</td><td class="num" id="ss">—</td></tr>
+            <tr><td>Medicare (1.45% + 0.9% above threshold)</td><td class="num" id="med">—</td></tr>
+            <tr class="total"><td>Total federal tax</td><td class="num" id="total">—</td></tr>
+            <tr><td>Effective rate on gross wages</td><td class="num" id="eff">—</td></tr>
+            <tr><td>Marginal bracket</td><td class="num" id="marg">—</td></tr>
+          </tbody>
+        </table>
+        <p class="disclaim">Federal only. State and local tax, credits other than the standard deduction, itemized deductions and the additional Medicare withholding on combined wages above $200,000/$250,000 are not modelled. Educational estimate, not tax advice.</p>
+      </div>
+    </form>
+    <div>
+      <div class="kicker">How it works</div>
+      <h2 style="font-size:1.5rem">Four steps, in payroll order</h2>
+      <p><strong>1. Pre-tax contributions come out.</strong> A traditional 401(k) reduces income tax but not FICA. An HSA made through payroll reduces both.</p>
+      <p><strong>2. The standard deduction comes off.</strong> $16,100 for a single filer, $32,200 for a married couple filing jointly in 2026.</p>
+      <p><strong>3. Seven brackets apply progressively.</strong> Only the income inside each band pays that band's rate. A single filer at $100,000 is in the 22% bracket but pays about 13% of gross wages in income tax.</p>
+      <p><strong>4. FICA is withheld on wages.</strong> 6.2% for Social Security up to $184,500, then 1.45% for Medicare with no cap, plus 0.9% above $200,000 single or $250,000 joint.</p>
+      <div class="note">Payroll tax is the flat part of the system. It takes 7.65% from the first dollar, which is why the effective federal burden rises fastest at middle incomes.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="kicker">2026 schedule</div>
+  <h2>The brackets</h2>
+  <table>
+    <thead><tr><th>Rate</th><th class="num">Single, taxable income over</th><th class="num">Married filing jointly over</th></tr></thead>
+    <tbody>
+      <tr><td>10%</td><td class="num">$0</td><td class="num">$0</td></tr>
+      <tr><td>12%</td><td class="num">$12,400</td><td class="num">$24,800</td></tr>
+      <tr><td>22%</td><td class="num">$50,400</td><td class="num">$100,800</td></tr>
+      <tr><td>24%</td><td class="num">$105,700</td><td class="num">$211,400</td></tr>
+      <tr><td>32%</td><td class="num">$201,775</td><td class="num">$403,550</td></tr>
+      <tr><td>35%</td><td class="num">$256,225</td><td class="num">$512,450</td></tr>
+      <tr><td>37%</td><td class="num">$640,600</td><td class="num">$768,700</td></tr>
+    </tbody>
+  </table>
+  <p class="small">IRS Revenue Procedure 2025-32. Standard deduction: $16,100 single · $32,200 married filing jointly · $24,150 head of household.</p>
+</section>
+
+<section>
+  <div class="kicker">Context</div>
+  <h2>Where your tax fits in the budget</h2>
+  <p>The individual income tax raises $2,751 billion in FY2026 — 49.2% of all federal revenue. Payroll tax raises $1,826 billion, or 32.6%. Total revenue of $5.60 trillion covers 75% of the $7.45 trillion the government spends; the rest is borrowed.</p>
+  <p><a href="/us-policy-ledger/budget.html">See the full budget →</a> · <a href="/us-policy-ledger/debt.html">What the borrowing costs →</a></p>
+</section>
+
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="cols">
+    <div><a class="brand" href="/us-policy-ledger/">US Policy <span>Ledger</span></a>
+      <p>An independent reference for the federal budget, tax code and debt.</p>
+      <p class="small">Corrections: <a href="mailto:tehygh2@gmail.com">tehygh2@gmail.com</a></p></div>
+    <div><strong>Data</strong><br><a href="/us-policy-ledger/budget.html">Budget &amp; revenue</a><br><a href="/us-policy-ledger/debt.html">Debt service</a><br><a href="/us-policy-ledger/tax-calculator.html">Tax calculator</a><br><a href="/us-policy-ledger/sources.html">Sources &amp; method</a></div>
+    <div><strong>More</strong><br><a href="/kr-fiscal-check/">한국 재정 확인소</a><br><a href="/us-policy-ledger/about.html">About</a><br><a href="/us-policy-ledger/privacy.html">Privacy</a></div>
+  </div>
+  <p class="small" style="margin-top:22px">Informational only. Not tax, legal or investment advice. © 2026 US Policy Ledger.</p>
+</div></footer>
+
+<script>
+(function(){
+  var BR = {
+    single: [[12400,.10],[50400,.12],[105700,.22],[201775,.24],[256225,.32],[640600,.35],[Infinity,.37]],
+    mfj:    [[24800,.10],[100800,.12],[211400,.22],[403550,.24],[512450,.32],[768700,.35],[Infinity,.37]]
+  };
+  var STD = {single:16100, mfj:32200};
+  var ADD_MED = {single:200000, mfj:250000};
+  var SS_CAP = 184500;
+  var $ = function(id){return document.getElementById(id);};
+  var fmt = function(n){return '$' + Math.round(n).toLocaleString('en-US');};
+  function tax(taxable, status){
+    var prev = 0, out = 0, marginal = 0;
+    BR[status].forEach(function(b){
+      var top = b[0], rate = b[1];
+      if (taxable > prev){
+        out += (Math.min(taxable, top) - prev) * rate;
+        marginal = rate;
+      }
+      prev = top;
+    });
+    return {tax: out, marginal: marginal};
+  }
+  function calc(){
+    var status = $('status').value;
+    var wages = Math.max(0, Number($('wages').value) || 0);
+    var k = Math.min(wages, Math.max(0, Number($('k401').value) || 0));
+    var hsa = Math.min(wages - k, Math.max(0, Number($('hsa').value) || 0));
+    var taxable = Math.max(0, wages - k - hsa - STD[status]);
+    var t = tax(taxable, status);
+    var ssWages = Math.max(0, Math.min(wages - hsa, SS_CAP));
+    var ss = ssWages * 0.062;
+    var medBase = wages - hsa;
+    var med = medBase * 0.0145 + Math.max(0, medBase - ADD_MED[status]) * 0.009;
+    var total = t.tax + ss + med;
+    $('net').textContent = fmt(wages - k - hsa - total);
+    $('taxable').textContent = fmt(taxable);
+    $('fed').textContent = fmt(t.tax);
+    $('ss').textContent = fmt(ss);
+    $('med').textContent = fmt(med);
+    $('total').textContent = fmt(total);
+    $('eff').textContent = wages ? (100 * total / wages).toFixed(1) + '%' : '0.0%';
+    $('marg').textContent = Math.round(t.marginal * 100) + '%';
+  }
+  ['status','wages','k401','hsa'].forEach(function(id){
+    $(id).addEventListener('input', calc);
+    $(id).addEventListener('change', calc);
+  });
+  calc();
+})();
+</script>
+</body>
+</html>

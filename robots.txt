@@ -6,3 +6,5 @@ Sitemap: https://tehygh-hue.github.io/paycheck-lab/sitemap.xml
 Sitemap: https://tehygh-hue.github.io/fitmacro-calc/sitemap.xml
 Sitemap: https://tehygh-hue.github.io/tiny-web-tools/sitemap.xml
 Sitemap: https://tehygh-hue.github.io/sprout-printables/sitemap.xml
+Sitemap: https://tehygh-hue.github.io/us-policy-ledger/sitemap.xml
+Sitemap: https://tehygh-hue.github.io/kr-fiscal-check/sitemap.xml

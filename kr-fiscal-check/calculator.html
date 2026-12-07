@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026 재정 환산 계산기 — 가구당 부담과 분야 비중</title>
+<meta name="description" content="2026년 확정예산을 가구 수로 나눈 가구당 환산과, 12대 분야가 총지출에서 차지하는 비중을 계산합니다. 모든 값은 기획재정부·국회예산정책처 공식 수치 기반.">
+<link rel="canonical" href="https://tehygh-hue.github.io/kr-fiscal-check/calculator.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#131C2B">
+<meta property="og:type" content="article">
+<meta property="og:title" content="2026 재정 환산 계산기">
+<meta property="og:description" content="국가재정을 가구 살림 크기로 바꾸고, 분야 비중을 계산합니다.">
+<meta property="og:url" content="https://tehygh-hue.github.io/kr-fiscal-check/calculator.html">
+<link rel="icon" href="/kr-fiscal-check/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="/kr-fiscal-check/style.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4142537581424114" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"2026 재정 환산 계산기",
+ "url":"https://tehygh-hue.github.io/kr-fiscal-check/calculator.html",
+ "applicationCategory":"FinanceApplication","operatingSystem":"Any",
+ "offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},
+ "description":"2026년 확정예산을 가구 수로 나눈 가구당 환산과 분야 비중을 계산한다.","inLanguage":"ko"}
+</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/kr-fiscal-check/">재정 <span>확인소</span></a>
+  <nav class="site">
+    <a href="/kr-fiscal-check/">대시보드</a>
+    <a href="/kr-fiscal-check/budget.html">세출·세입</a>
+    <a href="/kr-fiscal-check/debt.html">채무·이자</a>
+    <a href="/kr-fiscal-check/calculator.html" aria-current="page">환산 계산기</a>
+    <a href="/kr-fiscal-check/sources.html">출처</a>
+  </nav>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <div class="eyebrow">2026년 확정예산 · 단순 환산</div>
+  <h1>숫자를 살림 크기로</h1>
+  <p class="lead">727.9조원은 체감이 어렵다. 가구 수로 나누거나 총지출과 비교하면 크기가 읽힌다. 계산은 브라우저 안에서만 이뤄지고 아무것도 전송되지 않는다.</p>
+</div></div>
+
+<main class="wrap">
+
+<section>
+  <div class="grid2">
+    <form class="calc" id="perHouse" onsubmit="return false">
+      <div class="kicker">도구 1</div>
+      <h2 style="font-size:1.4rem;margin-bottom:6px">가구당 환산</h2>
+      <label for="item">항목</label>
+      <select id="item">
+        <option value="727.9">총지출 727.9조원</option>
+        <option value="675.2">총수입 675.2조원</option>
+        <option value="390.2">국세수입 390.2조원</option>
+        <option value="1413.8">국가채무 1,413.8조원</option>
+        <option value="29.16">국고채 이자상환 29.2조원</option>
+        <option value="269.1">보건·복지·고용 269.1조원</option>
+        <option value="65.9">국방 65.9조원</option>
+      </select>
+      <label for="hh">가구 수 (만 가구)</label>
+      <input id="hh" type="number" min="1" step="10" value="2200" inputmode="numeric">
+      <div class="result">
+        <div class="small" style="text-transform:uppercase;letter-spacing:.08em">가구당 금액</div>
+        <div class="big" id="perHH">—</div>
+        <p class="disclaim">총액 ÷ 가구 수의 단순 나눗셈이다. 공식 지표가 아니다. 세금은 소득과 소비에 따라, 지출은 연령과 상황에 따라 다르게 돌아간다.</p>
+      </div>
+    </form>
+
+    <form class="calc" id="share" onsubmit="return false">
+      <div class="kicker">도구 2</div>
+      <h2 style="font-size:1.4rem;margin-bottom:6px">분야 비중</h2>
+      <label for="field">분야</label>
+      <select id="field">
+        <option value="269.1|보건·복지·고용">보건·복지·고용 269.1조원</option>
+        <option value="121.4|일반·지방행정">일반·지방행정 121.4조원</option>
+        <option value="99.9|교육">교육 99.9조원</option>
+        <option value="65.9|국방">국방 65.9조원</option>
+        <option value="35.5|R&amp;D">R&amp;D 35.5조원</option>
+        <option value="31.8|산업·중소기업·에너지">산업·중소기업·에너지 31.8조원</option>
+      </select>
+      <label for="total">비교 기준 (조원)</label>
+      <input id="total" type="number" min="1" step="1" value="727.9" inputmode="decimal">
+      <div class="result">
+        <div class="small" style="text-transform:uppercase;letter-spacing:.08em">비중</div>
+        <div class="big" id="shareOut">—</div>
+        <p class="disclaim">분야 금액 ÷ 비교 기준. 12대 분야는 분류 차이로 합계가 총지출과 일치하지 않는다.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section>
+  <div class="kicker">왜 환산하나</div>
+  <h2>규모를 읽는 세 가지 방법</h2>
+  <p><strong>GDP 대비.</strong> 경제 규모와 비교하면 시간에 따라 달라진 부담을 볼 수 있다. 국가채무는 GDP의 51.6%, 관리재정수지 적자는 −3.9%다.</p>
+  <p><strong>총지출 대비.</strong> 한 분야가 전체에서 얼마나 큰지 본다. 복지는 37.0%, 국방은 9.1%다.</p>
+  <p><strong>가구당.</strong> 정책의 크기를 살림 크기로 바꾼다. 국가채무는 약 2,200만 가구 기준 6,426만원, 국고채 이자상환은 132만원이다.</p>
+  <div class="note">가구당 환산은 부담이 똑같이 나뉜다는 뜻이 아니다. 해석은 독자의 몫이고, 이 사이트는 계산식과 원자료만 제공한다.</div>
+</section>
+
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="cols">
+    <div><a class="brand" href="/kr-fiscal-check/">재정 <span>확인소</span></a>
+      <p>국가재정·세수·국가채무를 공식 자료로만 정리한 독립 참고 사이트.</p>
+      <p class="small">문의·정정: <a href="mailto:tehygh2@gmail.com">tehygh2@gmail.com</a></p></div>
+    <div><strong>자료</strong><br><a href="/kr-fiscal-check/budget.html">세출·세입</a><br><a href="/kr-fiscal-check/debt.html">채무·이자</a><br><a href="/kr-fiscal-check/calculator.html">환산 계산기</a><br><a href="/kr-fiscal-check/sources.html">출처·계산법</a></div>
+    <div><strong>더 보기</strong><br><a href="/us-policy-ledger/">US Policy Ledger</a><br><a href="/">전체 도구</a><br><a href="/kr-fiscal-check/about.html">소개</a><br><a href="/kr-fiscal-check/privacy.html">개인정보</a></div>
+  </div>
+  <p class="small" style="margin-top:22px">정보 제공 목적이며 세무·법률·투자 조언이 아니다. © 2026 재정 확인소.</p>
+</div></footer>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  var comma=function(n){return n.toLocaleString('ko-KR',{maximumFractionDigits:0});};
+  function perHouse(){
+    var amt=Number($('item').value), hh=Number($('hh').value)||0;
+    if(!hh){$('perHH').textContent='—';return;}
+    var man=amt*1e12/(hh*1e4); // 원 per household
+    $('perHH').textContent = man>=10000 ? (man/10000).toFixed(2)+'억원' : comma(man/10000)+'만원';
+  }
+  function share(){
+    var parts=$('field').value.split('|'); var amt=Number(parts[0]);
+    var total=Number($('total').value)||0;
+    if(!total){$('shareOut').textContent='—';return;}
+    $('shareOut').textContent=(100*amt/total).toFixed(1)+'%';
+  }
+  ['item','hh'].forEach(function(id){$(id).addEventListener('input',perHouse);$(id).addEventListener('change',perHouse);});
+  ['field','total'].forEach(function(id){$(id).addEventListener('input',share);$(id).addEventListener('change',share);});
+  perHouse();share();
+})();
+</script>
+</body>
+</html>
