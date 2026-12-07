@@ -122,8 +122,8 @@
   function perHouse(){
     var amt=Number($('item').value), hh=Number($('hh').value)||0;
     if(!hh){$('perHH').textContent='—';return;}
-    var man=amt*1e12/(hh*1e4); // 원 per household
-    $('perHH').textContent = man>=10000 ? (man/10000).toFixed(2)+'억원' : comma(man/10000)+'만원';
+    var won=amt*1e12/(hh*1e4); // 원 per household
+    $('perHH').textContent = won>=1e8 ? (won/1e8).toFixed(2)+'억원' : comma(won/1e4)+'만원';
   }
   function share(){
     var parts=$('field').value.split('|'); var amt=Number(parts[0]);
