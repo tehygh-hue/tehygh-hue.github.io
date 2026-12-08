@@ -114,7 +114,7 @@
 
   function quotaLine() {
     var q = S.tarotQuota();
-    if (q.freeLeft > 0) return '<span style="color:#6EE7B7;font-weight:700">' + t('tarot.freeLeft') + '</span>';
+    if (q.freeLeft > 0) return '<span style="color:var(--gold);font-weight:600">' + t('tarot.freeLeft') + '</span>';
     return '<span class="muted">' + TU('quotaEmpty', { cost: q.cost, ad: q.adLeft }) + '</span>';
   }
 
