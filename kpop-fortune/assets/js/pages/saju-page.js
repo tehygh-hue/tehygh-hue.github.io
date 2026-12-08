@@ -68,7 +68,7 @@
 
       '<div class="card mt12" style="border-color:rgba(251,191,36,.35)">' +
       '<div class="tiny" style="color:var(--gold);font-weight:800;letter-spacing:.06em">' + esc(T('dyn.saju.yongsinKicker', null, '나에게 필요한 기운')) + ' · ' + esc(T('dyn.saju.freeTag', null, '무료')) + '</div>' +
-      '<div class="row between mt8"><b style="font-size:16px">' + y.element + ' <span style="color:' + y.hex + '">■</span></b>' +
+      '<div class="row between mt8"><b style="font-size:16px">' + esc(SJ.elT(y.element)) + ' <span style="color:' + y.hex + '">■</span></b>' +
       '<span class="tiny muted">' + esc(T('dyn.saju.helpEnergy', { h: SJ.elT(y.heeshin), g: SJ.elT(y.gishin) }, '도움 기운 ' + y.heeshin + ' · 피하면 좋은 기운 ' + y.gishin)) + '</span></div>' +
       '<p class="small" style="margin:8px 0 0;line-height:1.75">' + ui.escapeHtml(y.reason) + '</p>' +
       '<p class="tiny muted" style="margin:8px 0 0">' + esc(T('dyn.saju.origNote', null, '원래 쓰는 말(용신·인성·식상)은 리포트의 ‘왜 그럴까?’와 툴팁에서 볼 수 있어요.')) + '</p>' +
@@ -76,7 +76,7 @@
 
       '<div class="card mt12"><div class="card-head"><h2 style="font-size:14.5px">' + esc(T('dyn.saju.sinsalTitle', null, '특별한 별 · 기운의 합')) + '</h2></div>' +
       (saju.sinsal.length ? saju.sinsal.map(function (s) {
-        return '<div class="kv"><span>' + esc(SJ.sinsalName(s.key)) + ' <span class="tiny muted">' + esc(s.where.map(whereT).join(', ')) + '</span></span><b class="tiny">' + ui.escapeHtml(s.hanja) + '</b></div>';
+        return '<div class="kv"><span>' + esc(SJ.sinsalName(s.key)) + ' <span class="tiny muted">' + esc(isKo() ? s.where.join(', ') : (s.whereHanja || s.where).map(function (w, i) { return whereT(w).replace(/^(YP|MP|DP|HP)/, function (m) { return T('dyn.pillarLong.' + ({ YP: 'year', MP: 'month', DP: 'day', HP: 'hour' }[m]), null, m); }); }).join(', ')) + '</span></span><b class="tiny">' + ui.escapeHtml(s.hanja) + '</b></div>';
       }).join('') : '<p class="small muted" style="margin:0">' + esc(T('dyn.saju.noSinsal', null, '두드러진 신살이 없습니다. 담백한 인연형입니다.')) + '</p>') +
       (saju.cheonganHaps.length ? '<div class="divider"></div>' + saju.cheonganHaps.map(function (h) {
         return '<div class="kv"><span>' + esc(isKo() ? h.name : String(h.name).replace(/^[^(]*\(/, '').replace(/\)$/, '')) + '</span><b class="tiny muted">' + esc(isKo() ? h.between : String(h.name).replace(/^[^(]*\(/, '').replace(/\)$/, '')) + '</b></div>';
@@ -136,7 +136,7 @@
   function pillarTable(saju) {
     return '<div class="pillar-table">' + ['hour', 'day', 'month', 'year'].map(function (k) {
       var c = saju.chars.filter(function (x) { return x.pillar === k; })[0];
-      if (!c) return '<div class="pillar-col empty"><h5>' + LABELS(k) + '</h5><span class="pillar-char">—</span><span class="pillar-hanja">시간 모름</span></div>';
+      if (!c) return '<div class="pillar-col empty"><h5>' + LABELS(k) + '</h5><span class="pillar-char">—</span><span class="pillar-hanja">' + esc(T('dyn.pillar.unknown', null, '시간 모름')) + '</span></div>';
       var color = SJ.ELEM_HEX[SJ.ELEMENTS.indexOf(c.stemElem)];
       var bcolor = SJ.ELEM_HEX[SJ.ELEMENTS.indexOf(c.branchElem)];
       var ko = isKo();

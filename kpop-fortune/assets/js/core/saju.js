@@ -189,6 +189,7 @@
   var CHEONEUL_OF_STEM = [[1, 7], [0, 8], [11, 9], [11, 9], [1, 7], [0, 8], [1, 7], [2, 6], [5, 3], [5, 3]];
   var MUNCHANG_OF_STEM = [5, 6, 8, 9, 8, 9, 11, 0, 2, 3];
   var PILLAR_KO = { year: '년주', month: '월주', day: '일주', hour: '시주' };
+  var BRANCH_LABEL = { year: 'YP', month: 'MP', day: 'DP', hour: 'HP' };
 
   function sinsalOf(pillars) {
     var out = [];
@@ -199,11 +200,12 @@
     var db = pillars.day.branch, ds = pillars.day.stem;
 
     function hit(key, targetBranches) {
-      var where = list.filter(function (p) { return targetBranches.indexOf(p.branch) >= 0; })
-        .map(function (p) { return PILLAR_KO[p.key] + ' ' + A.BRANCHES[p.branch]; });
+      var hits = list.filter(function (p) { return targetBranches.indexOf(p.branch) >= 0; });
+      var where = hits.map(function (p) { return PILLAR_KO[p.key] + ' ' + A.BRANCHES[p.branch]; });
+      var whereHanja = hits.map(function (p) { return BRANCH_LABEL[p.key] + ' ' + A.BRANCHES_HANJA[p.branch]; });
       if (!where.length) return;
       var d = SINSAL_DEF[key];
-      out.push({ key: key, name: d.name, hanja: d.hanja, where: where, meaning: d.meaning });
+      out.push({ key: key, name: d.name, hanja: d.hanja, where: where, whereHanja: whereHanja, meaning: d.meaning });
     }
     hit('dohwa', [DOHWA_OF[db]]);
     hit('hongyeom', [HONGYEOM_OF_STEM[ds]]);
