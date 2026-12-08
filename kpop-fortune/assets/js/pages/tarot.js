@@ -127,13 +127,13 @@
     root.innerHTML =
       '<div class="row between" style="margin:6px 0 8px">' +
       '<h1 style="margin:0;font-size:22px;letter-spacing:-.03em">' + t('tarot.title') + '</h1>' +
-      '<button class="btn sm ghost" id="sfx-toggle">' + (SFX.isMuted() ? '🔇' : '🔊') + '</button>' +
+      '<button class="btn sm ghost" id="sfx-toggle" aria-label="sound">' + (ui.icon ? ui.icon(SFX.isMuted() ? 'i-mute' : 'i-sound') : '') + '</button>' +
       '</div>' +
       '<p class="small muted" style="margin:0 0 6px">' + t('tarot.subtitle') + '</p>' +
       '<p class="tiny" style="margin:0 0 14px">' + quotaLine() + ' · ' + TU('starsOwned', { n: q.stars }) + '</p>' +
       '<div class="spread-list" id="spreads">' + D.spreads.map(function (s) {
         return '<button class="spread-item ' + (s.id === state.spreadId ? 'on' : '') + '" data-sp="' + s.id + '">' +
-          '<div class="e">' + s.emoji + '</div><b>' + esc(SP(s).name) + '</b>' +
+          '<div class="e">' + (ui.spreadIcon ? ui.spreadIcon(s.emoji) : '') + '</div><b>' + esc(SP(s).name) + '</b>' +
           '<span class="d">' + esc(SP(s).desc) + '</span></button>';
       }).join('') + '</div>' +
       (isIdol ? idolPicker() : '') +
@@ -254,7 +254,7 @@
     var sp = spread();
     root.innerHTML =
       '<div class="row between" style="margin:6px 0 2px">' +
-      '<h1 style="margin:0;font-size:20px;letter-spacing:-.03em">' + sp.emoji + ' ' + esc(sp.name) + '</h1>' +
+      '<h1 style="margin:0;font-size:20px;letter-spacing:-.03em">' + (ui.spreadIcon ? ui.spreadIcon(sp.emoji, 'ico-lg') : '') + ' ' + esc(sp.name) + '</h1>' +
       '<span class="tiny muted">1 / 5</span>' +
       '</div>' +
       '<div class="card mt12 breathe-card">' +
@@ -291,7 +291,7 @@
     var sp = spread();
     root.innerHTML =
       '<div class="row between" style="margin:6px 0 2px">' +
-      '<h1 style="margin:0;font-size:20px;letter-spacing:-.03em">' + sp.emoji + ' ' + esc(sp.name) + '</h1>' +
+      '<h1 style="margin:0;font-size:20px;letter-spacing:-.03em">' + (ui.spreadIcon ? ui.spreadIcon(sp.emoji, 'ico-lg') : '') + ' ' + esc(sp.name) + '</h1>' +
       '<span class="tiny muted">2 / 5</span>' +
       '</div>' +
       '<div class="card mt12 center shuffle-card">' +
@@ -389,7 +389,7 @@
     var back = deck().back;
     root.innerHTML =
       '<div class="row between" style="margin:6px 0 2px">' +
-      '<h1 style="margin:0;font-size:19px;letter-spacing:-.03em">' + sp.emoji + ' ' + esc(spT.name) + '</h1>' +
+      '<h1 style="margin:0;font-size:19px;letter-spacing:-.03em">' + (ui.spreadIcon ? ui.spreadIcon(sp.emoji, 'ico-lg') : '') + ' ' + esc(spT.name) + '</h1>' +
       '<span class="tiny muted" id="stage-count">' + state.picked.length + ' / ' + need + '</span>' +
       '</div>' +
       '<div class="tarot-stage" id="stage">' +

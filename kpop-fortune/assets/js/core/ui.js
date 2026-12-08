@@ -33,7 +33,16 @@
     'i-cake': '<path d="M4 20h16v-5.5H4Z"/><path d="M4 14.5c1.4 0 1.4-1.5 2.8-1.5s1.4 1.5 2.8 1.5 1.4-1.5 2.8-1.5 1.4 1.5 2.8 1.5 1.4-1.5 2.8-1.5"/><path d="M12 9V6.5"/><path d="M12 3.5v1.2"/>',
     'i-spark': '<path d="M12 3.5 13.6 9l5.4 1.6-5.4 1.6L12 17.7l-1.6-5.5L5 10.6 10.4 9Z"/>',
     'i-arrow': '<path d="M4.5 12h14"/><path d="m13.5 7 5 5-5 5"/>',
-    'i-lock': '<rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>'
+    'i-lock': '<rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>',
+    'i-flame': '<path d="M12 3.5c2.6 3 1 4.6 2.4 6.2 1.1 1.3 2.6 1.2 2.6 4A5 5 0 0 1 12 20.5a5 5 0 0 1-5-6.3c0-2.4 1.6-3.3 2.4-4.7.9-1.6.4-3.4 2.6-6Z"/>',
+    'i-flower': '<circle cx="12" cy="12" r="2.4"/><path d="M12 9.6c0-2 .8-3.6 2.4-3.6 1.6 0 2.2 1.7 1 3.2M14.4 12c2 0 3.6.8 3.6 2.4 0 1.6-1.7 2.2-3.2 1M12 14.4c0 2-.8 3.6-2.4 3.6-1.6 0-2.2-1.7-1-3.2M9.6 12c-2 0-3.6-.8-3.6-2.4C6 8 7.7 7.4 9.2 8.4"/>',
+    'i-coin': '<ellipse cx="12" cy="8" rx="6" ry="3"/><path d="M6 8v8c0 1.7 2.7 3 6 3s6-1.3 6-3V8"/><path d="M6 12c0 1.7 2.7 3 6 3s6-1.3 6-3"/>',
+    'i-mic': '<rect x="9.5" y="3.5" width="5" height="10" rx="2.5"/><path d="M6.5 11.5a5.5 5.5 0 0 0 11 0"/><path d="M12 17v3.5"/>',
+    'i-crystal': '<path d="M12 3.5 17 9l-5 11.5L7 9Z"/><path d="M7 9h10"/>',
+    'i-clover': '<path d="M12 12c-3-3-6-2.2-6 .6 0 2.4 3.4 2.6 6-.6Zm0 0c3-3 6-2.2 6 .6 0 2.4-3.4 2.6-6-.6Zm0 0c-3 3-2.2 6 .6 6 2.4 0 2.6-3.4-.6-6Zm0 0c3 3 2.2 6-.6 6-2.4 0-2.6-3.4.6-6Z"/>',
+    'i-books': '<path d="M5 5.5h4.5V20H5Z"/><path d="M10.5 5.5H15V20h-4.5Z"/><path d="M16 6.2 19.5 7l-2.6 12.4L13.4 19Z"/>',
+    'i-sound': '<path d="M4.5 9.5h3l4-3.5v12l-4-3.5h-3Z"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18 6.5a7.5 7.5 0 0 1 0 11"/>',
+    'i-mute': '<path d="M4.5 9.5h3l4-3.5v12l-4-3.5h-3Z"/><path d="m16 9.5 5 5"/><path d="m21 9.5-5 5"/>'
   };
   function icon(id, cls) {
     return '<svg class="ico ' + (cls || '') + '" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
@@ -721,6 +730,23 @@
     else app.insertBefore(nb, app.firstChild);
   }
 
+  /* 제목·버튼에 남은 이모지 제거 — 라인 아이콘 세트와 섞이지 않게 */
+  var EMOJI_RE = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}]/gu;
+  var EMOJI_TEST = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}]/u;
+  function sweepEmoji() {
+    var targets = document.querySelectorAll('h1, h2, h3, .btn, .section-head, .tab, .slot-pos');
+    Array.prototype.forEach.call(targets, function (el) {
+      var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      var nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach(function (n) {
+        if (!EMOJI_TEST.test(n.nodeValue)) return;
+        var next = n.nodeValue.replace(EMOJI_RE, '').replace(/^\s+|\s+$/g, ' ');
+        if (next.trim() === '') { n.nodeValue = ''; } else { n.nodeValue = next; }
+      });
+    });
+  }
+
   function footerNote() {
     if (!I || !document.querySelector('.app')) return;
     var cur = I.current ? I.current() : 'ko';
@@ -766,6 +792,10 @@
     header(page);
     bottomNav(page);
     footerNote();
+    var SPREAD_ICON = { '🌙': 'i-moon', '💜': 'i-heart', '💫': 'i-spark', '🕯️': 'i-flame', '🕯': 'i-flame', '🌸': 'i-flower', '🪙': 'i-coin', '🎤': 'i-mic', '🔮': 'i-crystal', '🍀': 'i-clover', '📚': 'i-books', '📖': 'i-book', '✦': 'i-spark', '★': 'i-star', '♥': 'i-heart', '☾': 'i-moon' };
+    global.KPF.ui.spreadIcon = function (emoji, cls) { return icon(SPREAD_ICON[emoji] || 'i-spark', cls); };
+    setTimeout(sweepEmoji, 300);
+    document.addEventListener('kpf:lang', function () { setTimeout(sweepEmoji, 200); });
     applyTheme();
     registerSW();
     reveal();
@@ -820,7 +850,7 @@
 
   global.KPF = global.KPF || {};
   global.KPF.ui = {
-    icon: icon, sprite: injectSprite,
+    icon: icon, sprite: injectSprite, sweepEmoji: sweepEmoji,
     el: el, escapeHtml: escapeHtml, avatar: avatar, initials: initials,
     toast: toast, modal: modal, closeModal: closeModal, needLogin: needLogin, lockBox: lockBox,
     reveal: reveal, stars: stars, boot: boot, refreshHeader: refreshHeader,

@@ -1498,3 +1498,6 @@ h1 { font-size: var(--ts-1); line-height: 1.22; }
   background: radial-gradient(70% 50% at 50% 18%, rgba(255, 255, 255, 0.35), transparent 70%);
   pointer-events: none;
 }
+.entry-card .e, .spread .e { display: grid; place-items: center; color: var(--gold); }
+.spread .e .ico { width: 26px; height: 26px; }
+.ico-lg { width: 22px; height: 22px; vertical-align: -4px; }
