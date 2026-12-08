@@ -423,7 +423,7 @@
   /* 결과 카드 미리보기 + 저장 (모바일 공유 시트 지원) */
   function cardModal(canvas, filename, title) {
     var url = canvas.toDataURL('image/png');
-    ui.modal({
+    modal({
       title: title || '결과 카드',
       body: '<div class="card-preview"><img src="' + url + '" alt="결과 카드"></div>' +
         '<div class="row mt12" style="gap:8px">' +
@@ -433,11 +433,11 @@
       onMount: function (w) {
         w.querySelector('#card-save').addEventListener('click', function () {
           canvas.toBlob(function (blob) {
-            if (blob) { download(blob, filename); ui.toast('이미지를 저장했어요'); }
+            if (blob) { download(blob, filename); toast('이미지를 저장했어요'); }
           }, 'image/png');
         });
         w.querySelector('#card-share').addEventListener('click', function () {
-          shareImage(canvas, filename).then(function () { ui.toast('공유했어요'); });
+          shareImage(canvas, filename).then(function () { toast('공유했어요'); });
         });
       }
     });
