@@ -132,8 +132,14 @@
     '생일': 'Birthday', '데뷔 기념일': 'Debut anniversary', '모든 그룹': 'All groups',
     /* 기타 */
     '준비 중': 'Coming soon', '저장': 'Save', '추가': 'Add', '삭제': 'Delete',
-    '검색': 'Search', '공유하기': 'Share', '이미지 저장': 'Save image', '확인': 'OK'
+    '검색': 'Search', '공유하기': 'Share', '이미지 저장': 'Save image', '확인': 'OK',
 
+    '누적': 'total', '관리자': 'Admin', '사이트맵': 'Sitemap', '이용 안내 및 결제': 'Pricing & payment',
+    '즐겨찾기 · 출석': 'Favorites · check-in', '오늘 일진과 내 일간의 관계로 보는 하루': 'Your day, read from today iljin',
+    '단건은 필요한 만큼만, 구독은 전체 무제한 + 광고 제거': 'Buy what you need, or go unlimited',
+    '상세 궁합 1,900원 · 정통 사주 4,900원 · 구독 6,900원': 'Detailed 1,900 · Saju 4,900 · Monthly 6,900 KRW',
+    '재미로 보는 가상 궁합(실제 인물·소속사와 무관)': 'Entertainment-only fictional compatibility',
+    '1일 1장': '1 free/day', '1일': '1 day', '무료': 'Free', 'NEW': 'NEW'
   };
 
   var lang = 'ko';
