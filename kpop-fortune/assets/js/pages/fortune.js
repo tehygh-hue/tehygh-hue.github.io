@@ -110,7 +110,7 @@
     var weather = M.weatherOf(m.scores[activeCat]);
     var typeTerm = isKo() ? ui.term('일간', '나의 기본 타입') : esc(t('fortune.typeLabel'));
     var energyTerm = t('fortune.energyLabel');
-    var godTerm = ui.term('십신', '기운의 이름');
+    var godTerm = ui.term('십신', T('dyn.fortune.godTerm', null, '기운의 이름'));
 
     root.innerHTML =
       '<div class="row between" style="margin:6px 0 10px">' +
@@ -222,8 +222,8 @@
       if (!c) return '<div class="pillar-col empty"><h5>' + labels[k] + '</h5><span class="pillar-char">—</span><span class="pillar-hanja">' + esc(T('dyn.pillar.unknown', null, '시간 모름')) + '</span></div>';
       var color = SJ.ELEM_HEX[SJ.ELEMENTS.indexOf(c.stemElem)];
       return '<div class="pillar-col"><h5>' + labels[k] + '</h5>' +
-        '<span class="pillar-char" style="color:' + color + '">' + c.stemName + c.branchName + '</span>' +
-        '<span class="pillar-hanja">' + c.stemHanja + c.branchHanja + '</span>' +
+        '<span class="pillar-char" style="color:' + color + '">' + esc(isKo() ? c.stemName + c.branchName : c.stemHanja + c.branchHanja) + '</span>' +
+        '<span class="pillar-hanja">' + (isKo() ? c.stemHanja + c.branchHanja : '') + '</span>' +
         '<span class="el">' + esc(EL(c.stemElem)) + '·' + esc(EL(c.branchElem)) + '</span></div>';
     }).join('') + '</div>';
   }

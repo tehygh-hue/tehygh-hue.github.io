@@ -624,7 +624,8 @@
   "dyn.birthLabel.leap": " (tháng nhuận)",
   "dyn.birthLabel.trueSolar": " (giờ mặt trời thật)",
   "dyn.birthLabel.noTime": " (không rõ giờ)",
-  "dyn.fortune.dayBranch": "nền của hôm nay"
+  "dyn.fortune.dayBranch": "nền của hôm nay",
+  "dyn.fortune.godTerm": "tên của hành"
  },
  "aliases": {}
 }

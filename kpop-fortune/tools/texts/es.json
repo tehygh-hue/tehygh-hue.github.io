@@ -198,5 +198,6 @@
   "dyn.birthLabel.leap": " (mes bisiesto)",
   "dyn.birthLabel.trueSolar": " (hora solar verdadera)",
   "dyn.birthLabel.noTime": " (hora sin dato)",
-  "dyn.fortune.dayBranch": "la base de hoy"
+  "dyn.fortune.dayBranch": "la base de hoy",
+  "dyn.fortune.godTerm": "nombre de la energía"
 }

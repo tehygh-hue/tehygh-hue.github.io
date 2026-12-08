@@ -624,7 +624,8 @@
   "dyn.birthLabel.leap": " (bulan kabisat)",
   "dyn.birthLabel.trueSolar": " (waktu matahari sejati)",
   "dyn.birthLabel.noTime": " (jam tidak diketahui)",
-  "dyn.fortune.dayBranch": "dasar hari ini"
+  "dyn.fortune.dayBranch": "dasar hari ini",
+  "dyn.fortune.godTerm": "nama energi"
  },
  "aliases": {}
 }

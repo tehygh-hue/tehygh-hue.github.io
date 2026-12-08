@@ -198,5 +198,6 @@
   "dyn.birthLabel.leap": " (leap month)",
   "dyn.birthLabel.trueSolar": " (true solar time)",
   "dyn.birthLabel.noTime": " (time unknown)",
-  "dyn.fortune.dayBranch": "base of the day"
+  "dyn.fortune.dayBranch": "base of the day",
+  "dyn.fortune.godTerm": "energy name"
 }

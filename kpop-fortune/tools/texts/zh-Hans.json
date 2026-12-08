@@ -198,5 +198,6 @@
   "dyn.birthLabel.leap": "（闰月）",
   "dyn.birthLabel.trueSolar": "（真太阳时校正）",
   "dyn.birthLabel.noTime": "（时间未知）",
-  "dyn.fortune.dayBranch": "今天的底氣"
+  "dyn.fortune.dayBranch": "今天的底氣",
+  "dyn.fortune.godTerm": "气的名字"
 }

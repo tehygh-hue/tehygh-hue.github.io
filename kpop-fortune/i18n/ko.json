@@ -240,7 +240,8 @@
   "dyn.birthLabel.leap": " (윤달)",
   "dyn.birthLabel.trueSolar": " (진태양시 보정)",
   "dyn.birthLabel.noTime": " (시간 모름)",
-  "dyn.fortune.dayBranch": "오늘의 바닥 기운"
+  "dyn.fortune.dayBranch": "오늘의 바닥 기운",
+  "dyn.fortune.godTerm": "기운의 이름"
  },
  "aliases": {}
 }

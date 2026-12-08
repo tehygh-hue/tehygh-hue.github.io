@@ -624,7 +624,8 @@
   "dyn.birthLabel.leap": " (شهر كبيس)",
   "dyn.birthLabel.trueSolar": " (التوقيت الشمسي الحقيقي)",
   "dyn.birthLabel.noTime": " (الساعة غير معروفة)",
-  "dyn.fortune.dayBranch": "أساس اليوم"
+  "dyn.fortune.dayBranch": "أساس اليوم",
+  "dyn.fortune.godTerm": "اسم الطاقة"
  },
  "aliases": {}
 }
