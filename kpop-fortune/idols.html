@@ -37,26 +37,26 @@
 <div class="app">
   <div id="kpf-header"></div>
   <section style="padding:14px 0 4px">
-    <h1 style="margin:0 0 4px;font-size:22px;letter-spacing:-.03em">최애 아이돌 선택</h1>
-    <p class="small muted" style="margin:0 0 14px"><span id="idol-count">-</span>명의 아이돌 · 그룹 <span id="group-count">-</span>개</p>
+    <h1 style="margin:0 0 4px;font-size:22px;letter-spacing:-.03em" data-i18n="idols.title">최애 아이돌 선택</h1>
+    <p class="small muted" id="idol-count-line" style="margin:0 0 14px">-명의 아이돌 · 그룹 -개</p>
     <div class="search">
       <span>🔍</span>
-      <input id="q" type="search" placeholder="이름·그룹으로 검색 (예: 영케이, aespa)" autocomplete="off">
+      <input id="q" type="search" placeholder="이름·그룹으로 검색 (예: 영케이, aespa)" data-i18n-placeholder="idols.searchPlaceholder" autocomplete="off">
     </div>
     <div class="chips mt12" id="gender-chips">
-      <button class="chip on" data-g="all">전체</button>
-      <button class="chip" data-g="F">여성</button>
-      <button class="chip" data-g="M">남성</button>
-      <button class="chip" data-g="fav">찜한 아이돌</button>
+      <button class="chip on" data-g="all" data-i18n="common.all">전체</button>
+      <button class="chip" data-g="F" data-i18n="common.female">여성</button>
+      <button class="chip" data-g="M" data-i18n="common.male">남성</button>
+      <button class="chip" data-g="fav" data-i18n="idols.favChip">찜한 아이돌</button>
     </div>
     <div class="chips chips-scroll" id="group-chips"></div>
     <div class="row between mt8">
       <span class="tiny muted" id="result-count"></span>
       <select class="select" id="sort">
-        <option value="popular">인기순</option>
-        <option value="name">가나다순</option>
-        <option value="group">그룹순</option>
-        <option value="birth">생년월일순</option>
+        <option value="popular" data-i18n="idols.sort.popular">인기순</option>
+        <option value="name" data-i18n="idols.sort.name">가나다순</option>
+        <option value="group" data-i18n="idols.sort.group">그룹순</option>
+        <option value="birth" data-i18n="idols.sort.birth">생년월일순</option>
       </select>
     </div>
   </section>
@@ -64,7 +64,7 @@
   <section class="mt12">
     <div id="idol-grid" class="idol-grid"></div>
     <div id="more-wrap" class="mt16"></div>
-    <p id="empty" class="muted small center" style="display:none;padding:30px 0">조건에 맞는 아이돌이 없습니다.</p>
+    <p id="empty" class="muted small center" style="display:none;padding:30px 0" data-i18n="idols.empty">조건에 맞는 아이돌이 없습니다.</p>
   </section>
 
   <p class="footnote" data-i18n="footer.idolsNote">아이돌 정보는 공개 프로필 기준이며, 생년월일은 사주 계산에만 사용됩니다. 실제 인물과 무관한 가상 궁합입니다. 프로필 사진: Wikipedia/Wikimedia 공개 이미지.</p>

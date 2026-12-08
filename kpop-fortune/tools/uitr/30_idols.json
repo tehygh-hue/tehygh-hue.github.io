@@ -1,0 +1,23 @@
+{
+  "keys": {
+    "common.peopleN": ["{n}명", "{n} idols", "{n}名", "{n}位", "{n}位", "{n} idols", "{n} idol", "{n} คน", "{n} người", "{n} ídolos", "{n} نجماً"],
+    "idols.title": ["최애 아이돌 선택", "Pick your bias", "推しアイドルを選ぶ", "选择本命偶像", "選擇本命偶像", "Elige a tu bias", "Pilih bias-mu", "เลือกไอดอลที่ชอบ", "Chọn thần tượng yêu thích", "Escolha seu bias", "اختر نجمك المفضل"],
+    "idols.count": ["{n}명의 아이돌 · 그룹 {g}개", "{n} idols · {g} groups", "{n}名のアイドル · {g}グループ", "{n}位偶像 · {g}个组合", "{n}位偶像 · {g}個組合", "{n} idols · {g} grupos", "{n} idol · {g} grup", "ไอดอล {n} คน · {g} กลุ่ม", "{n} thần tượng · {g} nhóm", "{n} idols · {g} grupos", "{n} نجماً · {g} فرقة"],
+    "idols.allGroups": ["모든 그룹", "All groups", "すべてのグループ", "全部组合", "全部組合", "Todos los grupos", "Semua grup", "ทุกกลุ่ม", "Tất cả nhóm", "Todos os grupos", "كل الفرق"],
+    "idols.groupFind": ["🔍 그룹 찾기 ({n})", "🔍 Find group ({n})", "🔍 グループ検索（{n}）", "🔍 查找组合（{n}）", "🔍 尋找組合（{n}）", "🔍 Buscar grupo ({n})", "🔍 Cari grup ({n})", "🔍 ค้นหากลุ่ม ({n})", "🔍 Tìm nhóm ({n})", "🔍 Buscar grupo ({n})", "🔍 البحث عن فرقة ({n})"],
+    "idols.groupSearchPlaceholder": ["그룹 이름 검색 (영문·한글)", "Search group name (English/Korean)", "グループ名を検索（英字・ハングル）", "搜索组合名（英文·韩文）", "搜尋組合名（英文·韓文）", "Buscar nombre del grupo (inglés/coreano)", "Cari nama grup (Inggris/Korea)", "ค้นหาชื่อกลุ่ม (อังกฤษ/เกาหลี)", "Tìm tên nhóm (tiếng Anh/Hàn)", "Buscar nome do grupo (inglês/coreano)", "ابحث باسم الفرقة (بالإنجليزية/الكورية)"],
+    "idols.groupModalTitle": ["그룹 찾기 · {n}개", "Find group · {n}", "グループ検索 · {n}件", "查找组合 · {n}个", "尋找組合 · {n}個", "Buscar grupo · {n}", "Cari grup · {n}", "ค้นหากลุ่ม · {n}", "Tìm nhóm · {n}", "Buscar grupo · {n}", "البحث عن فرقة · {n}"],
+    "idols.noSearchResult": ["검색 결과가 없습니다.", "No results.", "検索結果がありません。", "没有搜索结果。", "沒有搜尋結果。", "Sin resultados.", "Tidak ada hasil.", "ไม่พบผลลัพธ์", "Không có kết quả.", "Nenhum resultado.", "لا نتائج."],
+    "idols.matchArrow": ["궁합 →", "Match →", "相性 →", "合盘 →", "合盤 →", "Afinidad →", "Kecocokan →", "ความเข้ากัน →", "Hợp duyên →", "Afinidade →", "التوافق →"],
+    "idols.more": ["더 보기 ({n} / {t})", "Show more ({n} / {t})", "もっと見る（{n} / {t}）", "查看更多（{n} / {t}）", "查看更多（{n} / {t}）", "Ver más ({n} / {t})", "Lihat lagi ({n} / {t})", "ดูเพิ่มเติม ({n} / {t})", "Xem thêm ({n} / {t})", "Ver mais ({n} / {t})", "عرض المزيد ({n} / {t})"],
+    "idols.favOn": ["즐겨찾기 ♥", "Added ♥", "お気に入り ♥", "已收藏 ♥", "已收藏 ♥", "En favoritos ♥", "Ditambahkan ♥", "เพิ่มแล้ว ♥", "Đã thích ♥", "Favoritado ♥", "في المفضلة ♥"],
+    "idols.favOff": ["즐겨찾기 해제", "Removed", "お気に入り解除", "取消收藏", "取消收藏", "Quitado de favoritos", "Dihapus dari favorit", "นำออกจากรายการโปรด", "Bỏ yêu thích", "Removido", "أُزيل"],
+    "idols.favChip": ["찜한 아이돌", "Favorites", "お気に入り", "已收藏", "已收藏", "Favoritos", "Favorit", "รายการโปรด", "Đã yêu thích", "Favoritos", "المفضلة"],
+    "idols.sort.popular": ["인기순", "Popular", "人気順", "人气", "人氣", "Populares", "Populer", "ยอดนิยม", "Phổ biến", "Populares", "الأكثر شعبية"],
+    "idols.sort.name": ["가나다순", "Name", "名前順", "名称", "名稱", "Nombre", "Nama", "ตามชื่อ", "Theo tên", "Nome", "الاسم"],
+    "idols.sort.group": ["그룹순", "Group", "グループ順", "组合", "組合", "Grupo", "Grup", "ตามกลุ่ม", "Theo nhóm", "Grupo", "الفرقة"],
+    "idols.sort.birth": ["생년월일순", "Birth date", "誕生日順", "出生日期", "出生日期", "Fecha de nacimiento", "Tanggal lahir", "วันเกิด", "Ngày sinh", "Data de nascimento", "تاريخ الميلاد"],
+    "idols.searchPlaceholder": ["이름·그룹으로 검색 (예: 영케이, aespa)", "Search by name or group (e.g. Young K, aespa)", "名前・グループで検索（例：ヨンケイ、aespa）", "按名字或组合搜索（例：Young K、aespa）", "按名字或組合搜尋（例：Young K、aespa）", "Busca por nombre o grupo (ej. Young K, aespa)", "Cari nama atau grup (mis. Young K, aespa)", "ค้นหาชื่อหรือกลุ่ม (เช่น Young K, aespa)", "Tìm theo tên hoặc nhóm (vd. Young K, aespa)", "Busque por nome ou grupo (ex. Young K, aespa)", "ابحث بالاسم أو الفرقة (مثل Young K، aespa)"],
+    "idols.empty": ["조건에 맞는 아이돌이 없습니다.", "No idols match these filters.", "条件に合うアイドルがいません。", "没有符合条件的偶像。", "沒有符合條件的偶像。", "Ningún idol coincide con los filtros.", "Tidak ada idol yang cocok.", "ไม่พบไอดอลที่ตรงเงื่อนไข", "Không có thần tượng phù hợp.", "Nenhum idol corresponde aos filtros.", "لا يوجد نجوم مطابقون."]
+  }
+}

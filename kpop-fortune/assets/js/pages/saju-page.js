@@ -211,11 +211,24 @@
 
   function daeunTable(saju) {
     var narr = (saju.sections.filter(function (x) { return x.key === 'daeun'; })[0] || {}).body || '';
+    /* 언어 전환·사전 로드 시점과 무관하게 대운 문장을 그 자리에서 다시 만듭니다. */
+    try {
+      if (saju.daeun && saju.daeun.list && saju.daeun.list.length) {
+        var _best = saju.daeun.list.slice().sort(function (a, b) { return b.score - a.score; })[0];
+        var _isKo = (I && I.current ? I.current() : 'ko') === 'ko';
+        narr = T('saju.sec.daeun.body', {
+          dir: saju.daeun.forward ? T('saju.sec.daeun.forward', null, '순행(順行)') : T('saju.sec.daeun.backward', null, '역행(逆行)'),
+          start: saju.daeun.startAge, a: _best.age, b: _best.ageEnd,
+          ganji: _isKo ? _best.ganji : (_best.ganjiHanja || _best.hanja || _best.ganji),
+          god: SJ.godName(_best.tenGod)
+        }, narr);
+      }
+    } catch (e) { }
     return '<div class="card tight"><p class="small" style="margin:0 0 10px;line-height:1.75">' + ui.escapeHtml(narr) + '</p>' +
       '<p class="tiny muted" style="margin:0 0 8px">' +
       esc(T('dyn.saju.daeunLine', {
         dir: saju.daeun.forward ? T('dyn.saju.forward', null, '순행') : T('dyn.saju.backward', null, '역행'),
-        age: saju.daeun.startAge, b: saju.daeun.boundary || '-'
+        age: saju.daeun.startAge, b: (saju.daeun.boundary ? T('term.' + saju.daeun.boundary, null, saju.daeun.boundary) : '-')
       }, (saju.daeun.forward ? '순행' : '역행') + ' · 만 ' + saju.daeun.startAge + '세 시작 · 기준 절기 ' + (saju.daeun.boundary || '-'))) + '</p>' +
       '<div class="daeun-grid">' + saju.daeun.list.map(function (d) {
         return '<div class="daeun-item"><span class="tiny muted">' + esc(T('dyn.saju.ageRange', { a: d.age, b: d.ageEnd }, d.age + '~' + d.ageEnd + '세')) + '</span>' +

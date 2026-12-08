@@ -3,7 +3,9 @@
  */
 (function () {
   'use strict';
-  var S = KPF.store, ui = KPF.ui, SJ = KPF.saju, U = KPF.user;
+  var S = KPF.store, ui = KPF.ui, SJ = KPF.saju, U = KPF.user, I18N = KPF.i18n;
+  var T = function (k, v, ko) { return I18N.tr(k, v, ko); };
+  var H = function (k, v, ko) { return I18N.html(k, v, ko); };
   ui.boot('my');
 
   var root = document.getElementById('friends-root');
@@ -44,6 +46,8 @@
     } catch (e) { return null; }
   }
 
+  document.addEventListener('kpf:lang', function () { if (KPF.data.get()) render(); });
+  document.addEventListener('kpf:rerender', function () { if (KPF.data.get()) render(); });
   KPF.data.load().then(function (D) {
     if (!state.idolId) state.idolId = S.favorites()[0] || D.members[0].id;
     render();
@@ -62,16 +66,15 @@
     var viewerIsFriend = !!invited;
 
     root.innerHTML =
-      '<h1 style="margin:6px 0 4px;font-size:22px;letter-spacing:-.03em">3인 궁합</h1>' +
-      '<p class="small muted" style="margin:0 0 14px">나 · 친구 · 최애의 삼각 궁합을 봅니다. 친구 생년월일은 이 브라우저에만 저장됩니다.</p>' +
+      '<h1 style="margin:6px 0 4px;font-size:22px;letter-spacing:-.03em">' + ui.escapeHtml(T('friends.title', null, '3인 궁합')) + '</h1>' +
+      '<p class="small muted" style="margin:0 0 14px">' + ui.escapeHtml(T('friends.desc', null, '나 · 친구 · 최애의 삼각 궁합을 봅니다. 친구 생년월일은 이 브라우저에만 저장됩니다.')) + '</p>' +
 
       (viewerIsFriend
-        ? '<div class="notice" style="margin-bottom:12px"><span>💌</span><div><b>친구가 보낸 초대</b> · 초대 링크에는 생일 원본 없이 <b>사주 키(일간 기운)</b>만 담겨 있어요. ' +
-          (invited.n ? ui.escapeHtml(invited.n) + '님이' : '친구가') + ' 기다리고 있어요.</div></div>'
+        ? '<div class="notice" style="margin-bottom:12px"><span>💌</span><div>' + H('friends.inviteBody', { name: (invited.n ? ui.escapeHtml(invited.n) : T('friends.aFriend', null, '친구')) }, '<b>친구가 보낸 초대</b> · 초대 링크에는 생일 원본 없이 <b>사주 키(일간 기운)</b>만 담겨 있어요. ' + (invited.n ? ui.escapeHtml(invited.n) + '님이' : '친구가') + ' 기다리고 있어요.') + '</div></div>'
         : '') +
 
       '<div class="card">' +
-      '<div class="tiny muted" style="margin-bottom:6px">최애 선택</div>' +
+      '<div class="tiny muted" style="margin-bottom:6px">' + ui.escapeHtml(T('friends.pickBias', null, '최애 선택')) + '</div>' +
       '<div class="row" style="gap:10px">' +
       (m ? '<span style="width:48px;flex:none">' + ui.avatar({ name: m.name, group: m.group, imageUrl: m.imageUrl }, 48) + '</span>' : '') +
       '<select id="idol-sel" class="input grow">' + KPF.data.filterMembers({ sort: 'popular' }).slice(0, 300).map(function (x) {
@@ -80,10 +83,10 @@
       '</div>' +
 
       '<div class="card mt12"><div class="tiny muted" style="margin-bottom:8px">' +
-      (viewerIsFriend ? '내 생년월일 (친구 쪽)' : '친구 생년월일') + '</div>' +
+      ui.escapeHtml(viewerIsFriend ? T('friends.myBirthFriend', null, '내 생년월일 (친구 쪽)') : T('friends.friendBirth', null, '친구 생년월일')) + '</div>' +
       (state.friend ? '<div class="row between"><div><b>' + ui.escapeHtml(state.friend.name || '친구') + '</b>' +
         '<div class="tiny muted">' + ui.escapeHtml(U.birthLabel(state.friend)) + '</div></div>' +
-        '<button class="btn sm ghost" id="friend-edit">수정</button></div>'
+        '<button class="btn sm ghost" id="friend-edit">' + ui.escapeHtml(T('friends.edit', null, '수정')) + '</button></div>'
         : '<div id="friend-form"></div>') +
       '</div>' +
 
@@ -98,10 +101,10 @@
       if (host) {
         U.birthForm(host, {
           blank: true,
-          cta: viewerIsFriend ? '내 사주로 3인 궁합 보기' : '친구 사주로 3인 궁합 보기',
+          cta: viewerIsFriend ? T('friends.ctaMe', null, '내 사주로 3인 궁합 보기') : T('friends.ctaFriend', null, '친구 사주로 3인 궁합 보기'),
           note: viewerIsFriend
-            ? '입력한 생년월일은 이 브라우저에만 저장되고 서버로 보내지 않습니다.'
-            : '친구의 동의를 받은 생년월일만 입력하세요. 이 브라우저에만 저장됩니다.',
+            ? T('friends.noteMe', null, '입력한 생년월일은 이 브라우저에만 저장되고 서버로 보내지 않습니다.')
+            : T('friends.noteFriend', null, '친구의 동의를 받은 생년월일만 입력하세요. 이 브라우저에만 저장됩니다.'),
           onDone: function (b) {
             state.friend = Object.assign({ name: viewerIsFriend ? '나' : '친구' }, b);
             render();
@@ -115,9 +118,9 @@
 
     if (!me && !viewerIsFriend) {
       document.getElementById('result').innerHTML =
-        '<div class="card mt12"><h3 style="margin:0 0 6px;font-size:15px">내 생년월일 먼저</h3>' +
-        '<p class="small muted" style="margin:0 0 10px">3인 궁합은 내 사주가 필요합니다.</p><div id="me-form"></div></div>';
-      U.birthForm(document.getElementById('me-form'), { onDone: function () { render(); }, cta: '내 사주 입력' });
+        '<div class="card mt12"><h3 style="margin:0 0 6px;font-size:15px">' + ui.escapeHtml(T('friends.meFirst', null, '내 생년월일 먼저')) + '</h3>' +
+        '<p class="small muted" style="margin:0 0 10px">' + ui.escapeHtml(T('friends.meFirstDesc', null, '3인 궁합은 내 사주가 필요합니다.')) + '</p><div id="me-form"></div></div>';
+      U.birthForm(document.getElementById('me-form'), { onDone: function () { render(); }, cta: T('friends.enterMine', null, '내 사주 입력') });
       return;
     }
     if (!state.friend) return;
@@ -130,7 +133,7 @@
       trueSolar: !!state.friend.trueSolar, jasi: state.friend.jasi || 'ya'
     });
     var isj = U.idolSaju(m);
-    if (!isj) { document.getElementById('result').innerHTML = '<p class="small muted mt16">아이돌 사주를 계산할 수 없습니다.</p>'; return; }
+    if (!isj) { document.getElementById('result').innerHTML = '<p class="small muted mt16">' + ui.escapeHtml(T('friends.cantCalc', null, '아이돌 사주를 계산할 수 없습니다.')) + '</p>'; return; }
 
     var out;
     if (viewerIsFriend && invited) {
@@ -211,7 +214,7 @@
         (state.friend && state.friend.name ? state.friend.name + ' · ' : '') + '나 · 최애 삼각 케미\n' +
         '#KSTAR사주 #3인궁합 #' + String(m.name).replace(/\s+/g, '') + '\n' + link;
       ui.copyText(text).then(function (ok) {
-        ui.toast(ok ? '이모지 결과를 복사했어요' : '복사를 지원하지 않는 브라우저입니다');
+        ui.toast(ok ? T('friends.copyEmojiOk', null, '이모지 결과를 복사했어요') : T('match.copyUnsupported', null, '복사를 지원하지 않는 브라우저입니다'));
         try { S.completeMission('share'); } catch (e) { }
         grantInviteCoupons();
       });
@@ -224,7 +227,7 @@
       var text = '[' + m.name + ' 3인 궁합] 나·너·' + m.name + '의 삼각 궁합 같이 보자!\n' + link + '\n— K-STAR 사주';
       ui.copyText(text).then(function (ok) {
         grantInviteCoupons();
-        ui.toast(ok ? '초대 링크를 복사했어요 · 무료 열람권 1장 지급' : '복사를 지원하지 않는 브라우저입니다');
+        ui.toast(ok ? T('friends.inviteCopied', null, '초대 링크를 복사했어요 · 무료 열람권 1장 지급') : T('match.copyUnsupported', null, '복사를 지원하지 않는 브라우저입니다'));
       });
     });
   }

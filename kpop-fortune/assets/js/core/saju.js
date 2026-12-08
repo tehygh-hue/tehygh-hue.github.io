@@ -159,17 +159,20 @@
   }
 
   /* 지지 관계: {type, label, score(0..25)} */
+  function branchLabel(type, ko) {
+    return Tr('saju.branch.' + type, null, ko);
+  }
   function branchRelation(a, b) {
-    if (inPairs(BRANCH_YUKHAP, a, b)) return { type: '육합', label: '육합(六合)', score: 25 };
-    if (inTriples(BRANCH_SAMHAP, a, b)) return { type: '삼합', label: '삼합(三合)', score: 23 };
-    if (mod(a - b, 12) === 6) return { type: '충', label: '충(沖)', score: 6 };
-    if (inPairs(BRANCH_HYEONG, a, b)) return { type: '형', label: '형(刑)', score: 11 };
-    if (inPairs(BRANCH_PA, a, b)) return { type: '파', label: '파(破)', score: 12 };
-    if (inPairs(BRANCH_HAE, a, b)) return { type: '해', label: '해(害)', score: 13 };
-    if (a === b) return { type: '동일', label: '같은 지지', score: 17 };
+    if (inPairs(BRANCH_YUKHAP, a, b)) return { type: '육합', label: branchLabel('yukhap', '육합(六合)'), score: 25 };
+    if (inTriples(BRANCH_SAMHAP, a, b)) return { type: '삼합', label: branchLabel('samhap', '삼합(三合)'), score: 23 };
+    if (mod(a - b, 12) === 6) return { type: '충', label: branchLabel('chung', '충(沖)'), score: 6 };
+    if (inPairs(BRANCH_HYEONG, a, b)) return { type: '형', label: branchLabel('hyeong', '형(刑)'), score: 11 };
+    if (inPairs(BRANCH_PA, a, b)) return { type: '파', label: branchLabel('pa', '파(破)'), score: 12 };
+    if (inPairs(BRANCH_HAE, a, b)) return { type: '해', label: branchLabel('hae', '해(害)'), score: 13 };
+    if (a === b) return { type: '동일', label: branchLabel('same', '같은 지지'), score: 17 };
     var d = Math.min(mod(a - b, 12), mod(b - a, 12));
-    if (d === 4 || d === 8) return { type: '이격', label: '이격(離隔)', score: 15 };
-    return { type: '무난', label: '무난한 지지', score: 16 };
+    if (d === 4 || d === 8) return { type: '이격', label: branchLabel('far', '이격(離隔)'), score: 15 };
+    return { type: '무난', label: branchLabel('plain', '무난한 지지'), score: 16 };
   }
 
   /* ---------- 신살(神煞) ---------- */
@@ -489,9 +492,9 @@
       var score = Math.round(clamp({ '상생': 84, '피생': 82, '비화': 72, '상극': 64, '피극': 60 }[elemScore] + (branchRelation(pillars.day.branch, idx % 12).score - 16) * 0.7, 45, 95));
       list.push({
         age: startAge + n * 10, ageEnd: startAge + n * 10 + 9,
-        ganji: A.ganzhiName(idx), hanja: A.ganzhiHanja(idx),
+        ganji: A.ganzhiName(idx), hanja: A.ganzhiHanja(idx), ganjiHanja: A.ganzhiHanja(idx),
         tenGod: god, score: score,
-        summary: god + '의 10년 — ' + TEN_GODS[god].short
+        summary: Tr('saju.daeun.decade', { god: godName(god), short: godShort(god) }, god + '의 10년 — ' + TEN_GODS[god].short)
       });
     }
     return { forward: forward, startAge: startAge, boundary: bestName, list: list };
@@ -613,8 +616,8 @@
       work: sub(0.98, 0),
       money: sub(0.95, -3),
       health: sub(0.96, -1),
-      message: TEN_GODS[god].desc,
-      headline: TEN_GODS[god].short,
+      message: godDesc(god),
+      headline: godShort(god),
       luck: luck
     };
   }
@@ -714,33 +717,33 @@
 
   /* ---------- 궁합 ---------- */
   var SCORE_MESSAGES = [
-    { min: 95, text: '이번 주 최고의 날입니다. 지금의 인연을 함부로 흘려보내지 마세요.' },
-    { min: 88, text: '손을 잡으면 서로의 부족한 부분이 정확히 채워지는 조합입니다.' },
-    { min: 80, text: '편안하게 오래 갈 수 있는 인연입니다. 서두르지 않아도 됩니다.' },
-    { min: 70, text: '노력이 필요한 만큼 보상도 확실한 관계입니다.' },
-    { min: 60, text: '끌림은 있지만 속도 조절이 필요합니다. 서로의 리듬을 존중하세요.' },
-    { min: 0, text: '지금은 타이밍이 아닙니다. 한 발짝 떨어져서 보면 다르게 보입니다.' }
+    { min: 95, key: 'saju.band.95', text: '이번 주 최고의 날입니다. 지금의 인연을 함부로 흘려보내지 마세요.' },
+    { min: 88, key: 'saju.band.88', text: '손을 잡으면 서로의 부족한 부분이 정확히 채워지는 조합입니다.' },
+    { min: 80, key: 'saju.band.80', text: '편안하게 오래 갈 수 있는 인연입니다. 서두르지 않아도 됩니다.' },
+    { min: 70, key: 'saju.band.70', text: '노력이 필요한 만큼 보상도 확실한 관계입니다.' },
+    { min: 60, key: 'saju.band.60', text: '끌림은 있지만 속도 조절이 필요합니다. 서로의 리듬을 존중하세요.' },
+    { min: 0, key: 'saju.band.0', text: '지금은 타이밍이 아닙니다. 한 발짝 떨어져서 보면 다르게 보입니다.' }
   ];
 
   /* AI가 상상한 응원 메시지 — 팬 응원형. 아이돌 본인의 발언이 아닙니다. */
   var IDOL_MESSAGES = {
     high: [
-      '{idol}의 무대가 오늘 당신의 하루에 작은 힘이 되면 좋겠어요. 응원은 가볍게, 오래!',
-      '오늘은 {idol}의 {elem} 기운과 당신의 기운이 잘 맞물려요. 좋아하는 곡 하나로 하루를 시작해 보세요.',
-      '{group} 팬으로서 오늘 하루도 응원할게요. 무리하지 말고 챙겨 먹어요!',
-      '당신의 사주에 {elem} 기운이 필요한 날이에요. {idol}의 무대를 보며 충전해 보세요.'
+      { key: 'saju.idolMsg.high1', t: '{idol}의 무대가 오늘 당신의 하루에 작은 힘이 되면 좋겠어요. 응원은 가볍게, 오래!' },
+      { key: 'saju.idolMsg.high2', t: '오늘은 {idol}의 {elem} 기운과 당신의 기운이 잘 맞물려요. 좋아하는 곡 하나로 하루를 시작해 보세요.' },
+      { key: 'saju.idolMsg.high3', t: '{group} 팬으로서 오늘 하루도 응원할게요. 무리하지 말고 챙겨 먹어요!' },
+      { key: 'saju.idolMsg.high4', t: '당신의 사주에 {elem} 기운이 필요한 날이에요. {idol}의 무대를 보며 충전해 보세요.' }
     ],
     mid: [
-      '{idol}의 노래로 기분을 정리해 보는 건 어때요. 오늘은 그 정도면 충분해요.',
-      '응원은 한 걸음 떨어져서도 충분히 따뜻해요. 오늘은 당신 하루를 먼저 챙겨요.',
-      '{group} 무대 소식 하나만 챙기고, 나머지는 당신의 하루에 써 보세요.',
-      '조금 어긋나는 날도 있어요. {elem} 기운을 채우는 음식이나 산책이 도움이 돼요.'
+      { key: 'saju.idolMsg.mid1', t: '{idol}의 노래로 기분을 정리해 보는 건 어때요. 오늘은 그 정도면 충분해요.' },
+      { key: 'saju.idolMsg.mid2', t: '응원은 한 걸음 떨어져서도 충분히 따뜻해요. 오늘은 당신 하루를 먼저 챙겨요.' },
+      { key: 'saju.idolMsg.mid3', t: '{group} 무대 소식 하나만 챙기고, 나머지는 당신의 하루에 써 보세요.' },
+      { key: 'saju.idolMsg.mid4', t: '조금 어긋나는 날도 있어요. {elem} 기운을 채우는 음식이나 산책이 도움이 돼요.' }
     ],
     low: [
-      '오늘은 서로 다른 방향을 보고 있어요. 그게 나쁜 건 아니에요.',
-      '당신의 하루가 먼저예요. {idol}은 응원해 줄 때 가장 빛나니까요.',
-      '잠깐 쉬어 가는 날도 필요해요. 내일 다시 봐요.',
-      '아쉬운 날도 있는 거지요. {elem} 기운이 필요한 날엔 따뜻한 차 한 잔 어때요?'
+      { key: 'saju.idolMsg.low1', t: '오늘은 서로 다른 방향을 보고 있어요. 그게 나쁜 건 아니에요.' },
+      { key: 'saju.idolMsg.low2', t: '당신의 하루가 먼저예요. {idol}은 응원해 줄 때 가장 빛나니까요.' },
+      { key: 'saju.idolMsg.low3', t: '잠깐 쉬어 가는 날도 필요해요. 내일 다시 봐요.' },
+      { key: 'saju.idolMsg.low4', t: '아쉬운 날도 있는 거지요. {elem} 기운이 필요한 날엔 따뜻한 차 한 잔 어때요?' }
     ]
   };
 
@@ -748,12 +751,13 @@
     var ue = userSaju.dayMaster.element, ie = idolSaju.dayMaster.element;
     var ui = userSaju.dayMaster.elementIndex, ii = idolSaju.dayMaster.elementIndex;
     var rel = elemRelation(ui, ii);
+    var U = elT(ue), I = elT(ie);
     var map = {
-      '상생': '당신의 ' + ue + ' 기운이 상대의 ' + ie + ' 기운을 키워 주는 사이예요. 당신이 먼저 움직일 때 관계가 부드러워집니다.',
-      '피생': '상대의 ' + ie + ' 기운이 당신의 ' + ue + ' 기운을 살려 주는 사이예요. 상대의 말 한마디에 힘이 나는 이유가 여기 있습니다.',
-      '비화': '같은 ' + ue + ' 기운끼리 만났어요. 편하고 빠르게 가까워지지만, 서로 물러서지 않으면 부딪힙니다.',
-      '상극': '당신의 ' + ue + ' 기운이 상대의 ' + ie + ' 기운을 누르는 사이예요. 주도권을 쥐기 쉬운 대신 상대가 지칠 수 있어요.',
-      '피극': '상대의 ' + ie + ' 기운이 당신의 ' + ue + ' 기운을 누르는 사이예요. 끌리면서도 자존심이 상하는 날이 있습니다.'
+      '상생': Tr('saju.rel.sangsaeng', { ue: U, ie: I }, '당신의 ' + ue + ' 기운이 상대의 ' + ie + ' 기운을 키워 주는 사이예요. 당신이 먼저 움직일 때 관계가 부드러워집니다.'),
+      '피생': Tr('saju.rel.pisaeng', { ue: U, ie: I }, '상대의 ' + ie + ' 기운이 당신의 ' + ue + ' 기운을 살려 주는 사이예요. 상대의 말 한마디에 힘이 나는 이유가 여기 있습니다.'),
+      '비화': Tr('saju.rel.bihwa', { ue: U, ie: I }, '같은 ' + ue + ' 기운끼리 만났어요. 편하고 빠르게 가까워지지만, 서로 물러서지 않으면 부딪힙니다.'),
+      '상극': Tr('saju.rel.sanggeuk', { ue: U, ie: I }, '당신의 ' + ue + ' 기운이 상대의 ' + ie + ' 기운을 누르는 사이예요. 주도권을 쥐기 쉬운 대신 상대가 지칠 수 있어요.'),
+      '피극': Tr('saju.rel.pigeuk', { ue: U, ie: I }, '상대의 ' + ie + ' 기운이 당신의 ' + ue + ' 기운을 누르는 사이예요. 끌리면서도 자존심이 상하는 날이 있습니다.')
     };
     return { type: rel, text: map[rel] };
   }
@@ -762,9 +766,10 @@
   function specialReasons(todayParts, userSaju, idolSaju) {
     var g = dayGanji(todayParts);
     var out = [];
-    if (isYukhap(g.branch, idolSaju.pillars.day.branch)) out.push('오늘 기운 ' + g.name + '일이 최애의 바닥 기운과 잘 맞물림');
-    if (isYukhap(g.branch, userSaju.pillars.day.branch)) out.push('오늘 기운이 당신의 바닥 기운과 잘 맞물림');
-    if (isCheonganHap(g.stem, idolSaju.pillars.day.stem)) out.push('오늘 천간이 최애의 일간과 천간합');
+    var ganji = (global.KPF && global.KPF.i18n && global.KPF.i18n.current && global.KPF.i18n.current() !== 'ko') ? (g.hanja || g.name) : g.name;
+    if (isYukhap(g.branch, idolSaju.pillars.day.branch)) out.push(Tr('saju.special.1', { ganji: ganji }, '오늘 기운 ' + g.name + '일이 최애의 바닥 기운과 잘 맞물림'));
+    if (isYukhap(g.branch, userSaju.pillars.day.branch)) out.push(Tr('saju.special.2', null, '오늘 기운이 당신의 바닥 기운과 잘 맞물림'));
+    if (isCheonganHap(g.stem, idolSaju.pillars.day.stem)) out.push(Tr('saju.special.3', null, '오늘 천간이 최애의 일간과 천간합'));
     return out;
   }
 
@@ -819,7 +824,7 @@
     var total = v2.total;
     var isSpecial = v2.specialDay;
     var reasons = specialReasons(dateParts, userSaju, idolSaju);
-    if (isSpecial && !reasons.length) reasons.push('오늘 일진이 두 사람의 일지와 모두 좋은 관계(육합·삼합)');
+    if (isSpecial && !reasons.length) reasons.push(Tr('saju.special.4', null, '오늘 일진이 두 사람의 일지와 모두 좋은 관계(육합·삼합)'));
 
     function curve(x) { return Math.round(clamp(66 + x * 30, 60, 99)); }
     var fate = curve(ilgan / 30 * 0.5 + ilji / 25 * 0.35 + inyeon / 10 * 0.15);
@@ -831,8 +836,17 @@
     var msgPool = total >= 85 ? IDOL_MESSAGES.high : total >= 70 ? IDOL_MESSAGES.mid : IDOL_MESSAGES.low;
     /* 아이돌별 제공 메시지(안전 문구로 정제된 것)가 있으면 사용 */
     var own = (idol && idol.messages && idol.messages.length) ? idol.messages : null;
-    var rawMsg = own ? own[hash(seed + 'm' + (idol.id || '')) % own.length] : msgPool[hash(seed + 'm') % msgPool.length];
-    var msg = fillMsg(rawMsg, idol, idolSaju);
+    var rawMsg, msgKey = null;
+    if (own) {
+      var ownIdx = hash(seed + 'm' + (idol.id || '')) % own.length;
+      rawMsg = own[ownIdx];
+      msgKey = null; /* 아이돌별 문장은 사전 alias(원문)로 번역 */
+    } else {
+      var pick = msgPool[hash(seed + 'm') % msgPool.length];
+      rawMsg = pick.t;
+      msgKey = pick.key;
+    }
+    var msg = fillMsg(rawMsg, idol, idolSaju, msgKey);
 
     var rs = relationSentence(userSaju, idolSaju);
     var luck = luckFor(userSaju, dateParts, dg);
@@ -847,9 +861,9 @@
       relationText: rs.text,
       branchLabel: brel.label,
       branchType: brel.type,
-      message: band ? band.text : '',
+      message: band ? Tr(band.key, null, band.text) : '',
       idolMessage: msg,
-      special: { is: isSpecial, one: v2.specialOne, reasons: reasons, label: isSpecial ? '운명의 날!' : '이번 주 좋은 날' },
+      special: { is: isSpecial, one: v2.specialOne, reasons: reasons, label: isSpecial ? Tr('match.badgeDestiny', null, '운명의 날!') : Tr('match.badgeGoodWeek', null, '이번 주 좋은 날') },
       luck: {
         number: 1 + ((total + dg.index) % 9),
         color: ELEM_COLOR[idolSaju.dayMaster.element],
@@ -861,11 +875,19 @@
     };
   }
 
-  function fillMsg(tpl, idol, idolSaju) {
-    return String(tpl)
-      .replace(/\{idol\}/g, (idol && idol.name) || '최애')
-      .replace(/\{group\}/g, (idol && (idol.groupName || idol.group)) || '그룹')
-      .replace(/\{elem\}/g, (idolSaju && idolSaju.dayMaster.element) || '토');
+  function fillMsg(tpl, idol, idolSaju, key) {
+    var vars = {
+      idol: (idol && idol.name) || Tr('dyn.biasFallback', null, '최애'),
+      group: (idol && (idol.groupName || idol.group)) || Tr('dyn.groupFallback', null, '그룹'),
+      elem: elT((idolSaju && idolSaju.dayMaster.element) || '토')
+    };
+    var out = String(tpl)
+      .replace(/\{idol\}/g, vars.idol)
+      .replace(/\{group\}/g, vars.group)
+      .replace(/\{elem\}/g, vars.elem);
+    /* 아이돌별 문장은 한국어 원문 자체를 사전 키로 씁니다. */
+    var tr = Tr(key || String(tpl), vars, null);
+    return tr || out;
   }
 
   /* 이번 주(오늘 포함 7일) 최고의 날 */
@@ -886,48 +908,75 @@
     var lines = [];
 
     lines.push({
-      title: '일간(日干) 분석',
-      body: '당신의 일간은 ' + userSaju.dayMaster.name + '(' + userSaju.dayMaster.hanja + ') ' + uElem + '이고, 상대의 일간은 ' +
+      title: Tr('saju.detail.t1', null, '일간(日干) 분석'),
+      body: Tr('saju.detail.b1', {
+        un: userSaju.dayMaster.name, uh: userSaju.dayMaster.hanja, ue: elT(uElem),
+        in_: idolSaju.dayMaster.name, ih: idolSaju.dayMaster.hanja, ie: elT(iElem),
+        score: comp.ilgan, rel: relationSentence(userSaju, idolSaju).text
+      }, '당신의 일간은 ' + userSaju.dayMaster.name + '(' + userSaju.dayMaster.hanja + ') ' + uElem + '이고, 상대의 일간은 ' +
         idolSaju.dayMaster.name + '(' + idolSaju.dayMaster.hanja + ') ' + iElem + '입니다. ' +
-        '일간 궁합 ' + comp.ilgan + '/30점 — ' + relationSentence(userSaju, idolSaju).text
+        '일간 궁합 ' + comp.ilgan + '/30점 — ' + relationSentence(userSaju, idolSaju).text)
     });
     lines.push({
-      title: '지지(地支) 관계',
-      body: '두 사람의 일지는 ' + A.BRANCHES[userSaju.pillars.day.branch] + ' · ' + A.BRANCHES[idolSaju.pillars.day.branch] +
+      title: Tr('saju.detail.t2', null, '지지(地支) 관계'),
+      body: Tr('saju.detail.b2', {
+        a: A.BRANCHES[userSaju.pillars.day.branch], b: A.BRANCHES[idolSaju.pillars.day.branch],
+        label: branchRelation(userSaju.pillars.day.branch, idolSaju.pillars.day.branch).label,
+        note: comp.ilji >= 20 ? Tr('saju.detail.b2.fast', null, '가까워지는 속도가 빠르고 대화가 잘 통하는 조합입니다.')
+          : comp.ilji >= 14 ? Tr('saju.detail.b2.ok', null, '큰 마찰 없이 오래 갈 수 있습니다.')
+            : Tr('saju.detail.b2.slow', null, '감정이 올라올 때 한 박자 쉬어 가면 좋습니다.')
+      }, '두 사람의 일지는 ' + A.BRANCHES[userSaju.pillars.day.branch] + ' · ' + A.BRANCHES[idolSaju.pillars.day.branch] +
         ', ' + branchRelation(userSaju.pillars.day.branch, idolSaju.pillars.day.branch).label + ' 관계입니다. ' +
-        (comp.ilji >= 20 ? '가까워지는 속도가 빠르고 대화가 잘 통하는 조합입니다.' : comp.ilji >= 14 ? '큰 마찰 없이 오래 갈 수 있습니다.' : '감정이 올라올 때 한 박자 쉬어 가면 좋습니다.')
+        (comp.ilji >= 20 ? '가까워지는 속도가 빠르고 대화가 잘 통하는 조합입니다.' : comp.ilji >= 14 ? '큰 마찰 없이 오래 갈 수 있습니다.' : '감정이 올라올 때 한 박자 쉬어 가면 좋습니다.'))
     });
     var fill = userSaju.lack.filter(function (e) {
       var idx = ELEMENTS.indexOf(e);
       return idolSaju.counts[idx] > 0;
     });
+    var uLack = userSaju.lack.map(function (e) { return elT(e); }).join(' · ');
+    var uFill = fill.map(function (e) { return elT(e); }).join(' · ');
     var lackText = !userSaju.lack.length
-      ? '오행이 비교적 고르게 퍼져 있어 상대의 기운을 유연하게 받아들입니다.'
+      ? Tr('saju.detail.b3.balanced', null, '오행이 비교적 고르게 퍼져 있어 상대의 기운을 유연하게 받아들입니다.')
       : (fill.length
-        ? '내게 부족한 ' + userSaju.lack.join('·') + ' 기운 가운데 ' + fill.join('·') + ' 기운을 상대가 채워 줍니다.'
-        : '내게 부족한 ' + userSaju.lack.join('·') + ' 기운이 상대에게도 약해, 서로 같은 자리에서 채워야 합니다.');
+        ? Tr('saju.detail.b3.fill', { lack: uLack, fill: uFill }, '내게 부족한 ' + userSaju.lack.join('·') + ' 기운 가운데 ' + fill.join('·') + ' 기운을 상대가 채워 줍니다.')
+        : Tr('saju.detail.b3.same', { lack: uLack }, '내게 부족한 ' + userSaju.lack.join('·') + ' 기운이 상대에게도 약해, 서로 같은 자리에서 채워야 합니다.'));
+    var namesT = userSaju.counts.map(function (c, i) { return elT(ELEMENTS[i]) + ' ' + c; }).join(' · ');
+    var iNamesT = idolSaju.counts.map(function (c, i) { return elT(ELEMENTS[i]) + ' ' + c; }).join(' · ');
     lines.push({
-      title: '오행 분포와 보완',
-      body: '내 오행: ' + names + ' / 상대 오행: ' + iNames + '. ' + lackText
+      title: Tr('saju.detail.t3', null, '오행 분포와 보완'),
+      body: Tr('saju.detail.b3', { mine: namesT, theirs: iNamesT, lack: lackText }, '내 오행: ' + names + ' / 상대 오행: ' + iNames + '. ' + lackText)
     });
     lines.push({
-      title: '오늘의 일진',
-      body: '오늘은 ' + dg.name + '(' + dg.hanja + ')일, 천간 ' + dg.stemElem + '·지지 ' + dg.branchElem +
+      title: Tr('saju.detail.t4', null, '오늘의 일진'),
+      body: Tr('saju.detail.b4', {
+        ganji: (global.KPF && global.KPF.i18n && global.KPF.i18n.current && global.KPF.i18n.current() !== 'ko') ? dg.hanja : dg.name,
+        stem: elT(dg.stemElem), branch: elT(dg.branchElem), score: comp.iljin,
+        note: comp.special
+          ? Tr('saju.detail.b4.special', null, '오늘은 육합·천간합이 겹치는 특별한 날 — 먼저 말을 거는 쪽이 훨씬 유리합니다.')
+          : comp.iljin >= 11 ? Tr('saju.detail.b4.good', null, '오늘은 먼저 대화를 시작하는 쪽이 유리합니다.')
+            : comp.iljin >= 7 ? Tr('saju.detail.b4.ok', null, '무난한 하루, 무리한 고백은 피하세요.')
+              : Tr('saju.detail.b4.low', null, '오늘은 감정적인 대화를 미루는 편이 좋습니다.')
+      }, '오늘은 ' + dg.name + '(' + dg.hanja + ')일, 천간 ' + dg.stemElem + '·지지 ' + dg.branchElem +
         '의 기운입니다. 두 사람의 일간과 만나 ' + comp.iljin + '/15점의 오늘 기운을 만들었습니다. ' +
         (comp.special
           ? '오늘은 육합·천간합이 겹치는 특별한 날 — 먼저 말을 거는 쪽이 훨씬 유리합니다.'
-          : comp.iljin >= 11 ? '오늘은 먼저 대화를 시작하는 쪽이 유리합니다.' : comp.iljin >= 7 ? '무난한 하루, 무리한 고백은 피하세요.' : '오늘은 감정적인 대화를 미루는 편이 좋습니다.')
+          : comp.iljin >= 11 ? '오늘은 먼저 대화를 시작하는 쪽이 유리합니다.' : comp.iljin >= 7 ? '무난한 하루, 무리한 고백은 피하세요.' : '오늘은 감정적인 대화를 미루는 편이 좋습니다.'))
     });
     lines.push({
-      title: '인연 지수',
-      body: '두 사람의 생년월일과 오늘 날짜로 계산한 인연 지수는 ' + comp.inyeon + '/10입니다. ' +
-        (comp.inyeon >= 7 ? '우연히 마주칠 확률이 높은 날입니다.' : comp.inyeon >= 4 ? '한 번쯤 인연이 닿을 수 있는 날입니다.' : '오늘은 스쳐 지나갈 가능성이 큽니다.')
+      title: Tr('saju.detail.t5', null, '인연 지수'),
+      body: Tr('saju.detail.b5', {
+        score: comp.inyeon,
+        note: comp.inyeon >= 7 ? Tr('saju.detail.b5.high', null, '우연히 마주칠 확률이 높은 날입니다.')
+          : comp.inyeon >= 4 ? Tr('saju.detail.b5.mid', null, '한 번쯤 인연이 닿을 수 있는 날입니다.')
+            : Tr('saju.detail.b5.low', null, '오늘은 스쳐 지나갈 가능성이 큽니다.')
+      }, '두 사람의 생년월일과 오늘 날짜로 계산한 인연 지수는 ' + comp.inyeon + '/10입니다. ' +
+        (comp.inyeon >= 7 ? '우연히 마주칠 확률이 높은 날입니다.' : comp.inyeon >= 4 ? '한 번쯤 인연이 닿을 수 있는 날입니다.' : '오늘은 스쳐 지나갈 가능성이 큽니다.'))
     });
     if (userSaju.sinsal && userSaju.sinsal.length) {
       lines.push({
-        title: '내 신살(神煞)',
-        body: userSaju.sinsal.map(function (s) { return s.name + '(' + s.where.join(', ') + ')'; }).join(' · ') +
-          ' — ' + userSaju.sinsal[0].meaning
+        title: Tr('saju.detail.t6', null, '내 신살(神煞)'),
+        body: userSaju.sinsal.map(function (s) { return s.name + '(' + s.where.join(', ') + ')'; }).join(' · ') + ' — ' +
+          Tr('dyn.sinsal.' + userSaju.sinsal[0].key + '.meaning', null, userSaju.sinsal[0].meaning)
       });
     }
     return lines;
@@ -965,7 +1014,7 @@
       relation: rel,
       branch: br,
       score: score,
-      summary: Tr('dyn.yearSummary', { y: dateParts.y, ganji: ym.year.name, name: saju.dayMaster.name, god: god },
+      summary: Tr('dyn.yearSummary', { y: dateParts.y, ganji: ym.year.hanja || ym.year.name, name: (global.KPF.i18n && global.KPF.i18n.current && global.KPF.i18n.current() !== 'ko') ? saju.dayMaster.hanja : saju.dayMaster.name, god: godName(god) },
         dateParts.y + '년 ' + ym.year.name + '년은 ' + saju.dayMaster.name + ' 일간에게 ' +
         god + '의 기운이 들어오는 해입니다. ' + godDesc(god))
     };
@@ -986,86 +1035,104 @@
   /* ---------- 섹션(연애운·재물운·직장운·결혼운·인연운) ---------- */
   var SAJU_TEXTS = {
     love: {
-      title: '연애운',
+      title: Tr('saju.sec.love.title', null, '연애운'),
       key: 'love',
       body: function (s) {
         var dohwa = hasSal(s, 'dohwa'), hong = hasSal(s, 'hongyeom');
-        var out = '일간 ' + s.dayMaster.name + ' ' + s.dayMaster.element + ' 기운의 연애 스타일은 ' +
-          (s.dayMaster.element === '목' ? '먼저 다가가 관계를 키우는 쪽' :
-            s.dayMaster.element === '화' ? '감정을 숨기지 못해 빠르게 달아오르는 쪽' :
-              s.dayMaster.element === '토' ? '천천히 믿음을 쌓는 쪽' :
-                s.dayMaster.element === '금' ? '선을 긋고 확실할 때만 움직이는 쪽' : '분위기를 읽고 흐름에 몸을 맡기는 쪽') + '입니다. ';
-        if (dohwa) out += '도화살이 있어 사람을 끄는 힘이 강하고, 팬덤·무대 같은 많은 사람 앞에서 매력이 배가됩니다. ';
-        if (hong) out += '홍염살이 더해져 첫인상의 호감도가 높습니다. 다만 호감과 진심을 혼동하지 않는 것이 관건입니다. ';
-        out += '연애운 점수 ' + salScore(s, 'love') + '점. 용신인 ' + s.yongsin.element + ' 기운을 채우는 자리(색·공간·사람)에서 인연이 잘 붙습니다.';
+        var style = s.dayMaster.element === '목' ? Tr('saju.loveStyle.mok', null, '먼저 다가가 관계를 키우는 쪽')
+          : s.dayMaster.element === '화' ? Tr('saju.loveStyle.hwa', null, '감정을 숨기지 못해 빠르게 달아오르는 쪽')
+            : s.dayMaster.element === '토' ? Tr('saju.loveStyle.to', null, '천천히 믿음을 쌓는 쪽')
+              : s.dayMaster.element === '금' ? Tr('saju.loveStyle.geum', null, '선을 긋고 확실할 때만 움직이는 쪽')
+                : Tr('saju.loveStyle.su', null, '분위기를 읽고 흐름에 몸을 맡기는 쪽');
+        var out = Tr('saju.sec.love.intro', { name: s.dayMaster.name, elem: elT(s.dayMaster.element), style: style },
+          '일간 ' + s.dayMaster.name + ' ' + s.dayMaster.element + ' 기운의 연애 스타일은 ' + style + '입니다. ');
+        if (dohwa) out += Tr('saju.sec.love.dohwa', null, '도화살이 있어 사람을 끄는 힘이 강하고, 팬덤·무대 같은 많은 사람 앞에서 매력이 배가됩니다. ');
+        if (hong) out += Tr('saju.sec.love.hongyeom', null, '홍염살이 더해져 첫인상의 호감도가 높습니다. 다만 호감과 진심을 혼동하지 않는 것이 관건입니다. ');
+        out += Tr('saju.sec.love.score', { n: salScore(s, 'love'), elem: elT(s.yongsin.element) },
+          '연애운 점수 ' + salScore(s, 'love') + '점. 용신인 ' + s.yongsin.element + ' 기운을 채우는 자리(색·공간·사람)에서 인연이 잘 붙습니다.');
         return out;
       }
     },
     money: {
-      title: '재물운',
+      title: Tr('saju.sec.money.title', null, '재물운'),
       key: 'money',
       body: function (s) {
         var jae = (s.tenGodCounts['정재'] || 0) + (s.tenGodCounts['편재'] || 0);
-        var out = '재성(財星)이 ' + jae + '개로 ' + (jae >= 3 ? '재물의 그릇이 넓은 편' : jae === 0 ? '재물이 사주에 직접 드러나지 않는 편' : '평균적인 편') + '입니다. ';
+        var size = jae >= 3 ? Tr('saju.money.size.big', null, '재물의 그릇이 넓은 편')
+          : jae === 0 ? Tr('saju.money.size.none', null, '재물이 사주에 직접 드러나지 않는 편')
+            : Tr('saju.money.size.avg', null, '평균적인 편');
+        var out = Tr('saju.sec.money.intro', { n: jae, size: size },
+          '재성(財星)이 ' + jae + '개로 ' + size + '입니다. ');
         if (jae === 0) {
-          out += '재성이 없으면 돈은 재능·표현(식상)을 통해 들어옵니다. 내 이름으로 만든 결과물이 수입이 되는 구조가 맞습니다. ';
+          out += Tr('saju.sec.money.none', null, '재성이 없으면 돈은 재능·표현(식상)을 통해 들어옵니다. 내 이름으로 만든 결과물이 수입이 되는 구조가 맞습니다. ');
         } else if ((s.tenGodCounts['편재'] || 0) > (s.tenGodCounts['정재'] || 0)) {
-          out += '편재가 강해 한 번에 크게 버는 흐름(사업·투자·플랫폼)에 유리하고, 대신 새는 돈을 막는 습관이 필요합니다. ';
+          out += Tr('saju.sec.money.pyeonjae', null, '편재가 강해 한 번에 크게 버는 흐름(사업·투자·플랫폼)에 유리하고, 대신 새는 돈을 막는 습관이 필요합니다. ');
         } else {
-          out += '정재가 강해 꾸준한 월급·계약형 수입에 유리합니다. 급한 투자보다 쌓는 방식이 맞습니다. ';
+          out += Tr('saju.sec.money.jeongjae', null, '정재가 강해 꾸준한 월급·계약형 수입에 유리합니다. 급한 투자보다 쌓는 방식이 맞습니다. ');
         }
-        out += ' 재물운 점수 ' + salScore(s, 'money') + '점. 용신 ' + s.yongsin.element + ' 기운이 있는 방향·업종에서 돈이 따라옵니다.';
+        out += Tr('saju.sec.money.score', { n: salScore(s, 'money'), elem: elT(s.yongsin.element) },
+          ' 재물운 점수 ' + salScore(s, 'money') + '점. 용신 ' + s.yongsin.element + ' 기운이 있는 방향·업종에서 돈이 따라옵니다.');
         return out;
       }
     },
     work: {
-      title: '직장운',
+      title: Tr('saju.sec.work.title', null, '직장운'),
       key: 'work',
       body: function (s) {
         var gwan = (s.tenGodCounts['정관'] || 0) + (s.tenGodCounts['편관'] || 0);
-        var out = '관성(官星)이 ' + gwan + '개로 ' + (gwan >= 3 ? '조직·규칙 안에서 인정받는 구조' : gwan === 0 ? '정해진 틀보다 자율성이 큰 일이 맞는 구조' : '조직과 자유 사이에서 균형을 잡는 구조') + '입니다. ';
-        if ((s.tenGodCounts['정인'] || 0) + (s.tenGodCounts['편인'] || 0) >= 2) out += '인성이 강해 배움·자격·문서로 커리어를 쌓는 길이 열려 있습니다. ';
-        if (hasSal(s, 'yeokma')) out += '역마살이 있어 이동·해외·출장이 많은 자리에서 운이 트입니다. ';
-        out += '직장운 점수 ' + salScore(s, 'work') + '점.';
+        var shape = gwan >= 3 ? Tr('saju.work.shape.org', null, '조직·규칙 안에서 인정받는 구조')
+          : gwan === 0 ? Tr('saju.work.shape.free', null, '정해진 틀보다 자율성이 큰 일이 맞는 구조')
+            : Tr('saju.work.shape.balance', null, '조직과 자유 사이에서 균형을 잡는 구조');
+        var out = Tr('saju.sec.work.intro', { n: gwan, shape: shape }, '관성(官星)이 ' + gwan + '개로 ' + shape + '입니다. ');
+        if ((s.tenGodCounts['정인'] || 0) + (s.tenGodCounts['편인'] || 0) >= 2) out += Tr('saju.sec.work.insung', null, '인성이 강해 배움·자격·문서로 커리어를 쌓는 길이 열려 있습니다. ');
+        if (hasSal(s, 'yeokma')) out += Tr('saju.sec.work.yeokma', null, '역마살이 있어 이동·해외·출장이 많은 자리에서 운이 트입니다. ');
+        out += Tr('saju.sec.work.score', { n: salScore(s, 'work') }, '직장운 점수 ' + salScore(s, 'work') + '점.');
         return out;
       }
     },
     marriage: {
-      title: '결혼운',
+      title: Tr('saju.sec.marriage.title', null, '결혼운'),
       key: 'marriage',
       body: function (s) {
         var db = s.pillars.day.branch;
         var spouse = branchRelation(db, db);
         var chung = [0, 6].indexOf(mod(db - 3, 12)) >= 0; /* 일지와 충 관계 지지가 원국에 있는지 간단 판정 */
-        var out = '배우자궁인 일지가 ' + A.BRANCHES[db] + '(' + A.BRANCHES_HANJA[db] + ')입니다. ';
-        out += (s.dayMaster.yang ? '양(陽)의 일간이라 관계에서 주도적으로 방향을 정하는 편입니다. ' : '음(陰)의 일간이라 상대의 감정을 먼저 읽는 편입니다. ');
-        if (chung) out += '일지에 충의 기운이 닿아 있어, 결혼 시기를 서두르기보다 서로의 생활 리듬을 맞춰 보는 것이 좋습니다. ';
-        out += '결혼운 점수 ' + salScore(s, 'marriage') + '점. ' + s.yongsin.element + ' 기운이 강한 해에 인연이 구체화됩니다.';
+        var out = Tr('saju.sec.marriage.intro', { branch: A.BRANCHES[db], hanja: A.BRANCHES_HANJA[db] },
+          '배우자궁인 일지가 ' + A.BRANCHES[db] + '(' + A.BRANCHES_HANJA[db] + ')입니다. ');
+        out += (s.dayMaster.yang ? Tr('saju.sec.marriage.yang', null, '양(陽)의 일간이라 관계에서 주도적으로 방향을 정하는 편입니다. ')
+          : Tr('saju.sec.marriage.um', null, '음(陰)의 일간이라 상대의 감정을 먼저 읽는 편입니다. '));
+        if (chung) out += Tr('saju.sec.marriage.chung', null, '일지에 충의 기운이 닿아 있어, 결혼 시기를 서두르기보다 서로의 생활 리듬을 맞춰 보는 것이 좋습니다. ');
+        out += Tr('saju.sec.marriage.score', { n: salScore(s, 'marriage'), elem: elT(s.yongsin.element) },
+          '결혼운 점수 ' + salScore(s, 'marriage') + '점. ' + s.yongsin.element + ' 기운이 강한 해에 인연이 구체화됩니다.');
         return out;
       }
     },
     destiny: {
-      title: '인연운',
+      title: Tr('saju.sec.destiny.title', null, '인연운'),
       key: 'destiny',
       body: function (s) {
         var sal = s.sinsal.map(function (x) { return x.name; });
-        var out = '인연을 부르는 신살: ' + (sal.length ? sal.join(' · ') : '두드러진 신살 없음(담백한 인연형)') + '. ';
+        var out = Tr('saju.sec.destiny.intro', { list: (sal.length ? sal.join(' · ') : Tr('saju.sec.destiny.noSal', null, '두드러진 신살 없음(담백한 인연형)')) },
+          '인연을 부르는 신살: ' + (sal.length ? sal.join(' · ') : '두드러진 신살 없음(담백한 인연형)') + '. ');
         out += s.cheonganHaps.length
-          ? '천간합이 ' + s.cheonganHaps.length + '개 있어 한번 맺은 인연이 쉽게 끊기지 않습니다. '
-          : '천간합이 없어 인연이 가볍게 스쳐 가는 대신, 새 인연이 자주 들어옵니다. ';
-        out += '인연운 점수 ' + salScore(s, 'destiny') + '점.';
+          ? Tr('saju.sec.destiny.hap', { n: s.cheonganHaps.length }, '천간합이 ' + s.cheonganHaps.length + '개 있어 한번 맺은 인연이 쉽게 끊기지 않습니다. ')
+          : Tr('saju.sec.destiny.noHap', null, '천간합이 없어 인연이 가볍게 스쳐 가는 대신, 새 인연이 자주 들어옵니다. ');
+        out += Tr('saju.sec.destiny.score', { n: salScore(s, 'destiny') }, '인연운 점수 ' + salScore(s, 'destiny') + '점.');
         return out;
       }
     },
     daeun: {
-      title: '대운 흐름',
+      title: Tr('saju.sec.daeun.title', null, '대운 흐름'),
       key: 'daeun',
       body: function (s) {
         var d = s.daeun;
         var best = d.list.slice().sort(function (a, b) { return b.score - a.score; })[0];
-        return (d.forward ? '순행(順行)' : '역행(逆行)') + ' 대운, 만 ' + d.startAge + '세부터 10년 단위로 흐릅니다. ' +
+        var dir = d.forward ? Tr('saju.sec.daeun.forward', null, '순행(順行)') : Tr('saju.sec.daeun.backward', null, '역행(逆行)');
+        return Tr('saju.sec.daeun.body', {
+          dir: dir, start: d.startAge, a: best.age, b: best.ageEnd, ganji: best.ganjiHanja || best.ganji, god: godName(best.tenGod)
+        }, dir + ' 대운, 만 ' + d.startAge + '세부터 10년 단위로 흐릅니다. ' +
           '가장 힘이 실리는 구간은 만 ' + best.age + '~' + best.ageEnd + '세(' + best.ganji + ' · ' + best.tenGod + '). ' +
-          '지금 나이와 겹치는 대운의 십신을 보면 그 10년의 주제가 보입니다.';
+          '지금 나이와 겹치는 대운의 십신을 보면 그 10년의 주제가 보입니다.');
       }
     }
   };
@@ -1124,7 +1191,7 @@
     dayGanji: dayGanji, yearMonthGanji: yearMonthGanji,
     parseDate: parseDate, todayParts: todayParts, isoDate: isoDate, addDays: addDays,
     elemRelation: elemRelation, branchRelation: branchRelation, tenGodOf: tenGodOf,
-    isCheonganHap: isCheonganHap, isYukhap: isYukhap, specialReasons: specialReasons,
+    isCheonganHap: isCheonganHap, isYukhap: isYukhap, specialReasons: specialReasons, elName: elT, godName: godName, godDesc: godDesc, godShort: godShort, sinsalName: sinsalName,
     luckFor: luckFor, hash: hash, seeded: seeded, clamp: clamp,
     setTextOverride: setTextOverride, resourceOf: resourceOf, outputOf: outputOf, wealthOf: wealthOf, officerOf: officerOf,
     godDesc: godDesc, godShort: godShort, godName: godName, sinsalName: sinsalName, strengthText: strengthText, elT: elT,

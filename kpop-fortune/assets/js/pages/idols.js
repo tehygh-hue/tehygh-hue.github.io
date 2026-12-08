@@ -4,7 +4,8 @@
  */
 (function () {
   'use strict';
-  var S = KPF.store, ui = KPF.ui, SJ = KPF.saju, U = KPF.user;
+  var S = KPF.store, ui = KPF.ui, SJ = KPF.saju, U = KPF.user, I18N = KPF.i18n;
+  var T = function (k, v, ko) { return I18N.tr(k, v, ko); };
   ui.boot('idols');
 
   var state = { q: '', gender: 'all', group: 'all', sort: 'popular', page: 1, perPage: 60 };
@@ -16,12 +17,20 @@
     var st = KPF.data.stats();
     setText('idol-count', st.active);
     setText('group-count', st.groups);
+    refreshHeaderLine();
     renderGroupChips();
     render();
     bindSearch();
   });
 
   function setText(id, v) { var el = document.getElementById(id); if (el) el.textContent = v; }
+  function refreshHeaderLine() {
+    var st = KPF.data.stats ? KPF.data.stats() : { active: 0, groups: 0 };
+    var cnt = document.getElementById('idol-count-line');
+    if (cnt) cnt.textContent = T('idols.count', { n: st.active, g: st.groups }, st.active + '명의 아이돌 · 그룹 ' + st.groups + '개');
+  }
+  document.addEventListener('kpf:lang', function () { refreshHeaderLine(); renderGroupChips(); render(); });
+  document.addEventListener('kpf:rerender', function () { refreshHeaderLine(); renderGroupChips(); render(); });
 
   function groupsWithCount() {
     return KPF.data.groupsWithCounts();
@@ -36,12 +45,12 @@
     var activeInTop = top.some(function (g) { return g.id === state.group; });
     var active = state.group !== 'all' && !activeInTop ? list.filter(function (g) { return g.id === state.group; })[0] : null;
     host.innerHTML =
-      '<button class="chip ' + (state.group === 'all' ? 'on' : '') + '" data-grp="all">모든 그룹 <span class="chip-n">' + KPF.data.stats().active + '</span></button>' +
+      '<button class="chip ' + (state.group === 'all' ? 'on' : '') + '" data-grp="all">' + ui.escapeHtml(T('idols.allGroups', null, '모든 그룹')) + ' <span class="chip-n">' + KPF.data.stats().active + '</span></button>' +
       top.map(function (g) {
         return '<button class="chip ' + (state.group === g.id ? 'on' : '') + '" data-grp="' + g.id + '">' + ui.escapeHtml(g.name) + ' <span class="chip-n">' + g.count + '</span></button>';
       }).join('') +
       (active ? '<button class="chip on" data-grp="' + active.id + '">' + ui.escapeHtml(active.name) + ' <span class="chip-n">' + active.count + '</span></button>' : '') +
-      '<button class="chip chip-more" id="group-more">🔍 그룹 찾기 (' + list.length + ')</button>';
+      '<button class="chip chip-more" id="group-more">' + ui.escapeHtml(T('idols.groupFind', { n: list.length }, '🔍 그룹 찾기 (' + list.length + ')')) + '</button>';
     host.addEventListener('click', function (e) {
       var b = e.target.closest('[data-grp]');
       if (!b) return;
@@ -56,10 +65,10 @@
 
   function openGroupPicker() {
     var list = groupsWithCount();
-    var html = '<div class="search" style="margin-bottom:10px"><span>🔍</span><input id="gp-q" placeholder="그룹 이름 검색 (영문·한글)"></div>' +
+    var html = '<div class="search" style="margin-bottom:10px"><span>🔍</span><input id="gp-q" placeholder="' + ui.escapeHtml(T('idols.groupSearchPlaceholder', null, '그룹 이름 검색 (영문·한글)')) + '"></div>' +
       '<div class="group-picker" id="gp-list"></div>';
     ui.modal({
-      title: '그룹 찾기 · ' + list.length + '개',
+      title: T('idols.groupModalTitle', { n: list.length }, '그룹 찾기 · ' + list.length + '개'),
       body: html,
       wide: true,
       onMount: function (w) {
@@ -69,13 +78,13 @@
             return (g.name + ' ' + (g.nameKo || '') + ' ' + (g.fandom || '')).toLowerCase().indexOf(q.toLowerCase()) >= 0;
           });
           w.querySelector('#gp-list').innerHTML =
-            '<button class="gp-item ' + (state.group === 'all' ? 'on' : '') + '" data-g="all"><b>모든 그룹</b><span>' + KPF.data.stats().active + '명</span></button>' +
+            '<button class="gp-item ' + (state.group === 'all' ? 'on' : '') + '" data-g="all"><b>' + ui.escapeHtml(T('idols.allGroups', null, '모든 그룹')) + '</b><span>' + ui.escapeHtml(T('common.peopleN', { n: KPF.data.stats().active }, KPF.data.stats().active + '명')) + '</span></button>' +
             filtered.map(function (g) {
               return '<button class="gp-item ' + (state.group === g.id ? 'on' : '') + '" data-g="' + g.id + '">' +
                 '<b>' + ui.escapeHtml(g.name) + '</b>' +
                 '<span class="tiny muted">' + ui.escapeHtml(g.nameKo || '') + '</span>' +
-                '<span class="gp-n">' + g.count + '명</span></button>';
-            }).join('') || '<p class="small muted">검색 결과가 없습니다.</p>';
+                '<span class="gp-n">' + ui.escapeHtml(T('common.peopleN', { n: g.count }, g.count + '명')) + '</span></button>';
+            }).join('') || '<p class="small muted">' + ui.escapeHtml(T('idols.noSearchResult', null, '검색 결과가 없습니다.')) + '</p>';
           w.querySelectorAll('[data-g]').forEach(function (b) {
             b.addEventListener('click', function () {
               state.group = b.getAttribute('data-g');
@@ -130,7 +139,7 @@
       favoritesOnly: state.gender === 'fav'
     });
 
-    setText('result-count', list.length + '명');
+    setText('result-count', T('common.peopleN', { n: list.length }, list.length + '명'));
     var empty = document.getElementById('empty');
     if (empty) empty.style.display = list.length ? 'none' : 'block';
 
@@ -144,13 +153,13 @@
       }
       var isFav = favs.indexOf(m.id) >= 0;
       return '<article class="idol-card" data-id="' + m.id + '">' +
-        '<button class="fav-btn ' + (isFav ? 'on' : '') + '" data-fav="' + m.id + '" aria-label="즐겨찾기">♥</button>' +
+        '<button class="fav-btn ' + (isFav ? 'on' : '') + '" data-fav="' + m.id + '" aria-label="' + ui.escapeHtml(T('home.fav.aria', null, '즐겨찾기')) + '">♥</button>' +
         ui.avatar({ name: m.name, groupId: g.name || m.group, imageUrl: m.imageUrl }, 'full') +
         '<div class="idol-name">' + ui.escapeHtml(m.name) + '</div>' +
-        '<div class="idol-sub">' + ui.escapeHtml(g.name || '') + ' · ' + ui.escapeHtml(m.nameKo || '') + '</div>' +
+        '<div class="idol-sub">' + ui.escapeHtml(g.name || '') + ' · ' + ui.escapeHtml(KPF.data.dispName(m)) + '</div>' +
         '<div class="row between" style="margin-top:6px">' +
-        '<span class="gtag">' + ui.escapeHtml(m.gender === 'F' ? '여성' : '남성') + '</span>' +
-        (score !== null ? '<span class="tiny" style="color:var(--pink-2);font-weight:800">' + score + '점</span>' : '<span class="tiny muted">궁합 →</span>') +
+        '<span class="gtag">' + ui.escapeHtml(m.gender === 'F' ? T('common.female', null, '여성') : T('common.male', null, '남성')) + '</span>' +
+        (score !== null ? '<span class="tiny" style="color:var(--pink-2);font-weight:800">' + ui.escapeHtml(T('common.score', { n: score }, score + '점')) + '</span>' : '<span class="tiny muted">' + ui.escapeHtml(T('idols.matchArrow', null, '궁합 →')) + '</span>') +
         '</div>' +
         '</article>';
     }).join('');
@@ -158,7 +167,7 @@
     var moreBtn = document.getElementById('more-wrap');
     if (moreBtn) {
       moreBtn.innerHTML = shown.length < list.length
-        ? '<button class="btn block ghost" id="load-more">더 보기 (' + shown.length + ' / ' + list.length + ')</button>'
+        ? '<button class="btn block ghost" id="load-more">' + ui.escapeHtml(T('idols.more', { n: shown.length, t: list.length }, '더 보기 (' + shown.length + ' / ' + list.length + ')')) + '</button>'
         : '';
       var lm = document.getElementById('load-more');
       if (lm) lm.addEventListener('click', function () { state.page += 1; render(); });
@@ -175,7 +184,7 @@
         e.stopPropagation();
         var on = S.toggleFavorite(b.getAttribute('data-fav'));
         b.classList.toggle('on', on);
-        ui.toast(on ? '즐겨찾기 ♥' : '즐겨찾기 해제');
+        ui.toast(on ? T('idols.favOn', null, '즐겨찾기 ♥') : T('idols.favOff', null, '즐겨찾기 해제'));
         if (state.gender === 'fav') render();
       });
     });

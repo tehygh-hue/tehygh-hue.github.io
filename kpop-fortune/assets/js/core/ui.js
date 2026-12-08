@@ -10,13 +10,49 @@
   function t(s) { return I ? I.t(s) : s; }
 
   var NAV = [
-    { href: 'index.html', label: 'nav.home', icon: '✦', key: 'home' },
-    { href: 'idols.html', label: 'nav.idols', icon: '★', key: 'idols' },
-    { href: 'match.html', label: 'nav.match', icon: '♥', key: 'match' },
-    { href: 'tarot.html', label: 'nav.tarot', icon: '☾', key: 'tarot' },
-    { href: 'dex.html', label: 'nav.dex', icon: '◈', key: 'dex' },
-    { href: 'favorites.html', label: 'nav.my', icon: '☰', key: 'my' }
+    { href: 'index.html', label: 'nav.home', icon: 'i-home', key: 'home' },
+    { href: 'idols.html', label: 'nav.idols', icon: 'i-star', key: 'idols' },
+    { href: 'match.html', label: 'nav.match', icon: 'i-heart', key: 'match' },
+    { href: 'tarot.html', label: 'nav.tarot', icon: 'i-moon', key: 'tarot' },
+    { href: 'dex.html', label: 'nav.dex', icon: 'i-book', key: 'dex' },
+    { href: 'favorites.html', label: 'nav.my', icon: 'i-menu', key: 'my' }
   ];
+
+  /* ---------- 라인 아이콘 세트 (인라인 SVG 스프라이트, 요청 추가 없음) ---------- */
+  var ICON_PATHS = {
+    'i-home': '<path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M9.5 20v-5.5h5V20"/>',
+    'i-star': '<path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8Z"/>',
+    'i-heart': '<path d="M12 20s-7.5-4.6-7.5-9.4A4.1 4.1 0 0 1 12 7.6a4.1 4.1 0 0 1 7.5 3C19.5 15.4 12 20 12 20Z"/>',
+    'i-moon': '<path d="M19.5 14.5A7.7 7.7 0 0 1 9.5 4.5a7.9 7.9 0 1 0 10 10Z"/>',
+    'i-book': '<path d="M4 5.5A2 2 0 0 1 6 3.5h6.5a2 2 0 0 1 2 2V20a1.5 1.5 0 0 0-1.4-1.4H6A2 2 0 0 1 4 16.5Z"/><path d="M20 5.5a2 2 0 0 0-2-2h-3.5V20a1.5 1.5 0 0 1 1.4-1.4H20Z"/>',
+    'i-menu': '<path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h10"/>',
+    'i-sun': '<circle cx="12" cy="12" r="4.2"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6"/>',
+    'i-scroll': '<path d="M6 4h11a2 2 0 0 1 2 2v12a2 2 0 0 0 2 2H8a2 2 0 0 1-2-2Z"/><path d="M9.5 8h6M9.5 12h6M9.5 16h4"/>',
+    'i-users': '<circle cx="9" cy="8.5" r="3"/><path d="M3.5 19.5a5.5 5.5 0 0 1 11 0"/><path d="M16 6.2a3 3 0 0 1 0 5.6"/><path d="M17.5 14.3a5.5 5.5 0 0 1 3 5.2"/>',
+    'i-trophy': '<path d="M8 4h8v5a4 4 0 0 1-8 0Z"/><path d="M8 5.5H5.5A2.5 2.5 0 0 0 8 10"/><path d="M16 5.5h2.5A2.5 2.5 0 0 1 16 10"/><path d="M12 13v4"/><path d="M8.5 20h7"/>',
+    'i-cake': '<path d="M4 20h16v-5.5H4Z"/><path d="M4 14.5c1.4 0 1.4-1.5 2.8-1.5s1.4 1.5 2.8 1.5 1.4-1.5 2.8-1.5 1.4 1.5 2.8 1.5 1.4-1.5 2.8-1.5"/><path d="M12 9V6.5"/><path d="M12 3.5v1.2"/>',
+    'i-spark': '<path d="M12 3.5 13.6 9l5.4 1.6-5.4 1.6L12 17.7l-1.6-5.5L5 10.6 10.4 9Z"/>',
+    'i-arrow': '<path d="M4.5 12h14"/><path d="m13.5 7 5 5-5 5"/>',
+    'i-lock': '<rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>'
+  };
+  function icon(id, cls) {
+    return '<svg class="ico ' + (cls || '') + '" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+      '<use href="#' + id + '"></use></svg>';
+  }
+  function injectSprite() {
+    if (document.getElementById('kpf-icons')) return;
+    var svg = document.createElement('div');
+    svg.id = 'kpf-icons';
+    svg.setAttribute('aria-hidden', 'true');
+    svg.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
+    var body = '<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden">';
+    Object.keys(ICON_PATHS).forEach(function (k) {
+      body += '<symbol id="' + k + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">' + ICON_PATHS[k] + '</symbol>';
+    });
+    body += '</svg>';
+    svg.innerHTML = body;
+    document.body.insertBefore(svg, document.body.firstChild);
+  }
 
   function el(tag, cls, html) {
     var e = document.createElement(tag);
@@ -89,13 +125,11 @@
     var host = document.getElementById('kpf-header');
     if (!host) return;
     var u = S.currentUser();
-    var authLabel = u ? escapeHtml(u.name || u.email.split('@')[0]) + (I && I.isEN() ? '' : '님') : t('nav.login');
+    var authLabel = u ? escapeHtml(u.name || u.email.split('@')[0]) + ((I && I.current() === 'ko') ? '님' : '') : t('nav.login');
     var stars = S.stars();
     var cur = I ? I.current() : 'ko';
     var entry = I && I.entry ? I.entry(cur) : null;
-    var kstNote = (cur !== 'ko')
-      ? '<div class="kst-note">🌏 ' + t('lang.kstNote') + '</div>'
-      : '';
+    var kstNote = ''; /* 기준 시간 안내는 푸터로 이동 */
     host.innerHTML =
       '<div class="topbar">' +
       '<a class="brand" href="index.html"><span class="brand-mark">✦</span><span class="brand-text">K-STAR<em>' + t('brand.sub') + '</em></span></a>' +
@@ -122,7 +156,7 @@
     host.innerHTML = '<nav class="bottomnav">' + NAV.map(function (n) {
       var isOn = n.key === page || (n.key === 'my' && (page === 'favorites' || page === 'auth' || page === 'premium'));
       return '<a href="' + n.href + '" class="' + (isOn ? 'on' : '') + '">' +
-        '<span class="nav-ico">' + n.icon + '</span><span class="nav-label">' + t(n.label) + '</span></a>';
+        '<span class="nav-ico">' + icon(n.icon) + '</span><span class="nav-label">' + t(n.label) + '</span></a>';
     }).join('') + '</nav>';
   }
 
@@ -642,9 +676,16 @@
 
   /* 날짜 표기: 12.08 (화) */
   function fmtDate(p) {
-    var w = ['일', '월', '화', '수', '목', '금', '토'];
     var dt = new Date(Date.UTC(p.y, p.m - 1, p.d));
-    return String(p.m).padStart(2, '0') + '.' + String(p.d).padStart(2, '0') + ' (' + w[dt.getUTCDay()] + ')';
+    var mmdd = String(p.m).padStart(2, '0') + '.' + String(p.d).padStart(2, '0');
+    if (!I || I.current() === 'ko') {
+      var w = ['일', '월', '화', '수', '목', '금', '토'];
+      return mmdd + ' (' + w[dt.getUTCDay()] + ')';
+    }
+    try {
+      var wd = new Intl.DateTimeFormat(I.locale(), { weekday: 'short', timeZone: 'UTC' }).format(dt);
+      return mmdd + ' (' + wd + ')';
+    } catch (e) { return mmdd; }
   }
 
   var _page = 'home';
@@ -652,6 +693,13 @@
 
   /* 다국어 안내 배너 — 사전이 준비된 뒤 번역된 문장으로 다시 그립니다. */
   function langNote() {
+    var app = document.querySelector('.app');
+    var existing = document.getElementById('kpf-en-note');
+    if (existing) existing.remove();
+    return;
+    /* 번역 완료 — 'AI 초안' 배너는 표시하지 않습니다. */
+  }
+  function langNoteLegacy() {
     var app = document.querySelector('.app');
     if (!app || !I) return;
     var existing = document.getElementById('kpf-en-note');
@@ -671,6 +719,20 @@
     var hd = document.getElementById('kpf-header');
     if (hd && hd.parentNode === app) app.insertBefore(nb, hd.nextSibling);
     else app.insertBefore(nb, app.firstChild);
+  }
+
+  function footerNote() {
+    if (!I || !document.querySelector('.app')) return;
+    var cur = I.current ? I.current() : 'ko';
+    var old = document.getElementById('kpf-kst-foot');
+    if (cur === 'ko') { if (old) old.remove(); return; }
+    var html = '<span class="foot-time">' + escapeHtml(t('lang.kstNote')) + '</span>';
+    if (old) { old.innerHTML = html; return; }
+    var p = document.createElement('p');
+    p.id = 'kpf-kst-foot';
+    p.className = 'footnote kst-foot';
+    p.innerHTML = html;
+    document.querySelector('.app').appendChild(p);
   }
 
   function boot(page, opts) {
@@ -700,8 +762,10 @@
         }
       }
     } catch (e) { }
+    injectSprite();
     header(page);
     bottomNav(page);
+    footerNote();
     applyTheme();
     registerSW();
     reveal();
@@ -756,6 +820,7 @@
 
   global.KPF = global.KPF || {};
   global.KPF.ui = {
+    icon: icon, sprite: injectSprite,
     el: el, escapeHtml: escapeHtml, avatar: avatar, initials: initials,
     toast: toast, modal: modal, closeModal: closeModal, needLogin: needLogin, lockBox: lockBox,
     reveal: reveal, stars: stars, boot: boot, refreshHeader: refreshHeader,

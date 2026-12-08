@@ -56,7 +56,7 @@
     for (var m = 1; m <= 12; m++) {
       var mf = SJ.monthFortune(saju, { y: YEAR, m: m, d: 15 });
       var hint = MONTH_HINT[mf.tenGod] || (mf.summary || '').replace(/^[^.]*\.\s*/, '');
-      months.push({ m: m, god: mf.tenGod, line: m + '월은 ' + (MONTH_HINT[mf.tenGod] || '흐름을 정리하기 좋은 달') + '.' });
+      months.push({ m: m, god: mf.tenGod, line: (I ? I.tr('newyear.m' + m, null, m + '월은 ' + (MONTH_HINT[mf.tenGod] || '흐름을 정리하기 좋은 달') + '.') : m + '월은 ' + (MONTH_HINT[mf.tenGod] || '흐름을 정리하기 좋은 달') + '.') });
     }
     var draw = drawOf(key);
     var card = KPF.data.card(draw.cardId) || KPF.data.card('major-00');
@@ -73,8 +73,8 @@
       '<div class="tiny" style="color:var(--gold);font-weight:800;letter-spacing:.06em">' + YEAR + ' KEYWORD</div>' +
       '<div class="ny-keyword mt8">' +
       '<div class="tiny muted">' + esc(t('newyear.keyword')) + '</div>' +
-      '<div class="kw">' + esc(KEYWORDS[card.id] || '균형') + '</div>' +
-      '<div class="tiny muted">' + esc(card.name) + ' · ' + esc(ct.name === card.name ? card.en : ct.name) + '</div>' +
+      '<div class="kw">' + esc(I ? I.tr('newyear.' + (KEYWORDS[card.id] || '균형'), null, KEYWORDS[card.id] || '균형') : (KEYWORDS[card.id] || '균형')) + '</div>' +
+      '<div class="tiny muted">' + esc(I && I.current() !== 'ko' ? (ct.name === card.name ? card.en : ct.name) : card.name) + '</div>' +
       '</div>' +
       '<p class="small" style="margin:10px 0 0;line-height:1.75">' + esc(ct.text) + '</p>' +
       (lucky ? '<p class="small" style="margin:8px 0 0;color:var(--gold)">✨ ' + esc(t('newyear.hidden')) + ' — ' + esc(t('tarot.lucky')) + '</p>' : '') +
@@ -85,7 +85,7 @@
 
       '<div class="section-head mt16"><h2>' + esc(t('newyear.monthly')) + '</h2></div>' +
       '<div class="card ny-months">' + months.map(function (x) {
-        return '<div class="ny-month"><b>' + x.m + '월</b><div class="small">' + esc(x.line) + '</div></div>';
+        return '<div class="ny-month"><b>' + esc(I ? I.tr('pat.nMonthLabel', { 1: x.m }, x.m + '월') : x.m + '월') + '</b><div class="small">' + esc(x.line) + '</div></div>';
       }).join('') + '</div>' +
 
       '<div class="card tight mt12"><div class="tiny muted">' + esc(t('footer.disclaimer')) + '</div></div>';
@@ -94,7 +94,7 @@
     if (redraw) redraw.addEventListener('click', function () {
       S.setSetting('newyearDraw', { date: todayKey, seed: String(Date.now()) });
       render();
-      ui.toast('새 카드를 뽑았어요');
+      ui.toast(I ? I.tr('newyear.drewCard', null, '새 카드를 뽑았어요') : '새 카드를 뽑았어요');
     });
     var sh = document.getElementById('share');
     if (sh) sh.addEventListener('click', function () {
@@ -132,15 +132,15 @@
     var highlights = [months[2], months[6], months[10]].map(function (x) { return x.line; }).join('\n');
     var data = {
       template: 'fortune',
-      title: YEAR + ' 신년 운세',
-      message: YEAR + ' 나의 키워드 · ' + kw + '\n' + highlights,
+      title: I ? I.tr('newyear.shareTitle', { y: YEAR }, YEAR + ' 신년 운세') : YEAR + ' 신년 운세',
+      message: (I ? I.tr('newyear.shareMsg', { y: YEAR, kw: I.tr('newyear.' + kw, null, kw) }, YEAR + ' 나의 키워드 · ' + kw) : YEAR + ' 나의 키워드 · ' + kw) + '\n' + highlights,
       lines: highlights.split('\n'),
       date: todayKey,
       site: 'kpop-fortune · 신년 운세',
       filename: 'kstar-newyear-' + YEAR
     };
     if (KPF.shareCard && KPF.shareCard.open) KPF.shareCard.open(data, {});
-    else ui.modal({ title: '신년 카드', body: '<p class="small muted">공유 카드 엔진을 불러오지 못했어요.</p>' });
+    else ui.modal({ title: I ? I.tr('newyear.shareCard', null, '신년 카드') : '신년 카드', body: '<p class="small muted">' + (I ? I.tr('newyear.shareFail', null, '공유 카드 엔진을 불러오지 못했어요.') : '공유 카드 엔진을 불러오지 못했어요.') + '</p>' });
   }
 
   function closed() {

@@ -116,6 +116,27 @@
     global.document.head.appendChild(link);
   }
 
+  /* ---------- 페이지 제목 ---------- */
+  var PAGE_TITLES = {
+    'index.html': 'title.home', '': 'title.home',
+    'fortune.html': 'title.fortune', 'saju.html': 'title.saju', 'match.html': 'title.match',
+    'idols.html': 'title.idols', 'friends.html': 'title.friends', 'premium.html': 'title.premium',
+    'calendar.html': 'title.calendar', 'favorites.html': 'title.favorites', 'ranking.html': 'title.ranking',
+    'auth.html': 'title.auth', 'admin.html': 'title.admin', 'tarot.html': 'title.tarot',
+    'newyear.html': 'title.newyear', 'dex.html': 'title.dex', 'terms.html': 'title.terms',
+    'privacy.html': 'title.privacy'
+  };
+  function applyTitle() {
+    if (lang === 'ko' || !global.document) return;
+    try {
+      var file = String(global.location.pathname).split('/').pop() || 'index.html';
+      var key = PAGE_TITLES[file];
+      if (!key) return;
+      var v = t(key);
+      if (v && v !== key) global.document.title = v;
+    } catch (e) { }
+  }
+
   function applyDir(code) {
     var d = global.document;
     if (!d) return;
@@ -142,6 +163,7 @@
     }).then(function (l) {
       try {
         apply(global.document);
+        applyTitle();
         if (l !== 'ko') translateDom(global.document.body);
         watch(l !== 'ko');
       } catch (e) { }
@@ -230,6 +252,14 @@
     if (found === key || found === undefined || found === null || found === '') return fillKo(fallback, vars);
     return found;
   }
+  /* 한국어 HTML 조각은 ko 로케일에서 그대로, 다른 로케일에서는 번역문(플레인 텍스트)으로. */
+  function html(key, vars, koHtml) {
+    if (lang === 'ko') return fillKo(koHtml === undefined ? key : koHtml, vars);
+    var s = t(key, vars);
+    if (s === key || s === undefined || s === null || s === '') s = fillKo(koHtml === undefined ? key : koHtml, vars);
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
   function fillKo(text, vars) {
     if (!vars) return text;
     return String(text).replace(/\{(\w+)\}/g, function (m, k) {
@@ -299,7 +329,7 @@
     var p = String(pair || '');
     if (p.indexOf('/') < 0) return w + p;
     var parts = p.split('/');
-    if (lang !== 'ko') return w + parts[1]; /* 한국어가 아니면 조사 없이 뒤 형태만 */
+    if (lang !== 'ko') return w; /* 한국어가 아니면 조사 없이 단어만 */
     var b = hasBatchim(w);
     var last = w.charAt(w.length - 1);
     var code = last.charCodeAt(0);
@@ -347,6 +377,12 @@
       el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria')));
     });
     doc.documentElement.setAttribute('lang', lang);
+    var titleKey = doc.documentElement && doc.documentElement.getAttribute('data-title-key');
+    if (titleKey) doc.title = t(titleKey);
+    else if (doc === global.document && lang !== 'ko' && /[가-힣]/.test(doc.title || '')) {
+      var tt = textFor(doc.title.trim());
+      if (tt) doc.title = tt;
+    }
   }
 
   /* ---------- 텍스트 노드 번역 (동적 렌더 + 언어 전환 대응) ---------- */
@@ -360,6 +396,58 @@
       if (ko) out[en.keys[k]] = ko;
     });
     return out;
+  }
+
+  /* 합성 문장 패턴 — 숫자·날짜가 섞여 사전에 그대로 없는 문장을 언어별 틀에 맞춰 바꿉니다. */
+  var PATTERNS = [
+    { id: 'ymdToday', re: /^(\d+)월 (\d+)일 \(([일월화수목금토])\) 오늘의 기운$/ },
+    { id: 'birthAge', re: /^(\d+)월 (\d+)일 생일 · 만 (\d+)세$/ },
+    { id: 'birthOnly', re: /^(\d+)월 (\d+)일 생일$/ },
+    { id: 'debutAnniv', re: /^(\d+)월 (\d+)일 데뷔 기념일$/ },
+    { id: 'yearsSince', re: /^데뷔 (\d+)주년$/ },
+    { id: 'luckNumber', re: /^행운 숫자 (.+)$/ },
+    { id: 'luckColor', re: /^행운 색 (.+)$/ },
+    { id: 'luckTime', re: /^행운 시간 (.+)$/ },
+    { id: 'nDays', re: /^(\d+)일$/ },
+    { id: 'nDaysOption', re: /^(\d+)일$/ },
+    { id: 'nPoint', re: /^(\d+)점$/ },
+    { id: 'starN', re: /^★ (\d+)$/ },
+    { id: 'starNItems', re: /^별 (\d+)개$/ },
+    { id: 'starsOpenN', re: /^별 (\d+)개로 (?:오늘 )?열기$/ },
+    { id: 'nPeopleGroup', re: /^(\d[\d,]*)명 · (\d[\d,]*)개 그룹에서 찾기$/ },
+    { id: 'nIdolsGroups', re: /^(\d[\d,]*)명의 아이돌 · (\d[\d,]*)개 그룹$/ },
+    { id: 'moreCount', re: /^더 보기 \((\d[\d,]*) \/ (\d[\d,]*)\)$/ },
+    { id: 'todayGanji', re: /^(\d{4}-\d{2}-\d{2}) 기준 · 오늘의 기운 (.+?)일$/ },
+    { id: 'weekBestDay', re: /^(\d{2}\.\d{2}) \(([일월화수목금토])\) · (\d+)점$/ },
+    { id: 'streakN', re: /^· 누적 (\d+)일$/ },
+    { id: 'streakSinceN', re: /^(\d+)일 연속 시$/ },
+    { id: 'birthDateTime', re: /^(\d{4})년 (\d+)월 (\d+)일 (\d{2}:\d{2})$/ },
+    { id: 'effectiveDate', re: /^시행일: (\d{4})년 (\d+)월 (\d+)일 · 버전 (.+)$/ },
+    { id: 'wonPlan', re: /^([\d,]+)원 (기념일 리포트 열기|열기)$/ },
+    { id: 'nWon', re: /^([\d,]+)원$/ },
+    { id: 'ageN', re: /^만 (\d+)세$/ },
+    { id: 'nMonthLabel', re: /^(\d+)월$/ },
+    { id: 'nMonthLine', re: /^(\d+)월은 (.+)$/ }
+  ];
+  function patternText(key) {
+    if (lang === 'ko') return undefined;
+    for (var i = 0; i < PATTERNS.length; i++) {
+      var p = PATTERNS[i];
+      var m = key.match(p.re);
+      if (!m) continue;
+      var tpl = t('pat.' + p.id);
+      if (tpl === 'pat.' + p.id) continue;
+      return String(tpl).replace(/\{(\d+)\}/g, function (_, n) { return m[Number(n)] !== undefined ? m[Number(n)] : ''; });
+    }
+    return undefined;
+  }
+
+  /* 데이터 값(포지션·태그) 번역 — 사전에 없으면 원문 */
+  function term(kind, value) {
+    if (lang === 'ko') return value;
+    var k = kind + '.' + value;
+    var hit = t(k);
+    return hit === k ? value : hit;
   }
 
   function textFor(key) {
@@ -387,10 +475,8 @@
       node.nodeValue = raw.replace(key, hit);
       return;
     }
-    if (lang === 'en') {
-      var comp = key.match(/^(\d[\d,]*)\s*명\s*·\s*(\d[\d,]*)\s*개 그룹에서 찾기$/);
-      if (comp) { node.nodeValue = raw.replace(key, comp[1] + ' idols · ' + comp[2] + ' groups'); return; }
-    }
+    var pat = patternText(key);
+    if (pat !== undefined) { node.nodeValue = raw.replace(key, pat); return; }
     var m = key.match(/^(\d[\d,]*)\s*(명|점|일|원|개|장|건)$/);
     if (m) {
       var unit = { '명': ' people', '점': ' pts', '일': ' days', '원': ' KRW', '개': '', '장': '', '건': '' }[m[2]];
@@ -449,7 +535,8 @@
     ready: load, load: load, meta: function () { return meta; },
     josa: josa, hasBatchim: hasBatchim,
     fmtDate: fmtDate, fmtNumber: fmtNumber, locale: intlLocale,
-    textFor: textFor,
+    textFor: textFor, html: html, term: term, patternText: patternText,
+    listSep: function () { var s = t('common.listSep'); return s === 'common.listSep' ? ', ' : s; },
     has: function (key) { return pick(dicts[lang], key) !== undefined; }
   };
 

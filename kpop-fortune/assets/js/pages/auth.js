@@ -2,6 +2,8 @@
 (function () {
   'use strict';
   var S = KPF.store, ui = KPF.ui, U = KPF.user;
+  document.addEventListener('kpf:lang', function () { if (typeof render === 'function') render(); });
+  document.addEventListener('kpf:rerender', function () { if (typeof render === 'function') render(); });
   ui.boot('my');
 
   var root = document.getElementById('auth-root');

@@ -2,6 +2,8 @@
 (function () {
   'use strict';
   var S = KPF.store, ui = KPF.ui, SJ = KPF.saju;
+  document.addEventListener('kpf:lang', function () { if (typeof render === 'function') render(); });
+  document.addEventListener('kpf:rerender', function () { if (typeof render === 'function') render(); });
   ui.boot('my');
 
   var root = document.getElementById('admin-root');
@@ -49,15 +51,16 @@
 
   /* ---------- 잠금 ---------- */
   function gate() {
+    var I18N = KPF.i18n, T = function (k, v, ko) { return I18N.tr(k, v, ko); };
     root.innerHTML =
-      '<h1 style="margin:6px 0 4px;font-size:22px;letter-spacing:-.03em">관리자</h1>' +
-      '<p class="small muted" style="margin:0 0 16px">관리자 PIN을 입력하세요.</p>' +
+      '<h1 style="margin:6px 0 4px;font-size:22px;letter-spacing:-.03em">' + ui.escapeHtml(T('admin.title', null, '관리자')) + '</h1>' +
+      '<p class="small muted" style="margin:0 0 16px">' + ui.escapeHtml(T('admin.pinPrompt', null, '관리자 PIN을 입력하세요.')) + '</p>' +
       '<div class="card">' +
       '<div class="field"><label>PIN</label><input id="pin" type="password" inputmode="numeric" placeholder="••••" autocomplete="current-password"></div>' +
       '<div class="form-err" id="pinerr"></div>' +
-      '<button class="btn primary block" id="go">들어가기</button>' +
-      '<p class="tiny muted" style="margin:10px 0 0">PIN은 운영 담당자만 알고 있어야 합니다. 비교용 해시만 <code>data/config.json</code>의 <code>adminPinHash</code>에 넣습니다.</p>' +
-      '<p class="tiny muted" style="margin:6px 0 0">이 화면은 <b>편집 도구</b>입니다. 수정 내용은 이 브라우저에만 저장되고, <b>overrides.json 내보내기 → 저장소 커밋</b>으로 모든 방문자에게 반영됩니다. (정식 인증은 Phase 6 Worker로 교체 예정)</p>' +
+      '<button class="btn primary block" id="go">' + ui.escapeHtml(T('admin.enter', null, '들어가기')) + '</button>' +
+      '<p class="tiny muted" style="margin:10px 0 0">' + ui.escapeHtml(T('admin.pinNote', null, 'PIN은 운영 담당자만 알고 있어야 합니다. 비교용 해시만 data/config.json 의 admin.pinHash 에 넣습니다.')) + '</p>' +
+      '<p class="tiny muted" style="margin:6px 0 0">' + ui.escapeHtml(T('admin.editorNote', null, '이 화면은 편집 도구입니다. 수정 내용은 이 브라우저에만 저장되고, overrides.json 내보내기 → 저장소 커밋으로 모든 방문자에게 반영됩니다. (정식 인증은 Phase 6 Worker로 교체 예정)')) + '</p>' +
       '</div>';
     var btn = document.getElementById('go');
     document.getElementById('pin').addEventListener('keydown', function (e) { if (e.key === 'Enter') submit(); });

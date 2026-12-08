@@ -1289,3 +1289,212 @@ html[data-theme="bias"] .entry-card.premium { border-color: color-mix(in srgb, v
 @media (max-width: 430px) {
   .chip-lang-sel { max-inline-size: 76px; padding-inline: 8px 18px; }
 }
+
+/* ============================================================
+   마감 패스 (2026-12-09) — 토큰 통일 · 8px 리듬 · 타로 보드 대비 · 카드 플레이스홀더
+   ============================================================ */
+:root {
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 18px;
+  --r-xl: 22px;
+  --sp-1: 8px;
+  --sp-2: 16px;
+  --sp-3: 24px;
+  --sp-4: 32px;
+  --ts-1: 24px;
+  --ts-2: 18px;
+  --ts-3: 15px;
+  --ts-4: 13px;
+  --table-1: #E8DAC9;
+  --table-2: #DCC8B2;
+  --table-line: rgba(90, 62, 40, 0.18);
+  --table-ink: rgba(52, 34, 24, 0.55);
+  --card-ring: rgba(255, 255, 255, 0.16);
+  --ske-1: rgba(120, 96, 78, 0.10);
+  --ske-2: rgba(120, 96, 78, 0.20);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --table-1: #1A1224;
+    --table-2: #0C0712;
+    --table-line: rgba(240, 216, 182, 0.16);
+    --table-ink: rgba(234, 220, 203, 0.5);
+    --card-ring: rgba(255, 255, 255, 0.08);
+    --ske-1: rgba(255, 255, 255, 0.04);
+    --ske-2: rgba(255, 255, 255, 0.10);
+  }
+}
+
+/* 아이콘 */
+.ico { width: 20px; height: 20px; display: inline-block; vertical-align: -4px; color: currentColor; }
+.nav-ico .ico { width: 22px; height: 22px; }
+.entry-ico .ico { width: 19px; height: 19px; color: var(--gold); }
+.btn .ico { width: 18px; height: 18px; margin-inline-end: 6px; vertical-align: -4px; }
+
+/* 타이포 스케일 */
+h1 { font-size: var(--ts-1); line-height: 1.22; }
+.section-head h2 { font-size: var(--ts-2); line-height: 1.35; }
+.card h3, .entry-card h3 { font-size: var(--ts-3); }
+.small { font-size: var(--ts-4); line-height: 1.65; }
+.tiny { line-height: 1.6; }
+
+/* 여백 리듬 */
+.section { margin-top: var(--sp-3); }
+.section-head { margin-bottom: var(--sp-2); }
+.entry-grid { gap: 12px; }
+@media (min-width: 760px) { .entry-grid { gap: 14px; } }
+.card, .entry-card, .idol-card, .list-row, .dash { border-radius: var(--r-md); }
+
+/* 데스크톱 폭·그리드 */
+@media (min-width: 1024px) {
+  .app { max-width: 1200px; padding-inline: 32px; }
+  .entry-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .idol-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .top3-row { padding: 10px 12px; }
+}
+@media (min-width: 1400px) {
+  .idol-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+
+/* 푸터 기준시간 */
+.kst-foot { margin-top: var(--sp-3); text-align: center; color: var(--ink-3); }
+.foot-time { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.04em; }
+
+/* ---------------- 타로: 밑판(테이블)과 카드 뒷면 분리 ---------------- */
+.fan-wrap {
+  margin-top: 18px;
+  height: 320px;
+  border-radius: var(--r-xl);
+  border: 1px solid var(--table-line);
+  background:
+    radial-gradient(120% 80% at 50% 118%, color-mix(in srgb, var(--gold) 20%, transparent), transparent 62%),
+    linear-gradient(180deg, var(--table-1), var(--table-2));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -24px 48px rgba(58, 36, 22, 0.14),
+    0 10px 30px rgba(60, 40, 26, 0.10);
+  overflow: hidden;
+}
+@media (prefers-color-scheme: dark) {
+  .fan-wrap {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.05),
+      inset 0 -24px 48px rgba(0, 0, 0, 0.45),
+      0 10px 30px rgba(0, 0, 0, 0.45);
+  }
+}
+.fan-wrap::before {
+  /* 테이블 위 얇은 골드 라인 — 밑판임을 분명히 */
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border-radius: calc(var(--r-xl) - 8px);
+  border: 1px solid color-mix(in srgb, var(--gold) 26%, transparent);
+  pointer-events: none;
+}
+.fan-pivot { background: radial-gradient(circle, color-mix(in srgb, var(--gold) 34%, transparent), transparent 70%); }
+
+.fan-hub .fan-card {
+  width: 64px; height: 108px;
+  border-radius: 9px;
+  border: 1px solid color-mix(in srgb, var(--gold) 70%, transparent);
+  background: linear-gradient(160deg, #3A2449, #150F23);
+  box-shadow:
+    0 0 0 1px rgba(12, 7, 18, 0.55),
+    inset 0 0 0 1px var(--card-ring),
+    0 6px 14px rgba(20, 12, 28, 0.45);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+.fan-hub .fan-card .fc-face {
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 2px rgba(236, 214, 176, 0.22), inset 0 0 26px rgba(0, 0, 0, 0.35);
+}
+.fan-hub .fan-card:hover,
+.fan-hub .fan-card:focus-visible {
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, var(--gold) 90%, transparent),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.22),
+    0 12px 26px rgba(20, 12, 28, 0.55);
+  filter: brightness(1.08);
+}
+.fan-hub .fan-card:focus-visible { outline: none; }
+
+/* 슬롯(선택된 카드 자리)도 같은 규칙 */
+.slot { border-radius: var(--r-md); border: 1px solid var(--table-line); background: color-mix(in srgb, var(--table-1) 70%, transparent); }
+.slot-face.slot-back { box-shadow: inset 0 0 0 2px rgba(236, 214, 176, 0.22); }
+.slot.filled { border-color: color-mix(in srgb, var(--gold) 65%, transparent); }
+
+/* ---------------- 아이돌 카드: 로딩/빈 이미지 상태 ---------------- */
+.idol-card { padding: 10px 10px 12px; }
+.idol-card .avatar {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  margin-bottom: 10px;
+  border-radius: var(--r-sm);
+  background:
+    linear-gradient(180deg, var(--ske-1), var(--ske-2)),
+    radial-gradient(80% 60% at 50% 0%, color-mix(in srgb, var(--gold) 16%, transparent), transparent 70%);
+  overflow: hidden;
+}
+.idol-card .avatar svg { width: 100%; height: auto; display: block; }
+.idol-card .avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.idol-card.loading .avatar::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.18) 50%, transparent 70%);
+  animation: kpf-shimmer 1.4s linear infinite;
+}
+@keyframes kpf-shimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+.idol-card img.kpf-img { opacity: 0; transition: opacity 0.28s ease, transform 0.28s ease; transform: scale(1.02); }
+.idol-card img.kpf-img.in { opacity: 1; transform: none; }
+.idol-name { font-size: 15px; font-weight: 600; }
+.idol-sub { font-size: 12px; }
+.idol-card .row.between { margin-top: 6px; }
+
+/* 아바타 플레이스홀더(원형) 공통 */
+.avatar { background: linear-gradient(160deg, var(--ske-1), var(--ske-2)); }
+.avatar-svg text { font-family: var(--serif); }
+.top3-row { align-items: center; gap: 10px; padding: 9px 4px; border-radius: var(--r-sm); }
+.top3-row .avatar { border-radius: 50%; box-shadow: 0 0 0 1px color-mix(in srgb, var(--gold) 35%, transparent); }
+.top3-rank {
+  width: 22px; height: 22px; border-radius: 50%;
+  display: grid; place-items: center;
+  font-family: var(--mono); font-size: 10px;
+  color: var(--gold); border: 1px solid var(--btn-line);
+  background: color-mix(in srgb, var(--gold) 8%, transparent);
+}
+
+/* 버튼/카드 토큰 통일 */
+.btn { border-radius: 999px; transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, border-color 0.15s ease; }
+.btn:active { transform: translateY(1px); }
+.btn:focus-visible { outline: 2px solid color-mix(in srgb, var(--gold) 70%, transparent); outline-offset: 2px; }
+.card { box-shadow: 0 1px 0 rgba(255, 255, 255, 0.25), 0 8px 22px rgba(60, 40, 26, 0.06); }
+@media (prefers-color-scheme: dark) { .card { box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03), 0 8px 22px rgba(0, 0, 0, 0.35); } }
+
+/* 모바일 터치 */
+@media (max-width: 480px) {
+  .btn, .chip, .slot, .fan-card { min-height: 44px; }
+  .fan-card { min-height: 0; }
+}
+
+/* Top 3 행 마감 */
+.top3-row { display: flex; align-items: center; gap: 12px; padding: 10px 6px; }
+.top3-row + .top3-row { border-top: 1px solid color-mix(in srgb, var(--line-2) 70%, transparent); }
+.top3-rank { flex: none; }
+.top3-ava { width: 52px; height: 52px; flex: none; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 1px color-mix(in srgb, var(--gold) 40%, transparent); }
+.top3-ava .avatar { width: 52px !important; height: 52px !important; border-radius: 50%; }
+.top3-ava svg { width: 52px; height: 52px; display: block; }
+.top3-name { font-size: 15px; font-weight: 600; line-height: 1.3; }
+.top3-fire { font-family: var(--mono); font-size: 9px; letter-spacing: .08em; color: var(--gold); border: 1px solid var(--btn-line); border-radius: 999px; padding: 1px 6px; vertical-align: 2px; }
+.top3-score { flex: none; font-family: var(--mono); font-size: 13px; color: var(--gold); background: color-mix(in srgb, var(--gold) 10%, transparent); border: 1px solid color-mix(in srgb, var(--gold) 35%, transparent); border-radius: 999px; padding: 5px 11px; }
+
+/* 플레이스홀더 이니셜이 과하게 커지지 않게 */
+.idol-card .avatar svg { width: 66%; height: auto; margin: 16% auto 0; opacity: .9; filter: saturate(.72) contrast(.96); }
+.idol-card .avatar::before {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(70% 50% at 50% 18%, rgba(255, 255, 255, 0.35), transparent 70%);
+  pointer-events: none;
+}

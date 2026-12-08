@@ -236,12 +236,61 @@
     list.forEach(function (m) {
       m.age = ageOf(m.birth, today);
       m.minor = m.age !== null && m.age < 19; /* 참고 표시용 — 노출·궁합 제한에는 사용하지 않습니다. */
+      localizeMember(m);
     });
     /* Phase 3-1: 오늘의 사진(핀 > 기념일 > 시드 로테이션)을 imageUrl 에 얹습니다. */
     if (global.KPF.images && global.KPF.images.applyToMembers) {
       try { global.KPF.images.applyToMembers(list); } catch (e) { }
     }
     return list;
+  }
+
+  /* ---------- 표시 이름·포지션·태그를 현재 언어로 (한국어 데이터는 그대로 보관) ---------- */
+  function curLang() {
+    return (global.KPF.i18n && global.KPF.i18n.current) ? global.KPF.i18n.current() : 'ko';
+  }
+  function trTerm(kind, v) {
+    try {
+      if (global.KPF.i18n && global.KPF.i18n.term) return global.KPF.i18n.term(kind, v);
+    } catch (e) { }
+    return v;
+  }
+  function sep() {
+    try {
+      if (global.KPF.i18n && global.KPF.i18n.listSep) return global.KPF.i18n.listSep();
+    } catch (e) { }
+    return ', ';
+  }
+  function localizeMember(m) {
+    if (!m || m.__loc) return;
+    m.__loc = true;
+    var nameKo = m.nameKo || m.name || '';
+    var nameEn = m.nameEn || m.name || nameKo;
+    var posKo = m.position || '';
+    var tagsKo = Array.isArray(m.tags) ? m.tags.slice() : [];
+    try {
+      Object.defineProperty(m, 'name', {
+        configurable: true, enumerable: true,
+        get: function () { return curLang() === 'ko' ? nameKo : nameEn; },
+        set: function (v) { nameKo = v; }
+      });
+      Object.defineProperty(m, 'position', {
+        configurable: true, enumerable: true,
+        get: function () {
+          if (curLang() === 'ko' || !posKo) return posKo;
+          return posKo.split(/,\s*/).map(function (t) { return trTerm('pos', t); }).join(sep());
+        },
+        set: function (v) { posKo = v; }
+      });
+      Object.defineProperty(m, 'tags', {
+        configurable: true, enumerable: true,
+        get: function () {
+          if (curLang() === 'ko') return tagsKo;
+          return tagsKo.map(function (t) { return trTerm('tag', t); });
+        },
+        set: function (v) { tagsKo = v; }
+      });
+    } catch (e) { }
   }
 
   /* ---------- 저장소 data/overrides.json 병합 (운영자 커밋 반영) ---------- */
@@ -393,9 +442,14 @@
     return list;
   }
 
+  function loc(m) {
+    if (m) localizeMember(m);
+    return m;
+  }
+
   global.KPF = global.KPF || {};
   global.KPF.data = {
-    load: load, reload: reload, group: group, member: member, dispName: dispName, card: card, deck: deck,
+    load: load, reload: reload, group: group, member: member, dispName: dispName, loc: loc, card: card, deck: deck,
     cardImagePath: cardImagePath,
     filterMembers: filterMembers,
     groupsWithCounts: groupsWithCounts, stats: stats, ageOf: ageOf,
