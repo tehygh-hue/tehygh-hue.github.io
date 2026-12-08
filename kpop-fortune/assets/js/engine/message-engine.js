@@ -26,6 +26,13 @@
   function store() { return global.KPF.store; }
   function hash(s) { var S = seed(); return S ? S.hash(s) : 0; }
 
+  /* 사전(i18n)에 있으면 그 언어 문장, 없으면 코드의 한국어 원문 */
+  function T(key, vars, ko) {
+    var I = global.KPF && global.KPF.i18n;
+    if (!I) return ko;
+    try { return I.tr(key, vars, ko); } catch (e) { return ko; }
+  }
+
   function i18nLang() {
     return (global.KPF && global.KPF.i18n && global.KPF.i18n.current) ? global.KPF.i18n.current() : 'ko';
   }
@@ -207,21 +214,26 @@
   }
 
   function weatherOf(score) {
-    if (score >= 86) return { icon: '☀️', key: 'fortune.weather.best', word: '최고', grade: 5 };
-    if (score >= 79) return { icon: '🌤️', key: 'fortune.weather.good', word: '좋음', grade: 4 };
-    if (score >= 71) return { icon: '⛅', key: 'fortune.weather.ok', word: '무난', grade: 3 };
-    if (score >= 63) return { icon: '🌧️', key: 'fortune.weather.caution', word: '주의', grade: 2 };
-    return { icon: '🌩️', key: 'fortune.weather.rest', word: '휴식', grade: 1 };
+    if (score >= 86) return { icon: '☀️', key: 'fortune.weather.best', grade: 5 };
+    if (score >= 79) return { icon: '🌤️', key: 'fortune.weather.good', grade: 4 };
+    if (score >= 71) return { icon: '⛅', key: 'fortune.weather.ok', grade: 3 };
+    if (score >= 63) return { icon: '🌧️', key: 'fortune.weather.caution', grade: 2 };
+    return { icon: '🌩️', key: 'fortune.weather.rest', grade: 1 };
   }
 
   /* 쉬운 말 '왜 그럴까?' 설명 — 원래 용어는 여기서만 */
   var EASY_REL = {
-    '상생': '오늘 기운이 내 편에서 힘을 보태는 흐름이에요',
-    '피생': '오늘 기운이 나를 도와주는 쪽으로 들어와요',
-    '비화': '오늘 기운이 나와 같은 결이라 편하게 갈 수 있어요',
-    '상극': '오늘 기운과 내 결이 달라 부딪히기 쉬워요',
-    '피극': '오늘 기운이 나를 누르는 느낌이 들어요'
+    '상생': { ko: '오늘 기운이 내 편에서 힘을 보태는 흐름이에요', key: 'dyn.rel.sangsaeng' },
+    '피생': { ko: '오늘 기운이 나를 도와주는 쪽으로 들어와요', key: 'dyn.rel.pisaeng' },
+    '비화': { ko: '오늘 기운이 나와 같은 결이라 편하게 갈 수 있어요', key: 'dyn.rel.bihwa' },
+    '상극': { ko: '오늘 기운과 내 결이 달라 부딪히기 쉬워요', key: 'dyn.rel.sanggeuk' },
+    '피극': { ko: '오늘 기운이 나를 누르는 느낌이 들어요', key: 'dyn.rel.pigeuk' }
   };
+
+  /* 십신 이름 — 다른 언어 표기 */
+  function godName(god) {
+    return T('dyn.god.' + god + '.name', null, god);
+  }
 
   function whyText(opts) {
     var god = opts.god || '';
@@ -230,12 +242,14 @@
     var todayElem = opts.todayElement || '';
     var tg = (global.KPF.saju && global.KPF.saju.TEN_GODS && global.KPF.saju.TEN_GODS[god]) || null;
     var parts = [];
-    if (tg) parts.push(tg.desc);
-    if (EASY_REL[rel]) parts.push(EASY_REL[rel] + '.');
+    if (tg) parts.push(T('dyn.god.' + god + '.desc', null, tg.desc));
+    if (EASY_REL[rel]) parts.push(T(EASY_REL[rel].key, null, EASY_REL[rel].ko) + '.');
     if (dayElem && todayElem) {
-      parts.push('나의 기본 타입은 ' + dayElem + ' 기운, 오늘의 기운은 ' + todayElem + ' 기운이에요.');
+      parts.push(T('dyn.why.dayType', { day: elem(dayElem), today: elem(todayElem) },
+        '나의 기본 타입은 ' + dayElem + ' 기운, 오늘의 기운은 ' + todayElem + ' 기운이에요.'));
     }
-    parts.push('사주에서는 오늘의 기운(일진)과 나의 기본 타입(일간)이 만드는 관계를 ‘십신(十神)’으로 읽어요. 지금은 ' + (god || '기운') + ' 자리에 해당해요.');
+    parts.push(T('dyn.why.explain', { god: godName(god) },
+      '사주에서는 오늘의 기운(일진)과 나의 기본 타입(일간)이 만드는 관계를 ‘십신(十神)’으로 읽어요. 지금은 ' + (god || '기운') + ' 자리에 해당해요.'));
     return parts.join(' ');
   }
 
@@ -299,10 +313,10 @@
     return {
       cat: cat,
       level: level,
-      headline: opts.headline || fill(head ? head.text : '오늘도 나의 속도로 가 보세요.', vars),
-      good: fill(good ? good.text : '작은 시작이 잘 풀려요.', vars),
-      caution: fill(caution ? caution.text : '한 번 더 확인하면 좋아요.', vars),
-      action: fill(action ? action.text : '{luckyTime}에 물 한 잔 마셔요.', vars),
+      headline: opts.headline || fill(head ? head.text : T('dyn.gen.headline', null, '오늘도 나의 속도로 가 보세요.'), vars),
+      good: fill(good ? good.text : T('dyn.gen.good', null, '작은 시작이 잘 풀려요.'), vars),
+      caution: fill(caution ? caution.text : T('dyn.gen.caution', null, '한 번 더 확인하면 좋아요.'), vars),
+      action: fill(action ? action.text : T('dyn.gen.action', null, '{luckyTime}에 물 한 잔 마셔요.'), vars),
       fandom: fandom ? fill(fandom.text, vars) : '',
       why: whyText(opts),
       ids: ids

@@ -104,6 +104,17 @@
   }
 
   /* ---------- 생년월일 입력 폼 ---------- */
+  /* i18n 사전이 있으면 그 언어 문장, 없으면 코드의 한국어 원문 */
+  function Tr(key, vars, ko) {
+    var I = global.KPF && global.KPF.i18n;
+    if (!I || !I.tr) return ko;
+    try { return I.tr(key, vars, ko); } catch (e) { return ko; }
+  }
+  function escT(x) {
+    return String(x === undefined || x === null ? '' : x)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
   function birthForm(host, opts) {
     opts = opts || {};
     var blank = !!opts.blank;
@@ -129,10 +140,10 @@
 
       var html =
         '<div class="field">' +
-        '<label>생년월일</label>' +
+        '<label>' + escT(Tr('dyn.birth.label', null, '생년월일')) + '</label>' +
         '<div class="seg" data-seg="cal" style="margin-bottom:8px">' +
-        '<button type="button" data-cal="solar" class="' + (st.cal === 'solar' ? 'on' : '') + '">양력</button>' +
-        '<button type="button" data-cal="lunar" class="' + (st.cal === 'lunar' ? 'on' : '') + '">음력</button>' +
+        '<button type="button" data-cal="solar" class="' + (st.cal === 'solar' ? 'on' : '') + '">' + escT(Tr('dyn.birth.solar', null, '양력')) + '</button>' +
+        '<button type="button" data-cal="lunar" class="' + (st.cal === 'lunar' ? 'on' : '') + '">' + escT(Tr('dyn.birth.lunar', null, '음력')) + '</button>' +
         '</div>' +
         (st.cal === 'solar'
           ? '<input type="date" name="bd" value="' + solarVal + '" max="' + thisYear + '-12-31" min="1900-01-01">'
@@ -143,36 +154,36 @@
           '</div>' +
           '<label class="checkline" style="margin-top:8px">' +
           '<input type="checkbox" name="leap"' + (st.leap ? ' checked' : '') + (hasLeapMonth(st.y, st.m) ? '' : ' disabled') + '> ' +
-          '<span>윤' + st.m + '월 (이 해에 윤달이 있는 경우만 선택)' + (hasLeapMonth(st.y, st.m) ? '' : ' — 선택 불가') + '</span></label>') +
+          '<span>' + escT(Tr('dyn.birth.leapCheck', { m: st.m }, '윤' + st.m + '월 (이 해에 윤달이 있는 경우만 선택)')) + (hasLeapMonth(st.y, st.m) ? '' : escT(Tr('dyn.birth.leapNa', null, ' — 선택 불가'))) + '</span></label>') +
         '<div class="field-row" style="margin-top:8px">' +
         '<input type="time" name="bt" value="' + timeVal + '">' +
         '</div>' +
-        '<div class="hint">태어난 시간을 모르면 비워두세요 (시주 제외 + 절입일 경고 표시).</div>' +
+        '<div class="hint">' + escT(Tr('dyn.birth.timeHint', null, '태어난 시간을 모르면 비워두세요 (시주 제외 + 절입일 경고 표시).')) + '</div>' +
         '</div>' +
 
         '<details class="adv">' +
-        '<summary>고급 설정 · 시간 보정</summary>' +
-        '<label class="checkline"><input type="checkbox" name="ts"' + (st.trueSolar ? ' checked' : '') + '> <span>진태양시 보정 (−30분, 서울 기준)</span></label>' +
+        '<summary>' + escT(Tr('dyn.birth.advTitle', null, '고급 설정 · 시간 보정')) + '</summary>' +
+        '<label class="checkline"><input type="checkbox" name="ts"' + (st.trueSolar ? ' checked' : '') + '> <span>' + escT(Tr('dyn.birth.trueSolar', null, '진태양시 보정 (−30분, 서울 기준)')) + '</span></label>' +
         '<div class="seg" data-seg="jasi" style="margin-top:8px">' +
-        '<button type="button" data-jasi="ya" class="' + (st.jasi === 'ya' ? 'on' : '') + '">야자시 (23시=당일)</button>' +
-        '<button type="button" data-jasi="jo" class="' + (st.jasi === 'jo' ? 'on' : '') + '">조자시 (23시=다음날)</button>' +
+        '<button type="button" data-jasi="ya" class="' + (st.jasi === 'ya' ? 'on' : '') + '">' + escT(Tr('dyn.birth.jasiYa', null, '야자시 (23시=당일)')) + '</button>' +
+        '<button type="button" data-jasi="jo" class="' + (st.jasi === 'jo' ? 'on' : '') + '">' + escT(Tr('dyn.birth.jasiJo', null, '조자시 (23시=다음날)')) + '</button>' +
         '</div>' +
-        '<p class="tiny muted" style="margin:8px 0 0">23:00~23:59 출생자의 일주 처리 방식입니다. 모르면 기본값(야자시)을 쓰세요.</p>' +
+        '<p class="tiny muted" style="margin:8px 0 0">' + escT(Tr('dyn.birth.jasiNote', null, '23:00~23:59 출생자의 일주 처리 방식입니다. 모르면 기본값(야자시)을 쓰세요.')) + '</p>' +
         '</details>' +
 
-        '<div class="field" style="margin-bottom:6px"><label>성별 (선택)</label>' +
+        '<div class="field" style="margin-bottom:6px"><label>' + escT(Tr('dyn.birth.gender', null, '성별 (선택)')) + '</label>' +
         '<div class="seg" data-seg="gender">' +
-        '<button type="button" data-g="F" class="' + (st.gender === 'F' ? 'on' : '') + '">여성</button>' +
-        '<button type="button" data-g="M" class="' + (st.gender === 'M' ? 'on' : '') + '">남성</button>' +
-        '<button type="button" data-g="" class="' + (!st.gender ? 'on' : '') + '">선택 안 함</button>' +
+        '<button type="button" data-g="F" class="' + (st.gender === 'F' ? 'on' : '') + '">' + escT(Tr('dyn.birth.female', null, '여성')) + '</button>' +
+        '<button type="button" data-g="M" class="' + (st.gender === 'M' ? 'on' : '') + '">' + escT(Tr('dyn.birth.male', null, '남성')) + '</button>' +
+        '<button type="button" data-g="" class="' + (!st.gender ? 'on' : '') + '">' + escT(Tr('dyn.birth.none', null, '선택 안 함')) + '</button>' +
         '</div></div>' +
 
         (consent ? '' :
           '<label class="checkline" style="margin:12px 0"><input type="checkbox" name="cns"> ' +
-          '<span>만 14세 이상이며, 생년월일·출생시간의 <b>사주 계산 이용</b>에 동의합니다. (필수) ' +
-          '<a href="privacy.html" target="_blank">개인정보처리방침</a> · <a href="terms.html" target="_blank">이용약관</a></span></label>') +
+          '<span>' + Tr('dyn.birth.consentPre', null, '만 14세 이상이며, 생년월일·출생시간의 ') + '<b>' + escT(Tr('dyn.birth.consentBold', null, '사주 계산 이용')) + '</b>' + escT(Tr('dyn.birth.consentPost', null, '에 동의합니다. (필수) ')) +
+          '<a href="privacy.html" target="_blank">' + escT(Tr('dyn.birth.privacy', null, '개인정보처리방침')) + '</a> · <a href="terms.html" target="_blank">' + escT(Tr('dyn.birth.terms', null, '이용약관')) + '</a></span></label>') +
 
-        (opts.button === false ? '' : '<button class="btn primary block" data-save>' + (opts.cta || '이 생년월일로 보기') + '</button>') +
+        (opts.button === false ? '' : '<button class="btn primary block" data-save>' + escT(opts.cta || Tr('dyn.birth.cta', null, '이 생년월일로 보기')) + '</button>') +
         (opts.note ? '<p class="tiny muted" style="margin:10px 0 0">' + opts.note + '</p>' : '');
 
       host.innerHTML = html;
@@ -265,17 +276,17 @@
 
   function yearOptions(sel) {
     var out = '';
-    for (var y = 2026; y >= 1900; y--) out += '<option value="' + y + '"' + (y === sel ? ' selected' : '') + '>' + y + '년</option>';
+    for (var y = 2026; y >= 1900; y--) out += '<option value="' + y + '"' + (y === sel ? ' selected' : '') + '>' + escT(Tr('dyn.unit.year', { n: y }, y + '년')) + '</option>';
     return out;
   }
   function monthOptions(sel) {
     var out = '';
-    for (var m = 1; m <= 12; m++) out += '<option value="' + m + '"' + (m === sel ? ' selected' : '') + '>' + m + '월</option>';
+    for (var m = 1; m <= 12; m++) out += '<option value="' + m + '"' + (m === sel ? ' selected' : '') + '>' + escT(Tr('dyn.unit.month', { n: m }, m + '월')) + '</option>';
     return out;
   }
   function dayOptions(sel, max) {
     var out = '';
-    for (var d = 1; d <= max; d++) out += '<option value="' + d + '"' + (d === sel ? ' selected' : '') + '>' + d + '일</option>';
+    for (var d = 1; d <= max; d++) out += '<option value="' + d + '"' + (d === sel ? ' selected' : '') + '>' + escT(Tr('dyn.unit.day', { n: d }, d + '일')) + '</option>';
     return out;
   }
 

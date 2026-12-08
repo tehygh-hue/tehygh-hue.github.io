@@ -1,0 +1,80 @@
+{
+  "lang": "pt-BR",
+  "joiner": ", ",
+  "tone": {"style": "caloroso", "maxLength": 110, "actionFirst": true, "forbidden": ["azar", "desgraça", "desastre"]},
+  "god": {
+    "비견": "seu próprio ritmo",
+    "겁재": "a garra",
+    "식신": "a calma",
+    "상관": "sua expressividade",
+    "편재": "seu faro para boas chances",
+    "정재": "a constância",
+    "편관": "a responsabilidade",
+    "정관": "o respeito às regras",
+    "편인": "a intuição",
+    "정인": "a vontade de aprender"
+  },
+  "headline": {
+    "good": ["🌤️ Hoje a chave é {w}", "🌟 {w} joga a seu favor"],
+    "neutral": ["🌥️ Hoje basta {w}", "🍃 {w}, sem forçar nada"],
+    "caution": ["🌧️ Solte um pouco {w}", "🪞 Que {w} não te arraste"]
+  },
+  "first": {
+    "good": ["Um dia em que {w} encaixa muito bem", "{w} está do seu lado hoje"],
+    "neutral": ["Se cuidar de {w}, o dia assenta", "Com {w} na medida"],
+    "caution": ["Um dia em que {w} gira sem sair do lugar", "Um dia em que {w} puxa demais por você"]
+  },
+  "second": {
+    "total": {
+      "good": ["o que você começou primeiro traz boa notícia.", "tirar o que ficou pendente destrava tudo."],
+      "neutral": ["escolha uma coisa nova só.", "seguir o de sempre dá certo."],
+      "caution": ["pode deixar a decisão importante para amanhã.", "deixe um espaço entre um compromisso e outro."]
+    },
+    "love": {
+      "good": ["cumprimente primeiro, sem peso.", "um elogio concreto aquece a relação."],
+      "neutral": ["confira uma vez o ritmo do outro.", "escreva curto e com carinho."],
+      "caution": ["anote o que incomodou e fale devagar.", "melhor não prometer sem ter certeza."]
+    },
+    "study": {
+      "good": ["abra o assunto novo primeiro: entra melhor.", "resolva o difícil pela manhã."],
+      "neutral": ["vinte minutos de revisão devolvem o ritmo.", "foque em uma matéria só."],
+      "caution": ["melhor em pedaços curtos e várias passadas do que decorar de uma vez.", "se dispersar, descanse cinco minutos e volte."]
+    },
+    "work": {
+      "good": ["avisar cedo joga a seu favor.", "proponha uma melhoria pequena."],
+      "neutral": ["organize os e-mails pela manhã.", "reduza a lista para três tarefas."],
+      "caution": ["o que fica por escrito protege você.", "termine uma coisa antes de ir para a próxima."]
+    },
+    "money": {
+      "good": ["comece a guardar, mesmo pouco.", "revise as assinaturas uma vez."],
+      "neutral": ["separe o que precisa do que deseja.", "corte mais a frequência do que o valor."],
+      "caution": ["deixe passar um dia antes de um pagamento grande.", "confira de novo o que sai em dinheiro."]
+    },
+    "social": {
+      "good": ["se você escrever primeiro, a relação amolece.", "cumprimente quem você não conhece."],
+      "neutral": ["escute mais do que fala.", "não marque mais de dois encontros."],
+      "caution": ["brincadeira leve, uma vez só.", "um mal-entendido pode esperar um dia."]
+    },
+    "health": {
+      "good": ["um copo de água e dez minutos de caminhada caem bem.", "dormir cedo deixa o amanhã leve."],
+      "neutral": ["solte pescoço e ombros com frequência.", "almoce devagar e jante leve."],
+      "caution": ["alongar é melhor do que forçar o corpo.", "cafeína só até as duas da tarde."]
+    },
+    "fandom": {
+      "good": ["escolha um palco e assista até o fim.", "um fancam basta para recarregar o ânimo."],
+      "neutral": ["defina o orçamento de fã antes de gastar.", "ouça de novo só uma música favorita."],
+      "caution": ["deixe o pagamento do merch para amanhã.", "silencie as notificações por um tempo."]
+    }
+  },
+  "tip": {
+    "total": ["Beba um copo de água e alongue por cinco minutos.", "Escreva só três coisas para hoje.", "Resolva primeiro uma mensagem pendente.", "Abra a cortina de manhã e pegue um pouco de luz.", "Antes de dormir, lembre de uma coisa boa do dia."],
+    "love": ["Mande um oi leve primeiro.", "Faça o elogio bem específico.", "Responda curto, mas com carinho.", "Escute até o fim.", "Se quiser ver a pessoa, diga sem rodeios."],
+    "study": ["Escreva a meta de hoje em uma linha.", "Estude vinte e cinco minutos e descanse cinco.", "Comece pelo problema mais difícil.", "Deixe o celular fora da mesa.", "Diga em voz alta uma coisa que aprendeu."],
+    "work": ["Defina primeiro a tarefa que você termina hoje.", "No relatório, comece pela conclusão.", "Resolva os e-mails pela manhã.", "Quando receber uma tarefa, confirme o prazo.", "Reserve quinze minutos de concentração."],
+    "money": ["Anote à noite o que gastou hoje.", "Revise uma assinatura.", "Deixe o carrinho para amanhã.", "Olhe com calma um gasto fixo.", "Mesmo pouco, mande primeiro para a poupança."],
+    "social": ["Se você chegar primeiro, a relação afrouxa.", "Mande uma linha para quem te ajudou.", "No máximo dois encontros.", "Diga em voz alta o que agradece.", "Sorria uma vez para quem é difícil."],
+    "health": ["Beba mais dois copos de água.", "Solte pescoço e ombros por três minutos.", "Almoce sem pressa.", "Desligue as telas uma hora antes de dormir.", "Use a escada uma vez."],
+    "fandom": ["Assista a um palco de {biasName}.", "Ouça de novo só uma música favorita.", "Veja um fancam inteiro.", "Escolha uma foto que você gosta.", "Anote uma coisa boa do fandom hoje."]
+  },
+  "fandom": ["Escolha um palco do seu bias e comece o dia com ele.", "Um fancam de {biasName} recarrega a bateria de hoje.", "Aumente o som da música favorita e levante o astral.", "Preencha os trajetos com as músicas de {groupName}.", "Se definir hoje o orçamento de fã, gastar fica mais tranquilo.", "Deixe um comentário curto de incentivo na comunidade.", "Coloque uma foto do bias no papel de parede.", "Anote a melhor cena do palco que você viu hoje."]
+}

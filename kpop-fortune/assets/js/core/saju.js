@@ -16,6 +16,38 @@
 (function (global) {
   'use strict';
   var A = global.KPF.astro;
+
+  /* i18n 사전이 있으면 그 언어 문장, 없으면 코드의 한국어 원문.
+     (내부 계산값은 한국어 그대로 두고 화면에 낼 때만 바꿉니다.) */
+  function Tr(key, vars, ko) {
+    var I = global.KPF && global.KPF.i18n;
+    if (!I || !I.tr) return ko;
+    try { return I.tr(key, vars, ko); } catch (e) { return ko; }
+  }
+  function elT(e) {
+    var M = global.KPF && global.KPF.messages;
+    try { return M && M.elem ? M.elem(e) : e; } catch (x) { return e; }
+  }
+  function godDesc(god) {
+    var d = TEN_GODS[god];
+    return d ? Tr('dyn.god.' + god + '.desc', null, d.desc) : '';
+  }
+  function godShort(god) {
+    var d = TEN_GODS[god];
+    return d ? Tr('dyn.god.' + god + '.short', null, d.short) : '';
+  }
+  function godName(god) {
+    return Tr('dyn.god.' + god + '.name', null, god);
+  }
+  function sinsalName(key) {
+    var d = SINSAL_DEF[key];
+    return d ? Tr('dyn.sinsal.' + key + '.name', null, d.name) : '';
+  }
+  function strengthText(strength) {
+    var v = String(strength || '');
+    var k = v.indexOf('신약') === 0 ? 'weak' : v.indexOf('신강') === 0 ? 'strong' : 'mid';
+    return Tr('dyn.strength.' + k, null, strength);
+  }
   var mod = A.mod;
 
   var ELEMENTS = ['목', '화', '토', '금', '수'];
@@ -228,10 +260,11 @@
     /* 절입일 경고: 시간을 모르면 월주가 하루 차이로 달라질 수 있음 */
     var termName = A.termNameOn(solar.y, solar.m, solar.d);
     if (!hasTime && termName) {
-      warnings.push('태어난 날이 절입일(' + termName + ')입니다. 태어난 시간을 모르면 월주가 하루 차이로 달라질 수 있어, 시간 입력을 권합니다.');
+      warnings.push(Tr('dyn.warn.solarTerm', { term: termName },
+        '태어난 날이 절입일(' + termName + ')입니다. 태어난 시간을 모르면 월주가 하루 차이로 달라질 수 있어, 시간 입력을 권합니다.'));
     }
     if (lunarIn && input.leap && !A.lunarToSolar(y, m, d, true)) {
-      warnings.push('입력한 음력 ' + m + '월은 윤달이 없어 평달로 계산했습니다.');
+      warnings.push(Tr('dyn.warn.leapMonth', { m: m }, '입력한 음력 ' + m + '월은 윤달이 없어 평달로 계산했습니다.'));
     }
 
     var jdeLocal = A.jdJ2000(solar.y, solar.m, solar.d, hour + minute / 60); // 지방시(≈KST) JD
@@ -301,7 +334,7 @@
       return same ? '편인' : '정인';
     }
     var tenGods = chars.map(function (c) {
-      return { pillar: c.pillar, name: tenGod(c.stem), target: c.stemName };
+      return { pillar: c.pillar, name: tenGod(c.stem), target: c.stemName, targetHanja: A.STEMS_HANJA[c.stem] };
     });
 
     /* 신강/신약 — 개발 명세서 11-6(1) 정확한 수식
@@ -385,10 +418,13 @@
       gi = ELEMENTS.indexOf(ELEMENTS[order[order.length - 1]]);
     }
     var reason = strength.indexOf('신약') === 0
-      ? '나의 기운이 약한 편이라, 나를 살려 주는 ' + ELEMENTS[cand] + ' 기운이 필요해요. 배움·사람·휴식으로 기운을 채우면 좋습니다.'
+      ? Tr('dyn.yongsin.weak', { el: elT(ELEMENTS[cand]) },
+        '나의 기운이 약한 편이라, 나를 살려 주는 ' + ELEMENTS[cand] + ' 기운이 필요해요. 배움·사람·휴식으로 기운을 채우면 좋습니다.')
       : strength.indexOf('신강') === 0
-        ? '나의 기운이 강한 편이라, 밖으로 쓰는 ' + ELEMENTS[cand] + ' 기운이 필요해요. 표현하고 움직이며 기운을 빼는 쪽이 좋습니다.'
-        : '다섯 기운이 비교적 고르지만 ' + ELEMENTS[cand] + ' 기운이 가장 얇아, 이를 채우는 게 좋습니다.';
+        ? Tr('dyn.yongsin.strong', { el: elT(ELEMENTS[cand]) },
+          '나의 기운이 강한 편이라, 밖으로 쓰는 ' + ELEMENTS[cand] + ' 기운이 필요해요. 표현하고 움직이며 기운을 빼는 쪽이 좋습니다.')
+        : Tr('dyn.yongsin.even', { el: elT(ELEMENTS[cand]) },
+          '다섯 기운이 비교적 고르지만 ' + ELEMENTS[cand] + ' 기운이 가장 얇아, 이를 채우는 게 좋습니다.');
     return {
       element: ELEMENTS[cand], hanja: ELEMENTS_HANJA[cand], hex: ELEM_HEX[cand],
       heeshin: ELEMENTS[hee], heeshinHex: ELEM_HEX[hee],
@@ -911,8 +947,9 @@
       relation: rel,
       branch: br,
       score: score,
-      summary: dateParts.y + '년 ' + ym.year.name + '년은 ' + saju.dayMaster.name + ' 일간에게 ' +
-        god + '의 기운이 들어오는 해입니다. ' + TEN_GODS[god].desc
+      summary: Tr('dyn.yearSummary', { y: dateParts.y, ganji: ym.year.name, name: saju.dayMaster.name, god: god },
+        dateParts.y + '년 ' + ym.year.name + '년은 ' + saju.dayMaster.name + ' 일간에게 ' +
+        god + '의 기운이 들어오는 해입니다. ' + godDesc(god))
     };
   }
 
@@ -923,7 +960,8 @@
       month: dateParts.m,
       ganji: ym.month,
       tenGod: god,
-      summary: dateParts.m + '월(' + ym.month.name + '월)은 ' + god + '의 달입니다. ' + TEN_GODS[god].desc
+      summary: Tr('dyn.monthSummary', { m: dateParts.m, ganji: ym.month.name, god: god },
+        dateParts.m + '월(' + ym.month.name + '월)은 ' + god + '의 달입니다. ' + godDesc(god))
     };
   }
 
@@ -931,6 +969,7 @@
   var SAJU_TEXTS = {
     love: {
       title: '연애운',
+      key: 'love',
       body: function (s) {
         var dohwa = hasSal(s, 'dohwa'), hong = hasSal(s, 'hongyeom');
         var out = '일간 ' + s.dayMaster.name + ' ' + s.dayMaster.element + ' 기운의 연애 스타일은 ' +
@@ -946,6 +985,7 @@
     },
     money: {
       title: '재물운',
+      key: 'money',
       body: function (s) {
         var jae = (s.tenGodCounts['정재'] || 0) + (s.tenGodCounts['편재'] || 0);
         var out = '재성(財星)이 ' + jae + '개로 ' + (jae >= 3 ? '재물의 그릇이 넓은 편' : jae === 0 ? '재물이 사주에 직접 드러나지 않는 편' : '평균적인 편') + '입니다. ';
@@ -962,6 +1002,7 @@
     },
     work: {
       title: '직장운',
+      key: 'work',
       body: function (s) {
         var gwan = (s.tenGodCounts['정관'] || 0) + (s.tenGodCounts['편관'] || 0);
         var out = '관성(官星)이 ' + gwan + '개로 ' + (gwan >= 3 ? '조직·규칙 안에서 인정받는 구조' : gwan === 0 ? '정해진 틀보다 자율성이 큰 일이 맞는 구조' : '조직과 자유 사이에서 균형을 잡는 구조') + '입니다. ';
@@ -973,6 +1014,7 @@
     },
     marriage: {
       title: '결혼운',
+      key: 'marriage',
       body: function (s) {
         var db = s.pillars.day.branch;
         var spouse = branchRelation(db, db);
@@ -986,6 +1028,7 @@
     },
     destiny: {
       title: '인연운',
+      key: 'destiny',
       body: function (s) {
         var sal = s.sinsal.map(function (x) { return x.name; });
         var out = '인연을 부르는 신살: ' + (sal.length ? sal.join(' · ') : '두드러진 신살 없음(담백한 인연형)') + '. ';
@@ -998,6 +1041,7 @@
     },
     daeun: {
       title: '대운 흐름',
+      key: 'daeun',
       body: function (s) {
         var d = s.daeun;
         var best = d.list.slice().sort(function (a, b) { return b.score - a.score; })[0];
@@ -1024,13 +1068,30 @@
     return Object.keys(SAJU_TEXTS).map(function (key) {
       var def = SAJU_TEXTS[key];
       var ov = textOverride && textOverride[key];
+      var score = key === 'daeun' ? null : salScore(s, key);
+      var koBody = def.body(s);
+      var vars = {
+        score: score, el: elT(s.dayMaster.element), style: loveStyle(s),
+        sal: (s.sinsal || []).map(function (x) { return sinsalName(x.key); }).join(' · '),
+        best: bestDaeun(s), dir: s.daeun.forward ? Tr('dyn.saju.forward', null, '순행') : Tr('dyn.saju.backward', null, '역행'),
+        startAge: s.daeun.startAge
+      };
       return {
         key: key,
-        title: (ov && ov.title) || def.title,
-        body: (ov && ov.body) || def.body(s),
-        score: key === 'daeun' ? null : salScore(s, key)
+        title: (ov && ov.title) || Tr('dyn.section.' + key + '.title', null, def.title),
+        body: (ov && ov.body) || Tr('dyn.section.' + key + '.body', vars, koBody),
+        score: score
       };
     });
+  }
+  function loveStyle(s) {
+    var map = { '목': 'wood', '화': 'fire', '토': 'earth', '금': 'metal', '수': 'water' };
+    return Tr('dyn.section.love.style.' + (map[s.dayMaster.element] || 'earth'), null, '');
+  }
+  function bestDaeun(s) {
+    var d = s.daeun;
+    var best = d.list.slice().sort(function (a, b) { return b.score - a.score; })[0] || {};
+    return (best.age !== undefined ? best.age + '~' + best.ageEnd + '(' + best.ganji + ' · ' + best.tenGod + ')' : '');
   }
 
   global.KPF = global.KPF || {};
@@ -1047,6 +1108,8 @@
     elemRelation: elemRelation, branchRelation: branchRelation, tenGodOf: tenGodOf,
     isCheonganHap: isCheonganHap, isYukhap: isYukhap, specialReasons: specialReasons,
     luckFor: luckFor, hash: hash, seeded: seeded, clamp: clamp,
-    setTextOverride: setTextOverride, resourceOf: resourceOf, outputOf: outputOf, wealthOf: wealthOf, officerOf: officerOf
+    setTextOverride: setTextOverride, resourceOf: resourceOf, outputOf: outputOf, wealthOf: wealthOf, officerOf: officerOf,
+    godDesc: godDesc, godShort: godShort, godName: godName, sinsalName: sinsalName, strengthText: strengthText, elT: elT,
+    loveStyle: loveStyle, Tr: Tr
   };
 })(typeof window !== 'undefined' ? window : globalThis);

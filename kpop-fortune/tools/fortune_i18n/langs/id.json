@@ -1,0 +1,80 @@
+{
+  "lang": "id",
+  "joiner": ", ",
+  "tone": {"style": "hangat", "maxLength": 110, "actionFirst": true, "forbidden": ["sial", "musibah", "bencana"]},
+  "god": {
+    "비견": "ritmemu sendiri",
+    "겁재": "semangat juang",
+    "식신": "ketenangan",
+    "상관": "kemampuan bicara",
+    "편재": "kepekaan pada peluang",
+    "정재": "ketekunan",
+    "편관": "rasa tanggung jawab",
+    "정관": "kedisiplinan",
+    "편인": "intuisi",
+    "정인": "semangat belajar"
+  },
+  "headline": {
+    "good": ["🌤️ Hari ini kuncinya {w}", "🌟 {w} bikin hari ini lancar"],
+    "neutral": ["🌥️ {w} secukupnya sudah cukup", "🍃 Ikuti saja {w} hari ini"],
+    "caution": ["🌧️ Coba longgarkan {w} dulu", "🪞 Jangan biarkan {w} menarikmu"]
+  },
+  "first": {
+    "good": ["{w} sedang berpihak padamu hari ini", "Hari ini {w} pas sekali"],
+    "neutral": ["Kalau {w} dijaga, hari terasa tenang", "Dengan {w} yang seimbang"],
+    "caution": ["Hari ini {w} mudah berputar tanpa arah", "Hari ini {w} gampang menyeretmu"]
+  },
+  "second": {
+    "total": {
+      "good": ["hal yang kamu mulai duluan membawa kabar baik.", "mengeluarkan yang tertunda bikin semuanya lancar."],
+      "neutral": ["pilih satu hal baru saja.", "lanjutkan yang biasa, itu sudah aman."],
+      "caution": ["keputusan penting boleh ditunda sampai besok.", "beri jeda di antara jadwal."]
+    },
+    "love": {
+      "good": ["sapa dulu dengan ringan.", "satu pujian yang jelas bikin hubungan menghangat."],
+      "neutral": ["cek dulu tempo pasanganmu.", "kirim pesan singkat tapi hangat."],
+      "caution": ["tulis dulu yang mengganjal, lalu bicara pelan-pelan.", "jangan janji kalau belum yakin."]
+    },
+    "study": {
+      "good": ["buka bab baru dulu, lebih mudah masuk.", "kerjakan soal tersulit pagi ini."],
+      "neutral": ["dua puluh menit mengulang cukup untuk dapat feel-nya.", "fokus ke satu pelajaran saja."],
+      "caution": ["lebih baik dibagi pendek dan diulang daripada sistem kebut.", "kalau fokus buyar, istirahat lima menit lalu duduk lagi."]
+    },
+    "work": {
+      "good": ["lapor lebih awal lebih menguntungkan.", "ajukan satu perbaikan kecil."],
+      "neutral": ["rapikan email pagi ini.", "kurangi daftar tugas jadi tiga."],
+      "caution": ["catat tertulis, lebih aman daripada lisan.", "selesaikan satu per satu sebelum lanjut."]
+    },
+    "money": {
+      "good": ["mulai menabung, walau sedikit.", "periksa langganan sekali."],
+      "neutral": ["pisahkan kebutuhan dan keinginan.", "kurangi frekuensinya, bukan cuma nominalnya."],
+      "caution": ["tunda pembayaran besar sehari.", "cek lagi pengeluaran tunai."]
+    },
+    "social": {
+      "good": ["kalau kamu menghubungi dulu, hubungan jadi lembut.", "sapa orang yang belum kamu kenal."],
+      "neutral": ["lebih banyak mendengar daripada bicara.", "buat maksimal dua janji."],
+      "caution": ["bercanda ringan sekali saja.", "salah paham bisa dibereskan besok."]
+    },
+    "health": {
+      "good": ["segelas air dan sepuluh menit jalan kaki cocok hari ini.", "tidur lebih awal bikin besok ringan."],
+      "neutral": ["sering-sering longgarkan leher dan bahu.", "makan siang pelan, malam ringan."],
+      "caution": ["peregangan lebih baik daripada olahraga berat.", "kafein sampai jam dua siang saja."]
+    },
+    "fandom": {
+      "good": ["pilih satu panggung dan tonton sampai habis.", "satu fancam cukup mengisi ulang mood."],
+      "neutral": ["tentukan anggaran fan dulu.", "dengar ulang satu lagu favorit saja."],
+      "caution": ["tunda pembayaran merchandise sehari.", "matikan notifikasi sebentar."]
+    }
+  },
+  "tip": {
+    "total": ["Minum segelas air dan peregangan lima menit.", "Tulis hanya tiga hal untuk hari ini.", "Selesaikan dulu satu pesan yang tertunda.", "Buka tirai pagi dan ambil sedikit cahaya.", "Sebelum tidur, ingat satu hal baik hari ini."],
+    "love": ["Kirim sapaan ringan dulu.", "Pujiannya yang jelas dan spesifik.", "Balas pendek saja, yang penting hangat.", "Dengarkan sampai selesai.", "Kalau ingin ketemu, bilang saja."],
+    "study": ["Tulis target hari ini dalam satu baris.", "Belajar dua puluh lima menit, istirahat lima.", "Mulai dari soal paling sulit.", "Taruh ponsel di luar meja.", "Ucapkan satu hal yang kamu hafal."],
+    "work": ["Tentukan dulu satu tugas yang selesai hari ini.", "Laporan mulai dari kesimpulan.", "Bereskan email pagi ini.", "Kalau diminta sesuatu, cek tenggatnya.", "Sisihkan lima belas menit untuk fokus."],
+    "money": ["Catat pengeluaran hari ini nanti malam.", "Periksa satu langganan.", "Biarkan keranjang belanja sehari.", "Lihat lagi satu pengeluaran tetap.", "Walau kecil, sisihkan dulu ke tabungan."],
+    "social": ["Kalau kamu duluan, hubungan jadi lebih longgar.", "Kirim satu kalimat ke orang yang membantumu.", "Maksimal dua janji.", "Ucapkan terima kasih dengan kata.", "Senyum sekali ke orang yang sulit kamu sukai."],
+    "health": ["Minum dua gelas air lagi.", "Longgarkan leher dan bahu tiga menit.", "Makan siang tanpa terburu-buru.", "Matikan layar satu jam sebelum tidur.", "Sekali ini naik tangga, bukan lift."],
+    "fandom": ["Tonton satu panggung {biasName}.", "Dengar ulang satu lagu favorit saja.", "Tonton satu fancam sampai habis.", "Pilih satu foto yang kamu suka.", "Catat satu hal seru soal fan hari ini."]
+  },
+  "fandom": ["Pilih satu panggung bias-mu dan mulai hari dengan itu.", "Satu fancam {biasName} cukup mengisi ulang energimu.", "Besarkan volume lagu favorit dan naikkan mood.", "Isi waktu perjalanan dengan lagu {groupName}.", "Tentukan anggaran fan hari ini biar belanja lebih tenang.", "Tinggalkan komentar penyemangat singkat di komunitas.", "Pasang satu foto bias jadi wallpaper.", "Catat adegan terbaik dari panggung yang kamu tonton hari ini."]
+}

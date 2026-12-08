@@ -222,6 +222,21 @@
     return interpolate(plural(found, vars), vars);
   }
 
+  /* 키가 사전에 없으면 코드에 있는 한국어 원문(fallback)을 그대로 씁니다.
+     → 코드가 기본 문장을 갖고, 사전이 있으면 그 언어 문장으로 바뀝니다. */
+  function tr(key, vars, fallback) {
+    if (lang === 'ko') return fillKo(fallback, vars);
+    var found = t(key, vars);
+    if (found === key || found === undefined || found === null || found === '') return fillKo(fallback, vars);
+    return found;
+  }
+  function fillKo(text, vars) {
+    if (!vars) return text;
+    return String(text).replace(/\{(\w+)\}/g, function (m, k) {
+      return vars[k] !== undefined ? String(vars[k]) : m;
+    });
+  }
+
   function set(l, opts) {
     var next = norm(l) || 'ko';
     if (SUPPORTED.indexOf(next) < 0) return Promise.resolve(lang);
@@ -429,7 +444,7 @@
 
   global.KPF = global.KPF || {};
   global.KPF.i18n = {
-    t: t, set: set, current: current, dir: dir, isEN: isEN, is: is, languages: languages, entry: entryInfo,
+    t: t, tr: tr, set: set, current: current, dir: dir, isEN: isEN, is: is, languages: languages, entry: entryInfo,
     apply: apply, translateDom: translateDom, watch: watch,
     ready: load, load: load, meta: function () { return meta; },
     josa: josa, hasBatchim: hasBatchim,

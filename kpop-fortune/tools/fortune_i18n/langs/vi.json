@@ -1,0 +1,80 @@
+{
+  "lang": "vi",
+  "joiner": ", ",
+  "tone": {"style": "ấm áp", "maxLength": 110, "actionFirst": true, "forbidden": ["xui xẻo", "tai họa"]},
+  "god": {
+    "비견": "nhịp độ của riêng mình",
+    "겁재": "tinh thần quyết thắng",
+    "식신": "sự thư thái",
+    "상관": "khả năng diễn đạt",
+    "편재": "sự nhạy bén với cơ hội",
+    "정재": "sự bền bỉ",
+    "편관": "tinh thần trách nhiệm",
+    "정관": "ý thức kỷ luật",
+    "편인": "linh cảm",
+    "정인": "tinh thần học hỏi"
+  },
+  "headline": {
+    "good": ["🌤️ Hôm nay cứ theo {w}", "🌟 {w} đang ủng hộ bạn"],
+    "neutral": ["🌥️ Nới {w} một chút là ổn", "🍃 Giữ {w} như hiện tại cũng được"],
+    "caution": ["🌧️ Tạm gác {w} lại một chút", "🪞 Đừng để {w} kéo bạn đi"]
+  },
+  "first": {
+    "good": ["Một ngày mà {w} rất vừa vặn", "Hôm nay {w} đứng về phía bạn"],
+    "neutral": ["Nếu giữ {w} cân bằng, ngày sẽ êm", "Với {w} vừa đủ"],
+    "caution": ["Hôm nay {w} dễ chạy vòng vo", "Hôm nay {w} dễ kéo bạn quá đà"]
+  },
+  "second": {
+    "total": {
+      "good": ["việc bạn bắt đầu trước sẽ mang tin tốt đến.", "lấy việc còn dở ra làm thì mọi thứ trôi rất êm."],
+      "neutral": ["chọn một việc mới là đủ.", "giữ nhịp như cũ là ổn."],
+      "caution": ["quyết định quan trọng để mai cũng không sao.", "chừa một khoảng trống giữa các lịch hẹn."]
+    },
+    "love": {
+      "good": ["chào hỏi trước một cách nhẹ nhàng.", "một lời khen cụ thể làm quan hệ ấm lên."],
+      "neutral": ["thử xem nhịp của người kia một lần.", "nhắn ngắn thôi nhưng dịu dàng."],
+      "caution": ["viết ra điều đang bận lòng rồi nói chậm lại.", "đừng nhận lời khi chưa chắc."]
+    },
+    "study": {
+      "good": ["mở bài mới trước sẽ dễ vào hơn.", "làm câu khó nhất vào buổi sáng."],
+      "neutral": ["ôn hai mươi phút là lấy lại được cảm giác.", "chỉ chọn một môn để tập trung."],
+      "caution": ["chia nhỏ và xem lại nhiều lần tốt hơn học dồn.", "nếu mất tập trung, nghỉ năm phút rồi ngồi lại."]
+    },
+    "work": {
+      "good": ["báo cáo sớm có lợi hơn.", "đề xuất một cải tiến nhỏ."],
+      "neutral": ["dọn email vào buổi sáng.", "rút danh sách việc xuống còn ba."],
+      "caution": ["ghi lại bằng văn bản an toàn hơn nói miệng.", "làm xong từng việc rồi mới sang việc khác."]
+    },
+    "money": {
+      "good": ["bắt đầu tiết kiệm dù chỉ một ít.", "xem lại các gói đăng ký một lần."],
+      "neutral": ["tách cái cần mua và cái muốn có.", "giảm số lần chi trước rồi mới giảm số tiền."],
+      "caution": ["khoản chi lớn để mai rồi xem lại.", "việc phải trả tiền mặt nên kiểm tra thêm lần nữa."]
+    },
+    "social": {
+      "good": ["nếu bạn nhắn trước, quan hệ sẽ mềm lại.", "chào cả người bạn chưa quen."],
+      "neutral": ["nghe nhiều hơn nói.", "chỉ nhận tối đa hai lời hẹn."],
+      "caution": ["trêu nhẹ một lần là đủ.", "hiểu lầm để mai giải thích cũng chưa muộn."]
+    },
+    "health": {
+      "good": ["một ly nước và mười phút đi bộ rất hợp hôm nay.", "ngủ sớm thì mai sẽ nhẹ nhõm."],
+      "neutral": ["thường xuyên thả lỏng cổ và vai.", "bữa trưa ăn chậm, bữa tối ăn nhẹ."],
+      "caution": ["giãn cơ hợp hơn là tập nặng.", "cà phê chỉ nên uống trước hai giờ chiều."]
+    },
+    "fandom": {
+      "good": ["chọn một sân khấu và xem hết.", "một clip fancam là đủ nạp lại tinh thần."],
+      "neutral": ["đặt trước ngân sách cho việc fan.", "chỉ nghe lại một bài yêu thích."],
+      "caution": ["khoản mua đồ để mai hãy trả.", "tắt thông báo một lúc để nghỉ."]
+    }
+  },
+  "tip": {
+    "total": ["Uống một ly nước và giãn cơ năm phút.", "Chỉ ghi ra ba việc cho hôm nay.", "Xử lý trước một tin nhắn còn treo.", "Buổi sáng mở rèm đón chút nắng.", "Trước khi ngủ, nhớ một điều tốt của hôm nay."],
+    "love": ["Gửi một lời chào nhẹ trước.", "Lời khen nên cụ thể.", "Trả lời ngắn cũng được, miễn dịu dàng.", "Nghe hết câu chuyện của người kia.", "Muốn gặp thì nói thẳng ra."],
+    "study": ["Viết mục tiêu hôm nay trong một dòng.", "Học hai mươi lăm phút, nghỉ năm phút.", "Bắt đầu từ câu khó nhất.", "Để điện thoại ngoài mặt bàn.", "Nói to một điều mình đã nhớ."],
+    "work": ["Chọn trước một việc chắc chắn xong hôm nay.", "Báo cáo thì nói kết luận trước.", "Dọn email vào buổi sáng.", "Nhận việc thì hỏi hạn trước.", "Dành mười lăm phút chỉ để tập trung."],
+    "money": ["Tối ghi lại hôm nay đã tiêu gì.", "Xem lại một gói đăng ký.", "Để giỏ hàng qua một ngày.", "Xem lại một khoản chi cố định.", "Dù ít cũng chuyển vào tiết kiệm trước."],
+    "social": ["Nếu mình nhắn trước, quan hệ sẽ nhẹ đi.", "Gửi một câu cho người đã giúp mình.", "Tối đa hai lời hẹn.", "Nói ra lời cảm ơn.", "Cười một lần với người khó nói chuyện."],
+    "health": ["Uống thêm hai ly nước.", "Thả lỏng cổ vai ba phút.", "Ăn trưa chậm rãi.", "Tắt màn hình một giờ trước khi ngủ.", "Thử đi thang bộ một lần."],
+    "fandom": ["Xem một sân khấu của {biasName}.", "Chỉ nghe lại một bài yêu thích.", "Xem hết một clip fancam.", "Chọn một tấm ảnh mình thích.", "Ghi lại một điều vui của việc fan hôm nay."]
+  },
+  "fandom": ["Chọn một sân khấu của người mình thích và bắt đầu ngày mới.", "Một clip fancam của {biasName} là đủ nạp năng lượng hôm nay.", "Mở to bài hát yêu thích để tâm trạng phấn lên.", "Lấp thời gian di chuyển bằng nhạc của {groupName}.", "Đặt ngân sách fan hôm nay thì tiêu sẽ thoải mái hơn.", "Để lại một bình luận cổ vũ ngắn trong cộng đồng.", "Đổi một tấm ảnh yêu thích làm hình nền.", "Ghi lại cảnh hay nhất của sân khấu hôm nay."]
+}
