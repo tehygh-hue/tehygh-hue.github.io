@@ -417,11 +417,14 @@
       '|' + isoDate(dateParts));
     var inyeon = Math.round(seeded(seed)() * 10);
 
-    var total = Math.round(clamp(ilgan + ilji + ohaeng + iljin + inyeon, 45, 99));
+    var raw = ilgan + ilji + ohaeng + iljin + inyeon; /* 0~100 원점수 */
+    /* 팬 서비스 점수대(대체로 70~95, 드물게 50대)로 완만하게 펴는 곡선 */
+    var total = Math.round(clamp(52 + raw * 0.47, 52, 99));
+    function curve(x) { return Math.round(clamp(46 + x * 0.52, 30, 99)); }
 
-    var fate = Math.round(clamp((ilgan / 30 * 0.5 + ilji / 25 * 0.35 + inyeon / 10 * 0.15) * 100, 20, 100));
-    var love = Math.round(clamp((ilgan / 30 * 0.45 + ohaeng / 20 * 0.25 + iljin / 15 * 0.3) * 100, 20, 100));
-    var personality = Math.round(clamp((ilgan / 30 * 0.35 + ilji / 25 * 0.3 + ohaeng / 20 * 0.35) * 100, 20, 100));
+    var fate = curve((ilgan / 30 * 0.5 + ilji / 25 * 0.35 + inyeon / 10 * 0.15) * 100);
+    var love = curve((ilgan / 30 * 0.45 + ohaeng / 20 * 0.25 + iljin / 15 * 0.3) * 100);
+    var personality = curve((ilgan / 30 * 0.35 + ilji / 25 * 0.3 + ohaeng / 20 * 0.35) * 100);
 
     var band = SCORE_MESSAGES.filter(function (s) { return total >= s.min; })[0];
     var msgPool = total >= 85 ? IDOL_MESSAGES.high : total >= 70 ? IDOL_MESSAGES.mid : IDOL_MESSAGES.low;
@@ -472,15 +475,22 @@
     });
     lines.push({
       title: '지지(地支) 관계',
-      body: '일지가 ' + A.BRANCHES[userSaju.pillars.day.branch] + '와 ' + A.BRANCHES[idolSaju.pillars.day.branch] +
-        '로 ' + (comp.ilji >= 20 ? '서로를 끌어당기는' : comp.ilji >= 14 ? '무난하게 흐르는' : '부딪히기 쉬운') +
-        ' 관계(' + branchRelation(userSaju.pillars.day.branch, idolSaju.pillars.day.branch).label + ')입니다. ' +
-        (comp.ilji >= 20 ? '가까워지는 속도가 빠르고 대화가 잘 통합니다.' : comp.ilji >= 14 ? '큰 마찰 없이 오래 갈 수 있습니다.' : '감정이 올라올 때 한 박자 쉬어 가면 좋습니다.')
+      body: '두 사람의 일지는 ' + A.BRANCHES[userSaju.pillars.day.branch] + '와 ' + A.BRANCHES[idolSaju.pillars.day.branch] +
+        ', ' + branchRelation(userSaju.pillars.day.branch, idolSaju.pillars.day.branch).label + ' 관계입니다. ' +
+        (comp.ilji >= 20 ? '가까워지는 속도가 빠르고 대화가 잘 통하는 조합입니다.' : comp.ilji >= 14 ? '큰 마찰 없이 오래 갈 수 있습니다.' : '감정이 올라올 때 한 박자 쉬어 가면 좋습니다.')
     });
+    var fill = userSaju.lack.filter(function (e) {
+      var idx = ELEMENTS.indexOf(e);
+      return idolSaju.counts[idx] > 0;
+    });
+    var lackText = !userSaju.lack.length
+      ? '오행이 비교적 고르게 퍼져 있어 상대의 기운을 유연하게 받아들입니다.'
+      : (fill.length
+        ? '내게 부족한 ' + userSaju.lack.join('·') + ' 기운 가운데 ' + fill.join('·') + '을(를) 상대가 채워 줍니다.'
+        : '내게 부족한 ' + userSaju.lack.join('·') + ' 기운이 상대에게도 약해, 서로 같은 자리에서 채워야 합니다.');
     lines.push({
       title: '오행 분포와 보완',
-      body: '내 오행: ' + names + ' / 상대 오행: ' + iNames + '. ' +
-        (userSaju.lack.length ? ('내게 부족한 ' + userSaju.lack.join('·') + ' 기운을 ' + (idolSaju.lack.indexOf(userSaju.lack[0]) >= 0 ? '상대도 약하지만' : '상대가 채워 줍니다.')) : '오행이 비교적 고르게 퍼져 있어 상대의 기운을 유연하게 받아들입니다.')
+      body: '내 오행: ' + names + ' / 상대 오행: ' + iNames + '. ' + lackText
     });
     lines.push({
       title: '오늘의 일진',

@@ -99,9 +99,10 @@
 
     renderPayments();
 
-    if (requestedPlan && root.querySelector('[data-buy="' + requestedPlan + '"]')) {
-      setTimeout(function () { startCheckout(requestedPlan); }, 420);
-      requestedPlan = '';
+    var autoPlan = requestedPlan;
+    requestedPlan = '';
+    if (autoPlan && root.querySelector('[data-buy="' + autoPlan + '"]')) {
+      setTimeout(function () { startCheckout(autoPlan); }, 420);
     }
   }
 

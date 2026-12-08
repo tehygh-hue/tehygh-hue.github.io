@@ -40,6 +40,7 @@
         err.textContent = '';
         S.login(email, pw).then(function () {
           ui.toast('로그인했어요');
+          ui.refreshHeader('my');
           goNext();
         }).catch(function (e) { err.textContent = e.message; });
       });
@@ -71,6 +72,7 @@
         }
         S.signup({ name: name, email: email, password: pw, birth: birth }).then(function () {
           ui.toast('가입 완료 · ' + name + '님');
+          ui.refreshHeader('my');
           goNext();
         }).catch(function (e) { err.textContent = e.message; });
       });
@@ -126,7 +128,7 @@
       '<button class="btn block ghost mt12" id="reset" style="color:#FCA5A5;border-color:rgba(248,113,113,.3)">이 브라우저 데이터 전체 삭제</button>';
 
     root.querySelector('#logout').addEventListener('click', function () {
-      S.logout(); ui.toast('로그아웃했어요'); render();
+      S.logout(); ui.refreshHeader('my'); ui.toast('로그아웃했어요'); render();
     });
     root.querySelector('#edit-name').addEventListener('click', function () {
       ui.modal({

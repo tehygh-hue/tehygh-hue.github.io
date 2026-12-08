@@ -96,7 +96,7 @@
       '<div class="divider"></div>' +
       '<div class="row wrap" style="gap:8px">' +
       '<span class="tag">행운 숫자 ' + c.luck.number + '</span>' +
-      '<span class="tag">행운 색 ' + ui.escapeHtml(c.luck.colorName) + '</span>' +
+      '<span class="tag">행운 색 ' + ui.escapeHtml(c.luck.colorName) + ' <b style="color:' + c.luck.color + '">■</b></span>' +
       '<span class="tag">행운 시간 ' + c.luck.timeRange + '</span>' +
       '</div>' +
       '</div>' +
@@ -147,11 +147,18 @@
   }
 
   function lockedDetailHtml(c) {
+    var titles = [
+      ['일간(日干) 분석', '두 사람의 일간이 만드는 기운의 방향'],
+      ['지지(地支) 관계', '일지의 합·충·형으로 보는 속도와 마찰'],
+      ['오행 분포와 보완', '부족한 오행을 누가 채워 주는지'],
+      ['오늘의 일진', '오늘 하루의 기운이 두 사람에게 어떻게 작용하는지'],
+      ['인연 지수', '생년월일로 계산한 오늘의 인연 확률']
+    ];
     return '<div class="card" style="position:relative">' +
-      '<div class="blurred">' +
-      '<div class="tarot-block"><div class="pos">일간(日干) 분석</div><p>' + ui.escapeHtml(c.detail[0].body) + '</p></div>' +
-      '<div class="tarot-block"><div class="pos">지지(地支) 관계</div><p>두 사람의 일지가 만나 만드는 관계와 오늘의 흐름을 분석합니다.</p></div>' +
-      '</div>' +
+      titles.map(function (t) {
+        return '<div class="tarot-block" style="opacity:.85"><div class="pos">🔒 ' + t[0] + '</div>' +
+          '<p class="muted small" style="margin-top:4px">' + t[1] + '</p></div>';
+      }).join('') +
       '<div class="mt12">' +
       '<div class="lockbox">' +
       '<div class="lock-ico">🔒</div>' +

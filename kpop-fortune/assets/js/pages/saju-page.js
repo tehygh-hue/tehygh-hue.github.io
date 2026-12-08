@@ -53,8 +53,13 @@
 
       '<section class="section">' +
       '<div class="section-head"><h2>십신(十神) 분석</h2><span class="tiny muted">' + (unlocked ? '열람 가능' : '프리미엄') + '</span></div>' +
-      (unlocked ? tenGodSection(saju) : '<div class="card"><div class="blurred">' + tenGodSection(saju) + '</div><div class="mt12">' +
-        ui.lockBox('십신·용신·세운 전체', '십신 분포, 일간 강약, 올해운세, 12개월 흐름을 한 번에 열람합니다.', 'saju', '4,900원으로 열람하기') + '</div></div>') +
+      (unlocked ? tenGodSection(saju) : '<div class="card">' +
+        '<div class="tagrow">' + Object.keys(saju.tenGodCounts).map(function (k) {
+          return '<span class="tag">' + k + ' ' + saju.tenGodCounts[k] + '</span>';
+        }).join('') + '</div>' +
+        '<p class="small muted" style="margin:12px 0 12px">내 사주에 들어온 십신의 분포는 위와 같습니다. 각 십신이 어느 자리에서 어떻게 작용하는지, 무엇을 보완해야 하는지는 정통 사주 리포트에서 풀어 드립니다.</p>' +
+        ui.lockBox('십신·용신·세운 전체', '십신 해석, 일간 강약, 올해운세, 12개월 흐름을 한 번에 열람합니다.', 'saju', '4,900원으로 열람하기') +
+        '</div>') +
       '</section>' +
 
       '<section class="section">' +
@@ -136,7 +141,7 @@
       금: '금(金)은 끊고 정리하는 기운입니다. 규칙과 정확성이 필요한 일에서 인정받습니다.',
       수: '수(水)는 흐르고 스며드는 기운입니다. 흐름을 읽고 연결하는 일에서 빛납니다.'
     };
-    return map[d] + ' 신강·신약(' + saju.strength + ')에 따라 에너지를 쓰는 방식이 달라집니다.';
+    return map[d] + ' 지금은 ' + saju.strength + '이라, 이 기운을 밀어붙일지 눌러 줄지가 운의 방향을 바꿉니다.';
   }
 
   function yearSection(saju) {

@@ -56,9 +56,18 @@
   function initials(name) {
     var n = String(name || '☆').replace(/\s*\(.*?\)\s*/g, '').trim();
     if (!n) return '☆';
-    var parts = n.split(' ');
+    if (/[가-힣]/.test(n)) return n.length > 5 ? n.slice(0, 5) : n;
+    var parts = n.split(/\s+/);
     if (parts.length > 1) return (parts[0][0] + parts[1][0]).toUpperCase();
-    return n.slice(0, 2).toUpperCase();
+    return n.slice(0, 4).toUpperCase();
+  }
+
+  function nameFontSize(label) {
+    var n = String(label || '').length;
+    if (n <= 2) return 34;
+    if (n === 3) return 27;
+    if (n === 4) return 22;
+    return 18;
   }
 
   function avatar(member, size, groupColor) {
@@ -88,7 +97,7 @@
       '<circle cx="82" cy="30" r="1.1" fill="#fff" opacity="0.6"/>' +
       '<circle cx="70" cy="14" r="0.9" fill="#fff" opacity="0.55"/>' +
       '<circle cx="30" cy="78" r="1" fill="#fff" opacity="0.45"/>' +
-      '<text x="50" y="58" text-anchor="middle" font-size="30" font-weight="700" fill="#ffffff" opacity="0.96" font-family="system-ui,sans-serif">' + escapeHtml(initials(m.name)) + '</text>' +
+      '<text x="50" y="' + (nameFontSize(initials(m.name)) > 24 ? 58 : 60) + '" text-anchor="middle" font-size="' + nameFontSize(initials(m.name)) + '" font-weight="700" fill="#ffffff" opacity="0.97" font-family="system-ui,-apple-system,\"Apple SD Gothic Neo\",sans-serif">' + escapeHtml(initials(m.name)) + '</text>' +
       '<text x="50" y="76" text-anchor="middle" font-size="8" font-weight="600" letter-spacing="1.6" fill="#ffffff" opacity="0.62" font-family="system-ui,sans-serif">' + escapeHtml((m.groupId || '').toUpperCase()) + '</text>' +
       '</svg>';
     var spanStyle = full
@@ -341,8 +350,12 @@
 
   function fmtWon(n) { return Number(n).toLocaleString('ko-KR') + '원'; }
 
+  var _page = 'home';
+  function refreshHeader(page) { header(page || _page); }
+
   function boot(page, opts) {
     opts = opts || {};
+    _page = page;
     header(page);
     bottomNav(page);
     reveal();
@@ -354,7 +367,7 @@
   global.KPF.ui = {
     el: el, escapeHtml: escapeHtml, avatar: avatar, initials: initials,
     toast: toast, modal: modal, closeModal: closeModal, needLogin: needLogin, lockBox: lockBox,
-    reveal: reveal, stars: stars, boot: boot,
+    reveal: reveal, stars: stars, boot: boot, refreshHeader: refreshHeader,
     drawShareCard: drawShareCard, shareImage: shareImage, download: download, fmtWon: fmtWon
   };
 })(typeof window !== 'undefined' ? window : globalThis);
