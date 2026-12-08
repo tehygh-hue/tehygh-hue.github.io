@@ -524,6 +524,21 @@
     bottomNav(page);
     reveal();
     if (opts.stars !== false) stars('kpf-stars', opts.starCount || 70);
+    if (I) {
+      I.translateDom(document.body);
+      I.watch();
+      if (I.isEN()) {
+        var app = document.querySelector('.app');
+        if (app && !document.getElementById('kpf-en-note')) {
+          var nb = document.createElement('div');
+          nb.id = 'kpf-en-note';
+          nb.className = 'notice';
+          nb.style.margin = '8px 0 0';
+          nb.innerHTML = '<span>🌐</span><div>English UI (beta). Saju readings and idol data are shown in Korean.</div>';
+          app.insertBefore(nb, app.firstChild.nextSibling);
+        }
+      }
+    }
     lazyImages();
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
   }
