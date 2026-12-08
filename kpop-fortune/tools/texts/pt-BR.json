@@ -186,5 +186,11 @@
   "dyn.birth.consentPost": ". (obrigatório) ",
   "dyn.birth.privacy": "Política de privacidade",
   "dyn.birth.terms": "Termos",
-  "dyn.birth.cta": "Ver com esta data"
+  "dyn.birth.cta": "Ver com esta data",
+  "footer.sajuNote": "O mapa usa os termos solares pela longitude eclíptica do sol e o ciclo de 60 dias (horário da Coreia). A leitura é uma versão lúdica das regras clássicas do myeongri.",
+  "dyn.relname.sangsaeng": "apoia",
+  "dyn.relname.pisaeng": "te sustenta",
+  "dyn.relname.bihwa": "mesma fibra",
+  "dyn.relname.sanggeuk": "choque",
+  "dyn.relname.pigeuk": "pressiona"
 }

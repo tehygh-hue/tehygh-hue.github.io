@@ -186,5 +186,11 @@
   "dyn.birth.consentPost": "。（必填） ",
   "dyn.birth.privacy": "隱私政策",
   "dyn.birth.terms": "使用條款",
-  "dyn.birth.cta": "用這個生日看"
+  "dyn.birth.cta": "用這個生日看",
+  "footer.sajuNote": "八字計算使用基於太陽黃經的節氣和60甲子日辰（韓國標準時間）。解讀是把傳統命理規則當作趣味來講。",
+  "dyn.relname.sangsaeng": "相生",
+  "dyn.relname.pisaeng": "被生",
+  "dyn.relname.bihwa": "比和",
+  "dyn.relname.sanggeuk": "相剋",
+  "dyn.relname.pigeuk": "被剋"
 }

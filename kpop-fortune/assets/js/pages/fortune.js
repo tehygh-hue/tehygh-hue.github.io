@@ -240,9 +240,9 @@
       host.innerHTML = scored.map(function (x) {
         var g = D.groupMap[x.m.group] || {};
         return '<a class="list-row" href="match.html?id=' + x.m.id + '">' +
-          ui.avatar({ name: x.m.name, groupId: g.name || x.m.group }, 40) +
-          '<div class="grow"><div class="t">' + esc(x.m.name) + '</div>' +
-          '<div class="d">' + esc(g.name || '') + ' · ' + esc(x.c.relation) + '</div></div>' +
+          ui.avatar({ name: KPF.data.dispName(x.m), groupId: g.name || x.m.group }, 40) +
+          '<div class="grow"><div class="t">' + esc(KPF.data.dispName(x.m)) + '</div>' +
+          '<div class="d">' + esc(g.name || '') + ' · ' + esc(T('dyn.relname.' + ({ '상생': 'sangsaeng', '피생': 'pisaeng', '비화': 'bihwa', '상극': 'sanggeuk', '피극': 'pigeuk' }[x.c.relation] || 'sangsaeng'), null, x.c.relation)) + '</div></div>' +
           '<div class="r" style="color:var(--pink-2);font-weight:800;font-size:16px">' + esc(T('dyn.score', { n: x.c.total }, x.c.total + '점')) + '</div>' +
           '</a>';
       }).join('');

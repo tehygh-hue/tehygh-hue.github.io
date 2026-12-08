@@ -612,7 +612,13 @@
   "dyn.birth.consentPost": ". (bắt buộc) ",
   "dyn.birth.privacy": "Chính sách riêng tư",
   "dyn.birth.terms": "Điều khoản",
-  "dyn.birth.cta": "Xem với ngày sinh này"
+  "dyn.birth.cta": "Xem với ngày sinh này",
+  "footer.sajuNote": "Lá số dùng mốc tiết khí theo kinh độ hoàng đạo của mặt trời và chu kỳ 60 ngày (giờ Hàn Quốc). Phần luận giải là cách chơi với quy tắc mệnh lý cổ truyền.",
+  "dyn.relname.sangsaeng": "tương sinh",
+  "dyn.relname.pisaeng": "được sinh",
+  "dyn.relname.bihwa": "đồng khí",
+  "dyn.relname.sanggeuk": "tương khắc",
+  "dyn.relname.pigeuk": "bị khắc"
  },
  "aliases": {}
 }

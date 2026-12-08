@@ -186,5 +186,11 @@
   "dyn.birth.consentPost": "ことに同意します。（必須） ",
   "dyn.birth.privacy": "プライバシーポリシー",
   "dyn.birth.terms": "利用規約",
-  "dyn.birth.cta": "この生年月日で見る"
+  "dyn.birth.cta": "この生年月日で見る",
+  "footer.sajuNote": "四柱計算は太陽黄経による節気と60干支の日辰（韓国標準時）を使います。解釈は伝統的な命理の規則を楽しむ形にしたものです。",
+  "dyn.relname.sangsaeng": "相生",
+  "dyn.relname.pisaeng": "被生",
+  "dyn.relname.bihwa": "比和",
+  "dyn.relname.sanggeuk": "相剋",
+  "dyn.relname.pigeuk": "被剋"
 }

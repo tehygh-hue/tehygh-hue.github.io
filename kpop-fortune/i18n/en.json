@@ -416,7 +416,13 @@
   "dyn.birth.consentPost": ". (required) ",
   "dyn.birth.privacy": "Privacy policy",
   "dyn.birth.terms": "Terms",
-  "dyn.birth.cta": "Read with this birth date"
+  "dyn.birth.cta": "Read with this birth date",
+  "footer.sajuNote": "The chart uses solar-term boundaries from the sun's ecliptic longitude and the 60-day cycle (Korea Standard Time). The reading is a playful take on classic myeongri rules.",
+  "dyn.relname.sangsaeng": "supports you",
+  "dyn.relname.pisaeng": "helps you",
+  "dyn.relname.bihwa": "same grain",
+  "dyn.relname.sanggeuk": "clashes",
+  "dyn.relname.pigeuk": "presses on you"
  },
  "aliases": {
   "1일": "1 day",

@@ -9,10 +9,10 @@
 
   var root = document.getElementById('saju-root');
   var today = SJ.todayParts();
-  var LABELS = {
-    year: T('dyn.pillarLong.year', null, '년주'), month: T('dyn.pillarLong.month', null, '월주'),
-    day: T('dyn.pillarLong.day', null, '일주'), hour: T('dyn.pillarLong.hour', null, '시주')
-  };
+  function LABELS(k) {
+    var ko = { year: '년주', month: '월주', day: '일주', hour: '시주' };
+    return T('dyn.pillarLong.' + k, null, ko[k] || k);
+  }
 
   var TEN_GOD_GROUP = {
     '비견': '자기', '겁재': '자기', '식신': '표현', '상관': '표현', '편재': '재물',
@@ -136,10 +136,10 @@
   function pillarTable(saju) {
     return '<div class="pillar-table">' + ['hour', 'day', 'month', 'year'].map(function (k) {
       var c = saju.chars.filter(function (x) { return x.pillar === k; })[0];
-      if (!c) return '<div class="pillar-col empty"><h5>' + LABELS[k] + '</h5><span class="pillar-char">—</span><span class="pillar-hanja">시간 모름</span></div>';
+      if (!c) return '<div class="pillar-col empty"><h5>' + LABELS(k) + '</h5><span class="pillar-char">—</span><span class="pillar-hanja">시간 모름</span></div>';
       var color = SJ.ELEM_HEX[SJ.ELEMENTS.indexOf(c.stemElem)];
       var bcolor = SJ.ELEM_HEX[SJ.ELEMENTS.indexOf(c.branchElem)];
-      return '<div class="pillar-col"><h5>' + LABELS[k] + '</h5>' +
+      return '<div class="pillar-col"><h5>' + LABELS(k) + '</h5>' +
         '<span class="pillar-char" style="color:' + color + '">' + c.stemName + '</span>' +
         '<span class="pillar-char" style="color:' + bcolor + ';margin-top:-2px">' + c.branchName + '</span>' +
         '<span class="pillar-hanja">' + c.stemHanja + c.branchHanja + '</span></div>';
@@ -172,7 +172,7 @@
     var strongest = keys.slice().sort(function (a, b) { return counts[b] - counts[a]; })[0] || '비견';
     return '<div class="card tight">' +
       saju.tenGods.map(function (t) {
-        return '<div class="kv"><span>' + esc(LABELS[t.pillar]) + ' ' + esc(isKo() ? t.target : t.targetHanja || t.target) + '</span><b>' + esc(SJ.godName(t.name)) + '</b></div>';
+        return '<div class="kv"><span>' + esc(LABELS(t.pillar)) + ' ' + esc(isKo() ? t.target : t.targetHanja || t.target) + '</span><b>' + esc(SJ.godName(t.name)) + '</b></div>';
       }).join('') +
       '<div class="divider"></div>' +
       '<div style="display:grid;gap:8px">' + keys.map(function (k) {
@@ -242,5 +242,10 @@
       '</tbody></table></div>';
   }
 
-  render();
+  function boot() {
+    if (I && I.ready) I.ready().then(render).catch(render);
+    else render();
+  }
+  document.addEventListener('kpf:lang', function () { render(); });
+  boot();
 })();

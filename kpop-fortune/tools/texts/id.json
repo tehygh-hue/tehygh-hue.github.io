@@ -186,5 +186,11 @@
   "dyn.birth.consentPost": ". (wajib) ",
   "dyn.birth.privacy": "Kebijakan privasi",
   "dyn.birth.terms": "Ketentuan",
-  "dyn.birth.cta": "Lihat dengan tanggal ini"
+  "dyn.birth.cta": "Lihat dengan tanggal ini",
+  "footer.sajuNote": "Carta memakai batas istilah matahari dari bujur ekliptika dan siklus 60 hari (waktu Korea). Tafsirnya versi ringan dari aturan myeongri klasik.",
+  "dyn.relname.sangsaeng": "mendukung",
+  "dyn.relname.pisaeng": "membantu",
+  "dyn.relname.bihwa": "sejenis",
+  "dyn.relname.sanggeuk": "benturan",
+  "dyn.relname.pigeuk": "menekan"
 }

@@ -612,7 +612,13 @@
   "dyn.birth.consentPost": " (จำเป็น) ",
   "dyn.birth.privacy": "นโยบายความเป็นส่วนตัว",
   "dyn.birth.terms": "ข้อกำหนดการใช้งาน",
-  "dyn.birth.cta": "ดูด้วยวันเกิดนี้"
+  "dyn.birth.cta": "ดูด้วยวันเกิดนี้",
+  "footer.sajuNote": "การคำนวณใช้จุดเปลี่ยนเทอมสุริยะจากลองจิจูดสุริยะและรอบ 60 วัน (เวลามาตรฐานเกาหลี) คำอ่านนี้ตีความกติกาหมิ่งลี่แบบสนุก ๆ",
+  "dyn.relname.sangsaeng": "หนุน",
+  "dyn.relname.pisaeng": "ถูกหนุน",
+  "dyn.relname.bihwa": "ญาติกัน",
+  "dyn.relname.sanggeuk": "ขัด",
+  "dyn.relname.pigeuk": "กด"
  },
  "aliases": {}
 }

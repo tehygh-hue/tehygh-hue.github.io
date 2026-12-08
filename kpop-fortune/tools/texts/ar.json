@@ -186,5 +186,11 @@
   "dyn.birth.consentPost": ". (مطلوب) ",
   "dyn.birth.privacy": "سياسة الخصوصية",
   "dyn.birth.terms": "الشروط",
-  "dyn.birth.cta": "اعرض بهذا التاريخ"
+  "dyn.birth.cta": "اعرض بهذا التاريخ",
+  "footer.sajuNote": "تُحسب الخريطة بحدود المصطلحات الشمسية وفق خط طول الشمس ودورة الستين يومًا (بتوقيت كوريا). والقراءة صياغة ترفيهية لقواعد المينغري التقليدية.",
+  "dyn.relname.sangsaeng": "يدعمك",
+  "dyn.relname.pisaeng": "يساعدك",
+  "dyn.relname.bihwa": "الطبع نفسه",
+  "dyn.relname.sanggeuk": "تصادم",
+  "dyn.relname.pigeuk": "يضغط عليك"
 }

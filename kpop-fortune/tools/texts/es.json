@@ -186,5 +186,11 @@
   "dyn.birth.consentPost": ". (obligatorio) ",
   "dyn.birth.privacy": "Política de privacidad",
   "dyn.birth.terms": "Términos",
-  "dyn.birth.cta": "Ver con esta fecha"
+  "dyn.birth.cta": "Ver con esta fecha",
+  "footer.sajuNote": "La carta usa los términos solares según la longitud eclíptica del sol y el ciclo de 60 días (hora de Corea). La lectura es una versión lúdica de las reglas clásicas del myeongri.",
+  "dyn.relname.sangsaeng": "te apoya",
+  "dyn.relname.pisaeng": "te sostiene",
+  "dyn.relname.bihwa": "misma fibra",
+  "dyn.relname.sanggeuk": "choca",
+  "dyn.relname.pigeuk": "te presiona"
 }

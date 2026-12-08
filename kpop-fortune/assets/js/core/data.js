@@ -331,6 +331,13 @@
   function reload() { cache = null; return load(); }
   function group(id) { return cache ? cache.groupMap[id] : null; }
   function member(id) { return cache ? cache.memberMap[id] : null; }
+  /* 아이돌 표시 이름 — 한국어가 아니면 nameEn(로마자) 우선 */
+  function dispName(m) {
+    if (!m) return '';
+    var lang = (global.KPF.i18n && global.KPF.i18n.current) ? global.KPF.i18n.current() : 'ko';
+    if (lang === 'ko') return m.nameKo || m.name || '';
+    return m.nameEn || m.name || '';
+  }
   function card(id) {
     if (!cache || !cache.tarot) return null;
     return cache.tarot.byId[String(id)] || null;
@@ -388,7 +395,7 @@
 
   global.KPF = global.KPF || {};
   global.KPF.data = {
-    load: load, reload: reload, group: group, member: member, card: card, deck: deck,
+    load: load, reload: reload, group: group, member: member, dispName: dispName, card: card, deck: deck,
     cardImagePath: cardImagePath,
     filterMembers: filterMembers,
     groupsWithCounts: groupsWithCounts, stats: stats, ageOf: ageOf,
