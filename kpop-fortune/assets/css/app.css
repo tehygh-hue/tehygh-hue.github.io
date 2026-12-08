@@ -347,8 +347,7 @@ img { max-width: 100%; }
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 11px;
 }
-@media (min-width: 620px) { .idol-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (min-width: 980px) { .idol-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 620px) { .idol-grid { grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)); } }
 
 .idol-card {
   position: relative;
