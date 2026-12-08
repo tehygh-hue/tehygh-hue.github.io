@@ -68,7 +68,7 @@
       dateKey: dateKey, sajuKey: key, god: f.tenGod,
       relation: f.relation, dayElement: saju.dayMaster.element,
       todayElement: f.ganji.stemElem, lucky: f.luck,
-      biasName: bias ? bias.name : '최애', groupName: group.name || '최애 그룹',
+      biasName: bias ? KPF.data.dispName(bias) : T('dyn.biasFallback', null, '최애'), groupName: group.name || T('dyn.groupFallback', null, '최애 그룹'),
       recentIds: recentIds
     };
     var scores = {};

@@ -199,5 +199,7 @@
   "dyn.birthLabel.trueSolar": " (giờ mặt trời thật)",
   "dyn.birthLabel.noTime": " (không rõ giờ)",
   "dyn.fortune.dayBranch": "nền của hôm nay",
-  "dyn.fortune.godTerm": "tên của hành"
+  "dyn.fortune.godTerm": "tên của hành",
+  "dyn.biasFallback": "thần tượng của bạn",
+  "dyn.groupFallback": "nhóm bạn thích"
 }

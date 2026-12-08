@@ -416,7 +416,9 @@
    "dyn.birthLabel.trueSolar",
    "dyn.birthLabel.noTime",
    "dyn.fortune.dayBranch",
-   "dyn.fortune.godTerm"
+   "dyn.fortune.godTerm",
+   "dyn.biasFallback",
+   "dyn.groupFallback"
   ],
   "note": "AI 번역 초안 — 제보 링크로 개선 의견을 받습니다."
  },
@@ -826,7 +828,9 @@
   "dyn.birthLabel.trueSolar": "（真太陽時校正）",
   "dyn.birthLabel.noTime": "（時間未知）",
   "dyn.fortune.dayBranch": "今天的底氣",
-  "dyn.fortune.godTerm": "氣的名字"
+  "dyn.fortune.godTerm": "氣的名字",
+  "dyn.biasFallback": "你的本命",
+  "dyn.groupFallback": "本命團"
  },
  "aliases": {}
 }

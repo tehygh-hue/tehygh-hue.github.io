@@ -199,5 +199,7 @@
   "dyn.birthLabel.trueSolar": " (ปรับเวลาสุริยะจริง)",
   "dyn.birthLabel.noTime": " (ไม่ทราบเวลา)",
   "dyn.fortune.dayBranch": "ฐานของวันนี้",
-  "dyn.fortune.godTerm": "ชื่อของธาตุ"
+  "dyn.fortune.godTerm": "ชื่อของธาตุ",
+  "dyn.biasFallback": "ศิลปินที่ชอบ",
+  "dyn.groupFallback": "วงที่ชอบ"
 }

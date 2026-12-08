@@ -199,5 +199,7 @@
   "dyn.birthLabel.trueSolar": "（真太陽時で補正）",
   "dyn.birthLabel.noTime": "（時刻不明）",
   "dyn.fortune.dayBranch": "今日の土台の気",
-  "dyn.fortune.godTerm": "気の名前"
+  "dyn.fortune.godTerm": "気の名前",
+  "dyn.biasFallback": "推し",
+  "dyn.groupFallback": "推しグループ"
 }

@@ -416,7 +416,9 @@
    "dyn.birthLabel.trueSolar",
    "dyn.birthLabel.noTime",
    "dyn.fortune.dayBranch",
-   "dyn.fortune.godTerm"
+   "dyn.fortune.godTerm",
+   "dyn.biasFallback",
+   "dyn.groupFallback"
   ],
   "note": "AI 번역 초안 — 제보 링크로 개선 의견을 받습니다."
  },
@@ -826,7 +828,9 @@
   "dyn.birthLabel.trueSolar": " (hora solar verdadera)",
   "dyn.birthLabel.noTime": " (hora sin dato)",
   "dyn.fortune.dayBranch": "la base de hoy",
-  "dyn.fortune.godTerm": "nombre de la energía"
+  "dyn.fortune.godTerm": "nombre de la energía",
+  "dyn.biasFallback": "tu bias",
+  "dyn.groupFallback": "tu grupo favorito"
  },
  "aliases": {}
 }

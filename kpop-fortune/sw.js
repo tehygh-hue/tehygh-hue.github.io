@@ -9,7 +9,7 @@
  *
  * 이미지·자산이 바뀌면 VERSION을 올려 새 캐시를 만드세요.
  */
-var VERSION = 'kpf-v9';
+var VERSION = 'kpf-v10';
 var DECK_CACHE = 'kpf-tarot-v2';
 var SHELL_CACHE = 'kpf-shell-' + VERSION;
 var PREFIX = '/assets/tarot/';

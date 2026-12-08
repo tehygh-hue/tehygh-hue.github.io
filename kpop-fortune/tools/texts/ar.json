@@ -199,5 +199,7 @@
   "dyn.birthLabel.trueSolar": " (التوقيت الشمسي الحقيقي)",
   "dyn.birthLabel.noTime": " (الساعة غير معروفة)",
   "dyn.fortune.dayBranch": "أساس اليوم",
-  "dyn.fortune.godTerm": "اسم الطاقة"
+  "dyn.fortune.godTerm": "اسم الطاقة",
+  "dyn.biasFallback": "المفضّل لديك",
+  "dyn.groupFallback": "فرقتك المفضلة"
 }

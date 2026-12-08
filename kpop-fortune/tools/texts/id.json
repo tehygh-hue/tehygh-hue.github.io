@@ -199,5 +199,7 @@
   "dyn.birthLabel.trueSolar": " (waktu matahari sejati)",
   "dyn.birthLabel.noTime": " (jam tidak diketahui)",
   "dyn.fortune.dayBranch": "dasar hari ini",
-  "dyn.fortune.godTerm": "nama energi"
+  "dyn.fortune.godTerm": "nama energi",
+  "dyn.biasFallback": "bias-mu",
+  "dyn.groupFallback": "grup favoritmu"
 }

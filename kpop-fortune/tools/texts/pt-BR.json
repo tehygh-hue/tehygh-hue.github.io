@@ -199,5 +199,7 @@
   "dyn.birthLabel.trueSolar": " (hora solar verdadeira)",
   "dyn.birthLabel.noTime": " (hora desconhecida)",
   "dyn.fortune.dayBranch": "a base do dia",
-  "dyn.fortune.godTerm": "nome da energia"
+  "dyn.fortune.godTerm": "nome da energia",
+  "dyn.biasFallback": "seu bias",
+  "dyn.groupFallback": "seu grupo favorito"
 }

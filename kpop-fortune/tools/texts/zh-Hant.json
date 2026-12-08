@@ -199,5 +199,7 @@
   "dyn.birthLabel.trueSolar": "（真太陽時校正）",
   "dyn.birthLabel.noTime": "（時間未知）",
   "dyn.fortune.dayBranch": "今天的底氣",
-  "dyn.fortune.godTerm": "氣的名字"
+  "dyn.fortune.godTerm": "氣的名字",
+  "dyn.biasFallback": "你的本命",
+  "dyn.groupFallback": "本命團"
 }

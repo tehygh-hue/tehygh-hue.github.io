@@ -221,7 +221,9 @@
    "dyn.birthLabel.trueSolar",
    "dyn.birthLabel.noTime",
    "dyn.fortune.dayBranch",
-   "dyn.fortune.godTerm"
+   "dyn.fortune.godTerm",
+   "dyn.biasFallback",
+   "dyn.groupFallback"
   ]
  },
  "keys": {
@@ -630,7 +632,9 @@
   "dyn.birthLabel.trueSolar": " (true solar time)",
   "dyn.birthLabel.noTime": " (time unknown)",
   "dyn.fortune.dayBranch": "base of the day",
-  "dyn.fortune.godTerm": "energy name"
+  "dyn.fortune.godTerm": "energy name",
+  "dyn.biasFallback": "your bias",
+  "dyn.groupFallback": "your bias group"
  },
  "aliases": {
   "1일": "1 day",

@@ -416,7 +416,9 @@
    "dyn.birthLabel.trueSolar",
    "dyn.birthLabel.noTime",
    "dyn.fortune.dayBranch",
-   "dyn.fortune.godTerm"
+   "dyn.fortune.godTerm",
+   "dyn.biasFallback",
+   "dyn.groupFallback"
   ],
   "note": "AI 번역 초안 — 제보 링크로 개선 의견을 받습니다."
  },
@@ -826,7 +828,9 @@
   "dyn.birthLabel.trueSolar": " (التوقيت الشمسي الحقيقي)",
   "dyn.birthLabel.noTime": " (الساعة غير معروفة)",
   "dyn.fortune.dayBranch": "أساس اليوم",
-  "dyn.fortune.godTerm": "اسم الطاقة"
+  "dyn.fortune.godTerm": "اسم الطاقة",
+  "dyn.biasFallback": "المفضّل لديك",
+  "dyn.groupFallback": "فرقتك المفضلة"
  },
  "aliases": {}
 }
