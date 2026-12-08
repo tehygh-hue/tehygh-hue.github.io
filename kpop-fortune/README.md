@@ -24,11 +24,42 @@ calendar.html     최애 기념일 D-Day
 terms.html        이용약관 (청약철회·환불 규정)
 privacy.html      개인정보처리방침
 
-data/idols.json   아이돌 데이터 (그룹 11 · 멤버 74 · imageUrl)
-data/tarot.json   타로 데이터 (카드 22 · 스프레드 7)
+data/idols.json   아이돌 데이터 (그룹 67 · 멤버 357 · imageUrl · mbti/mbtiSource)
+data/tarot.json   타로 데이터 (카드 22 · 스프레드 12)
+data/messages/    언어별 메시지 팩 — {lang}/tarot.json (카드·스프레드·UI·키워드 번역)
+assets/css/app.css 디자인 시스템 ("다시, 우리" 톤: 종이/미드나잇·골드·Hahmlet 세리프, 라이트/다크 자동)
+assets/tarot/neon-v1  메이저 아르카나 22장 + back.webp (600×1000 WebP ≤60KB)
 assets/js/core/   astro.js · saju.js(엔진 v2) · store.js · data.js · ui.js · user.js · i18n.js · api.js
 assets/js/pages/  화면별 스크립트
 tools/            build_pages.py · build_defaults.py · patch_idols.py · fetch_images.py · fix_images.py · run_tests.py
+                  compose_tarot_art.py(AI 아트 합성) · build_tarot_i18n.py(번역 팩 빌드) · patch_mbti.py · qa_smoke.py
+```
+
+## Phase 7 디자인·번역·타로 아트·MBTI (2026-12-09)
+
+### 디자인 시스템 이식
+- `https://dasiuri.github.io/ticket-monitor/` ("다시, 우리")의 토큰을 그대로 옮겼습니다: `--paper/--surface/--ink` 3단, 골드 `#A0773E`(라이트)/`#D9B78C`(다크), 로즈 `#AF6773`, 버튼 그라데이션, 18px 라운드, 얇은 골드 라인, 그레인 + 별가루 오버레이.
+- 라이트/다크는 `prefers-color-scheme`로 자동 전환하고, `<meta name="theme-color">`도 두 모드로 나눴습니다.
+- 제목은 Hahmlet 세리프, 라벨·숫자는 모노 계열, 본문은 Pretendard/system-ui. 17개 페이지·모바일 360px·RTL(ar) 레이아웃 유지.
+
+### 번역
+- `i18n/{lang}.json` 11개 언어 **201키 / 201키 100%** (`tools/check_i18n.py` 미번역 0건). 신규 45키(도감·미션·스트릭·신년·친구·테마·광고) + 푸터·법적 고지 11키 추가.
+- 타로 번역 팩 `data/messages/{lang}/tarot.json` = 11개 언어 × (카드 22장 이름·정/역·조언 + 스프레드 12개 이름·설명·포지션·인트로·클로징 + UI 라벨 53개 + 키워드 사전 215개). `tools/build_tarot_i18n.py`로 빌드, `data/messages/index.json` 자동 갱신.
+- `message-engine.js`에 `spreadText() · ui() · kw() · elem()`를 추가해 타로 화면 전체가 언어팩을 사용합니다.
+
+### 타로 아트
+- 메이저 아르카나 22장 + 뒷면을 AI 아트워크로 제작(`images` CLI) → `tools/compose_tarot_art.py`가 600×1000 WebP(≤60KB)·하단 로마숫자/영문명 띠·썸네일(240×400 ≤14KB)로 합성.
+- `sw.js` 캐시 버전 `kpf-v3` / `kpf-tarot-v2`로 갱신.
+
+### 아이돌 MBTI
+- 공개 프로필(Kprofiles·kpopping·tanjoubi.today·공식 인터뷰) 교차 확인값만 반영: MBTI 보유 **74 → 186명 (52%)**, `mbtiSource` 함께 저장. 미확인 인원은 추측하지 않고 비워 둠.
+- `tools/patch_mbti.py`로 배치 반영 후 `tools/build_defaults.py`로 폴백 JS 동기화.
+
+### 검증
+```
+python3 tools/check_i18n.py                 # 11개 언어 미번역 0
+python3 tools/build_tarot_i18n.py           # 카드22·스프레드12·UI·키워드 누락 0
+python3 tools/qa_smoke.py                   # 49개 체크 통과 · 콘솔 에러 0 · 타로 23장 HTTP 200/렌더 확인
 ```
 
 ## Phase 0~2 고도화 (2026-12-08)

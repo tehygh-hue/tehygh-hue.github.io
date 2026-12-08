@@ -20,6 +20,7 @@ import sys
 from playwright.sync_api import sync_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+STRICT_LEAK = False
 OUT = os.path.join(ROOT, "tools", "out", "qa")
 
 PAGES = ["index.html", "fortune.html", "tarot.html", "saju.html", "match.html?id=day6-youngk",
@@ -55,13 +56,17 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--base", default="http://127.0.0.1:8811")
     ap.add_argument("--shots", action="store_true", default=True)
+    ap.add_argument("--strict-leak", action="store_true", default=False,
+                    help="동적 사주 문구까지 포함해 한국어 잔존을 실패로 처리")
     args = ap.parse_args()
+    global STRICT_LEAK
+    STRICT_LEAK = args.strict_leak
     os.makedirs(OUT, exist_ok=True)
     results = []
     broken = []
 
     with sync_playwright() as p:
-        browser = p.chromium.launch()
+        browser = p.chromium.launch(args=["--disable-dev-shm-usage", "--no-sandbox", "--disable-gpu"])
 
         # ---------- 1) 페이지 순회 (모바일 / 데스크톱) ----------
         for label, vp in (("mobile", {"width": 360, "height": 800}), ("desktop", {"width": 1280, "height": 900})):
@@ -265,6 +270,80 @@ def main():
         if info["cards"] != 22 or info["missions"] != 3 or info["kpfErr"]:
             broken.append(info)
         page.screenshot(path=os.path.join(OUT, "dex.png"))
+        ctx.close()
+
+        # ---------- 10) 한국어 잔존(미번역) 스캔: en / ja / ar ----------
+        import re
+        import urllib.request as _u
+        LEAK_PAGES = ["index.html", "fortune.html", "tarot.html?spread=love", "dex.html", "idols.html",
+                      "match.html?id=day6-youngk", "favorites.html", "ranking.html", "calendar.html",
+                      "newyear.html?previewDate=2026-12-28", "premium.html", "friends.html", "saju.html"]
+        HANGUL = re.compile(r"[\uac00-\ud7a3]")
+        for lang in ("en", "ja", "ar"):
+            leaks = {}
+            for path in LEAK_PAGES:
+                errors = []
+                ctx, page = new_page(browser, {"width": 390, "height": 844}, errors)
+                try:
+                    page.goto(args.base + "/" + path + ("&" if "?" in path else "?") + "lang=" + lang,
+                              wait_until="domcontentloaded", timeout=15000)
+                    page.wait_for_timeout(1200)
+                    texts = page.evaluate("""() => {
+                      const out = [];
+                      const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+                      let n;
+                      while ((n = walk.nextNode())) {
+                        const t = (n.textContent || '').trim();
+                        if (t) out.push(t);
+                      }
+                      return out;
+                    }""")
+                    NATIVE = {"한국어", "일본어", "简体中文", "繁體中文", "Español", "Bahasa Indonesia", "ไทย", "Tiếng Việt", "Português (BR)", "العربية", "English"}
+                    bad = [t for t in texts if HANGUL.search(t) and t not in NATIVE]
+                    if bad:
+                        leaks[path] = bad[:6]
+                except Exception as e:
+                    leaks[path] = ["ERR " + str(e)[:80]]
+                finally:
+                    ctx.close()
+            info = {"check": "leak-" + lang, "leaks": leaks, "pages": len(leaks)}
+            results.append(info)
+            if leaks and STRICT_LEAK:
+                broken.append(info)
+
+        # ---------- 11) 타로 이미지 23장 HTTP 200 + 실제 렌더 ----------
+        tarot_assets = ["assets/tarot/neon-v1/back.webp"] + [
+            "assets/tarot/neon-v1/major-%02d.webp" % i for i in range(22)]
+        bad_http = []
+        for a in tarot_assets:
+            try:
+                with _u.urlopen(args.base + "/" + a, timeout=10000) as r:
+                    if r.status != 200:
+                        bad_http.append((a, r.status))
+            except Exception as e:
+                bad_http.append((a, str(e)[:60]))
+        errors = []
+        ctx, page = new_page(browser, {"width": 390, "height": 844}, errors)
+        page.goto(args.base + "/dex.html?lang=ko", wait_until="networkidle")
+        page.wait_for_timeout(500)
+        rendered = page.evaluate("""() => {
+          const ids = Array.from({length: 22}, (_, i) => 'major-' + String(i).padStart(2, '0'));
+          return Promise.all(ids.map(id => new Promise(res => {
+            const im = new Image();
+            im.onload = () => res([id, im.naturalWidth > 0]);
+            im.onerror = () => res([id, false]);
+            im.src = 'assets/tarot/neon-v1/' + id + '.webp';
+          })));
+        }""")
+        bad_render = [r for r in rendered if not r[1]]
+        back_ok = page.evaluate("""() => new Promise(res => { const im = new Image();
+          im.onload = () => res(im.naturalWidth > 0); im.onerror = () => res(false);
+          im.src = 'assets/tarot/neon-v1/back.webp'; })""")
+        info = {"check": "tarot-assets", "http": len(tarot_assets) - len(bad_http), "bad": bad_http,
+                "rendered": len(rendered) - len(bad_render), "back": back_ok}
+        results.append(info)
+        if bad_http or bad_render or not back_ok:
+            broken.append(info)
         ctx.close()
 
         # ---------- 10) PIN 평문 0건 ----------

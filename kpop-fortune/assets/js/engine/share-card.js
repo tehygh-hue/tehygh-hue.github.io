@@ -358,12 +358,16 @@
     });
   }
 
+  function T(k) {
+    try { return KPF.i18n && KPF.i18n.t ? KPF.i18n.t(k) : k; } catch (e) { return k; }
+  }
+
   function textOf(d) {
     var lines = [];
     if (d.template === 'tarot') {
-      lines.push('🔮 ' + (d.title || '타로') + ' · ' + (d.date || ''));
+      lines.push('🔮 ' + (d.title || 'Tarot') + ' · ' + (d.date || ''));
       if (d.question) lines.push('Q. ' + d.question);
-      (d.cards || []).forEach(function (c) { lines.push('• ' + (c.position || '') + ': ' + c.name + (c.reversed ? ' (역)' : '')); });
+      (d.cards || []).forEach(function (c) { lines.push('• ' + (c.position || '') + ': ' + c.name + (c.reversed ? (d.revTag || ' (rev)') : '')); });
       lines.push(d.message || '');
     } else if (d.template === 'match') {
       lines.push('💜 ' + (d.userName || '나') + ' ♥ ' + (d.idolName || '') + ' — ' + (d.score || '') + '점 · ' + (d.date || ''));
@@ -451,16 +455,16 @@
         });
         w.querySelector('#sc-save').addEventListener('click', function () {
           if (!canvas) return;
-          save(canvas, data.filename || 'kpop-fortune.png').then(function () { ui.toast('이미지를 저장했어요'); });
+          save(canvas, data.filename || 'kpop-fortune.png').then(function () { ui.toast(T('common.saveImage')); });
         });
         w.querySelector('#sc-share').addEventListener('click', function () {
           if (!canvas) return;
           shareFiles(canvas, data.filename || 'kpop-fortune.png', textOf(data)).then(function (r) {
-            ui.toast(r === 'shared' ? '공유했어요' : '이미지를 저장했어요');
+            ui.toast(r === 'shared' ? (T('common.share')) : (T('common.saveImage')));
           });
         });
         w.querySelector('#sc-copy').addEventListener('click', function () {
-          ui.copyText(textOf(data)).then(function (ok) { ui.toast(ok ? '결과 텍스트를 복사했어요' : '복사를 지원하지 않습니다'); });
+          ui.copyText(textOf(data)).then(function (ok) { ui.toast(ok ? (T('common.copy')) : 'Copy not supported'); });
         });
 
         if (opts.autoShare) {

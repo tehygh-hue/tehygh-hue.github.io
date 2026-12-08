@@ -73,8 +73,8 @@
         var url = imgOf(c);
         return '<div class="dex-card' + (rec ? '' : ' missing') + '">' +
           (url && rec ? '<img src="' + esc(url) + '" alt="' + esc(cardTitle(c)) + '" loading="lazy">' : '') +
-          (rec && rec.up ? '<span class="badge-up">정</span>' : '') +
-          (rec && rec.rev ? '<span class="badge-rev" style="' + (rec.up ? 'top:18px;' : '') + '">역</span>' : '') +
+          (rec && rec.up ? '<span class="badge-up">' + t('dex.upright').charAt(0) + '</span>' : '') +
+          (rec && rec.rev ? '<span class="badge-rev" style="' + (rec.up ? 'top:18px;' : '') + '">' + t('dex.reversed').charAt(0) + '</span>' : '') +
           '<span class="dex-name"><span>' + (rec ? esc(cardTitle(c)) : '?') + '</span>' +
           (rec && rec.up && rec.rev ? '<span style="color:var(--gold)">★</span>' : '') + '</span></div>';
       }).join('') + '</div>' +
@@ -94,7 +94,7 @@
       '<div class="card mt12 shield-card">' +
       '<div style="font-size:22px">🛡️</div>' +
       '<div class="grow"><div class="tiny muted">' + (I ? I.josa(String(a.streak), '은/는') : '') + '</div>' +
-      '<b style="font-size:16px">' + a.streak + '일</b> <span class="tiny muted">· ' + t('streak.shieldOwned', { n: shields }) + '</span>' +
+      '<b style="font-size:16px">' + a.streak + ' ' + t('common.days') + '</b> <span class="tiny muted">· ' + t('streak.shieldOwned', { n: shields }) + '</span>' +
       '<div class="tiny muted" style="margin-top:2px">' + t('streak.reward30') + ' · ' + t('streak.reward100') + '</div></div>' +
       '<button class="btn sm" id="shield">' + t('streak.shieldBuy', { n: shieldCost }) + '</button></div>' +
       (done ? '' : '<p class="tiny muted center mt8">' + t('home.streak.checkin') + ' →</p>') +

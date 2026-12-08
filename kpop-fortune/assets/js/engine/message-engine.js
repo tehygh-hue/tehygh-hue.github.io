@@ -112,7 +112,15 @@
           };
         });
       }
-      TAROT[target] = { lang: target, cards: cards };
+      var spreads = {}, kw = {}, ui = {};
+      for (var j = list.length - 1; j >= 0; j--) {
+        var pk = list[j];
+        if (!pk) continue;
+        if (pk.spreads) Object.keys(pk.spreads).forEach(function (k) { spreads[k] = pk.spreads[k]; });
+        if (pk.kw) Object.keys(pk.kw).forEach(function (k) { kw[k] = pk.kw[k]; });
+        if (pk.ui) Object.keys(pk.ui).forEach(function (k) { ui[k] = pk.ui[k]; });
+      }
+      TAROT[target] = { lang: target, cards: cards, spreads: spreads, kw: kw, ui: ui };
       return TAROT[target];
       });
     });
@@ -330,12 +338,103 @@
     var langNow = i18nLang();
     var pack = langNow === 'ko' ? null : (TAROT[langNow] || TAROT.en || null);
     var tr = pack && pack.cards ? pack.cards[card.id] : null;
-    var name = (tr && tr.name) || card.en || card.name;
+    var name = (tr && tr.name) || (langNow === 'ko' ? card.name : (card.en || card.name));
     var theme = card.themes && themeKey ? card.themes[themeKey] : null;
     var text = tr ? (reversed ? tr.rev : tr.up) : '';
     if (!text) text = theme ? (reversed ? theme.reversed : theme.upright) : (reversed ? card.reversed : card.upright);
     var advice = (tr && tr.advice) || card.advice;
     return { name: name, text: text, advice: advice };
+  }
+
+  /* 스프레드 이름·설명·포지션 번역 (없으면 한국어 원문) */
+  function spreadText(sp) {
+    if (!sp) return { name: '', desc: '', positions: [], intro: '', closing: '' };
+    var langNow = i18nLang();
+    var pack = langNow === 'ko' ? null : (TAROT[langNow] || TAROT.en || null);
+    var tr = pack && pack.spreads ? pack.spreads[sp.id] : null;
+    return {
+      name: (tr && tr.name) || sp.name,
+      desc: (tr && tr.desc) || sp.desc,
+      positions: (tr && tr.positions && tr.positions.length ? tr.positions : sp.positions) || [],
+      intro: (tr && tr.intro) || sp.intro,
+      closing: (tr && tr.closing) || sp.closing
+    };
+  }
+
+  /* 타로 화면 UI 문구 — {n} 등 치환 */
+  var UI_KO = {
+    starsOwned: '보유 별 {n}개',
+    quotaEmpty: '오늘 무료 사용 완료 · 추가 뽑기 별 {cost}개 또는 리워드 광고(오늘 {ad}회 남음)',
+    cardCount: '카드 장수', count1: '1장 (간단)', count3: '3장 (상세)',
+    shuffleNote: '카드는 무작위로 섞이며, 정·역방향도 함께 뽑힙니다.',
+    idolPick: '궁합을 볼 아이돌 (해석에 이름·오행·일간이 반영됩니다)',
+    extraTitle: '추가 뽑기',
+    extraBody: '오늘의 무료 뽑기를 사용했어요. 별 {cost}개로 한 번 더 뽑을까요?',
+    extraUseStars: '별 {cost}개 사용하고 뽑기', extraWatchAd: '광고 보고 뽑기 (오늘 {n}회)',
+    usedStars: '별 {n}개를 사용했어요', noStars: '별이 부족합니다',
+    doneTitle: '오늘의 타로는 여기까지', doneBody: '무료 뽑기는 하루 1장입니다. 내일 다시 만나요.',
+    goEarn: '별 모으러 가기', adTitle: '리워드 광고 (데모)', adWatching: '광고 시청 중…',
+    adDone: '리워드 광고 완료 · 1회 추가', adLimit: '오늘 광고 시청 한도를 넘었어요',
+    questionLabel: '질문 (선택)', holdLabel: '길게 눌러 섞기',
+    holdHint: '1.2초 이상 누르면 카드가 섞여요.', shuffling: '섞는 중…',
+    holdMore: '조금 더 길게(1.2초 이상) 눌러 주세요.', cardN: '카드 {n}',
+    copyOk: '결과를 복사했어요', copyFail: '복사를 지원하지 않는 브라우저입니다',
+    shareReward: '공유 보상 · 별 +{n}', photoTitle: '포토카드',
+    photoFail: '공유 카드 엔진을 불러오지 못했어요. 결과 복사를 이용해 주세요.',
+    sumAllUp: '모두 정방향으로 흐름이 열려 있어요.',
+    sumAllRev: '모두 역방향이라 지금은 안으로 정리할 시간이에요.',
+    sumMixed: '정·역이 섞여 있어 방향을 정하는 게 중요해요.',
+    sumStart: '{name}{rev}으로 시작하는 흐름이에요. {tone} {el}',
+    elStrong: '{el} 기운이 강하게 드러나요.', biasBasis: '기준',
+    relUp: '서로 돕는', relGives: '도움을 주는', relSame: '같은 결',
+    relClash: '부딪히는', relPress: '누르는',
+    baseType: '{name}의 기본 타입은 {el} 기운입니다.',
+    pairLine: '{name}은 {a} 기운, 나는 {b} 기운 — 두 기운은 {rel} 사이입니다.',
+    cardFlow: '{name}의 {el} 기운과 이 카드의 {cel} 기운은 {rel} 사이입니다.',
+    toneIn: '지금은 그 기운을 안으로 모으는 시기예요.',
+    toneOut: '지금 그 기운이 밖으로 잘 나오는 시기예요.',
+    backToTopics: '← 주제 다시 고르기',
+    pickAll: '카드를 모두 골라 주세요',
+    revTag: ' (역)',
+    pickDone: '카드를 모두 골랐어요. 슬롯의 카드를 눌러 뒤집어 보세요.',
+    revealBtn: '카드 뒤집기 →',
+    pickFirst: '카드를 먼저 골라 주세요'
+  };
+
+  /* 오행 이름 — 언어별 표기 */
+  var ELEM = {
+    ko: { 목: '목', 화: '화', 토: '토', 금: '금', 수: '수', 공기: '공기', 불: '불', 물: '물', 땅: '땅', 정신: '정신' },
+    en: { 목: 'wood', 화: 'fire', 토: 'earth', 금: 'metal', 수: 'water', 공기: 'air', 불: 'fire', 물: 'water', 땅: 'earth', 정신: 'spirit' },
+    ja: { 목: '木', 화: '火', 토: '土', 금: '金', 수: '水', 공기: '風', 불: '火', 물: '水', 땅: '土', 정신: '精神' },
+    'zh-Hans': { 목: '木', 화: '火', 토: '土', 금: '金', 수: '水', 공기: '风', 불: '火', 물: '水', 땅: '土', 정신: '精神' },
+    'zh-Hant': { 목: '木', 화: '火', 토: '土', 금: '金', 수: '水', 공기: '風', 불: '火', 물: '水', 땅: '土', 정신: '精神' },
+    es: { 목: 'madera', 화: 'fuego', 토: 'tierra', 금: 'metal', 수: 'agua', 공기: 'aire', 불: 'fuego', 물: 'agua', 땅: 'tierra', 정신: 'espíritu' },
+    id: { 목: 'kayu', 화: 'api', 토: 'tanah', 금: 'logam', 수: 'air', 공기: 'udara', 불: 'api', 물: 'air', 땅: 'tanah', 정신: 'jiwa' },
+    th: { 목: 'ไม้', 화: 'ไฟ', 토: 'ดิน', 금: 'ทอง', 수: 'น้ำ', 공기: 'ลม', 불: 'ไฟ', 물: 'น้ำ', 땅: 'ดิน', 정신: 'จิต' },
+    vi: { 목: 'mộc', 화: 'hỏa', 토: 'thổ', 금: 'kim', 수: 'thủy', 공기: 'khí', 불: 'hỏa', 물: 'thủy', 땅: 'thổ', 정신: 'tinh thần' },
+    'pt-BR': { 목: 'madeira', 화: 'fogo', 토: 'terra', 금: 'metal', 수: 'água', 공기: 'ar', 불: 'fogo', 물: 'água', 땅: 'terra', 정신: 'espírito' },
+    ar: { 목: 'الخشب', 화: 'النار', 토: 'التراب', 금: 'المعدن', 수: 'الماء', 공기: 'الهواء', 불: 'النار', 물: 'الماء', 땅: 'التراب', 정신: 'الروح' }
+  };
+
+  function elem(name) {
+    var l = i18nLang();
+    return (ELEM[l] && ELEM[l][name]) || name || '';
+  }
+
+  function ui(key, vars) {
+    var langNow = i18nLang();
+    var pack = langNow === 'ko' ? null : (TAROT[langNow] || TAROT.en || null);
+    var raw = (pack && pack.ui && pack.ui[key]) || UI_KO[key] || key;
+    return fill(raw, vars || {});
+  }
+
+  /* 타로 키워드(한국어) → 현재 언어 (사전에 없으면 원문) */
+  function kw(word) {
+    if (!word) return '';
+    var langNow = i18nLang();
+    if (langNow === 'ko') return word;
+    var pack = TAROT[langNow] || TAROT.en || null;
+    return (pack && pack.kw && pack.kw[word]) || word;
   }
 
   function ready(lang) {
@@ -349,7 +448,7 @@
     load: load, loadTarot: loadTarot, ready: ready,
     data: function () { return DATA; },
     generate: generate, generateAll: generateAll,
-    cardText: cardText,
+    cardText: cardText, spreadText: spreadText, ui: ui, kw: kw, elem: elem,
     recent: recent, remember: remember,
     levelOf: levelOf, weatherOf: weatherOf, todayKey: todayKey,
     activeEvents: activeEvents, whyText: whyText

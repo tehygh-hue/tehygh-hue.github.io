@@ -1,6 +1,20 @@
 {
   "version": 1,
   "note": "번역 데이터가 실제로 있는 폴더 목록입니다. 없는 언어를 fetch 하지 않아 404 콘솔 에러를 막습니다. 새 언어를 추가하면 여기에도 넣으세요.",
-  "fortune": ["ko"],
-  "tarot": ["en"]
+  "fortune": [
+    "ko"
+  ],
+  "tarot": [
+    "ko",
+    "en",
+    "ja",
+    "zh-Hans",
+    "zh-Hant",
+    "es",
+    "id",
+    "th",
+    "vi",
+    "pt-BR",
+    "ar"
+  ]
 }

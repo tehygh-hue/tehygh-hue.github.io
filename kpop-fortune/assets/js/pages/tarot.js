@@ -45,6 +45,19 @@
 
   function t(k, vars) { return I ? I.t(k, vars) : k; }
   function esc(s) { return ui.escapeHtml(s); }
+  /* 타로 번역 팩 헬퍼 (data/messages/{lang}/tarot.json) */
+  function TU(k, vars) {
+    try { return KPF.messages.ui(k, vars || {}); } catch (e) { return k; }
+  }
+  function SP(sp) {
+    try { return KPF.messages.spreadText(sp); } catch (e) { return sp; }
+  }
+  function KW(w) {
+    try { return KPF.messages.kw(w); } catch (e) { return w; }
+  }
+  function EL(x) {
+    try { return KPF.messages.elem(x); } catch (e) { return x; }
+  }
   function deck() {
     var d = KPF.data.deck('neon-v1') || { back: 'assets/tarot/neon-v1/back.webp', path: 'assets/tarot/neon-v1/{id}.webp' };
     return d;
@@ -102,12 +115,13 @@
   function quotaLine() {
     var q = S.tarotQuota();
     if (q.freeLeft > 0) return '<span style="color:#6EE7B7;font-weight:700">' + t('tarot.freeLeft') + '</span>';
-    return '<span class="muted">오늘 무료 사용 완료 · 추가 뽑기 별 ' + q.cost + '개 또는 리워드 광고(오늘 ' + q.adLeft + '회 남음)</span>';
+    return '<span class="muted">' + TU('quotaEmpty', { cost: q.cost, ad: q.adLeft }) + '</span>';
   }
 
   /* ---------- 1단계: 주제 선택 ---------- */
   function renderSetup() {
     var sp = spread();
+    var spT = SP(sp);
     var q = S.tarotQuota();
     var isIdol = sp.id === 'idol';
     root.innerHTML =
@@ -116,26 +130,26 @@
       '<button class="btn sm ghost" id="sfx-toggle">' + (SFX.isMuted() ? '🔇' : '🔊') + '</button>' +
       '</div>' +
       '<p class="small muted" style="margin:0 0 6px">' + t('tarot.subtitle') + '</p>' +
-      '<p class="tiny" style="margin:0 0 14px">' + quotaLine() + ' · 보유 별 ' + q.stars + '개</p>' +
+      '<p class="tiny" style="margin:0 0 14px">' + quotaLine() + ' · ' + TU('starsOwned', { n: q.stars }) + '</p>' +
       '<div class="spread-list" id="spreads">' + D.spreads.map(function (s) {
         return '<button class="spread-item ' + (s.id === state.spreadId ? 'on' : '') + '" data-sp="' + s.id + '">' +
-          '<div class="e">' + s.emoji + '</div><b>' + esc(s.name) + '</b>' +
-          '<span class="d">' + esc(s.desc) + '</span></button>';
+          '<div class="e">' + s.emoji + '</div><b>' + esc(SP(s).name) + '</b>' +
+          '<span class="d">' + esc(SP(s).desc) + '</span></button>';
       }).join('') + '</div>' +
       (isIdol ? idolPicker() : '') +
       '<div class="card mt16">' +
-      '<div class="tiny muted" style="margin-bottom:8px">카드 장수</div>' +
+      '<div class="tiny muted" style="margin-bottom:8px">' + TU('cardCount') + '</div>' +
       '<div class="seg" id="counts">' +
-      '<button data-c="1" class="' + (state.count === 1 ? 'on' : '') + '">1장 (간단)</button>' +
-      '<button data-c="3" class="' + (state.count === 3 ? 'on' : '') + '">3장 (상세)</button>' +
+      '<button data-c="1" class="' + (state.count === 1 ? 'on' : '') + '">' + TU('count1') + '</button>' +
+      '<button data-c="3" class="' + (state.count === 3 ? 'on' : '') + '">' + TU('count3') + '</button>' +
       '</div>' +
-      '<p class="small mt12" style="margin:12px 0 0;line-height:1.7">' + esc(sp.intro) + '</p>' +
-      '<div class="row wrap mt12" style="gap:6px">' + sp.positions.slice(0, state.count).map(function (p) {
+      '<p class="small mt12" style="margin:12px 0 0;line-height:1.7">' + esc(spT.intro) + '</p>' +
+      '<div class="row wrap mt12" style="gap:6px">' + spT.positions.slice(0, state.count).map(function (p) {
         return '<span class="tag">' + esc(p) + '</span>';
       }).join('') + '</div>' +
       '<button class="btn primary block" id="begin">🔮 ' + t('tarot.step.question') + '</button>' +
       '</div>' +
-      '<p class="tiny muted center mt12">카드는 무작위로 섞이며, 정·역방향도 함께 뽑힙니다.</p>';
+      '<p class="tiny muted center mt12">' + TU('shuffleNote') + '</p>';
 
     root.querySelector('#spreads').addEventListener('click', function (e) {
       var b = e.target.closest('[data-sp]');
@@ -162,7 +176,7 @@
   function idolPicker() {
     var m = idol();
     return '<div class="card mt12">' +
-      '<div class="tiny muted" style="margin-bottom:8px">궁합을 볼 아이돌 (해석에 이름·오행·일간이 반영됩니다)</div>' +
+      '<div class="tiny muted" style="margin-bottom:8px">' + TU('idolPick') + '</div>' +
       '<div class="row" style="gap:10px">' +
       (m ? '<span style="width:52px;flex:none">' + ui.avatar({ name: m.name, groupId: (KPF.data.group(m.group) || {}).name || '', imageUrl: m.imageUrl }, 52) + '</span>' : '') +
       '<select id="idol-select" class="input grow">' + members.map(function (x) {
@@ -176,10 +190,11 @@
     var saju = U.saju();
     var isj = U.idolSaju(m);
     if (!isj) return '';
-    if (!saju) return m.name + '의 기본 타입은 ' + isj.dayMaster.name + ' ' + isj.dayMaster.element + ' 기운입니다.';
+    var el = EL(isj.dayMaster.element);
+    if (!saju) return TU('baseType', { name: m.name, el: el });
     var rel = SJ.elemRelation(saju.dayMaster.elementIndex, isj.dayMaster.elementIndex);
-    var relKo = { 상생: '서로 돕는', 피생: '도움을 주는', 비화: '같은 결', 상극: '부딪히는', 피극: '누르는' }[rel];
-    return m.name + '은 ' + isj.dayMaster.element + ' 기운, 나는 ' + saju.dayMaster.element + ' 기운 — 두 기운은 ' + relKo + ' 사이입니다.';
+    var relKey = { '상생': 'relUp', '피생': 'relGives', '비화': 'relSame', '상극': 'relClash', '피극': 'relPress' }[rel] || 'relSame';
+    return TU('pairLine', { name: m.name, a: el, b: EL(saju.dayMaster.element), rel: TU(relKey) });
   }
 
   /* ---------- 뽑기 게이트 (1일 1회 무료 / 별) ---------- */
@@ -188,15 +203,15 @@
     if (q.freeLeft > 0) { S.useTarotFree(); state.phase = 'question'; render(); return; }
     if (q.stars >= q.cost) {
       ui.modal({
-        title: '추가 뽑기',
-        body: '<p class="small muted">오늘의 무료 뽑기를 사용했어요. 별 ' + q.cost + '개로 한 번 더 뽑을까요?</p>' +
-          '<p class="tiny muted">보유 별 ' + q.stars + '개</p>' +
-          '<button class="btn primary block" id="pay-stars">별 ' + q.cost + '개 사용하고 뽑기</button>' +
-          '<button class="btn ghost block" id="pay-ad">광고 보고 뽑기 (오늘 ' + q.adLeft + '회)</button>',
+        title: TU('extraTitle'),
+        body: '<p class="small muted">' + TU('extraBody', { cost: q.cost }) + '</p>' +
+          '<p class="tiny muted">' + TU('starsOwned', { n: q.stars }) + '</p>' +
+          '<button class="btn primary block" id="pay-stars">' + TU('extraUseStars', { cost: q.cost }) + '</button>' +
+          '<button class="btn ghost block" id="pay-ad">' + TU('extraWatchAd', { n: q.adLeft }) + '</button>',
         onMount: function (w) {
           w.querySelector('#pay-stars').addEventListener('click', function () {
-            if (S.useTarotStars()) { ui.closeModal(); ui.toast('별 ' + q.cost + '개를 사용했어요'); state.phase = 'question'; render(); }
-            else ui.toast('별이 부족합니다');
+            if (S.useTarotStars()) { ui.closeModal(); ui.toast(TU('usedStars', { n: q.cost })); state.phase = 'question'; render(); }
+            else ui.toast(TU('noStars'));
           });
           w.querySelector('#pay-ad').addEventListener('click', function () { ui.closeModal(); playRewardAd(beginDraw); });
         }
@@ -205,9 +220,9 @@
     }
     if (q.adLeft > 0) { playRewardAd(beginDraw); return; }
     ui.modal({
-      title: '오늘의 타로는 여기까지',
-      body: '<p class="small muted">무료 뽑기는 하루 1장입니다. 내일 다시 만나요.</p>' +
-        '<a class="btn primary block" href="premium.html#earn">별 모으러 가기</a>'
+      title: TU('doneTitle'),
+      body: '<p class="small muted">' + TU('doneBody') + '</p>' +
+        '<a class="btn primary block" href="premium.html#earn">' + TU('goEarn') + '</a>'
     });
   }
 
@@ -215,8 +230,8 @@
 
   function playRewardAd(done) {
     var wrap = ui.modal({
-      title: '리워드 광고 (데모)',
-      body: '<div class="ad-box" id="ad-box"><div class="ad-ico">🎬</div><p class="small muted">광고 시청 중… <b id="ad-t">3</b>초</p></div>',
+      title: TU('adTitle'),
+      body: '<div class="ad-box" id="ad-box"><div class="ad-ico">🎬</div><p class="small muted">' + TU('adWatching') + ' <b id="ad-t">3</b></p></div>',
       onMount: function (w) {
         var n = 3;
         var timer = setInterval(function () {
@@ -225,8 +240,8 @@
           if (node) node.textContent = n;
           if (n <= 0) {
             clearInterval(timer);
-            if (S.useTarotAd()) { ui.closeModal(); ui.toast('리워드 광고 완료 · 1회 추가'); done(); }
-            else { ui.closeModal(); ui.toast('오늘 광고 시청 한도를 넘었어요'); }
+            if (S.useTarotAd()) { ui.closeModal(); ui.toast(TU('adDone')); done(); }
+            else { ui.closeModal(); ui.toast(TU('adLimit')); }
           }
         }, 1000);
         wrap._timer = timer;
@@ -246,7 +261,7 @@
       '<div class="breathe-orb" id="orb"><span>3</span></div>' +
       '<h3 style="margin:14px 0 4px;font-size:16px">' + t('tarot.step.question') + '</h3>' +
       '<p class="small muted" style="margin:0 0 14px">' + t('tarot.question.hint') + '</p>' +
-      '<div class="field"><label>질문 (선택)</label>' +
+      '<div class="field"><label>' + TU('questionLabel') + '</label>' +
       '<input id="q" class="input" maxlength="60" placeholder="' + esc(t('tarot.question.placeholder')) + '" value="' + esc(state.question) + '"></div>' +
       '<button class="btn primary block" id="next">' + t('tarot.step.shuffle') + ' →</button>' +
       '<button class="btn ghost block mt8" id="skip">' + t('tarot.question.skip') + '</button>' +
@@ -286,8 +301,8 @@
       '<h3 style="margin:16px 0 4px;font-size:16px">' + t('tarot.step.shuffle') + '</h3>' +
       '<p class="small muted" style="margin:0 0 14px">' + t('tarot.shuffleHint') + '</p>' +
       '<button class="btn primary block hold-btn" id="hold">' +
-      '<span class="hold-fill" id="holdfill"></span><span class="hold-label">길게 눌러 섞기</span></button>' +
-      '<p class="tiny muted" style="margin:10px 0 0" id="shhint">1.2초 이상 누르면 카드가 섞여요.</p>' +
+      '<span class="hold-fill" id="holdfill"></span><span class="hold-label">' + TU('holdLabel') + '</span></button>' +
+      '<p class="tiny muted" style="margin:10px 0 0" id="shhint">' + TU('holdHint') + '</p>' +
       '</div>';
 
     var stack = document.getElementById('deckstack');
@@ -304,7 +319,7 @@
       holdStart = Date.now();
       stack.classList.add('shuffling');
       SFX.play('shuffle');
-      hint.textContent = '섞는 중…';
+      hint.textContent = TU('shuffling');
       holdTimer = setInterval(function () {
         var pct = Math.min(100, (Date.now() - holdStart) / 1600 * 100);
         fill.style.width = pct + '%';
@@ -319,7 +334,7 @@
         clearInterval(holdTimer);
         stack.classList.remove('shuffling');
         fill.style.width = '0%';
-        hint.textContent = '조금 더 길게(1.2초 이상) 눌러 주세요.';
+        hint.textContent = TU('holdMore');
         return;
       }
       finish();
@@ -369,17 +384,19 @@
   /* ---------- 4~5단계: 부채꼴 → 슬롯 → 한 장씩 뒤집기 ---------- */
   function renderStage() {
     var sp = spread();
+    var spT = SP(sp);
     var need = state.count;
     var back = deck().back;
     root.innerHTML =
       '<div class="row between" style="margin:6px 0 2px">' +
-      '<h1 style="margin:0;font-size:19px;letter-spacing:-.03em">' + sp.emoji + ' ' + esc(sp.name) + '</h1>' +
+      '<h1 style="margin:0;font-size:19px;letter-spacing:-.03em">' + sp.emoji + ' ' + esc(spT.name) + '</h1>' +
       '<span class="tiny muted" id="stage-count">' + state.picked.length + ' / ' + need + '</span>' +
       '</div>' +
       '<div class="tarot-stage" id="stage">' +
       '<div class="slot-row" id="slots">' + Array.from({ length: need }).map(function (_, i) {
-        return '<button class="slot" data-slot="' + i + '" aria-label="' + esc(sp.positions[i] || ('카드 ' + (i + 1))) + '">' +
-          '<span class="slot-pos">' + esc(sp.positions[i] || ('카드 ' + (i + 1))) + '</span>' +
+        var posT = spT.positions[i] || TU('cardN', { n: i + 1 });
+        return '<button class="slot" data-slot="' + i + '" aria-label="' + esc(posT) + '">' +
+          '<span class="slot-pos">' + esc(posT) + '</span>' +
           '<span class="slot-card"><span class="slot-inner">' +
           '<span class="slot-face slot-back" style="background-image:url(\'' + back + '\')">✦</span>' +
           '<span class="slot-face slot-front"></span>' +
@@ -389,13 +406,13 @@
       '<div class="fan-wrap" id="fanwrap">' +
       '<div class="fan-hub" id="fanhub">' + state.deck.map(function (id, i) {
         var angle = -55 + (110 / Math.max(1, state.deck.length - 1)) * i;
-        return '<button class="fan-card" data-id="' + id + '" data-i="' + i + '" style="--a:' + angle.toFixed(2) + 'deg" aria-label="카드 ' + (i + 1) + '">' +
+        return '<button class="fan-card" data-id="' + id + '" data-i="' + i + '" style="--a:' + angle.toFixed(2) + 'deg" aria-label="' + esc(TU('cardN', { n: i + 1 })) + '">' +
           '<span class="fc-face" style="background-image:url(\'' + back + '\')"></span></button>';
       }).join('') + '</div>' +
       '<div class="fan-pivot"></div>' +
       '</div>' +
       '<div class="row mt12" style="gap:8px">' +
-      '<button class="btn grow ghost" id="back">← 주제 다시 고르기</button>' +
+      '<button class="btn grow ghost" id="back">' + TU('backToTopics') + '</button>' +
       '<button class="btn grow primary" id="reveal" disabled>' + t('tarot.step.flip') + '</button>' +
       '</div></div>';
 
@@ -416,7 +433,7 @@
     });
     el.reveal.addEventListener('click', function () {
       var first = el.slots.querySelector('.slot:not(.filled)');
-      if (first) { ui.toast('카드를 모두 골라 주세요'); return; }
+      if (first) { ui.toast(TU('pickAll')); return; }
       el.stage.classList.add('flipping');
       ui.toast(t('tarot.flipHint'));
     });
@@ -481,10 +498,10 @@
     flyToSlot(btn, slot, id, slotIndex);
     el.count.textContent = state.picked.length + ' / ' + state.count;
     if (state.picked.length >= state.count) {
-      el.hint.textContent = '카드를 모두 골랐어요. 슬롯의 카드를 눌러 뒤집어 보세요.';
+      el.hint.textContent = TU('pickDone');
       el.stage.classList.add('all-picked');
       el.reveal.disabled = false;
-      el.reveal.textContent = '카드 뒤집기 →';
+      el.reveal.textContent = TU('revealBtn');
       SFX.vibrate(18);
     }
   }
@@ -529,7 +546,7 @@
       var slot = e.target.closest('.slot');
       if (!slot) return;
       if (!slot.classList.contains('filled')) {
-        ui.toast('카드를 먼저 골라 주세요');
+        ui.toast(TU('pickFirst'));
         return;
       }
       if (!el.stage.classList.contains('all-picked')) return;
@@ -574,9 +591,9 @@
       '<span class="sf-text">' +
       '<b>' + esc(nm) + '</b>' +
       '<small>' + card.num + ' · ' + esc(card.en) + '</small>' +
-      '<em class="' + (rev ? 'dn' : 'up') + '">' + (rev ? '역방향' : '정방향') + '</em>' +
+      '<em class="' + (rev ? 'dn' : 'up') + '">' + (rev ? t('dex.reversed') : t('dex.upright')) + '</em>' +
       '</span>' +
-      '<span class="sf-badge ' + (rev ? 'dn' : 'up') + '">' + (rev ? '역' : '정') + '</span>';
+      '<span class="sf-badge ' + (rev ? 'dn' : 'up') + '">' + (rev ? t('dex.reversed').slice(0, 1) : t('dex.upright').slice(0, 1)) + '</span>';
     var img = new Image();
     img.onerror = function () { front.classList.add('image-failed'); front.classList.remove('has-image'); };
     if (url) img.src = url;
@@ -586,6 +603,7 @@
     var stage = el.stage;
     if (!stage || document.getElementById('tarot-summary')) return;
     var sp = spread();
+    var spT = SP(sp);
     var picked = state.picked.map(function (id) { return { card: cardById(id), reversed: state.reversed[id] }; });
     var summary = buildSummary(picked, sp);
 
@@ -608,7 +626,7 @@
       (state.rare ? '<div class="lucky-ribbon">✨ ' + t('tarot.lucky') + '</div>' : '') +
       '<div class="tiny" style="color:var(--violet-2);font-weight:800;letter-spacing:.06em">' + t('tarot.summary') + '</div>' +
       '<p class="small" style="margin:6px 0 0;line-height:1.75">' + esc(summary) + '</p>' +
-      '<p class="tiny muted" style="margin:8px 0 0">' + esc(sp.closing) + '</p>' +
+      '<p class="tiny muted" style="margin:8px 0 0">' + esc(spT.closing) + '</p>' +
       '<div class="row mt12" style="gap:8px">' +
       '<button class="btn grow" id="again">🔄 ' + t('tarot.again') + '</button>' +
       '<button class="btn grow ghost" id="copy">' + t('tarot.copy') + '</button>' +
@@ -646,20 +664,21 @@
   /* 카드별 해석 (접지 않고 바로 보이되, 결과 아래에 둡니다) */
   function interpretations(picked, sp) {
     var m = sp.id === 'idol' ? idol() : null;
+    var spT = SP(sp);
     var wrap = document.createElement('section');
     wrap.className = 'section tarot-result';
     wrap.innerHTML = picked.map(function (p, i) {
-      var pos = sp.positions[i] || ('카드 ' + (i + 1));
+      var pos = spT.positions[i] || TU('cardN', { n: i + 1 });
       var c = p.card;
       var ct = cardTextOf(c, sp.themeKey, p.reversed);
       var kw = (p.reversed ? c.keywords.rev : c.keywords.up) || [];
       return '<div class="tarot-block in">' +
         '<div class="pos">' + esc(pos) + '</div>' +
-        '<h4>' + esc(ct.name) + ' <span class="tiny muted">' + esc(c.en) + '</span></h4>' +
-        '<div class="kw">' + kw.map(function (k) { return '<span>' + esc(k) + '</span>'; }).join('') + '</div>' +
+        '<h4>' + esc(ct.name) + (ct.name !== c.en ? ' <span class="tiny muted">' + esc(c.en) + '</span>' : '') + '</h4>' +
+        '<div class="kw">' + kw.map(function (k) { return '<span>' + esc(KW(k)) + '</span>'; }).join('') + '</div>' +
         '<p>' + esc(ct.text) + '</p>' +
-        (m ? '<p class="tiny" style="margin-top:8px;color:var(--violet-2)">' + esc(m.name) + ' 기준: ' + esc(idolCardLine(m, c, p.reversed)) + '</p>' : '') +
-        '<p class="tiny muted" style="margin-top:8px">Tip · ' + esc(ct.advice) + '</p>' +
+        (m ? '<p class="tiny" style="margin-top:8px;color:var(--violet-2)">' + esc(m.name) + ' · ' + TU('biasBasis') + ': ' + esc(idolCardLine(m, c, p.reversed)) + '</p>' : '') +
+        '<p class="tiny muted" style="margin-top:8px">' + esc(ct.advice) + '</p>' +
         '</div>';
     }).join('') +
       (m ? '<p class="tiny muted" style="margin:6px 0 0">' + esc(idolLine(m)) + '</p>' : '');
@@ -688,39 +707,41 @@
     if (!isj) return '';
     var elName = isj.dayMaster.element;
     var cardEl = card.element || '';
-    var map = { 목: '성장과 시작', 화: '열정과 표현', 토: '안정과 신뢰', 금: '정리와 기준', 수: '흐름과 감정' };
     var same = cardEl.indexOf(elName) >= 0;
-    var tone = reversed ? '지금은 그 기운을 안으로 모으는 시기' : '지금 그 기운이 밖으로 잘 나오는 시기';
-    return m.name + '의 ' + elName + ' 기운은 ' + (map[elName] || '균형') + '의 결이에요. ' +
-      (same ? '이 카드의 ' + cardEl + ' 기운과 같은 결이라 해석이 더 직접적으로 닿아요. ' : '') + tone + '예요.';
+    var rel = same ? TU('relSame') : TU('relGives');
+    return TU('cardFlow', { name: m.name, el: EL(elName), cel: EL(cardEl), rel: rel }) + ' ' +
+      (reversed ? TU('toneIn') : TU('toneOut'));
   }
 
   function copyResult(picked, sp, summary) {
-    var text = '[' + sp.name + '] ' + SJ.isoDate(SJ.todayParts()) + '\n' +
+    var spT = SP(sp);
+    var text = '[' + spT.name + '] ' + SJ.isoDate(SJ.todayParts()) + '\n' +
       (state.question ? 'Q. ' + state.question + '\n' : '') +
       picked.map(function (p, i) {
-        return (sp.positions[i] || ('카드' + (i + 1))) + ': ' + p.card.name + ' (' + (p.reversed ? '역방향' : '정방향') + ')';
-      }).join('\n') + '\n' + summary + '\n— K-STAR 사주 무료 타로';
-    ui.copyText(text).then(function (ok) { ui.toast(ok ? '결과를 복사했어요' : '복사를 지원하지 않는 브라우저입니다'); });
+        return (spT.positions[i] || TU('cardN', { n: i + 1 })) + ': ' + cardName(p.card) + ' (' + (p.reversed ? t('dex.reversed') : t('dex.upright')) + ')';
+      }).join('\n') + '\n' + summary + '\n— K-STAR';
+    ui.copyText(text).then(function (ok) { ui.toast(ok ? TU('copyOk') : TU('copyFail')); });
   }
 
   function shareCard(picked, sp, summary, shareNow) {
+    var spT = SP(sp);
     ui.track('share_click', { template: 'tarot', spread: sp.id });
     try { S.completeMission('share'); } catch (e) { }
     var data = {
       template: 'tarot',
       cards: picked.map(function (p, i) {
         return {
-          name: p.card.name, en: p.card.en, num: p.card.num, reversed: p.reversed,
-          position: sp.positions[i] || ('카드 ' + (i + 1)),
+          name: cardName(p.card), en: p.card.en, num: p.card.num, reversed: p.reversed,
+          position: spT.positions[i] || TU('cardN', { n: i + 1 }),
           image: cardImage(p.card, true) || cardImage(p.card, false)
         };
       }),
-      title: sp.name,
+      title: spT.name,
       message: summary,
       question: state.question || '',
+      revTag: TU('revTag'),
       date: SJ.isoDate(SJ.todayParts()),
-      site: 'kpop-fortune · 무료 타로',
+      site: 'kpop-fortune',
       lucky: state.rare,
       filename: 'kpop-tarot-' + SJ.isoDate(SJ.todayParts())
     };
@@ -729,7 +750,7 @@
       grantShareReward();
       return;
     }
-    ui.modal({ title: '포토카드', body: '<p class="small muted">공유 카드 엔진을 불러오지 못했어요. 결과 복사를 이용해 주세요.</p>' });
+    ui.modal({ title: TU('photoTitle'), body: '<p class="small muted">' + TU('photoFail') + '</p>' });
   }
 
   function grantShareReward() {
@@ -740,22 +761,26 @@
     if (count >= limit) return;
     map[key] = count + 1;
     S.setSetting('shareRewards', map);
-    S.addStars(Number(KPF.config.val('starRules.share', 1)), '결과 공유');
-    ui.toast('공유 보상 · 별 +' + Number(KPF.config.val('starRules.share', 1)));
+    S.addStars(Number(KPF.config.val('starRules.share', 1)), 'share');
+    ui.toast(TU('shareReward', { n: Number(KPF.config.val('starRules.share', 1)) }));
   }
 
   function buildSummary(picked, sp) {
     var ups = picked.filter(function (p) { return !p.reversed; }).length;
     var revs = picked.length - ups;
-    var tone = ups === picked.length ? '모두 정방향으로 흐름이 열려 있어요.' :
-      revs === picked.length ? '모두 역방향이라 지금은 안으로 정리할 시간이에요.' :
-        '정·역이 섞여 있어 방향을 정하는 게 중요해요.';
+    var tone = ups === picked.length ? TU('sumAllUp') :
+      revs === picked.length ? TU('sumAllRev') :
+        TU('sumMixed');
     var counts = {};
     picked.forEach(function (p) { counts[p.card.element] = (counts[p.card.element] || 0) + 1; });
     var mainEl = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; })[0];
-    var elText = mainEl ? mainEl + ' 기운이 강하게 드러나요.' : '';
+    var elText = mainEl ? TU('elStrong', { el: EL(mainEl) }) : '';
     var first = picked[0];
-    return first.card.name + (first.reversed ? '(역)' : '') + '으로 시작하는 흐름이에요. ' + tone + ' ' + elText;
+    return TU('sumStart', {
+      name: cardName(first.card),
+      rev: first.reversed ? TU('revTag') : '',
+      tone: tone, el: elText
+    });
   }
 
   /* ---------- 결과 해석 블록 ---------- */
