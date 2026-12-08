@@ -1,0 +1,163 @@
+/* 정통 사주 리포트 — 사주팔자·십신·오행·세운·월운 */
+(function () {
+  'use strict';
+  var S = KPF.store, ui = KPF.ui, SJ = KPF.saju, U = KPF.user;
+  ui.boot('my');
+
+  var root = document.getElementById('saju-root');
+  var today = SJ.todayParts();
+  var LABELS = { year: '년주', month: '월주', day: '일주', hour: '시주' };
+
+  var TEN_GOD_GROUP = {
+    '비견': '자기', '겁재': '자기',
+    '식신': '표현', '상관': '표현',
+    '편재': '재물', '정재': '재물',
+    '편관': '사회', '정관': '사회',
+    '편인': '학습', '정인': '학습'
+  };
+
+  function render() {
+    var saju = U.saju();
+    if (!saju) {
+      root.innerHTML = '<h1 style="margin:6px 0 4px;font-size:22px;letter-spacing:-.03em">정통 사주 리포트</h1>' +
+        '<p class="small muted" style="margin:0 0 16px">생년월일과 태어난 시간으로 사주팔자를 세웁니다.</p>' +
+        '<div class="card"><div id="birth-host"></div></div>';
+      U.birthForm(document.getElementById('birth-host'), { onDone: render, cta: '사주 보기' });
+      return;
+    }
+
+    var unlocked = S.hasEntitlement('saju');
+    var b = U.birth();
+    var lunarLine = saju.lunar ? ('음력 ' + saju.lunar.year + '.' + saju.lunar.month + '.' + saju.lunar.day + (saju.lunar.leap ? ' (윤달)' : '') + ' → 양력 ' + saju.input.solar.y + '.' + saju.input.solar.m + '.' + saju.input.solar.d) : null;
+
+    root.innerHTML =
+      '<div class="row between" style="margin:6px 0 10px">' +
+      '<h1 style="margin:0;font-size:22px;letter-spacing:-.03em">정통 사주 리포트</h1>' +
+      '<span class="tiny muted">' + (unlocked ? 'PREMIUM 열람' : '무료 미리보기') + '</span>' +
+      '</div>' +
+
+      '<div class="card">' +
+      '<div class="row between" style="margin-bottom:12px">' +
+      '<div><div class="tiny muted">' + ui.escapeHtml(U.birthLabel(b)) + '</div>' +
+      '<h2 style="margin:3px 0 0;font-size:16px">' + saju.dayMaster.name + '(' + saju.dayMaster.hanja + ') ' + saju.dayMaster.element + ' 일간 · ' + saju.zodiac + '띠</h2></div>' +
+      '<button class="btn sm ghost" id="edit-birth">수정</button>' +
+      '</div>' +
+      pillarTable(saju) +
+      (lunarLine ? '<p class="tiny muted mt8">' + lunarLine + '</p>' : '') +
+      '<div class="row between mt12 tiny muted"><span>' + saju.strength + ' (' + saju.strengthRatio + '%)</span>' +
+      '<span>' + (saju.lack.length ? '부족 오행: ' + saju.lack.join('·') : '오행 고른 편') + '</span></div>' +
+      '</div>' +
+
+      '<div class="card mt12"><div class="section-head" style="margin-bottom:8px"><h2 style="font-size:14.5px">오행 분포</h2><span class="tiny muted">목·화·토·금·수</span></div>' +
+      elementChart(saju) + '</div>' +
+
+      '<section class="section">' +
+      '<div class="section-head"><h2>십신(十神) 분석</h2><span class="tiny muted">' + (unlocked ? '열람 가능' : '프리미엄') + '</span></div>' +
+      (unlocked ? tenGodSection(saju) : '<div class="card"><div class="blurred">' + tenGodSection(saju) + '</div><div class="mt12">' +
+        ui.lockBox('십신·용신·세운 전체', '십신 분포, 일간 강약, 올해운세, 12개월 흐름을 한 번에 열람합니다.', 'saju', '4,900원으로 열람하기') + '</div></div>') +
+      '</section>' +
+
+      '<section class="section">' +
+      '<div class="section-head"><h2>' + today.y + '년 운세</h2></div>' +
+      (unlocked ? yearSection(saju) : '<div class="card tight"><p class="small muted" style="margin:0">올해 세운과 월별 흐름은 리포트 열람 시 확인할 수 있습니다.</p></div>') +
+      '</section>' +
+
+      '<div class="row mt24" style="gap:10px">' +
+      '<a class="btn primary grow" href="premium.html">리포트 ' + (unlocked ? '결제 내역' : '열람하기') + '</a>' +
+      '<a class="btn grow ghost" href="fortune.html">오늘 운세 →</a>' +
+      '</div>';
+
+    document.getElementById('edit-birth').addEventListener('click', function () {
+      ui.modal({
+        title: '생년월일 수정',
+        body: '<div id="mb"></div>',
+        onMount: function (w) {
+          U.birthForm(w.querySelector('#mb'), { onDone: function () { ui.closeModal(); render(); } });
+        }
+      });
+    });
+  }
+
+  function pillarTable(saju) {
+    return '<div class="pillar-table">' + ['hour', 'day', 'month', 'year'].map(function (k) {
+      var c = saju.chars.filter(function (x) { return x.pillar === k; })[0];
+      if (!c) return '<div class="pillar-col empty"><h5>' + LABELS[k] + '</h5><span class="pillar-char">—</span><span class="pillar-hanja">시간 모름</span></div>';
+      var color = SJ.ELEM_HEX[SJ.ELEMENTS.indexOf(c.stemElem)];
+      var bcolor = SJ.ELEM_HEX[SJ.ELEMENTS.indexOf(c.branchElem)];
+      return '<div class="pillar-col"><h5>' + LABELS[k] + '</h5>' +
+        '<span class="pillar-char" style="color:' + color + '">' + c.stemName + '</span>' +
+        '<span class="pillar-char" style="color:' + bcolor + ';margin-top:-2px">' + c.branchName + '</span>' +
+        '<span class="pillar-hanja">' + c.stemHanja + c.branchHanja + '</span></div>';
+    }).join('') + '</div>';
+  }
+
+  function elementChart(saju) {
+    var max = Math.max.apply(null, saju.counts) || 1;
+    return '<div class="ohaeng">' + SJ.ELEMENTS.map(function (e, i) {
+      return '<div class="ohaeng-row"><span>' + e + '</span>' +
+        '<div class="ohaeng-bar"><i style="width:' + (saju.counts[i] / max * 100) + '%;background:' + SJ.ELEM_HEX[i] + '"></i></div>' +
+        '<b class="tiny">' + saju.counts[i] + '</b></div>';
+    }).join('') + '</div>' +
+      '<p class="tiny muted mt8">' + elementAdvice(saju) + '</p>';
+  }
+
+  function elementAdvice(saju) {
+    var dayElem = saju.dayMaster.element;
+    var lacking = saju.lack.length ? saju.lack : [SJ.ELEMENTS[(saju.counts.indexOf(Math.min.apply(null, saju.counts))) ]];
+    return '일간 ' + saju.dayMaster.name + '은 ' + dayElem + ' 기운입니다. ' +
+      (lacking.length ? '부족한 ' + lacking.join('·') + ' 기운을 채우는 색과 공간이 도움이 됩니다.' : '오행이 고르게 퍼져 있어 균형이 좋습니다.');
+  }
+
+  function tenGodSection(saju) {
+    var counts = saju.tenGodCounts;
+    var keys = Object.keys(counts);
+    var max = Math.max.apply(null, keys.map(function (k) { return counts[k]; })) || 1;
+    var strongest = keys.sort(function (a, b) { return counts[b] - counts[a]; })[0] || '비견';
+    return '<div class="card tight">' +
+      saju.tenGods.map(function (t) {
+        return '<div class="kv"><span>' + LABELS[t.pillar] + ' ' + t.target + '</span><b>' + t.name + '</b></div>';
+      }).join('') +
+      '<div class="divider"></div>' +
+      '<div style="display:grid;gap:8px">' + keys.map(function (k) {
+        return '<div class="gauge"><span class="muted">' + k + '</span><div class="bar"><i style="width:' + (counts[k] / max * 100) + '%"></i></div><b>' + counts[k] + '</b></div>';
+      }).join('') + '</div>' +
+      '<p class="small mt12" style="line-height:1.75;margin:12px 0 0">가장 강한 십신은 <b>' + strongest + '</b>(' + (TEN_GOD_GROUP[strongest] || '') + ' 기운)입니다. ' +
+      SJ.TEN_GODS[strongest].desc + '</p>' +
+      '<p class="small muted mt8" style="line-height:1.7">' + reactionAdvice(saju) + '</p>' +
+      '</div>';
+  }
+
+  function reactionAdvice(saju) {
+    var d = saju.dayMaster.element;
+    var map = {
+      목: '목(木)은 뻗어 나가는 기운입니다. 계획을 세우고 시작하는 일에서 강점이 나옵니다.',
+      화: '화(火)는 드러내는 기운입니다. 표현하고 알리는 일에서 성과가 나옵니다.',
+      토: '토(土)는 담아 두는 기운입니다. 중간에서 조율하고 기반을 다지는 일이 맞습니다.',
+      금: '금(金)은 끊고 정리하는 기운입니다. 규칙과 정확성이 필요한 일에서 인정받습니다.',
+      수: '수(水)는 흐르고 스며드는 기운입니다. 흐름을 읽고 연결하는 일에서 빛납니다.'
+    };
+    return map[d] + ' 신강·신약(' + saju.strength + ')에 따라 에너지를 쓰는 방식이 달라집니다.';
+  }
+
+  function yearSection(saju) {
+    var yf = SJ.yearFortune(saju, today);
+    var rows = [];
+    for (var m = 1; m <= 12; m++) {
+      var p = { y: today.y, m: m, d: 15, date: new Date(today.y, m - 1, 15) };
+      var mf = SJ.monthFortune(saju, p);
+      rows.push({ m: m, god: mf.tenGod, ganji: mf.ganji.name, text: SJ.TEN_GODS[mf.tenGod].short });
+    }
+    return '<div class="card tight">' +
+      '<div class="row between"><b>' + yf.ganji.name + '년 · ' + yf.tenGod + '</b>' +
+      '<span style="font-size:20px;font-weight:800;color:var(--pink-2)">' + yf.score + '</span></div>' +
+      '<p class="small mt8" style="line-height:1.75;margin:8px 0 0">' + ui.escapeHtml(yf.summary) + '</p>' +
+      '<div class="divider"></div>' +
+      '<table class="data"><thead><tr><th>월</th><th>간지</th><th>십신</th><th>흐름</th></tr></thead><tbody>' +
+      rows.map(function (r) {
+        return '<tr><td>' + r.m + '월</td><td>' + r.ganji + '</td><td>' + r.god + '</td><td class="muted">' + r.text + '</td></tr>';
+      }).join('') +
+      '</tbody></table></div>';
+  }
+
+  render();
+})();

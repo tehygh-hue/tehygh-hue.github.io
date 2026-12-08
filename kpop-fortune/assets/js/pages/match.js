@@ -1,0 +1,249 @@
+/* 오늘의 궁합 — 아이돌 선택 → 사주 계산 → 점수/상세/공유 */
+(function () {
+  'use strict';
+  var S = KPF.store, ui = KPF.ui, SJ = KPF.saju, U = KPF.user;
+  ui.boot('match');
+
+  var params = new URLSearchParams(location.search);
+  var idolId = params.get('id');
+  var today = SJ.todayParts();
+  var root = document.getElementById('match-root');
+  var current = { member: null, group: null, compat: null, saju: null };
+
+  KPF.data.load().then(function (D) {
+    if (!idolId || !D.memberMap[idolId]) return renderPicker(D);
+    var m = D.memberMap[idolId];
+    current.member = m;
+    current.group = D.groupMap[m.group] || {};
+    render();
+  });
+
+  /* ---------- 아이돌 선택 ---------- */
+  function renderPicker(D) {
+    var list = D.members.slice().sort(function (a, b) { return b.popularity - a.popularity; }).slice(0, 12);
+    root.innerHTML =
+      '<h1 style="margin:6px 0 4px;font-size:22px;letter-spacing:-.03em">오늘의 궁합</h1>' +
+      '<p class="small muted" style="margin:0 0 16px">궁합을 볼 아이돌을 선택하세요.</p>' +
+      '<div class="idol-grid" id="pick-grid">' + list.map(function (m) {
+        var g = D.groupMap[m.group] || {};
+        return '<article class="idol-card" data-id="' + m.id + '">' +
+          ui.avatar({ name: m.name, groupId: g.name || m.group }, 'full') +
+          '<div class="idol-name">' + ui.escapeHtml(m.name) + '</div>' +
+          '<div class="idol-sub">' + ui.escapeHtml(g.name || '') + '</div></article>';
+      }).join('') + '</div>' +
+      '<a class="btn block mt16" href="idols.html">전체 아이돌 검색 →</a>';
+    root.querySelectorAll('.idol-card').forEach(function (c) {
+      c.addEventListener('click', function () { location.href = 'match.html?id=' + c.getAttribute('data-id'); });
+    });
+  }
+
+  /* ---------- 메인 결과 ---------- */
+  function render() {
+    var m = current.member, g = current.group;
+    var saju = U.saju();
+    var header =
+      '<div class="card tight row" style="gap:12px">' +
+      ui.avatar({ name: m.name, groupId: g.name || m.group }, 58) +
+      '<div class="grow">' +
+      '<div style="font-size:16px;font-weight:800;letter-spacing:-.02em">' + ui.escapeHtml(m.name) + '</div>' +
+      '<div class="tiny muted">' + ui.escapeHtml(g.name || '') + ' · ' + ui.escapeHtml(m.nameKo || '') + ' · ' + ui.escapeHtml(m.position || '') + '</div>' +
+      '<div class="tiny muted">' + m.birth + ' · ' + ui.escapeHtml(m.mbti || '') + '</div>' +
+      '</div>' +
+      '<button class="fav-btn ' + (S.isFavorite(m.id) ? 'on' : '') + '" data-fav style="position:static" aria-label="즐겨찾기">♥</button>' +
+      '</div>';
+
+    if (!saju) {
+      root.innerHTML = header +
+        '<div class="card mt12">' +
+        '<h3 style="margin:0 0 4px;font-size:15.5px">내 생년월일을 알려주세요</h3>' +
+        '<p class="small muted" style="margin:0 0 12px">사주팔자로 궁합을 계산합니다. 가입 없이도 볼 수 있어요.</p>' +
+        '<div id="birth-host"></div>' +
+        '</div>';
+      bindFav();
+      U.birthForm(document.getElementById('birth-host'), {
+        onDone: function () { render(); },
+        cta: '궁합 보기'
+      });
+      return;
+    }
+
+    var isj = U.idolSaju(m);
+    var c = SJ.compatibility(saju, isj, today, m);
+    current.compat = c;
+    current.saju = saju;
+    S.recordScore(m.id, c.date, c.total);
+
+    var unlocked = S.hasEntitlement('detail', m.id);
+    var subs = [
+      { label: '인연', value: c.fate },
+      { label: '연애', value: c.love },
+      { label: '성격', value: c.personality }
+    ];
+
+    root.innerHTML = header +
+      '<div class="card mt12">' +
+      scoreRing(c.total) +
+      '<p class="center small" style="margin:12px 0 0;color:#E9E3FF">' + ui.escapeHtml(c.message) + '</p>' +
+      '<div class="subs">' + subs.map(function (s) {
+        return '<div class="sub-item"><span>' + s.label + '</span><b>' + s.value + '</b></div>';
+      }).join('') + '</div>' +
+      '<div class="row between mt12 tiny muted"><span>' + c.date + ' 기준 · 일진 ' + SJ.dayGanji(today).name + '일</span><span>' + ui.escapeHtml(c.branchLabel) + '</span></div>' +
+      '</div>' +
+
+      '<div class="card mt12">' +
+      '<div class="tiny" style="color:var(--violet-2);font-weight:800;letter-spacing:.06em">일간 관계 (무료)</div>' +
+      '<p class="small" style="margin:6px 0 0;line-height:1.7">' + ui.escapeHtml(c.relationText) + '</p>' +
+      '<div class="divider"></div>' +
+      '<div class="row wrap" style="gap:8px">' +
+      '<span class="tag">행운 숫자 ' + c.luck.number + '</span>' +
+      '<span class="tag">행운 색 ' + ui.escapeHtml(c.luck.colorName) + '</span>' +
+      '<span class="tag">행운 시간 ' + c.luck.timeRange + '</span>' +
+      '</div>' +
+      '</div>' +
+
+      '<div class="card mt12" style="background:linear-gradient(150deg,rgba(236,72,153,.14),rgba(124,58,237,.10));border-color:rgba(236,72,153,.32)">' +
+      '<div class="row" style="align-items:flex-start;gap:10px">' +
+      '<div style="font-size:18px">💬</div>' +
+      '<div class="grow"><div class="tiny muted">' + ui.escapeHtml(m.name) + '의 오늘 한마디</div>' +
+      '<p class="small" style="margin:4px 0 0;line-height:1.7">“' + ui.escapeHtml(c.idolMessage) + '”</p></div>' +
+      '</div></div>' +
+
+      '<section class="section">' +
+      '<div class="section-head"><h2>상세 궁합 분석</h2><span class="tiny muted">' + (unlocked ? '열람 권한 있음' : '유료') + '</span></div>' +
+      (unlocked ? detailHtml(c) : lockedDetailHtml(c)) +
+      '</section>' +
+
+      '<section class="section">' +
+      '<div class="row" style="gap:10px">' +
+      '<button class="btn grow" id="share-btn">📸 결과 이미지 저장</button>' +
+      '<button class="btn grow ghost" id="again-btn">🔄 다시 계산</button>' +
+      '</div>' +
+      '<a class="btn block ghost" href="tarot.html?spread=idol">☾ 아이돌 궁합 타로 보기</a>' +
+      '<a class="btn block ghost" href="idols.html">다른 아이돌 선택</a>' +
+      '</section>' +
+
+      '<section class="section" id="history-section"></section>';
+
+    bindFav();
+
+    document.getElementById('share-btn').addEventListener('click', function () { share(c, m, g, subs); });
+    document.getElementById('again-btn').addEventListener('click', function () {
+      S.recordScore(m.id, c.date, c.total);
+      ui.toast('오늘 날짜 기준으로 다시 계산했어요');
+      render();
+    });
+
+    renderHistory(m);
+  }
+
+  function detailHtml(c) {
+    return c.detail.map(function (d) {
+      return '<div class="tarot-block"><div class="pos">' + ui.escapeHtml(d.title) + '</div>' +
+        '<p>' + ui.escapeHtml(d.body) + '</p></div>';
+    }).join('') +
+      '<div class="card mt12"><div class="tiny" style="color:var(--violet-2);font-weight:800;letter-spacing:.06em">오행 분포 비교</div>' +
+      elementCompare() + '</div>' +
+      '<p class="tiny muted mt12">점수 구성: 일간 ' + c.ilgan + '/30 · 지지 ' + c.ilji + '/25 · 오행보완 ' + c.ohaeng + '/20 · 오늘 일진 ' + c.iljin + '/15 · 인연지수 ' + c.inyeon + '/10</p>';
+  }
+
+  function lockedDetailHtml(c) {
+    return '<div class="card" style="position:relative">' +
+      '<div class="blurred">' +
+      '<div class="tarot-block"><div class="pos">일간(日干) 분석</div><p>' + ui.escapeHtml(c.detail[0].body) + '</p></div>' +
+      '<div class="tarot-block"><div class="pos">지지(地支) 관계</div><p>두 사람의 일지가 만나 만드는 관계와 오늘의 흐름을 분석합니다.</p></div>' +
+      '</div>' +
+      '<div class="mt12">' +
+      '<div class="lockbox">' +
+      '<div class="lock-ico">🔒</div>' +
+      '<h4>상세 궁합 리포트</h4>' +
+      '<p class="muted small">일간·지지·오행 보완·오늘 일진 5개 항목과 오행 분포 비교표를 열람합니다.</p>' +
+      '<a class="btn primary" href="premium.html?plan=detail&idol=' + encodeURIComponent(current.member.id) + '">2,900원으로 열람하기</a>' +
+      '</div>' +
+      '</div></div>';
+  }
+
+  function elementCompare() {
+    var u = current.saju.counts, i = U.idolSaju(current.member).counts;
+    var max = Math.max.apply(null, u.concat(i)) || 1;
+    return '<div class="mt12" style="display:grid;gap:10px">' + SJ.ELEMENTS.map(function (e, idx) {
+      return '<div>' +
+        '<div class="row between tiny" style="margin-bottom:3px"><span>' + e + '</span>' +
+        '<span class="muted">나 ' + u[idx] + ' · ' + ui.escapeHtml(current.member.name) + ' ' + i[idx] + '</span></div>' +
+        '<div class="ohaeng-bar"><i style="width:' + (u[idx] / max * 100) + '%;background:' + SJ.ELEM_HEX[idx] + '"></i></div>' +
+        '<div class="ohaeng-bar" style="margin-top:3px"><i style="width:' + (i[idx] / max * 100) + '%;background:' + SJ.ELEM_HEX[idx] + ';opacity:.45"></i></div>' +
+        '</div>';
+    }).join('') + '</div>';
+  }
+
+  function scoreRing(score) {
+    var R = 84, C = 2 * Math.PI * R;
+    var off = C * (1 - score / 100);
+    return '<div class="score-wrap"><div class="score-ring">' +
+      '<svg width="190" height="190" viewBox="0 0 190 190">' +
+      '<defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">' +
+      '<stop offset="0%" stop-color="#A78BFA"/><stop offset="55%" stop-color="#7C3AED"/><stop offset="100%" stop-color="#EC4899"/>' +
+      '</linearGradient></defs>' +
+      '<circle cx="95" cy="95" r="' + R + '" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="13"/>' +
+      '<circle cx="95" cy="95" r="' + R + '" fill="none" stroke="url(#ringGrad)" stroke-width="13" stroke-linecap="round" ' +
+      'stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) + '"/>' +
+      '</svg>' +
+      '<div class="score-num"><b>' + score + '</b><span>COMPATIBILITY</span></div>' +
+      '</div></div>';
+  }
+
+  function bindFav() {
+    var b = root.querySelector('[data-fav]');
+    if (!b) return;
+    b.addEventListener('click', function () {
+      var on = S.toggleFavorite(current.member.id);
+      b.classList.toggle('on', on);
+      ui.toast(on ? '즐겨찾기 ♥' : '즐겨찾기 해제');
+    });
+  }
+
+  function renderHistory(m) {
+    var host = document.getElementById('history-section');
+    if (!host) return;
+    var series = S.historySeries(m.id, 14).filter(function (d) { return d.score !== null; });
+    if (series.length < 2) {
+      host.innerHTML = '<div class="section-head"><h2>궁합 점수 변화</h2></div>' +
+        '<div class="card tight"><p class="small muted" style="margin:0">내일 다시 보면 오늘 점수와 비교한 변화가 여기에 쌓입니다.</p></div>';
+      return;
+    }
+    var vals = series.map(function (d) { return d.score; });
+    var min = Math.min.apply(null, vals) - 3, max = Math.max.apply(null, vals) + 3;
+    var W = 300, H = 80;
+    var pts = series.map(function (d, i) {
+      var x = series.length === 1 ? W / 2 : i / (series.length - 1) * W;
+      var y = H - ((d.score - min) / (max - min)) * H;
+      return x.toFixed(1) + ',' + y.toFixed(1);
+    }).join(' ');
+    var last = vals[vals.length - 1], prev = vals[vals.length - 2];
+    var diff = last - prev;
+    host.innerHTML = '<div class="section-head"><h2>궁합 점수 변화</h2>' +
+      '<span class="tiny" style="color:' + (diff >= 0 ? '#6EE7B7' : '#FCA5A5') + '">' +
+      (diff >= 0 ? '▲ +' : '▼ ') + diff + '점</span></div>' +
+      '<div class="card tight">' +
+      '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" height="80" preserveAspectRatio="none">' +
+      '<polyline points="' + pts + '" fill="none" stroke="#EC4899" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>' +
+      '</svg>' +
+      '<div class="row between tiny muted mt8"><span>' + series[0].date.slice(5) + ' ' + series[0].score + '점</span>' +
+      '<span>' + series[series.length - 1].date.slice(5) + ' ' + last + '점</span></div>' +
+      '</div>';
+  }
+
+  function share(c, m, g, subs) {
+    var canvas = ui.drawShareCard({
+      score: c.total,
+      userName: (U.current() && U.current().name) || '나',
+      idolName: m.name.replace(/\s*\(.*?\)\s*/, ''),
+      groupName: g.name || '',
+      date: c.date,
+      subs: subs,
+      line: c.message
+    });
+    ui.shareImage(canvas, 'kpop-compat-' + m.id + '-' + c.date + '.png').then(function (r) {
+      if (r === 'downloaded') ui.toast('결과 이미지를 저장했어요');
+    });
+  }
+})();

@@ -1,0 +1,473 @@
+/* 관리자 — 대시보드, 그룹/멤버, 타로 콘텐츠, 회원/결제, 데이터 */
+(function () {
+  'use strict';
+  var S = KPF.store, ui = KPF.ui, SJ = KPF.saju;
+  ui.boot('my');
+
+  var root = document.getElementById('admin-root');
+  var tab = 'dash';
+  var D = null;
+
+  function render() {
+    if (!S.isAdmin()) return gate();
+
+    root.innerHTML =
+      '<div class="row between" style="margin:6px 0 10px">' +
+      '<h1 style="margin:0;font-size:22px;letter-spacing:-.03em">관리자</h1>' +
+      '<button class="btn sm ghost" id="lock">잠그기</button>' +
+      '</div>' +
+      '<div class="chips" id="tabs">' +
+      tabBtn('dash', '대시보드') + tabBtn('idols', '멤버') + tabBtn('groups', '그룹') +
+      tabBtn('tarot', '타로') + tabBtn('users', '회원·결제') + tabBtn('data', '데이터') +
+      '</div>' +
+      '<div id="panel" class="mt12"></div>';
+
+    document.getElementById('lock').addEventListener('click', function () { S.adminLock(); render(); });
+    document.getElementById('tabs').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-tab]');
+      if (!b) return;
+      tab = b.getAttribute('data-tab');
+      render();
+    });
+
+    var panel = document.getElementById('panel');
+    if (tab === 'dash') dash(panel);
+    if (tab === 'idols') idols(panel);
+    if (tab === 'groups') groups(panel);
+    if (tab === 'tarot') tarot(panel);
+    if (tab === 'users') users(panel);
+    if (tab === 'data') dataTab(panel);
+  }
+
+  function tabBtn(k, label) {
+    return '<button class="chip ' + (tab === k ? 'on' : '') + '" data-tab="' + k + '">' + label + '</button>';
+  }
+
+  /* ---------- 잠금 ---------- */
+  function gate() {
+    root.innerHTML =
+      '<h1 style="margin:6px 0 4px;font-size:22px;letter-spacing:-.03em">관리자</h1>' +
+      '<p class="small muted" style="margin:0 0 16px">관리자 PIN을 입력하세요.</p>' +
+      '<div class="card">' +
+      '<div class="field"><label>PIN</label><input id="pin" type="password" inputmode="numeric" placeholder="••••"></div>' +
+      '<div class="form-err" id="pinerr"></div>' +
+      '<button class="btn primary block" id="go">들어가기</button>' +
+      '<p class="tiny muted center" style="margin:10px 0 0">데모 PIN: 2026</p>' +
+      '</div>';
+    document.getElementById('go').addEventListener('click', submit);
+    document.getElementById('pin').addEventListener('keydown', function (e) { if (e.key === 'Enter') submit(); });
+    function submit() {
+      var pin = document.getElementById('pin').value;
+      if (S.adminUnlock(pin)) { ui.toast('관리자 모드'); render(); }
+      else document.getElementById('pinerr').textContent = 'PIN이 맞지 않습니다.';
+    }
+  }
+
+  /* ---------- 대시보드 ---------- */
+  function dash(panel) {
+    var st = S.load();
+    var users = Object.keys(st.users || {});
+    var payAll = [];
+    Object.keys(st.payments || {}).forEach(function (k) {
+      (st.payments[k] || []).forEach(function (p) { payAll.push(Object.assign({ _owner: k }, p)); });
+    });
+    var revenue = payAll.reduce(function (a, p) { return a + (p.amount || 0); }, 0);
+    var favCount = 0, histCount = 0;
+    Object.keys(st.favorites || {}).forEach(function (k) { favCount += st.favorites[k].length; });
+    Object.keys(st.history || {}).forEach(function (k) {
+      Object.keys(st.history[k]).forEach(function (id) { histCount += Object.keys(st.history[k][id]).length; });
+    });
+
+    var topFav = {};
+    Object.keys(st.favorites || {}).forEach(function (k) {
+      st.favorites[k].forEach(function (id) { topFav[id] = (topFav[id] || 0) + 1; });
+    });
+    var topList = Object.keys(topFav).sort(function (a, b) { return topFav[b] - topFav[a]; }).slice(0, 5);
+
+    panel.innerHTML =
+      '<div class="card">' +
+      '<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px">' +
+      stat('회원', users.length + '명') + stat('즐겨찾기', favCount + '건') +
+      stat('궁합 기록', histCount + '건') + stat('결제(데모)', payAll.length + '건 · ' + ui.fmtWon(revenue)) +
+      '</div></div>' +
+      '<div class="card mt12"><div class="section-head" style="margin-bottom:8px"><h2 style="font-size:14.5px">데이터 현황</h2></div>' +
+      '<div class="kv"><span>아이돌</span><b>' + D.members.length + '명 / ' + D.groups.length + '그룹</b></div>' +
+      '<div class="kv"><span>타로 카드</span><b>' + D.tarot.cards.length + '장 · 테마 ' + D.tarot.spreads.length + '종</b></div>' +
+      '<div class="kv"><span>테마별 해석</span><b>' + themeCount() + '개</b></div>' +
+      '<div class="kv"><span>데이터 버전</span><b>v' + (D.idols.version || 1) + '</b></div>' +
+      '</div>' +
+      '<div class="card mt12"><div class="section-head" style="margin-bottom:8px"><h2 style="font-size:14.5px">인기 아이돌 (즐겨찾기 기준)</h2></div>' +
+      (topList.length ? '<div class="list">' + topList.map(function (id) {
+        var m = D.memberMap[id] || {};
+        return '<div class="list-row"><div class="grow"><div class="t">' + ui.escapeHtml(m.name || id) + '</div>' +
+          '<div class="d">' + ui.escapeHtml((D.groupMap[m.group] || {}).name || '') + '</div></div><b>' + topFav[id] + '</b></div>';
+      }).join('') + '</div>' : '<p class="small muted" style="margin:0">아직 데이터가 없습니다.</p>') +
+      '</div>' +
+      '<div class="card mt12"><div class="section-head" style="margin-bottom:8px"><h2 style="font-size:14.5px">최근 결제</h2></div>' +
+      (payAll.length ? '<div class="list">' + payAll.slice(0, 5).map(function (p) {
+        return '<div class="list-row"><div class="grow"><div class="t">' + ui.escapeHtml(p.planName) + '</div>' +
+          '<div class="d">' + ui.escapeHtml(p._owner) + ' · ' + new Date(p.at).toLocaleString('ko-KR') + '</div></div>' +
+          '<b>' + ui.fmtWon(p.amount) + '</b></div>';
+      }).join('') + '</div>' : '<p class="small muted" style="margin:0">결제 내역이 없습니다.</p>') +
+      '</div>';
+  }
+
+  function stat(label, value) {
+    return '<div style="padding:12px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--line)">' +
+      '<div class="tiny muted">' + label + '</div><b style="font-size:15px">' + value + '</b></div>';
+  }
+
+  function themeCount() {
+    var n = 0;
+    D.tarot.cards.forEach(function (c) { n += Object.keys(c.themes || {}).length * 2; });
+    return n;
+  }
+
+  /* ---------- 멤버 관리 ---------- */
+  function idols(panel) {
+    var q = '';
+    paint();
+
+    function paint() {
+      var list = D.members.filter(function (m) {
+        if (!q) return true;
+        var g = D.groupMap[m.group] || {};
+        return (m.name + m.nameKo + (m.nameEn || '') + (g.name || '')).toLowerCase().indexOf(q.toLowerCase()) >= 0;
+      });
+      panel.innerHTML =
+        '<div class="row between" style="gap:8px;margin-bottom:10px">' +
+        '<div class="search grow"><span>🔍</span><input id="aq" placeholder="이름·그룹 검색" value="' + ui.escapeHtml(q) + '"></div>' +
+        '<button class="btn sm primary" id="addm">+ 추가</button></div>' +
+        '<p class="tiny muted">' + list.length + '명 표시 중 (전체 ' + D.members.length + '명)</p>' +
+        '<div class="card tight" style="padding:8px 6px"><table class="data"><thead><tr><th>이름</th><th>그룹</th><th>생일</th><th>성별</th><th></th></tr></thead><tbody>' +
+        list.slice(0, 120).map(function (m) {
+          var g = D.groupMap[m.group] || {};
+          return '<tr><td><b>' + ui.escapeHtml(m.name) + '</b><br><span class="muted tiny">' + ui.escapeHtml(m.nameKo || '') + '</span></td>' +
+            '<td class="muted">' + ui.escapeHtml(g.name || m.group) + '</td>' +
+            '<td class="muted">' + m.birth + '</td><td class="muted">' + m.gender + '</td>' +
+            '<td style="white-space:nowrap"><button class="btn sm ghost" data-edit="' + m.id + '">수정</button>' +
+            '<button class="btn sm ghost" data-del="' + m.id + '" style="color:#FCA5A5">삭제</button></td></tr>';
+        }).join('') + '</tbody></table></div>';
+
+      document.getElementById('aq').addEventListener('input', function () {
+        q = this.value;
+        var pos = this.selectionStart;
+        paint();
+        var el = document.getElementById('aq');
+        el.focus(); el.setSelectionRange(pos, pos);
+      });
+      document.getElementById('addm').addEventListener('click', function () { editMember(null); });
+      panel.querySelectorAll('[data-edit]').forEach(function (b) {
+        b.addEventListener('click', function () { editMember(D.memberMap[b.getAttribute('data-edit')]); });
+      });
+      panel.querySelectorAll('[data-del]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var id = b.getAttribute('data-del');
+          var m = D.memberMap[id] || {};
+          ui.modal({
+            title: '멤버 삭제',
+            body: '<p class="small muted">' + ui.escapeHtml(m.name || id) + '을(를) 목록에서 삭제합니다. 되돌리려면 데이터 탭에서 초기화하세요.</p>' +
+              '<button class="btn block" id="ok" style="color:#FCA5A5">삭제</button>',
+            onMount: function (w) {
+              w.querySelector('#ok').addEventListener('click', function () {
+                S.setOverrides(function (ov) { ov.removed.push(id); });
+                ui.closeModal(); refresh(); ui.toast('삭제했습니다');
+              });
+            }
+          });
+        });
+      });
+    }
+  }
+
+  function editMember(m) {
+    var isNew = !m;
+    var groups = D.groups;
+    var body =
+      '<div class="field"><label>이름</label><input id="f-name" value="' + ui.escapeHtml(m ? m.name : '') + '"></div>' +
+      '<div class="field-row">' +
+      '<div class="field"><label>영문명</label><input id="f-nameEn" value="' + ui.escapeHtml(m ? (m.nameEn || '') : '') + '"></div>' +
+      '<div class="field"><label>한글 이름</label><input id="f-nameKo" value="' + ui.escapeHtml(m ? (m.nameKo || '') : '') + '"></div>' +
+      '</div>' +
+      '<div class="field"><label>그룹</label><select id="f-group" class="input">' +
+      groups.map(function (g) {
+        return '<option value="' + g.id + '"' + (m && m.group === g.id ? ' selected' : '') + '>' + ui.escapeHtml(g.name) + '</option>';
+      }).join('') + '</select></div>' +
+      '<div class="field"><label>생년월일 (사주 계산용)</label><input id="f-birth" type="date" value="' + (m ? m.birth : '') + '"></div>' +
+      '<div class="field-row">' +
+      '<div class="field"><label>성별</label><select id="f-gender" class="input"><option value="F"' + (m && m.gender === 'F' ? ' selected' : '') + '>여성</option><option value="M"' + (m && m.gender === 'M' ? ' selected' : '') + '>남성</option></select></div>' +
+      '<div class="field"><label>인기 점수</label><input id="f-pop" type="number" min="0" max="100" value="' + (m ? m.popularity : 80) + '"></div>' +
+      '</div>' +
+      '<div class="field"><label>포지션</label><input id="f-pos" value="' + ui.escapeHtml(m ? (m.position || '') : '') + '"></div>' +
+      '<div class="field"><label>MBTI</label><input id="f-mbti" value="' + ui.escapeHtml(m ? (m.mbti || '') : '') + '"></div>' +
+      '<div class="field"><label>아이돌 메시지 (줄바꿈으로 구분)</label><textarea id="f-msg" rows="4">' + ui.escapeHtml(m && m.messages ? m.messages.join('\n') : '') + '</textarea></div>' +
+      '<button class="btn primary block" id="save">저장</button>';
+
+    ui.modal({
+      title: isNew ? '멤버 추가' : '멤버 수정',
+      body: body,
+      onMount: function (w) {
+        w.querySelector('#save').addEventListener('click', function () {
+          var name = w.querySelector('#f-name').value.trim();
+          var birth = w.querySelector('#f-birth').value;
+          if (!name || !birth) { ui.toast('이름과 생년월일은 필수입니다'); return; }
+          var groupIdVal = w.querySelector('#f-group').value;
+          var payload = {
+            id: m ? m.id : (groupIdVal + '-' + name.toLowerCase().replace(/[^a-z0-9가-힣]/g, '') + '-' + Date.now().toString(36).slice(-3)),
+            group: groupIdVal,
+            name: name,
+            nameEn: w.querySelector('#f-nameEn').value.trim(),
+            nameKo: w.querySelector('#f-nameKo').value.trim() || name,
+            birth: birth,
+            gender: w.querySelector('#f-gender').value,
+            position: w.querySelector('#f-pos').value.trim(),
+            mbti: w.querySelector('#f-mbti').value.trim(),
+            popularity: +w.querySelector('#f-pop').value || 80,
+            photo: m ? (m.photo || '') : '',
+            tags: m ? m.tags : [],
+            messages: w.querySelector('#f-msg').value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean)
+          };
+          S.setOverrides(function (ov) {
+            if (m) ov.membersEdited[m.id] = payload;
+            else ov.members.push(payload);
+          });
+          ui.closeModal();
+          refresh();
+          ui.toast(m ? '수정했습니다' : '추가했습니다');
+        });
+      }
+    });
+  }
+
+  /* ---------- 그룹 관리 ---------- */
+  function groups(panel) {
+    panel.innerHTML =
+      '<button class="btn sm primary" id="addg" style="margin-bottom:10px">+ 그룹 추가</button>' +
+      '<div class="list">' + D.groups.map(function (g) {
+        var count = D.members.filter(function (m) { return m.group === g.id; }).length;
+        return '<div class="list-row">' +
+          '<span style="width:14px;height:34px;border-radius:6px;background:' + g.color + '"></span>' +
+          '<div class="grow"><div class="t">' + ui.escapeHtml(g.name) + ' <span class="tiny muted">' + ui.escapeHtml(g.nameKo) + '</span></div>' +
+          '<div class="d">' + count + '명 · ' + ui.escapeHtml(g.agency || '') + ' · 데뷔 ' + (g.debut || '-') + '</div></div>' +
+          '<button class="btn sm ghost" data-eg="' + g.id + '">수정</button></div>';
+      }).join('') + '</div>';
+
+    document.getElementById('addg').addEventListener('click', function () { editGroup(null); });
+    panel.querySelectorAll('[data-eg]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        editGroup(D.groupMap[b.getAttribute('data-eg')]);
+      });
+    });
+  }
+
+  function editGroup(g) {
+    var isNew = !g;
+    ui.modal({
+      title: isNew ? '그룹 추가' : '그룹 수정',
+      body:
+        '<div class="field"><label>그룹 ID (영문)</label><input id="g-id" value="' + ui.escapeHtml(g ? g.id : '') + '"' + (isNew ? '' : ' disabled') + '></div>' +
+        '<div class="field"><label>그룹명</label><input id="g-name" value="' + ui.escapeHtml(g ? g.name : '') + '"></div>' +
+        '<div class="field"><label>한글명</label><input id="g-nameKo" value="' + ui.escapeHtml(g ? g.nameKo : '') + '"></div>' +
+        '<div class="field-row">' +
+        '<div class="field"><label>데뷔일</label><input id="g-debut" type="date" value="' + (g ? g.debut : '') + '"></div>' +
+        '<div class="field"><label>색상</label><input id="g-color" type="color" value="' + (g ? g.color : '#7C3AED') + '" style="height:44px"></div>' +
+        '</div>' +
+        '<div class="field"><label>소속사</label><input id="g-agency" value="' + ui.escapeHtml(g ? g.agency : '') + '"></div>' +
+        '<div class="field"><label>팬덤</label><input id="g-fandom" value="' + ui.escapeHtml(g ? g.fandom : '') + '"></div>' +
+        '<button class="btn primary block" id="save">저장</button>',
+      onMount: function (w) {
+        w.querySelector('#save').addEventListener('click', function () {
+          var id = w.querySelector('#g-id').value.trim().toLowerCase().replace(/[^a-z0-9-]/g, '');
+          var name = w.querySelector('#g-name').value.trim();
+          if (!id || !name) { ui.toast('ID와 그룹명은 필수입니다'); return; }
+          var payload = {
+            id: id, name: name, nameKo: w.querySelector('#g-nameKo').value.trim() || name,
+            debut: w.querySelector('#g-debut').value, agency: w.querySelector('#g-agency').value.trim(),
+            color: w.querySelector('#g-color').value, fandom: w.querySelector('#g-fandom').value.trim(), tags: g ? g.tags : []
+          };
+          S.setOverrides(function (ov) {
+            if (isNew) ov.groups.push(payload);
+            else { ov.groupsEdited = ov.groupsEdited || {}; ov.groupsEdited[id] = payload; }
+          });
+          ui.closeModal(); refresh(); ui.toast('저장했습니다');
+        });
+      }
+    });
+  }
+
+  /* ---------- 타로 관리 ---------- */
+  function tarot(panel) {
+    panel.innerHTML =
+      '<p class="tiny muted" style="margin:0 0 10px">카드를 누르면 해석 문구를 수정할 수 있습니다. 테마별 해석이 있으면 결과 화면에서 우선 사용됩니다.</p>' +
+      '<div class="list">' + D.tarot.cards.map(function (c) {
+        var themes = Object.keys(c.themes || {}).length;
+        return '<div class="list-row"><div class="grow"><div class="t">' + c.num + '. ' + ui.escapeHtml(c.name) + '</div>' +
+          '<div class="d">' + ui.escapeHtml(c.en) + ' · 테마 해석 ' + themes + '개</div></div>' +
+          '<button class="btn sm ghost" data-card="' + c.id + '">수정</button></div>';
+      }).join('') + '</div>' +
+      '<div class="section-head mt16"><h2>스프레드 문구</h2></div>' +
+      '<div class="list">' + D.tarot.spreads.map(function (s) {
+        return '<div class="list-row"><div class="grow"><div class="t">' + s.emoji + ' ' + ui.escapeHtml(s.name) + '</div>' +
+          '<div class="d">' + ui.escapeHtml(s.intro) + '</div></div>' +
+          '<button class="btn sm ghost" data-spread="' + s.id + '">수정</button></div>';
+      }).join('') + '</div>';
+
+    panel.querySelectorAll('[data-card]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var id = +b.getAttribute('data-card');
+        var c = D.tarot.cards.filter(function (x) { return x.id === id; })[0];
+        ui.modal({
+          title: c.name + ' 수정',
+          body: '<div class="field"><label>정방향 해석</label><textarea id="t-up" rows="4">' + ui.escapeHtml(c.upright) + '</textarea></div>' +
+            '<div class="field"><label>역방향 해석</label><textarea id="t-rev" rows="4">' + ui.escapeHtml(c.reversed) + '</textarea></div>' +
+            '<div class="field"><label>한 줄 조언</label><input id="t-adv" value="' + ui.escapeHtml(c.advice) + '"></div>' +
+            '<button class="btn primary block" id="sv">저장</button>',
+          onMount: function (w) {
+            w.querySelector('#sv').addEventListener('click', function () {
+              S.setOverrides(function (ov) {
+                ov.tarotCards[id] = {
+                  upright: w.querySelector('#t-up').value,
+                  reversed: w.querySelector('#t-rev').value,
+                  advice: w.querySelector('#t-adv').value
+                };
+              });
+              ui.closeModal(); refresh(); ui.toast('저장했습니다');
+            });
+          }
+        });
+      });
+    });
+    panel.querySelectorAll('[data-spread]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var id = b.getAttribute('data-spread');
+        var s = D.tarot.spreads.filter(function (x) { return x.id === id; })[0];
+        ui.modal({
+          title: s.name + ' 문구 수정',
+          body: '<div class="field"><label>소개</label><textarea id="s-intro" rows="3">' + ui.escapeHtml(s.intro) + '</textarea></div>' +
+            '<div class="field"><label>마무리</label><textarea id="s-close" rows="3">' + ui.escapeHtml(s.closing) + '</textarea></div>' +
+            '<button class="btn primary block" id="sv">저장</button>',
+          onMount: function (w) {
+            w.querySelector('#sv').addEventListener('click', function () {
+              S.setOverrides(function (ov) {
+                ov.spreads = ov.spreads.filter(function (x) { return x.id !== id; });
+                ov.spreads.push({ id: id, intro: w.querySelector('#s-intro').value, closing: w.querySelector('#s-close').value });
+              });
+              ui.closeModal(); refresh(); ui.toast('저장했습니다');
+            });
+          }
+        });
+      });
+    });
+  }
+
+  /* ---------- 회원·결제 ---------- */
+  function users(panel) {
+    var st = S.load();
+    var keys = Object.keys(st.users || {});
+    panel.innerHTML =
+      '<div class="section-head"><h2>회원 ' + keys.length + '명</h2></div>' +
+      (keys.length ? '<div class="list">' + keys.map(function (k) {
+        var u = st.users[k];
+        var pays = (st.payments[k] || []).length;
+        return '<div class="list-row"><div class="grow"><div class="t">' + ui.escapeHtml(u.name || '이용자') + '</div>' +
+          '<div class="d">' + ui.escapeHtml(k) + ' · ' + new Date(u.createdAt).toLocaleDateString('ko-KR') + ' 가입 · 결제 ' + pays + '건</div></div></div>';
+      }).join('') + '</div>' : '<div class="card tight"><p class="small muted" style="margin:0">가입한 회원이 없습니다.</p></div>') +
+      '<div class="section-head mt16"><h2>전체 결제 내역</h2></div>' +
+      (function () {
+        var all = [];
+        Object.keys(st.payments || {}).forEach(function (k) {
+          (st.payments[k] || []).forEach(function (p) { all.push(Object.assign({ _o: k }, p)); });
+        });
+        if (!all.length) return '<div class="card tight"><p class="small muted" style="margin:0">결제 내역이 없습니다.</p></div>';
+        return '<div class="card tight" style="padding:8px 6px"><table class="data"><thead><tr><th>영수증</th><th>상품</th><th>금액</th><th>일시</th></tr></thead><tbody>' +
+          all.map(function (p) {
+            return '<tr><td class="muted tiny">' + p.id + '<br>' + ui.escapeHtml(p._o) + '</td><td>' + ui.escapeHtml(p.planName) + '<br><span class="tag">데모</span></td>' +
+              '<td class="num">' + ui.fmtWon(p.amount) + '</td><td class="muted tiny">' + new Date(p.at).toLocaleString('ko-KR') + '</td></tr>';
+          }).join('') + '</tbody></table></div>';
+      })();
+  }
+
+  /* ---------- 데이터 ---------- */
+  function dataTab(panel) {
+    var ov = S.overrides();
+    panel.innerHTML =
+      '<div class="card tight">' +
+      '<p class="small muted" style="margin:0 0 12px">관리자에서 수정한 내용은 이 브라우저에 저장됩니다. 아래 JSON을 내려받아 <code>data/idols.json</code>·<code>data/tarot.json</code>을 교체하면 모든 방문자에게 반영됩니다.</p>' +
+      '<button class="btn block" id="ex-idols">idols.json 내려받기 (' + D.members.length + '명)</button>' +
+      '<button class="btn block ghost" id="ex-tarot">tarot.json 내려받기 (' + D.tarot.cards.length + '장)</button>' +
+      '<button class="btn block ghost" id="ex-state">전체 상태 백업 (JSON)</button>' +
+      '</div>' +
+      '<div class="card mt12">' +
+      '<div class="section-head" style="margin-bottom:8px"><h2 style="font-size:14.5px">JSON 가져오기</h2></div>' +
+      '<textarea id="imp" rows="6" style="width:100%;padding:11px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font-size:12px" placeholder="idols.json 형식(배열 또는 {members:[...]})을 붙여넣으세요."></textarea>' +
+      '<button class="btn block primary" id="do-imp">병합 적용</button>' +
+      '<p class="tiny muted" style="margin:10px 0 0">같은 id는 수정, 새 id는 추가됩니다. 적용 후 페이지를 새로고침합니다.</p>' +
+      '</div>' +
+      '<div class="card mt12">' +
+      '<div class="section-head" style="margin-bottom:8px"><h2 style="font-size:14.5px">편집 초기화</h2></div>' +
+      '<p class="small muted" style="margin:0 0 10px">지금까지 관리자에서 수정·추가·삭제한 내용을 모두 되돌리고 원본 JSON 상태로 돌립니다.</p>' +
+      '<button class="btn block ghost" id="reset-ov" style="color:#FCA5A5">편집 내용 초기화 (' +
+      (ov.members.length + (ov.removed || []).length + Object.keys(ov.membersEdited || {}).length + (ov.groups || []).length) + '건)</button>' +
+      '</div>';
+
+    document.getElementById('ex-idols').addEventListener('click', function () {
+      var payload = {
+        version: (D.idols.version || 1) + 1, updated: new Date().toISOString().slice(0, 10),
+        groups: D.groups, members: D.members
+      };
+      ui.download(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }), 'idols.json');
+      ui.toast('idols.json 내려받음');
+    });
+    document.getElementById('ex-tarot').addEventListener('click', function () {
+      ui.download(new Blob([JSON.stringify(D.tarot, null, 2)], { type: 'application/json' }), 'tarot.json');
+      ui.toast('tarot.json 내려받음');
+    });
+    document.getElementById('ex-state').addEventListener('click', function () {
+      ui.download(new Blob([S.exportState()], { type: 'application/json' }), 'kpop-fortune-state.json');
+      ui.toast('백업 내려받음');
+    });
+    document.getElementById('do-imp').addEventListener('click', function () {
+      var txt = document.getElementById('imp').value.trim();
+      if (!txt) { ui.toast('JSON을 붙여넣어 주세요'); return; }
+      try {
+        var raw = JSON.parse(txt);
+        var norm = KPF.data.normalizeIdols(raw);
+        if (!norm.members.length) throw new Error('members가 없습니다');
+        S.setOverrides(function (o) {
+          norm.groups.forEach(function (g) {
+            if (!D.groupMap[g.id]) o.groups.push(g);
+            else { o.groupsEdited = o.groupsEdited || {}; o.groupsEdited[g.id] = g; }
+          });
+          norm.members.forEach(function (m) {
+            if (D.memberMap[m.id]) o.membersEdited[m.id] = m;
+            else o.members.push(m);
+          });
+        });
+        ui.toast(norm.members.length + '명 병합 · 새로고침합니다');
+        setTimeout(function () { location.reload(); }, 700);
+      } catch (e) {
+        ui.toast('JSON 오류: ' + e.message);
+      }
+    });
+    document.getElementById('reset-ov').addEventListener('click', function () {
+      ui.modal({
+        title: '편집 초기화',
+        body: '<p class="small muted">관리자 편집 내용을 모두 지웁니다. 계속할까요?</p><button class="btn block" id="ok" style="color:#FCA5A5">초기화</button>',
+        onMount: function (w) {
+          w.querySelector('#ok').addEventListener('click', function () {
+            S.setOverrides(function (o) {
+              o.groups = []; o.members = []; o.membersEdited = {}; o.removed = []; o.tarotCards = {}; o.groupsEdited = {}; o.spreads = [];
+            });
+            ui.closeModal(); location.reload();
+          });
+        }
+      });
+    });
+  }
+
+  function refresh() {
+    KPF.data.reload().then(function (d) { D = d; render(); });
+  }
+
+  KPF.data.load().then(function (d) { D = d; render(); });
+})();
