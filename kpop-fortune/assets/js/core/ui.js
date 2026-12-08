@@ -117,11 +117,61 @@
     var inner = svgAvatar(m, size, color, full);
     var url = m.imageUrl || m.photo || '';
     if (url) {
-      inner = '<img class="avatar-photo" src="' + escapeHtml(url) + '" alt="' + escapeHtml(m.name) + '" ' +
-        'loading="lazy" decoding="async" referrerpolicy="no-referrer" ' +
-        'onerror="this.style.display=\'none\'">' + inner;
+      /* data-src: 화면에 들어올 때 순차 로딩(요청 폭주·429 방지). 실패 시 SVG 아바타 유지 */
+      inner = '<img class="avatar-photo" data-src="' + escapeHtml(url) + '" alt="' + escapeHtml(m.name) + '" ' +
+        'loading="lazy" decoding="async" referrerpolicy="no-referrer">' + inner;
     }
     return '<span class="avatar' + (url ? ' has-photo' : '') + '" style="' + spanStyle + '">' + inner + '</span>';
+  }
+
+
+  /* ---------- 사진 지연 로딩(순차) ---------- */
+  var _imgQueue = [], _imgTimer = null;
+  function enqueueImage(img) { _imgQueue.push(img); pumpImages(); }
+  function pumpImages() {
+    if (_imgTimer) return;
+    _imgTimer = setTimeout(function () {
+      _imgTimer = null;
+      var img = _imgQueue.shift();
+      if (!img) return;
+      var url = img.getAttribute('data-src');
+      if (!url) { pumpImages(); return; }
+      img.onload = function () { img.classList.add('loaded'); pumpImages(); };
+      img.onerror = function () {
+        if (!img.getAttribute('data-retried')) {
+          img.setAttribute('data-retried', '1');
+          setTimeout(function () { img.src = url; }, 1500);
+          pumpImages();
+        } else {
+          img.style.display = 'none';
+          img.classList.add('failed');
+          pumpImages();
+        }
+      };
+      img.src = url;
+      pumpImages();
+    }, 90);
+  }
+  function lazyImages() {
+    function scan() {
+      var imgs = document.querySelectorAll('img[data-src]:not([data-queued])');
+      Array.prototype.forEach.call(imgs, function (img) {
+        img.setAttribute('data-queued', '1');
+        if (io) io.observe(img); else enqueueImage(img);
+      });
+    }
+    var io = null;
+    if ('IntersectionObserver' in global) {
+      io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { io.unobserve(en.target); enqueueImage(en.target); }
+        });
+      }, { rootMargin: '240px' });
+    }
+    scan();
+    if ('MutationObserver' in global) {
+      new MutationObserver(function () { scan(); }).observe(document.body, { childList: true, subtree: true });
+    }
   }
 
   /* ---------- 토스트 ---------- */
@@ -438,6 +488,7 @@
     bottomNav(page);
     reveal();
     if (opts.stars !== false) stars('kpf-stars', opts.starCount || 70);
+    lazyImages();
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
   }
 

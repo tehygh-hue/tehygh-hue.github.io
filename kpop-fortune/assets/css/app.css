@@ -834,3 +834,8 @@ details.adv[open] summary { color: var(--violet-2); margin-bottom: 8px; }
   font-family: inherit; cursor: pointer; text-decoration: none;
 }
 .chip-stars { color: var(--gold); }
+
+/* 사진 로딩 전에는 SVG 아바타가 보이고, 사진이 오면 덮습니다 */
+.avatar-photo { background: transparent !important; opacity: 0; transition: opacity .25s ease; }
+.avatar-photo.loaded { opacity: 1; }
+.avatar-photo.failed { display: none; }
