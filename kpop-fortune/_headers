@@ -1,0 +1,27 @@
+# Cloudflare Pages 캐시 정책 (Phase 6-1)
+# 정적 자산은 파일명에 ?v= 버전이 붙으므로 길게 캐시해도 안전합니다.
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+  X-Content-Type-Options: nosniff
+
+/data/*
+  Cache-Control: public, max-age=300, must-revalidate
+
+/i18n/*
+  Cache-Control: public, max-age=3600
+
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+/sw.js
+  Cache-Control: no-cache
+  Service-Worker-Allowed: /
+
+/manifest.json
+  Cache-Control: public, max-age=3600
+
+/admin.html
+  X-Robots-Tag: noindex, nofollow

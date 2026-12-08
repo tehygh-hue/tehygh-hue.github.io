@@ -992,3 +992,160 @@ details.adv[open] summary { color: var(--violet-2); margin-bottom: 8px; }
 .slot-front .sf-badge.up { background: rgba(52, 211, 153, 0.85); color: #04231A; }
 .slot-front .sf-badge.dn { background: rgba(248, 113, 113, 0.9); color: #2A0A0A; }
 .all-picked .fan-wrap { height: 0; margin: 0; }
+
+/* ============================================================
+   Phase 3~6 추가 스타일 (이미지 관리 · 다국어 · 도감 · 신년 · 광고)
+   새 규칙은 논리 속성(margin-inline-*, padding-inline-*, inset-inline-*)을 사용합니다.
+   ============================================================ */
+
+/* ---------- 언어 선택 (헤더) ---------- */
+.lang-wrap { display: inline-flex; align-items: center; gap: 4px; position: relative; }
+.chip-lang-sel {
+  appearance: none; -webkit-appearance: none;
+  background: rgba(255,255,255,.07); border: 1px solid var(--line);
+  color: var(--ink); font-size: 11.5px; font-weight: 700;
+  padding-block: 5px; padding-inline: 8px 20px; border-radius: 99px;
+  background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position: right 9px center, right 5px center;
+  background-size: 4px 4px, 4px 4px; background-repeat: no-repeat;
+  max-inline-size: 96px;
+}
+.lang-beta {
+  font-size: 9px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase;
+  color: #0B0816; background: var(--gold); border-radius: 999px; padding: 2px 5px;
+}
+.lang-fb { font-size: 9.5px; color: var(--muted); text-decoration: underline; text-underline-offset: 2px; }
+.kst-note {
+  margin-block: 6px 0; font-size: 11px; color: var(--muted);
+  display: flex; align-items: center; gap: 6px;
+}
+
+/* ---------- 관리자: 이미지 그리드 ---------- */
+.img-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; }
+.img-item {
+  border: 1px solid var(--line); border-radius: 12px; padding: 6px;
+  background: rgba(255,255,255,.04);
+}
+.img-item.off { opacity: .45; }
+.img-thumb img { width: 100%; height: 84px; object-fit: cover; border-radius: 8px; display: block; }
+
+/* ---------- 타로 도감 ---------- */
+.dex-head { display: flex; align-items: center; gap: 12px; }
+.dex-ring {
+  --p: 0;
+  width: 74px; height: 74px; border-radius: 50%; flex: none;
+  background: conic-gradient(var(--pink) calc(var(--p) * 1%), rgba(255,255,255,.09) 0);
+  display: grid; place-items: center; position: relative;
+}
+.dex-ring::after {
+  content: ""; position: absolute; inset: 7px; border-radius: 50%; background: var(--bg-2);
+}
+.dex-ring b { position: relative; z-index: 1; font-size: 15px; }
+.dex-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+@media (max-width: 380px) { .dex-grid { grid-template-columns: repeat(3, 1fr); } }
+.dex-card {
+  position: relative; border-radius: 10px; overflow: hidden; aspect-ratio: 3 / 5;
+  border: 1px solid var(--line); background: linear-gradient(160deg, rgba(124,58,237,.25), rgba(11,8,22,.9));
+}
+.dex-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.dex-card.missing img { filter: brightness(.08) saturate(.3); }
+.dex-card .dex-name {
+  position: absolute; inset-block-end: 0; inset-inline: 0; padding: 4px 5px;
+  font-size: 9.5px; background: linear-gradient(transparent, rgba(0,0,0,.85));
+  display: flex; justify-content: space-between; gap: 2px;
+}
+.dex-card .badge-up, .dex-card .badge-rev {
+  position: absolute; inset-block-start: 3px; inset-inline-end: 3px;
+  font-size: 8.5px; font-weight: 800; border-radius: 99px; padding: 1px 4px;
+}
+.dex-card .badge-up { background: rgba(52,211,153,.9); color: #04231A; }
+.dex-card .badge-rev { background: rgba(248,113,113,.92); color: #2A0A0A; }
+
+/* ---------- 미션 · 스트릭 보호권 ---------- */
+.mission-row { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-block-end: 1px solid var(--line); }
+.mission-row:last-child { border-block-end: 0; }
+.mission-ico { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 9px; background: rgba(255,255,255,.06); flex: none; }
+.mission-row.done .mission-ico { background: rgba(52,211,153,.18); }
+.mission-reward { font-size: 11px; color: var(--gold); font-weight: 700; }
+.shield-card { display: flex; align-items: center; gap: 10px; }
+
+/* ---------- 홈: TOP3 · 내일 미리보기 ---------- */
+.top3-row { display: flex; align-items: center; gap: 10px; padding: 8px 0; }
+.top3-rank { width: 22px; font-weight: 800; color: var(--gold); flex: none; text-align: center; }
+.tomorrow-card { background: linear-gradient(150deg, rgba(124,58,237,.22), rgba(11,8,22,.6)); }
+.tomorrow-card .masked { filter: blur(5px); user-select: none; }
+
+/* ---------- 광고 슬롯 ---------- */
+.ad-slot {
+  border: 1px dashed var(--line-2); border-radius: 12px; padding: 10px;
+  text-align: center; font-size: 11px; color: var(--muted); margin-block-start: 10px;
+}
+.ad-slot .ad-tag { font-size: 9px; letter-spacing: .08em; text-transform: uppercase; opacity: .7; }
+
+/* ---------- 2027 신년 ---------- */
+.ny-hero { background: linear-gradient(160deg, rgba(251,191,36,.22), rgba(236,72,153,.14) 55%, rgba(11,8,22,.2)); border-color: rgba(251,191,36,.4); }
+.ny-months { display: grid; gap: 6px; }
+.ny-month { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-block-end: 1px solid var(--line); }
+.ny-month:last-child { border-block-end: 0; }
+.ny-month b { flex: none; width: 42px; color: var(--gold); font-size: 12px; }
+.ny-keyword {
+  display: grid; place-items: center; text-align: center; gap: 4px; padding: 18px;
+  border-radius: 16px; background: radial-gradient(circle at 50% 0%, rgba(251,191,36,.25), rgba(11,8,22,.6));
+  border: 1px solid rgba(251,191,36,.4);
+}
+.ny-keyword .kw { font-size: 26px; font-weight: 800; letter-spacing: -.02em; }
+
+/* ---------- 응원봉 테마 (최애 그룹 색) ---------- */
+html[data-theme="bias"] body::before {
+  background:
+    radial-gradient(60% 40% at 12% -5%, rgba(var(--accent-rgb, 124,58,237), 0.38), transparent 70%),
+    radial-gradient(45% 35% at 92% 4%, rgba(var(--accent-rgb, 236,72,153), 0.18), transparent 70%),
+    radial-gradient(70% 45% at 50% 105%, rgba(var(--accent-rgb, 124,58,237), 0.16), transparent 70%);
+}
+html[data-theme="bias"] .entry-card.premium { border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+
+/* ---------- RTL (ar) ---------- */
+[dir="rtl"] body { direction: rtl; text-align: right; }
+[dir="rtl"] .hero, [dir="rtl"] .lead, [dir="rtl"] .footnote { text-align: right; }
+[dir="rtl"] .row.between, [dir="rtl"] .topbar, [dir="rtl"] .bottomnav { direction: rtl; }
+[dir="rtl"] .chip-lang-sel, [dir="rtl"] .num, [dir="rtl"] .kbd { direction: ltr; }
+[dir="rtl"] .brand { direction: ltr; }
+[dir="rtl"] .list-row > .btn, [dir="rtl"] .list-row > button { margin-inline-start: auto; }
+[dir="rtl"] .gauge .muted, [dir="rtl"] .kv span { text-align: right; }
+[dir="rtl"] .iljin-go { transform: scaleX(-1); }
+[dir="rtl"] .fan-hub { direction: ltr; }
+[dir="rtl"] input, [dir="rtl"] textarea, [dir="rtl"] select { text-align: right; }
+[dir="rtl"] .slot-front .sf-badge { right: auto; left: 4px; }
+
+/* 좁은 화면에서 언어 선택·로그인 칩이 넘치지 않게 (vi/ar 등 긴 자국어 이름) */
+.topbar { flex-wrap: wrap; row-gap: 6px; }
+.top-actions { min-inline-size: 0; flex-wrap: wrap; justify-content: flex-end; }
+@media (max-width: 430px) {
+  .top-actions { gap: 4px; }
+  .chip-lang-sel { max-inline-size: 76px; padding-inline: 7px 16px; }
+  .chip-auth { max-inline-size: 84px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: inline-block; }
+  .chip-stars { white-space: nowrap; }
+}
+
+/* 하단 내비 라벨: 긴 번역어가 줄바꿈으로 겹치지 않게 */
+.bottomnav a { min-inline-size: 0; }
+.bottomnav a .nav-label {
+  display: block; max-inline-size: 100%;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 10px;
+}
+[dir="rtl"] .bottomnav a .nav-label { font-size: 10.5px; }
+
+/* 360px 6개 내비 + RTL: 라벨을 더 작게, 아이콘·간격 축소 */
+@media (max-width: 400px) {
+  .bottomnav { gap: 0; }
+  .bottomnav a { padding: 7px 2px 6px; gap: 2px; }
+  .bottomnav a .nav-ico { font-size: 15px; }
+  .bottomnav a .nav-label { font-size: 9px; letter-spacing: -.01em; }
+  [dir="rtl"] .bottomnav a .nav-label { font-size: 9px; }
+}
+
+/* 도감: 미수집 카드 실루엣 · 보호권 카드 줄바꿈 */
+.dex-card.missing { background: repeating-linear-gradient(135deg, rgba(255,255,255,.04) 0 6px, rgba(255,255,255,.015) 6px 12px), linear-gradient(160deg, rgba(124,58,237,.18), rgba(11,8,22,.95)); }
+.dex-card.missing::after { content: "✦"; position: absolute; inset: 0; display: grid; place-items: center; font-size: 18px; color: rgba(255,255,255,.18); }
+.shield-card { flex-wrap: wrap; }
+.shield-card .btn { flex: 0 0 auto; }

@@ -1,7 +1,7 @@
 /* 홈 — 오늘의 일진, 출석 스트릭, 진입 카드, 추천 아이돌, 운세 미리보기 (v2) */
 (function () {
   'use strict';
-  var S = KPF.store, U = KPF.user, SJ = KPF.saju, ui = KPF.ui;
+  var S = KPF.store, U = KPF.user, SJ = KPF.saju, ui = KPF.ui, I18N = KPF.i18n;
 
   ui.boot('home');
 
@@ -136,6 +136,103 @@
     });
   }
 
+  /* ---------- 오늘 나와 케미 TOP3 (Phase 5-4) ---------- */
+  function renderTop3() {
+    var host = document.getElementById('top3-host');
+    if (!host) return;
+    var saju = U.saju();
+    var favs = S.favorites();
+    var pool = favs.length
+      ? favs.map(function (id) { return KPF.data.member(id); }).filter(function (m) { return m && m.active !== false; })
+      : KPF.data.filterMembers({ sort: 'popular' }).slice(0, 24);
+    if (!saju || !pool.length) { host.innerHTML = ''; return; }
+    var ranked = [];
+    pool.forEach(function (m) {
+      var isj = U.idolSaju(m);
+      if (!isj) return;
+      var c = SJ.compatibility(saju, isj, today, m);
+      ranked.push({ m: m, score: c.total, special: c.special.is });
+    });
+    ranked.sort(function (a, b) { return b.score - a.score; });
+    var top = ranked.slice(0, 3);
+    if (!top.length) { host.innerHTML = ''; return; }
+    host.innerHTML =
+      '<div class="card tight mt12">' +
+      '<div class="row between" style="margin-bottom:2px"><b style="font-size:14.5px">' + ui.escapeHtml(I18N.t('home.top3.title')) + '</b>' +
+      '<a class="tiny muted" href="idols.html">' + ui.escapeHtml(I18N.t('common.viewAll')) + ' →</a></div>' +
+      '<div class="tiny muted" style="margin-bottom:4px">' + ui.escapeHtml(I18N.t('home.top3.desc')) + '</div>' +
+      top.map(function (r, i) {
+        var g = KPF.data.group(r.m.group) || {};
+        return '<a class="top3-row" href="match.html?id=' + encodeURIComponent(r.m.id) + '">' +
+          '<span class="top3-rank">' + (i + 1) + '</span>' +
+          '<span style="width:34px;flex:none">' + ui.avatar({ name: r.m.name, group: r.m.group, imageUrl: r.m.imageUrl }, 34) + '</span>' +
+          '<div class="grow"><div class="small" style="font-weight:700">' + ui.escapeHtml(r.m.name) + (r.special ? ' 🔥' : '') + '</div>' +
+          '<div class="tiny muted">' + ui.escapeHtml(g.name || '') + '</div></div>' +
+          '<b style="color:var(--pink-2)">' + r.score + '</b></a>';
+      }).join('') + '</div>';
+  }
+
+  /* ---------- 2027 신년 진입 카드 (기간 한정) ---------- */
+  function renderNewyear() {
+    var host = document.getElementById('newyear-host');
+    if (!host) return;
+    if (!KPF.config.val('features.newyear', true)) { host.innerHTML = ''; return; }
+    var ny = KPF.config.val('newyear', { from: '2026-12-26', to: '2027-01-31' });
+    var key = SJ.isoDate(today);
+    var inPeriod = key >= ny.from && key <= ny.to;
+    if (!inPeriod) { host.innerHTML = ''; return; }
+    host.innerHTML =
+      '<a class="card ny-hero mt12" href="newyear.html" style="display:block">' +
+      '<div class="row between"><div class="grow">' +
+      '<div class="tiny" style="color:var(--gold);font-weight:800;letter-spacing:.06em">✨ 2027</div>' +
+      '<h3 style="margin:4px 0;font-size:15.5px">' + ui.escapeHtml(I18N.t('home.entry.newyear')) + '</h3>' +
+      '<p class="small muted" style="margin:0">' + ui.escapeHtml(I18N.t('home.entry.newyearDesc')) + '</p></div>' +
+      '<span style="font-size:20px;color:var(--gold)">→</span></div></a>';
+  }
+
+  /* ---------- 내일의 한 줄 운세 (밤 10시 이후) + 오프라인 오늘 카드 ---------- */
+  function renderTomorrow() {
+    var host = document.getElementById('tomorrow-host');
+    if (!host) return;
+    var saju = U.saju();
+    var params = new URLSearchParams(location.search);
+    var preview = params.get('previewDate');
+    var hour = 0;
+    try { hour = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Seoul', hour: '2-digit', hour12: false }).format(new Date())); } catch (e) { hour = new Date().getHours(); }
+    if (!saju) { host.innerHTML = ''; return; }
+    if (!preview && hour < 22) {
+      host.innerHTML = '<p class="tiny muted" style="margin:10px 0 0">' + ui.escapeHtml(I18N.t('home.tomorrow.hint')) + '</p>';
+      return;
+    }
+    var tomorrow = SJ.addDays(today, 1);
+    var f = SJ.fortune(saju, tomorrow);
+    host.innerHTML =
+      '<div class="card tight tomorrow-card mt12">' +
+      '<div class="tiny" style="color:var(--violet-2);font-weight:800;letter-spacing:.06em">' + ui.escapeHtml(I18N.t('home.tomorrow.title')) + '</div>' +
+      '<div class="masked" id="tm-line" style="margin:6px 0"><b style="font-size:15px">' + ui.escapeHtml(f.headline) + '</b>' +
+      '<p class="small muted" style="margin:4px 0 0">' + ui.escapeHtml(f.message) + '</p></div>' +
+      '<button class="btn sm block" id="tm-show">' + ui.escapeHtml(I18N.t('newyear.preview')) + '</button>' +
+      '</div>';
+    var btn = document.getElementById('tm-show');
+    if (btn) btn.addEventListener('click', function () {
+      var line = document.getElementById('tm-line');
+      if (line) line.classList.remove('masked');
+      btn.remove();
+    });
+  }
+
+  /* 오프라인: 마지막으로 본 오늘의 카드 */
+  function renderOfflineCard() {
+    var host = document.getElementById('fortune-teaser');
+    if (!host || navigator.onLine !== false) return false;
+    var last = S.setting('lastFortune');
+    if (!last) return false;
+    host.innerHTML = '<div class="tiny muted">OFFLINE · ' + ui.escapeHtml(last.date || '') + '</div>' +
+      '<h3 style="margin:4px 0 2px;font-size:15.5px">' + ui.escapeHtml(last.headline || '') + '</h3>' +
+      '<p class="small muted" style="margin:0">' + ui.escapeHtml(last.message || '') + '</p>';
+    return true;
+  }
+
   /* ---------- 추천 아이돌 ---------- */
   function renderRecommend() {
     var host = document.getElementById('recommend');
@@ -205,6 +302,7 @@
       return;
     }
     var f = SJ.fortune(saju, today);
+    S.setSetting('lastFortune', { date: SJ.isoDate(today), headline: f.headline, message: f.message, total: f.total });
     host.innerHTML =
       '<div class="row between" style="align-items:flex-start">' +
       '<div class="grow">' +
@@ -231,6 +329,13 @@
     return '<div class="gauge"><span class="muted">' + label + '</span><div class="bar"><i style="width:' + v + '%"></i></div><b>' + v + '</b></div>';
   }
 
+  /* 언어 전환·사전 도착 후 다시 그리기 */
+  document.addEventListener('kpf:rerender', function () {
+    if (!KPF.data.get()) return;
+    fillCounts(); renderRecommend(); renderNotice(); renderTeaser();
+    renderTop3(); renderNewyear(); renderTomorrow();
+  });
+
   /* ---------- 인원 표기(동적) ---------- */
   function fillCounts() {
     var st = KPF.data.stats();
@@ -246,6 +351,10 @@
     renderRecommend();
     renderNotice();
     renderTeaser();
+    renderTop3();
+    renderNewyear();
+    renderTomorrow();
+    if (!renderOfflineCard()) { /* 오프라인이 아니면 그대로 */ }
   }).catch(function (e) {
     console.error(e);
     document.getElementById('recommend').innerHTML = '<p class="muted small">데이터를 불러오지 못했습니다.</p>';

@@ -164,6 +164,65 @@ KEYS = {
         "사주명리 계산 규칙으로 만든 재미용 콘텐츠입니다. 투자·의료 등 중요한 결정의 근거로 사용하지 마세요.",
         "Entertainment content built on saju rules. Not a basis for investment or medical decisions.",
     ),
+    # Phase 4 — 다국어
+    "lang.picker": ("언어", "Language"),
+    "lang.beta": ("베타", "Beta"),
+    "lang.aiDraft": ("AI 번역 초안", "AI translation draft"),
+    "lang.feedback": ("번역 개선 제보", "Report a translation issue"),
+    "lang.kstNote": ("운세 기준: 한국 시간(KST) 자정", "Fortune day starts at midnight KST"),
+    # Phase 5 — 도감·미션·스트릭·신년
+    "nav.dex": ("도감", "Dex"),
+    "home.entry.dex": ("타로 도감", "Tarot dex"),
+    "home.entry.dexDesc": ("모은 카드 · 정/역 수집 · 완성률", "Collected cards · upright/reversed · completion"),
+    "home.entry.newyear": ("2027 신년 운세", "2027 New Year"),
+    "home.entry.newyearDesc": ("월별 12개 한 줄 + 나의 키워드", "12 monthly lines + your keyword"),
+    "home.top3.title": ("오늘 나와 케미 TOP3", "Top 3 chemistry today"),
+    "home.top3.desc": ("즐겨찾기한 최애 중 오늘 가장 잘 맞는 3명", "Your best 3 biases today"),
+    "home.tomorrow.title": ("내일의 한 줄 운세", "Tomorrow in one line"),
+    "home.tomorrow.hint": ("밤 10시 이후에 미리 볼 수 있어요.", "Available after 10 pm."),
+    "home.mission.title": ("오늘의 미션", "Today's missions"),
+    "home.mission.desc": ("운세 보기 · 타로 1장 · 공유 1회 → 별 보상", "Fortune · 1 tarot · 1 share → stars"),
+    "home.streak.shield": ("스트릭 보호권", "Streak shield"),
+    "dex.title": ("타로 도감", "Tarot dex"),
+    "dex.subtitle": ("뽑은 카드를 정·역으로 모아 보세요. 히든 카드는 실루엣으로 표시됩니다.", "Collect cards upright and reversed. Hidden cards show as silhouettes."),
+    "dex.completion": ("완성률 {p}%", "{p}% complete"),
+    "dex.collected": ("수집 {n} / {total}", "Collected {n} / {total}"),
+    "dex.upright": ("정방향", "Upright"),
+    "dex.reversed": ("역방향", "Reversed"),
+    "dex.hidden": ("히든 카드", "Hidden card"),
+    "dex.filter.all": ("전체", "All"),
+    "dex.filter.mine": ("모은 카드", "Collected"),
+    "dex.filter.missing": ("미수집", "Missing"),
+    "dex.empty": ("아직 모은 카드가 없어요. 타로를 한 장 뽑아 보세요.", "No cards yet. Draw one tarot card."),
+    "dex.lucky": ("럭키 리딩 배지", "Lucky reading badges"),
+    "mission.fortune": ("오늘의 운세 보기", "View today's fortune"),
+    "mission.tarot": ("타로 1장 뽑기", "Draw one tarot card"),
+    "mission.share": ("결과 공유 1회", "Share a result once"),
+    "mission.done": ("완료", "Done"),
+    "mission.reward": ("별 +{n}", "+{n} stars"),
+    "mission.allDone": ("오늘 미션 완료!", "All missions done!"),
+    "streak.shieldBuy": ("별 {n}개로 보호권 사기", "Buy shield for {n} stars"),
+    "streak.shieldOwned": ("보유 {n}장", "{n} in stock"),
+    "streak.shieldUsed": ("보호권으로 연속 출석을 지켰어요", "A shield kept your streak alive"),
+    "streak.reward30": ("30일 연속 · 별 500개", "30 days · 500 stars"),
+    "streak.reward100": ("100일 연속 · 전용 배지", "100 days · exclusive badge"),
+    "newyear.title": ("2027 신년 운세", "2027 New Year fortune"),
+    "newyear.subtitle": ("월별 한 줄 12개와 2027 나의 키워드", "12 monthly lines and your 2027 keyword"),
+    "newyear.monthly": ("월별 한 줄 운세", "Monthly one-liners"),
+    "newyear.keyword": ("2027 나의 키워드", "My 2027 keyword"),
+    "newyear.draw": ("카드 뽑기", "Draw a card"),
+    "newyear.share": ("신년 카드 공유", "Share New Year card"),
+    "newyear.closed": ("신년 운세는 12월 26일부터 열려요.", "New Year fortune opens on December 26."),
+    "newyear.preview": ("미리보기", "Preview"),
+    "newyear.hidden": ("신년 히든 카드", "New Year hidden card"),
+    "friends.inviteLink": ("친구 초대 링크 만들기", "Create invite link"),
+    "friends.invited": ("친구가 보낸 초대", "Invite from a friend"),
+    "friends.copyEmoji": ("이모지 결과 복사", "Copy emoji result"),
+    "friends.keyOnly": ("초대 링크에는 생일 원본 대신 사주 키(일간 기운)만 담깁니다.", "The invite link carries only your saju key, not your birth date."),
+    "theme.pick": ("최애 테마 색", "Bias theme color"),
+    "ad.label": ("광고", "Ad"),
+    "ad.reward": ("광고 보고 한 번 더", "Watch an ad for one more"),
+    "beta.feedbackHint": ("번역이 어색하면 알려 주세요.", "Tell us if the translation reads oddly."),
 }
 
 
@@ -202,9 +261,13 @@ def main():
         ],
         "fallbackChain": {"ko": ["en"], "en": ["ko"]},
     }
-    with open(os.path.join(ROOT, "data", "i18n-meta.json"), "w", encoding="utf-8") as f:
-        json.dump(meta, f, ensure_ascii=False, indent=2)
-    print(f"i18n: keys={len(KEYS)} aliases(en)={len(legacy)} -> i18n/ko.json, i18n/en.json, data/i18n-meta.json")
+    meta_path = os.path.join(ROOT, "data", "i18n-meta.json")
+    if os.path.exists(meta_path):
+        print("data/i18n-meta.json 유지 — 언어 목록은 tools/build_i18n_langs.py 가 관리합니다")
+    else:
+        with open(meta_path, "w", encoding="utf-8") as f:
+            json.dump(meta, f, ensure_ascii=False, indent=2)
+    print(f"i18n: keys={len(KEYS)} aliases(en)={len(legacy)} -> i18n/ko.json, i18n/en.json")
 
 
 if __name__ == "__main__":

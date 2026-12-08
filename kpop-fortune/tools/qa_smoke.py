@@ -24,7 +24,8 @@ OUT = os.path.join(ROOT, "tools", "out", "qa")
 
 PAGES = ["index.html", "fortune.html", "tarot.html", "saju.html", "match.html?id=day6-youngk",
          "premium.html", "admin.html", "idols.html", "friends.html", "calendar.html",
-         "favorites.html", "ranking.html", "auth.html", "terms.html", "privacy.html"]
+         "favorites.html", "ranking.html", "auth.html", "terms.html", "privacy.html",
+         "dex.html", "newyear.html?previewDate=2026-12-28"]
 
 BIRTH_FN = """
 (() => {
@@ -181,6 +182,114 @@ def main():
             broken.append({"check": "i18n-en", "nav": nav})
         ctx.close()
 
+
+        # ---------- 6) 다국어: ja / ar(RTL) ----------
+        for lang in ("ja", "ar"):
+            errors = []
+            ctx, page = new_page(browser, {"width": 360, "height": 800}, errors)
+            page.goto(args.base + "/index.html?lang=" + lang, wait_until="networkidle")
+            page.wait_for_timeout(900)
+            info = {
+                "check": "i18n-" + lang,
+                "nav": page.eval_on_selector_all(".bottomnav .nav-label", "els => els.map(e => e.textContent)"),
+                "dir": page.evaluate("document.documentElement.dir"),
+                "kst": bool(page.query_selector(".kst-note")),
+                "overflow": page.evaluate("document.documentElement.scrollWidth > window.innerWidth + 2"),
+                "langOptions": page.eval_on_selector_all("#kpf-lang-sel option", "els => els.length"),
+                "kpfErr": page.evaluate("window.__kpfErr||[]"), "errors": list(errors),
+            }
+            page.screenshot(path=os.path.join(OUT, "index-%s.png" % lang))
+            results.append(info)
+            if not info["nav"] or info["overflow"] or info["kpfErr"] or info["errors"] or info["langOptions"] < 11:
+                broken.append(info)
+            if lang == "ar" and info["dir"] != "rtl":
+                broken.append({"check": "rtl-dir", "dir": info["dir"]})
+            ctx.close()
+
+        # ---------- 7) 이미지 로테이션 (같은 날 동일 · 어제 회피 · 핀) ----------
+        errors = []
+        ctx, page = new_page(browser, {"width": 360, "height": 800}, errors)
+        page.goto(args.base + "/index.html", wait_until="networkidle")
+        page.wait_for_timeout(600)
+        rot = page.evaluate("""(() => {
+          const m = {id:'qa-1', name:'QA', images:[{url:'a.jpg'},{url:'b.jpg'},{url:'c.jpg'}]};
+          const today = KPF.seed.todayKey();
+          const pick = (k) => KPF.images.forMember(m, k).url;
+          const pinned = Object.assign({}, m, {imagePin:{date: today, index: 2}});
+          return { same: pick(today) === pick(today), yesterday: pick(KPF.images.shiftKey(today,-1)),
+                   pin: KPF.images.forMember(pinned, today).url,
+                   member: (KPF.data.member('bts-rm')||{}).imagePick || null };
+        })()""")
+        results.append({"check": "image-rotation", **rot})
+        if not rot.get("same") or rot.get("pin") != "c.jpg":
+            broken.append({"check": "image-rotation", **rot})
+        ctx.close()
+
+        # ---------- 8) 초대 링크(사주 키) 3인 궁합 ----------
+        errors = []
+        ctx, page = new_page(browser, {"width": 360, "height": 800}, errors)
+        page.goto(args.base + "/friends.html", wait_until="networkidle")
+        page.wait_for_timeout(700)
+        code = page.evaluate("""(() => {
+          const b = {v:1, e:2, s:4, b:6, g:'M', n:'QA'};
+          return btoa(JSON.stringify(b)).replace(/\\+/g,'-').replace(/\\//g,'_').replace(/=+$/,'');
+        })()""")
+        page.goto(args.base + "/friends.html?id=day6-youngk&sk=" + code, wait_until="networkidle")
+        page.wait_for_timeout(700)
+        try:
+            page.fill("input[name=bd]", "1996-03-11")
+            page.dispatch_event("input[name=bd]", "change")
+            cns = page.query_selector("input[name=cns]")
+            if cns:
+                cns.check()
+            page.click("[data-save]")
+            page.wait_for_timeout(900)
+            trio = page.inner_text("#result")
+        except Exception as e:
+            trio = "ERR " + str(e)[:120]
+        results.append({"check": "invite", "text": trio[:160], "kpfErr": page.evaluate("window.__kpfErr||[]"), "errors": list(errors)})
+        if "3인" not in trio and "초대자" not in trio:
+            broken.append({"check": "invite", "text": trio[:160]})
+        page.screenshot(path=os.path.join(OUT, "friends-invite.png"))
+        ctx.close()
+
+        # ---------- 9) 도감 · 미션 ----------
+        errors = []
+        ctx, page = new_page(browser, {"width": 360, "height": 800}, errors)
+        page.goto(args.base + "/dex.html", wait_until="networkidle")
+        page.wait_for_timeout(700)
+        info = {"check": "dex", "cards": page.eval_on_selector_all(".dex-card", "e => e.length"),
+                "missions": page.eval_on_selector_all(".mission-row", "e => e.length"),
+                "kpfErr": page.evaluate("window.__kpfErr||[]"), "errors": list(errors)}
+        results.append(info)
+        if info["cards"] != 22 or info["missions"] != 3 or info["kpfErr"]:
+            broken.append(info)
+        page.screenshot(path=os.path.join(OUT, "dex.png"))
+        ctx.close()
+
+        # ---------- 10) PIN 평문 0건 ----------
+        import re
+        hits = []
+        PIN_LITERAL = re.compile(r"(ADMIN_PIN\s*[:=]\s*['\"]?\d{3,8}|ADMIN_PIN\s*=\s*['\"][^'\"]+['\"]|pin\s*===\s*['\"]\d{4}['\"])")
+        for root_dir, _, files in os.walk(ROOT):
+            if "/tools/out" in root_dir or "/.git" in root_dir:
+                continue
+            for fn in files:
+                if not fn.endswith((".js", ".html", ".json")):
+                    continue
+                fp = os.path.join(root_dir, fn)
+                try:
+                    txt = open(fp, encoding="utf-8", errors="ignore").read()
+                except Exception:
+                    continue
+                for m in PIN_LITERAL.finditer(txt):
+                    if "example" in txt[max(0, m.start() - 60):m.start()].lower():
+                        continue
+                    hits.append(os.path.relpath(fp, ROOT) + " :: " + m.group(0)[:40])
+        results.append({"check": "pin-plain", "hits": hits})
+        if hits:
+            broken.append({"check": "pin-plain", "hits": hits})
+
         browser.close()
 
     summary = {
@@ -189,7 +298,7 @@ def main():
         "broken": broken,
         "results": results,
     }
-    with open(os.path.join(OUT, "report.json"), "w", encoding="utf-8") as f:
+    with open(os.path.join(OUT, "report.json"), "w", encoding="utf-8", errors="replace") as f:
         json.dump(summary, f, ensure_ascii=False, indent=1)
     print(json.dumps(summary, ensure_ascii=False, indent=1)[:6000])
     print("\nSHOTS:", OUT)

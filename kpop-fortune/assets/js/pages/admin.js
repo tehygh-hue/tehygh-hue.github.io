@@ -17,7 +17,7 @@
       '<button class="btn sm ghost" id="lock">잠그기</button>' +
       '</div>' +
       '<div class="chips chips-scroll" id="tabs">' +
-      tabBtn('dash', '대시보드') + tabBtn('idols', '멤버') + tabBtn('groups', '그룹') +
+      tabBtn('dash', '대시보드') + tabBtn('idols', '멤버') + tabBtn('images', '이미지') + tabBtn('groups', '그룹') +
       tabBtn('tarot', '타로') + tabBtn('texts', '사주 문구') + tabBtn('users', '회원·결제') +
       tabBtn('data', '데이터') + tabBtn('config', '설정') +
       '</div>' +
@@ -34,6 +34,7 @@
     var panel = document.getElementById('panel');
     if (tab === 'dash') dash(panel);
     if (tab === 'idols') idols(panel);
+    if (tab === 'images') imagesTab(panel);
     if (tab === 'groups') groups(panel);
     if (tab === 'tarot') tarot(panel);
     if (tab === 'texts') texts(panel);
@@ -621,6 +622,299 @@
           });
         }
       });
+    });
+  }
+
+  /* ---------- 이미지 관리 (Phase 3-3) ----------
+   * 멤버 검색 → 썸네일 목록 → 활성/비활성 · 대표 지정 · 특정 날짜 고정(imagePin)
+   * 후보 CSV 가져오기 → 채택, 사진 없음/깨짐/오래됨 필터, 홈 featured 지정.
+   * 편집 결과는 overrides.json 의 idols[id].images / idols[id].imagePin 으로 내보내집니다.
+   */
+  var IM = { q: '', filter: 'all', broken: {}, probed: false, csv: '', csvRows: [] };
+
+  function imagesTab(panel) {
+    paint();
+
+    function poolOf(m) {
+      return (KPF.images && KPF.images.imagesOf) ? KPF.images.imagesOf(m) : (m.images || []);
+    }
+    function statusOf(m) {
+      if (IM.broken[m.id]) return 'broken';
+      return KPF.images && KPF.images.statusOf ? KPF.images.statusOf(m) : 'ok';
+    }
+
+    function paint() {
+      var list = D.members.filter(function (m) {
+        if (!IM.q) return true;
+        var g = D.groupMap[m.group] || {};
+        return (m.name + (m.nameKo || '') + (m.nameEn || '') + (g.name || '')).toLowerCase().indexOf(IM.q.toLowerCase()) >= 0;
+      });
+      var counts = { all: list.length, missing: 0, broken: 0, old: 0, pinned: 0 };
+      list.forEach(function (m) {
+        var st = statusOf(m);
+        if (st === 'missing') counts.missing++;
+        if (st === 'broken') counts.broken++;
+        if (st === 'old') counts.old++;
+        if (m.imagePin) counts.pinned++;
+      });
+      if (IM.filter !== 'all') {
+        list = list.filter(function (m) {
+          if (IM.filter === 'pinned') return !!m.imagePin;
+          return statusOf(m) === IM.filter;
+        });
+      }
+      var feat = (S.overrides().featured) || {};
+      panel.innerHTML =
+        '<div class="card tight" style="border-color:rgba(251,191,36,.35)">' +
+        '<div class="tiny" style="color:var(--gold);font-weight:800;letter-spacing:.06em">이미지 풀 · 오늘의 사진</div>' +
+        '<p class="tiny muted" style="margin:6px 0 0;line-height:1.7">오늘의 사진은 <b>핀 &gt; 생일·데뷔 기념일 태그 &gt; 시드 로테이션(어제 사진 회피)</b> 순서로 모든 기기에서 같게 정해집니다. 편집은 브라우저에 저장되고, <b>데이터 탭 &gt; overrides.json 내보내기</b>로 반영합니다.</p>' +
+        '</div>' +
+        '<div class="search mt12"><span>🔍</span><input id="iq" placeholder="멤버·그룹 이름 검색" value="' + ui.escapeHtml(IM.q) + '"></div>' +
+        '<div class="chips chips-scroll mt8" id="ifilter">' +
+        chip('all', '전체 ' + counts.all) + chip('missing', '사진 없음 ' + counts.missing) +
+        chip('broken', '깨짐 ' + counts.broken) + chip('old', '오래됨 ' + counts.old) +
+        chip('pinned', '고정됨 ' + counts.pinned) + '</div>' +
+        '<p class="tiny muted">' + list.length + '명 표시 · 깨짐 판정은 이 브라우저에서 썸네일을 불러와 확인합니다 ' +
+        (IM.probed ? '· 확인 완료' : '· 확인 중…') + '</p>' +
+        '<div class="list" id="ilist">' + list.slice(0, 120).map(function (m) {
+          var g = D.groupMap[m.group] || {};
+          var imgs = poolOf(m);
+          var st = statusOf(m);
+          var badge = st === 'missing' ? '<span class="tag" style="border-color:rgba(251,191,36,.5)">사진 없음</span>' :
+            st === 'broken' ? '<span class="tag" style="border-color:rgba(239,68,68,.6);color:#FCA5A5">깨짐</span>' :
+              st === 'old' ? '<span class="tag">오래됨</span>' : '';
+          return '<div class="list-row">' +
+            '<span style="width:44px;flex:none">' + ui.avatar({ name: m.name, group: m.group, imageUrl: (imgs[0] || {}).url || '' }, 44) + '</span>' +
+            '<div class="grow"><div class="t">' + ui.escapeHtml(m.name) + ' ' + badge + (m.imagePin ? ' 📌' : '') + '</div>' +
+            '<div class="d">' + ui.escapeHtml(g.name || m.group) + ' · 사진 ' + imgs.filter(function (i) { return i.active !== false; }).length + '/' + imgs.length + '장' +
+            (m.imagePick ? ' · 오늘 #' + (m.imagePick.index + 1) + '(' + ({ pin: '핀', event: '기념일', seed: '로테이션', none: '-' }[m.imagePick.source] || '-') + ')' : '') + '</div></div>' +
+            '<button class="btn sm ghost" data-img="' + m.id + '">관리</button></div>';
+        }).join('') + '</div>' +
+        '<div class="card mt12"><div class="section-head" style="margin-bottom:8px"><h2 style="font-size:14.5px">홈 오늘의 메인 아이돌</h2></div>' +
+        '<div class="row" style="gap:8px"><input id="ft-id" class="input grow" placeholder="memberId (예: bts-rm)" value="' + ui.escapeHtml(feat.memberId || '') + '">' +
+        '<input id="ft-date" type="date" class="input" value="' + ui.escapeHtml(feat.date || '') + '"></div>' +
+        '<button class="btn sm block mt8" id="ft-save">저장</button></div>';
+
+      var iq = document.getElementById('iq');
+      iq.addEventListener('input', function () {
+        IM.q = this.value;
+        var pos = this.selectionStart;
+        paint();
+        var el2 = document.getElementById('iq'); el2.focus(); el2.setSelectionRange(pos, pos);
+      });
+      document.getElementById('ifilter').addEventListener('click', function (e) {
+        var b = e.target.closest('[data-f]'); if (!b) return;
+        IM.filter = b.getAttribute('data-f'); paint();
+      });
+      panel.querySelectorAll('[data-img]').forEach(function (b) {
+        b.addEventListener('click', function () { editImages(D.memberMap[b.getAttribute('data-img')]); });
+      });
+      document.getElementById('ft-save').addEventListener('click', function () {
+        var id = document.getElementById('ft-id').value.trim();
+        var date = document.getElementById('ft-date').value;
+        S.setOverrides(function (o) { o.featured = { date: date, memberId: id }; });
+        ui.toast('저장했습니다');
+      });
+      probe();
+    }
+
+    function chip(k, label) {
+      return '<button class="chip ' + (IM.filter === k ? 'on' : '') + '" data-f="' + k + '">' + label + '</button>';
+    }
+
+    /* 깨진 썸네일 표시 (한 번만) */
+    function probe() {
+      if (IM.probed) return;
+      IM.probed = true;
+      var pending = 0;
+      D.members.forEach(function (m) {
+        var imgs = poolOf(m).filter(function (i) { return i.active !== false; });
+        imgs.forEach(function (img) {
+          pending++;
+          var el = new Image();
+          el.referrerPolicy = 'no-referrer';
+          el.onerror = function () { IM.broken[m.id] = true; if (IM.filter === 'broken') paint(); };
+          el.src = img.thumb || img.url;
+        });
+      });
+      if (!pending) return;
+      setTimeout(function () { if (IM.filter === 'all') paint(); }, 4000);
+    }
+
+    /* 멤버 1명 상세 */
+    function editImages(m) {
+      if (!m) return;
+      var live = m; /* 최신 데이터 참조 */
+      function imgs() { return (KPF.images ? KPF.images.imagesOf(live) : (live.images || [])).slice(); }
+      function save(list, pin) {
+        S.setOverrides(function (o) {
+          o.membersEdited[m.id] = Object.assign({}, o.membersEdited[m.id] || {}, { images: list });
+          if (pin !== undefined) o.membersEdited[m.id].imagePin = pin;
+        });
+        KPF.data.reload().then(function (d) {
+          D = d; IM.probed = false;
+          var next = D.memberMap[m.id];
+          if (next) live = next;
+          ui.closeModal();
+          editImages(live);
+          paint();
+        });
+      }
+      var pin = live.imagePin || null;
+      var g = D.groupMap[live.group] || {};
+      var body =
+        '<div class="tiny muted">' + ui.escapeHtml(g.name || live.group) + ' · 사진 ' + imgs().length + '장 · 오늘 #' +
+        ((live.imagePick && live.imagePick.index >= 0) ? live.imagePick.index + 1 : '-') + '</div>' +
+        '<div class="img-grid mt8" id="igrid">' + imgs().map(function (it, i) {
+          return '<div class="img-item' + (it.active === false ? ' off' : '') + '">' +
+            '<div class="img-thumb"><img src="' + ui.escapeHtml(it.thumb || it.url) + '" alt="" referrerpolicy="no-referrer" loading="lazy"></div>' +
+            '<div class="tiny" style="margin:4px 0 2px">#' + (i + 1) + ' ' + ui.escapeHtml(it.taken || '') + '</div>' +
+            '<div class="tiny muted" style="margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + ui.escapeHtml(it.license || it.credit || '') + '</div>' +
+            '<div class="row" style="gap:4px;flex-wrap:wrap">' +
+            '<button class="btn sm ghost" data-tog="' + i + '">' + (it.active === false ? '켜기' : '끄기') + '</button>' +
+            '<button class="btn sm ghost" data-rep="' + i + '">대표</button>' +
+            '<button class="btn sm ghost" data-pin="' + i + '" style="color:var(--gold)">핀</button>' +
+            '<button class="btn sm ghost" data-rm="' + i + '" style="color:#FCA5A5">삭제</button>' +
+            '</div></div>';
+        }).join('') + '</div>' +
+        (imgs().length ? '' : '<p class="small muted">등록된 사진이 없습니다. 그룹 컬러 그라데이션 + 이니셜 아바타로 표시됩니다.</p>') +
+        '<div class="card tight mt12"><div class="tiny muted" style="margin-bottom:6px">사진 추가 (직접 URL)</div>' +
+        '<input id="iu" class="input" placeholder="https://upload.wikimedia.org/...jpg">' +
+        '<div class="field-row mt8"><input id="ic" class="input" placeholder="credit (작성자)"><input id="il" class="input" placeholder="license"></div>' +
+        '<div class="field-row mt8"><input id="it" class="input" placeholder="taken (2024-05)"><input id="itg" class="input" placeholder="tags (생일,무대)"></div>' +
+        '<button class="btn sm block mt8" id="iadd">사진 추가</button></div>' +
+        '<div class="card tight mt12"><div class="tiny muted" style="margin-bottom:6px">특정 날짜 고정 (imagePin)</div>' +
+        '<p class="tiny muted" style="margin:0 0 6px">지정한 날짜에는 그 사진이 항상 나옵니다. ' + (pin && pin.index !== undefined ? '현재 핀: ' + ui.escapeHtml(pin.date || '항상') + ' → #' + (Number(pin.index) + 1) : '핀 없음') + '</p>' +
+        '<div class="field-row"><input id="ipd" type="date" class="input" value="' + ui.escapeHtml((pin && pin.date) || '') + '">' +
+        '<input id="ipi" type="number" min="1" class="input" placeholder="사진 번호" value="' + (pin && pin.index !== undefined ? Number(pin.index) + 1 : '') + '"></div>' +
+        '<div class="row" style="gap:6px;margin-top:8px"><button class="btn sm grow" id="ipin">핀 저장</button>' +
+        '<button class="btn sm grow ghost" id="iunpin">핀 해제</button></div></div>' +
+        '<div class="card tight mt12"><div class="tiny muted" style="margin-bottom:6px">후보 CSV 가져오기 (tools/collect_images.py 결과)</div>' +
+        '<textarea id="icsv" rows="4" class="ta" placeholder="memberId,memberName,title,url,thumb,artist,license,taken... 첫 줄 헤더 포함">' + ui.escapeHtml(IM.csv) + '</textarea>' +
+        '<button class="btn sm block mt8" id="icsv-go">후보 불러오기</button><div id="icsv-list" class="mt8"></div></div>';
+
+      ui.modal({
+        title: '이미지 관리 · ' + m.name,
+        wide: true,
+        body: body,
+        onMount: function (w) {
+          function cur() { return imgs(); }
+          w.querySelectorAll('[data-tog]').forEach(function (b) {
+            b.addEventListener('click', function () {
+              var list = cur(); var i = +b.getAttribute('data-tog');
+              list[i] = Object.assign({}, list[i], { active: list[i].active === false });
+              save(list);
+            });
+          });
+          w.querySelectorAll('[data-rep]').forEach(function (b) {
+            b.addEventListener('click', function () {
+              var list = cur(); var i = +b.getAttribute('data-rep');
+              var img = list.splice(i, 1)[0];
+              list.unshift(img);
+              save(list);
+              ui.toast('대표 사진으로 지정했습니다');
+            });
+          });
+          w.querySelectorAll('[data-rm]').forEach(function (b) {
+            b.addEventListener('click', function () {
+              var list = cur(); var i = +b.getAttribute('data-rm');
+              list.splice(i, 1);
+              save(list);
+            });
+          });
+          w.querySelectorAll('[data-pin]').forEach(function (b) {
+            b.addEventListener('click', function () {
+              var i = +b.getAttribute('data-pin');
+              var d = w.querySelector('#ipd').value;
+              save(cur(), { date: d || 'always', index: i });
+              ui.toast(d ? d + ' 에 #' + (i + 1) + ' 고정' : '항상 #' + (i + 1) + ' 고정');
+            });
+          });
+          w.querySelector('#iadd').addEventListener('click', function () {
+            var url = w.querySelector('#iu').value.trim();
+            if (!url) { ui.toast('이미지 URL을 입력해 주세요'); return; }
+            var list = cur();
+            list.push({
+              url: url, thumb: url,
+              credit: w.querySelector('#ic').value.trim(),
+              license: w.querySelector('#il').value.trim(),
+              taken: w.querySelector('#it').value.trim(),
+              tags: w.querySelector('#itg').value.split(',').map(function (s) { return s.trim(); }).filter(Boolean),
+              weight: 1, active: true
+            });
+            save(list);
+            ui.toast('사진을 추가했습니다');
+          });
+          w.querySelector('#ipin').addEventListener('click', function () {
+            var d = w.querySelector('#ipd').value;
+            var n = +w.querySelector('#ipi').value;
+            if (!n) { ui.toast('사진 번호를 입력해 주세요'); return; }
+            save(cur(), { date: d || 'always', index: n - 1 });
+            ui.toast('핀을 저장했습니다');
+          });
+          w.querySelector('#iunpin').addEventListener('click', function () {
+            save(cur(), null);
+            ui.toast('핀을 해제했습니다');
+          });
+          w.querySelector('#icsv-go').addEventListener('click', function () {
+            var txt = w.querySelector('#icsv').value.trim();
+            if (!txt) { ui.toast('CSV를 붙여넣어 주세요'); return; }
+            IM.csv = txt;
+            var rows = parseCsv(txt).filter(function (r) {
+              return (r.memberId && r.memberId === m.id) ||
+                (!r.memberId && r.memberName && String(r.memberName).toLowerCase() === String(m.nameEn || m.name).toLowerCase());
+            });
+            var host = w.querySelector('#icsv-list');
+            if (!rows.length) { host.innerHTML = '<p class="tiny muted">이 멤버의 후보가 없습니다.</p>'; return; }
+            host.innerHTML = '<div class="tiny muted" style="margin-bottom:4px">후보 ' + rows.length + '장 — 채택하면 이 멤버의 사진 풀에 추가됩니다.</div>' +
+              rows.slice(0, 12).map(function (r, i) {
+                return '<div class="list-row">' +
+                  '<span style="width:48px;flex:none"><img src="' + ui.escapeHtml(r.thumb || r.url) + '" alt="" referrerpolicy="no-referrer" style="width:48px;height:48px;object-fit:cover;border-radius:8px"></span>' +
+                  '<div class="grow"><div class="t" style="font-size:12.5px">' + ui.escapeHtml((r.title || '').replace(/^File:/, '').slice(0, 42)) + '</div>' +
+                  '<div class="d">' + ui.escapeHtml(r.taken || '') + ' · ' + ui.escapeHtml(r.license || '') + '</div></div>' +
+                  '<button class="btn sm" data-adopt="' + i + '">채택</button></div>';
+              }).join('');
+            host.querySelectorAll('[data-adopt]').forEach(function (b) {
+              b.addEventListener('click', function () {
+                var r = rows[+b.getAttribute('data-adopt')];
+                var list = cur();
+                if (list.some(function (x) { return x.url === r.url; })) { ui.toast('이미 추가된 사진입니다'); return; }
+                list.push({
+                  url: r.url, thumb: r.thumb || r.url,
+                  credit: ((r.artist || '') + ' / ' + (r.license || '')).trim(),
+                  license: r.license || '', taken: r.taken || '',
+                  tags: [], weight: 1, active: true
+                });
+                save(list);
+                ui.toast('채택했습니다');
+              });
+            });
+          });
+        }
+      });
+    }
+  }
+
+  /* 간단 CSV 파서 (따옴표·줄바꿈 허용) */
+  function parseCsv(text) {
+    var rows = [], row = [], cur = '', q = false;
+    for (var i = 0; i < text.length; i++) {
+      var c = text[i];
+      if (q) {
+        if (c === '"') { if (text[i + 1] === '"') { cur += '"'; i++; } else q = false; }
+        else cur += c;
+      } else if (c === '"') q = true;
+      else if (c === ',') { row.push(cur); cur = ''; }
+      else if (c === '\n') { row.push(cur); rows.push(row); row = []; cur = ''; }
+      else if (c !== '\r') cur += c;
+    }
+    if (cur || row.length) { row.push(cur); rows.push(row); }
+    if (!rows.length) return [];
+    var head = rows.shift().map(function (h) { return String(h).trim(); });
+    return rows.filter(function (r) { return r.length > 1; }).map(function (r) {
+      var o = {};
+      head.forEach(function (h, i) { if (h) o[h] = r[i]; });
+      return o;
     });
   }
 

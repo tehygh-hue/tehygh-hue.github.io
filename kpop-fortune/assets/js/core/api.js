@@ -73,8 +73,86 @@
 
   var adapter = staticAdapter;
 
+  /* ---------- remote 어댑터 (Phase 6-2) ----------
+   * config.json 의 apiBase 가 있을 때만 사용합니다. 실패하면 static 으로 폴백하므로
+   * Worker가 꺼져 있어도 사이트는 그대로 동작합니다.
+   */
+  function makeRemote(base) {
+    var root = String(base).replace(/\/+$/, '');
+    function call(path, opts) {
+      opts = opts || {};
+      var headers = Object.assign({ 'Content-Type': 'application/json' }, opts.headers || {});
+      if (opts.token) headers.Authorization = 'Bearer ' + opts.token;
+      return fetch(root + path, {
+        method: opts.method || 'GET',
+        headers: headers,
+        body: opts.body !== undefined ? JSON.stringify(opts.body) : undefined,
+        cache: 'no-cache'
+      }).then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (j) {
+          if (!r.ok) throw new Error((j && (j.error || j.message)) || ('HTTP ' + r.status));
+          return j;
+        });
+      });
+    }
+    return Object.assign({}, staticAdapter, {
+      mode: 'remote',
+      base: root,
+      config: function () { return call('/config'); },
+      adminLogin: function (pin) { return call('/admin/login', { method: 'POST', body: { pin: pin } }); },
+      saveOverrides: function (token, ov) { return call('/admin/overrides', { method: 'PUT', token: token, body: ov }); },
+      scores: function (p) {
+        return call('/score', { method: 'POST', body: p || {} }).catch(function () { return staticAdapter.scores(p); });
+      },
+      ranking: function (d) {
+        return call('/ranking' + (d ? ('?date=' + encodeURIComponent(d)) : ''))
+          .then(function (j) { return j.ranking; })
+          .catch(function () { return staticAdapter.ranking(d); });
+      },
+      redeem: function (code) { return call('/redeem', { method: 'POST', body: { code: code } }); },
+      premiumReport: function (token) { return call('/premium/report', { token: token }); },
+      paymentProducts: function () {
+        return (global.KPF.config ? global.KPF.config.val('payments.products', []) : []);
+      },
+      health: function () { return call('/health'); }
+    });
+  }
+
+  var remote = null;
+
+  function init() {
+    var base = '';
+    try { base = (global.KPF.config && global.KPF.config.val('apiBase', '')) || ''; } catch (e) { base = ''; }
+    remote = base ? makeRemote(base) : null;
+    adapter = remote || staticAdapter;
+    return adapter.mode;
+  }
+
+  /* 권한 토큰(후원 코드)은 브라우저에만 저장합니다. */
+  function saveToken(tok) {
+    try { if (tok) global.localStorage.setItem('kpf.license', tok); else global.localStorage.removeItem('kpf.license'); } catch (e) { }
+  }
+  function licenseToken() {
+    try { return global.localStorage.getItem('kpf.license') || ''; } catch (e) { return ''; }
+  }
+  function redeem(code) {
+    var a = adapter;
+    if (!a || !a.redeem) return Promise.reject(new Error('후원 코드는 서버(Worker) 연결 후 사용할 수 있습니다.'));
+    return a.redeem(String(code || '').trim().toUpperCase()).then(function (r) {
+      if (r && r.token) saveToken(r.token);
+      return r;
+    });
+  }
+  function premiumReport() {
+    var a = adapter;
+    var tok = licenseToken();
+    if (!a || !a.premiumReport) return Promise.reject(new Error('리포트 서버가 연결되지 않았습니다.'));
+    if (!tok) return Promise.reject(new Error('권한 토큰이 없습니다. 후원 코드를 먼저 등록해 주세요.'));
+    return a.premiumReport(tok);
+  }
+
   function setAdapter(next) {
-    adapter = next || staticAdapter;
+    adapter = next || (remote || staticAdapter);
   }
 
   global.KPF = global.KPF || {};
@@ -82,6 +160,12 @@
     get mode() { return adapter.mode; },
     setAdapter: setAdapter,
     staticAdapter: staticAdapter,
+    init: init,
+    remote: function () { return remote; },
+    saveToken: saveToken,
+    licenseToken: licenseToken,
+    redeem: redeem,
+    premiumReport: premiumReport,
     signup: function (p) { return adapter.signup(p); },
     login: function (e, p) { return adapter.login(e, p); },
     logout: function () { return adapter.logout(); },
@@ -94,4 +178,9 @@
     scores: function (p) { return adapter.scores(p); },
     ranking: function (d) { return adapter.ranking(d); }
   };
+
+  /* config 로드 후 자동으로 어댑터를 결정합니다(apiBase 없으면 static). */
+  try {
+    if (global.KPF.config && global.KPF.config.ready) global.KPF.config.ready().then(init).catch(function () { });
+  } catch (e) { }
 })(typeof window !== 'undefined' ? window : globalThis);

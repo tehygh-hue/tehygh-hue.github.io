@@ -1,4 +1,4 @@
-# K-STAR 사주 — K-POP 아이돌 궁합 & AI 운세 (v2 · Phase 0~2)
+# K-STAR 사주 — K-POP 아이돌 궁합 & AI 운세 (v3 · Phase 0~6)
 
 `https://tehygh-hue.github.io/kpop-fortune/` 에 배포된 정적(Static) 웹 앱입니다.
 GitHub Pages 위에서 서버 없이 동작하며, 사주·궁합 계산과 저장은 모두 브라우저에서 이루어집니다.
@@ -64,6 +64,52 @@ python3 tools/qa_smoke.py --base http://127.0.0.1:8811   # 15페이지 × 모바
 python3 tools/test-30days.py --base http://127.0.0.1:8811
 python3 tools/build_messages.py                      # CSV 검증 · JSON · 커버리지 리포트
 python3 tools/bump_version.py                        # ?v= 일괄 갱신
+```
+
+## Phase 3~6 고도화 (2026-12-08)
+
+### Phase 3 — 아이돌 이미지 풀·로테이션
+- 멤버 데이터에 `images[]`(url·thumb·credit·license·taken·tags·weight·active) 추가. 기존 `imageUrl`은 `images[0]`으로 자동 변환(하위 호환).
+- `assets/js/engine/image-rotation.js`: `핀(imagePin) > 생일·데뷔 기념일 tags > 시드 로테이션(어제 사진 회피)` 순서로 오늘의 사진 결정. Asia/Seoul 자정 기준이라 모든 기기에서 같은 사진이 나옵니다.
+- 사진이 없으면 그룹 컬러 그라데이션 + 이니셜 아바타(`ui.avatar`가 그룹 색을 자동 사용).
+- `tools/collect_images.py` — Wikimedia Commons 후보 CSV(`tools/out/image-candidates.csv`)
+- `tools/check_images.py` — 깨진 링크·사진 없음·2년 이상 오래됨 리포트(`tools/out/image-report.json`), `.github/workflows/check-images.yml` 주간 점검(월 09:00 KST, 실패 시 이슈 생성)
+- 관리자 → **이미지** 탭: 멤버 검색 → 썸네일 목록 → 활성/비활성·대표 지정·날짜 고정(imagePin)·후보 CSV 채택·사진 없음/깨짐/오래됨 필터·홈 `featured` 지정. 결과는 `overrides.json`의 `idols[id].images` / `imagePin`으로 내보내집니다.
+
+### Phase 4 — 다국어 확장
+- Tier 1 10개 언어 + `ar`(RTL, Tier 2 베타): `ko, en, ja, zh-Hans, zh-Hant, es, id, th, vi, pt-BR, ar`. `data/i18n-meta.json`에 code/이름/티어/dir/폰트/폴백 정의.
+- 헤더 **언어 드롭다운**(자국어명, Tier 2는 베타 배지 + `config.feedbackUrl` 제보 링크). Noto 계열 폰트는 해당 언어를 고를 때만 지연 로드. 날짜·숫자는 `Intl`(Asia/Seoul), 상단에 KST 기준 안내.
+- `message-engine`: `data/messages/{lang}/` → `en` → `ko` 문장 단위 폴백. 타로 해석은 `data/messages/en/tarot.json`(22장) 팩을 사용하고, 한국어는 기존 `tarot.json` 문장을 그대로 씁니다.
+- 한국어 조사 보정 `KPF.i18n.josa('RM','은/는')`(받침 판별), `fmtDate`·`fmtNumber`.
+- CSS 논리 속성(`margin-inline-*` 등) + `[dir="rtl"]` 레이아웃·화살표 반전, 좁은 화면에서 언어 선택/로그인 칩이 넘치지 않도록 조정.
+- `tools/build_i18n_langs.py`(+`i18n_extra*.py`)로 언어 사전 생성, `tools/check_i18n.py`로 미번역 비율·변수 누락·버튼 문구 길이 리포트(`tools/out/i18n-report.json`). 현재 주요 화면(nav·home·fortune·tarot·premium·footer) 미번역 0건, 신규 기능 키 일부는 영어 폴백.
+
+### Phase 5 — 바이럴·재방문
+- 타로 스프레드 5종 추가(덕질·학업/시험·직장/알바·인간관계·오늘 뭐 먹지) + 카드별 테마 해석 110개(`tools/gen_spread_themes.py`).
+- `dex.html` 타로 도감: 정/역 수집·완성률 링·미수집 실루엣·럭키 리딩 배지. 오늘의 미션(운세·타로·공유 → 별)과 스트릭 보호권(별로 구매, 최대 3장)도 이 화면에서. 규칙은 `data/config.json`의 `missions`·`streak`.
+- 스트릭 30일(별 500)·100일(배지+별 1,000) 보상. 보호권이 있으면 하루를 건너뛰어도 연속 출석 유지.
+- 궁합 초대 링크: 생일 원본 대신 **사주 키(일간 기운·성별 등)**만 `?sk=`로 인코딩. 친구가 열면 자기 생일 입력 후 `초대자 · 나 · 최애` 3인 궁합으로 이어지고, 하트 5칸+날씨+해시태그 이모지 결과를 복사할 수 있습니다.
+- 최애 그룹 `color`로 사이트 강조색이 바뀌는 테마, 홈 '오늘 나와 케미 TOP3', `manifest.json`+서비스 워커 PWA(오프라인에서 마지막 오늘 카드 표시), 밤 10시 이후 '내일의 한 줄 운세' 미리보기.
+- `newyear.html` 2027 신년 운세(2026-12-26~2027-01-31): 월별 한 줄 12개, '2027 나의 키워드' 카드, 히든 카드·신년 포토카드. `?previewDate=2026-12-28`로 기간 밖에서 검증 가능하고, 기간 외에는 홈 진입 카드가 숨겨집니다.
+
+### Phase 6 — 호스팅·Worker·수익화 준비
+- `docs/CLOUDFLARE_DEPLOY.md`, `_headers`(캐시 정책), `_redirects`(예전 `/kpop-fortune/*` → 루트 301). 모든 링크는 상대경로.
+- `worker/` Cloudflare Worker: `/admin/login`(ADMIN_PIN_HASH, 5회 잠금, 2시간 토큰), `PUT /admin/overrides`(KV), `GET /config`, `POST /score`·`GET /ranking`(메모리 버퍼 + 30초 배치로 KV 쓰기 절약), `POST /redeem`(코드 → HMAC `{plan, exp}` 토큰), `GET /premium/report`(토큰 확인), `POST /webhook/payment`(서명 검증·멱등 코드 발급).
+- `api.js`에 **remote 어댑터** 추가: `config.json`의 `apiBase`가 있을 때만 사용하고 실패하면 static으로 폴백.
+- 광고 슬롯(결과 하단 + 리워드형) `config.ads` 온/오프, 결제 링크·상품 구성 `config.payments`(별 4,900/9,900원, 2027 시즌 패스), premium 페이지의 후원 코드 등록·서버 리포트 열기.
+
+### 검증
+```
+python3 tools/build_i18n.py && python3 tools/build_i18n_langs.py
+python3 tools/check_i18n.py          # 언어별 미번역·변수·길이 리포트
+python3 tools/check_images.py        # 이미지 응답·사진 없음·오래됨
+python3 tools/gen_spread_themes.py   # (1회) 스프레드·테마 해석 생성
+python3 tools/bump_version.py        # ?v= 일괄 갱신
+
+python3 -m http.server 8811 --bind 127.0.0.1
+python3 tools/qa_smoke.py --base http://127.0.0.1:8811   # 17페이지 × 2뷰포트 + 다국어·로테이션·초대·도감·PIN 점검
+python3 tools/test-30days.py --base http://127.0.0.1:8811
+python3 tools/run_tests.py
 ```
 
 ## 사주 엔진 v2 핵심

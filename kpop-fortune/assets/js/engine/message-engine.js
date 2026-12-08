@@ -18,10 +18,17 @@
   var LANG = 'ko';
   var RECENT_DAYS = 14;
   var CATS = ['total', 'love', 'study', 'work', 'money', 'social', 'health', 'fandom'];
+  var FALLBACKS = [];        /* 문장 단위 폴백용 (en → ko) */
+  var TAROT = {};            /* lang -> {cards:{id:{name,up,rev,advice}}} */
+  var TAROT_LOADING = {};
 
   function seed() { return global.KPF.seed; }
   function store() { return global.KPF.store; }
   function hash(s) { var S = seed(); return S ? S.hash(s) : 0; }
+
+  function i18nLang() {
+    return (global.KPF && global.KPF.i18n && global.KPF.i18n.current) ? global.KPF.i18n.current() : 'ko';
+  }
 
   function fetchJSON(url) {
     return fetch(url, { cache: 'no-cache' }).then(function (r) {
@@ -30,24 +37,86 @@
     });
   }
 
+  /* 실제로 존재하는 번역 폴더 목록 (없는 언어를 fetch 해 404를 내지 않기 위함) */
+  var INDEX = null;
+  function loadIndex() {
+    if (INDEX) return Promise.resolve(INDEX);
+    return fetchJSON('data/messages/index.json').then(function (d) {
+      INDEX = { fortune: (d && d.fortune) || ['ko'], tarot: (d && d.tarot) || [] };
+      return INDEX;
+    }).catch(function () {
+      INDEX = { fortune: ['ko'], tarot: [] };
+      return INDEX;
+    });
+  }
+
+  /* 체인: 대상 언어 → en → ko (index.json 에 있는 언어만) */
+  function chainFor(lang, kind) {
+    var avail = INDEX ? (INDEX[kind || 'fortune'] || []) : null;
+    var out = [lang];
+    if (lang !== 'en') out.push('en');
+    if (lang !== 'ko') out.push('ko');
+    if (avail) out = out.filter(function (l) { return avail.indexOf(l) >= 0; });
+    return out;
+  }
+
   function load(lang) {
-    var target = lang || LANG;
+    var target = lang || i18nLang() || 'ko';
     if (DATA && DATA.lang === target) return Promise.resolve(DATA);
     if (LOADING) return LOADING;
-    LOADING = fetchJSON('data/messages/' + target + '/fortune.json')
-      .catch(function () {
-        /* 번역 데이터가 없으면 한국어 → 기본 문장 폴백 */
-        if (target !== 'ko') return fetchJSON('data/messages/ko/fortune.json');
-        return { version: 1, lang: 'ko', fragments: { headline: [], category: [], tip: [], fandom: [] }, events: [] };
-      })
-      .then(function (d) {
-        DATA = d;
-        DATA.lang = d.lang || target;
-        LANG = DATA.lang;
-        LOADING = null;
-        return DATA;
+    LOADING = loadIndex().then(function () {
+      var chain = chainFor(target, 'fortune');
+      if (!chain.length) chain = ['ko'];
+      return Promise.all(chain.map(function (l) {
+        return fetchJSON('data/messages/' + l + '/fortune.json').catch(function () { return null; });
+      })).then(function (list) {
+      var byLang = {};
+      chain.forEach(function (l, i) { if (list[i]) { list[i].lang = list[i].lang || l; byLang[l] = list[i]; } });
+      var primary = byLang[target] || byLang.en || byLang.ko || {
+        version: 1, lang: target, fragments: { headline: [], category: [], tip: [], fandom: [] }, events: []
+      };
+      FALLBACKS = chain.filter(function (l) { return l !== target && byLang[l]; }).map(function (l) { return byLang[l]; });
+      DATA = primary;
+      DATA.lang = target;
+      LANG = target;
+      LOADING = null;
+      return DATA;
       });
+    });
     return LOADING;
+  }
+
+  /* 타로 해석 번역 팩 (data/messages/{lang}/tarot.json) */
+  function loadTarot(lang) {
+    var target = lang || i18nLang() || 'ko';
+    if (TAROT[target]) return Promise.resolve(TAROT[target]);
+    if (TAROT_LOADING[target]) return TAROT_LOADING[target];
+    TAROT_LOADING[target] = loadIndex().then(function () {
+      var chain = chainFor(target, 'tarot');
+      if (!chain.length) chain = ['en'];
+      return Promise.all(chain.map(function (l) {
+        return fetchJSON('data/messages/' + l + '/tarot.json').catch(function () { return null; });
+      })).then(function (list) {
+      var cards = {};
+      /* 우선순위: 뒤에서부터(ko) 깔고 앞(대상 언어)으로 덮어쓰기 */
+      for (var i = list.length - 1; i >= 0; i--) {
+        var pack = list[i];
+        if (!pack || !pack.cards) continue;
+        Object.keys(pack.cards).forEach(function (id) {
+          var prev = cards[id] || {};
+          cards[id] = {
+            name: pack.cards[id].name || prev.name || '',
+            up: pack.cards[id].up || pack.cards[id].upright || prev.up || '',
+            rev: pack.cards[id].rev || pack.cards[id].reversed || prev.rev || '',
+            advice: pack.cards[id].advice || prev.advice || ''
+          };
+        });
+      }
+      TAROT[target] = { lang: target, cards: cards };
+      return TAROT[target];
+      });
+    });
+    return TAROT_LOADING[target];
   }
 
   function todayKey(offset) {
@@ -99,7 +168,15 @@
   }
 
   function filter(kind, pred) {
-    return fragmentList(kind).filter(pred);
+    var own = fragmentList(kind).filter(pred);
+    if (own.length) return own;
+    /* 문장 단위 폴백: en → ko */
+    for (var i = 0; i < FALLBACKS.length; i++) {
+      var list = (FALLBACKS[i].fragments && FALLBACKS[i].fragments[kind]) || [];
+      var hit = list.filter(pred);
+      if (hit.length) return hit;
+    }
+    return [];
   }
 
   function choose(list, seedStr, avoidIds) {
@@ -240,17 +317,39 @@
 
   function activeEvents(dateKey) {
     var k = dateKey || todayKey();
-    return (DATA && DATA.events ? DATA.events : []).filter(function (e) {
+    var all = (DATA && DATA.events ? DATA.events : []).slice();
+    FALLBACKS.forEach(function (d) { (d.events || []).forEach(function (e) { all.push(e); }); });
+    return all.filter(function (e) {
       return (!e.from || k >= e.from) && (!e.to || k <= e.to);
     }).sort(function (a, b) { return (b.priority || 0) - (a.priority || 0); });
+  }
+
+  /* 타로 카드 해석 (테마별 → 카드 기본 → 번역 팩 순) */
+  function cardText(card, themeKey, reversed) {
+    if (!card) return { name: '', text: '', advice: '' };
+    var langNow = i18nLang();
+    var pack = langNow === 'ko' ? null : (TAROT[langNow] || TAROT.en || null);
+    var tr = pack && pack.cards ? pack.cards[card.id] : null;
+    var name = (tr && tr.name) || card.en || card.name;
+    var theme = card.themes && themeKey ? card.themes[themeKey] : null;
+    var text = tr ? (reversed ? tr.rev : tr.up) : '';
+    if (!text) text = theme ? (reversed ? theme.reversed : theme.upright) : (reversed ? card.reversed : card.upright);
+    var advice = (tr && tr.advice) || card.advice;
+    return { name: name, text: text, advice: advice };
+  }
+
+  function ready(lang) {
+    var l = lang || i18nLang();
+    return Promise.all([load(l), loadTarot(l)]).then(function () { return DATA; });
   }
 
   global.KPF = global.KPF || {};
   global.KPF.messages = {
     CATS: CATS,
-    load: load, ready: function () { return load(); },
+    load: load, loadTarot: loadTarot, ready: ready,
     data: function () { return DATA; },
     generate: generate, generateAll: generateAll,
+    cardText: cardText,
     recent: recent, remember: remember,
     levelOf: levelOf, weatherOf: weatherOf, todayKey: todayKey,
     activeEvents: activeEvents, whyText: whyText

@@ -69,7 +69,11 @@
       var gRaw = m.group || m.groupId || m.groupName || (m.groups && m.groups[0]);
       var gid = groupId(gRaw, groups);
       var extraGroups = (m.groups || []).map(function (x) { return groupId(x, groups); }).filter(function (x) { return x !== gid; });
+      var gMeta = groups.filter(function (g) { return g.id === gid; })[0] || {};
       return {
+        groupDebut: gMeta.debut || '',
+        images: Array.isArray(m.images) ? m.images.slice() : [],
+        imagePin: m.imagePin || null,
         id: m.id || (gid + '-' + i),
         group: gid,
         groups: [gid].concat(extraGroups),
@@ -233,6 +237,10 @@
       m.age = ageOf(m.birth, today);
       m.minor = m.age !== null && m.age < 19; /* 참고 표시용 — 노출·궁합 제한에는 사용하지 않습니다. */
     });
+    /* Phase 3-1: 오늘의 사진(핀 > 기념일 > 시드 로테이션)을 imageUrl 에 얹습니다. */
+    if (global.KPF.images && global.KPF.images.applyToMembers) {
+      try { global.KPF.images.applyToMembers(list); } catch (e) { }
+    }
     return list;
   }
 

@@ -1,0 +1,31 @@
+{
+ "meta": {
+  "lang": "en",
+  "kind": "tarot",
+  "note": "Sentence-level fallback source for non-Korean UI. Missing cards fall back to data/tarot.json (ko)."
+ },
+ "cards": {
+  "major-00": { "name": "The Fool", "up": "A step taken without a perfect plan opens an unexpected door today. Say yes to the first small thing.", "rev": "Impulse without direction scatters your energy. Check your footing before you leap.", "advice": "Start light, but look at the ground." },
+  "major-01": { "name": "The Magician", "up": "You already have the tools you need. One focused action beats ten ideas today.", "rev": "Too many starts, no finish. Pick one and close it before noon.", "advice": "Use what is already in your hands." },
+  "major-02": { "name": "The High Priestess", "up": "The answer is quiet today. Trust the feeling that arrives before the explanation.", "rev": "You are ignoring a signal you already noticed. Write it down instead of arguing with it.", "advice": "Listen longer than you speak." },
+  "major-03": { "name": "The Empress", "up": "Care you give today comes back doubled. Water something you want to grow.", "rev": "Giving until empty helps no one. Refill first, then share.", "advice": "Tend to one thing gently." },
+  "major-04": { "name": "The Emperor", "up": "Structure is your luck today. A simple rule saves you three decisions.", "rev": "Control turns into rigidity. Let one small thing go your way without managing it.", "advice": "Build the frame, not the cage." },
+  "major-05": { "name": "The Hierophant", "up": "Ask someone who has done it before. Their one sentence saves you a week.", "rev": "Tradition is not always your answer. Question the rule that only costs you.", "advice": "Learn the rule, then adapt it." },
+  "major-06": { "name": "The Lovers", "up": "A choice made with your whole heart aligns the rest. Choose, then stop re-checking.", "rev": "Two options are pulling you apart. Decide by what you want, not by what you fear.", "advice": "Choose once and mean it." },
+  "major-07": { "name": "The Chariot", "up": "Momentum is on your side. Finish the task you started before adding a new one.", "rev": "Speed without steering costs more than it earns. Slow down at the next turn.", "advice": "Hold the reins, not the gas only." },
+  "major-08": { "name": "Strength", "up": "Gentle persistence wins today. The soft answer ends the argument.", "rev": "You are forcing what needs time. Loosen your grip and it moves again.", "advice": "Be kind and firm at once." },
+  "major-09": { "name": "The Hermit", "up": "Thirty quiet minutes return more than a busy afternoon. Step back and look.", "rev": "Isolation is becoming avoidance. Send one message to one person.", "advice": "Rest is a strategy, not a retreat." },
+  "major-10": { "name": "Wheel of Fortune", "up": "The pattern turns in your favor. Ride it instead of resisting it.", "rev": "A repeated cycle is asking you to change one habit, not the whole life.", "advice": "Go with the turn you did not plan." },
+  "major-11": { "name": "Justice", "up": "Fairness is the winning move today. Write down what is actually owed.", "rev": "A small imbalance is being ignored. Settle the account before it grows.", "advice": "Make it even, then move on." },
+  "major-12": { "name": "The Hanged Man", "up": "Waiting is productive today. The view changes when you stop pushing.", "rev": "You are stuck in a pause that has become a habit. One small step ends it.", "advice": "Turn the problem upside down." },
+  "major-13": { "name": "Death", "up": "Something ends so the next thing can start. Let it close cleanly.", "rev": "You are holding a finished chapter open. Say the goodbye you keep postponing.", "advice": "End one thing to free two." },
+  "major-14": { "name": "Temperance", "up": "Balance is found in small doses. Half of it is enough today.", "rev": "Extremes are swinging you around. Return to the middle once.", "advice": "Mix, don't maximize." },
+  "major-15": { "name": "The Devil", "up": "A habit is louder than your intention. Name it and it loses half its grip.", "rev": "You can step out of the loop today. Cut one trigger from your routine.", "advice": "Notice the pull, then wait ten minutes." },
+  "major-16": { "name": "The Tower", "up": "A sudden change clears what was already cracked. Rebuild smaller and sturdier.", "rev": "The shake-up is already passing. Do not rebuild the same fragile wall.", "advice": "Let the old wall fall." },
+  "major-17": { "name": "The Star", "up": "Hope is practical today. Do the small thing you want to be true about yourself.", "rev": "You are dimming your own light to fit in. Shine at half power honestly.", "advice": "Make a small wish and act on it." },
+  "major-18": { "name": "The Moon", "up": "Not everything is clear yet. Trust slowly and confirm the details.", "rev": "The fog is lifting. What scared you looks ordinary once it is named.", "advice": "Ask before you assume." },
+  "major-19": { "name": "The Sun", "up": "Things move in the open today. Say the good thing out loud.", "rev": "You are hiding a win. Share it and it grows.", "advice": "Let yourself be seen a little." },
+  "major-20": { "name": "Judgement", "up": "An honest look back gives you a fresh start. Forgive the earlier version of you.", "rev": "Old judgment is keeping you small. Reopen the case you closed too early.", "advice": "Decide, then stop relitigating." },
+  "major-21": { "name": "The World", "up": "A circle closes today. Celebrate the finish before chasing the next.", "rev": "Almost done is not done. Take the last step you keep saving.", "advice": "Finish, then rest." }
+ }
+}

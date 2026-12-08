@@ -1,0 +1,30 @@
+# K-STAR 사주 Worker (Cloudflare Workers)
+#
+# 배포
+#   cd kpop-fortune/worker
+#   npx wrangler kv namespace create KPF_KV        # 나온 id를 아래 id에 붙여넣기
+#   npx wrangler secret put ADMIN_PIN_HASH         # PIN의 SHA-256 hex (python3 ../tools/pin_hash.py <PIN>)
+#   npx wrangler secret put AUTH_SECRET            # 임의의 긴 문자열
+#   npx wrangler secret put TOKEN_SECRET           # 임의의 긴 문자열
+#   npx wrangler secret put PAYMENT_WEBHOOK_SECRET # 결제사와 공유하는 서명 키
+#   npx wrangler deploy
+#
+# 배포 후 Cloudflare Pages 의 data/config.json 에 apiBase 를 Worker 주소로 넣으면
+# 사이트가 remote 어댑터로 전환됩니다(실패 시 static 폴백).
+
+name = "kstar-saju-api"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+ALLOWED_ORIGINS = "https://tehygh-hue.github.io,http://127.0.0.1:8811,http://localhost:8811"
+
+[[kv_namespaces]]
+binding = "KV"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+preview_id = "REPLACE_WITH_KV_PREVIEW_ID"
+
+# 라우트(커스텀 도메인 사용 시)
+# [[routes]]
+# pattern = "api.example.com/*"
+# zone_name = "example.com"

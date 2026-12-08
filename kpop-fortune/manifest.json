@@ -1,0 +1,33 @@
+{
+  "name": "K-STAR 사주 — KPOP 궁합 & 운세",
+  "short_name": "K-STAR 사주",
+  "description": "사주·타로로 보는 K-POP 아이돌 궁합과 오늘의 운세. 오프라인에서도 오늘의 카드를 볼 수 있어요.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0B0816",
+  "theme_color": "#0B0816",
+  "categories": ["entertainment", "lifestyle"],
+  "icons": [
+    {
+      "src": "assets/img/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/img/og.png",
+      "sizes": "1200x630",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    { "name": "오늘의 운세", "url": "./fortune.html", "description": "오늘의 기운과 8개 카테고리" },
+    { "name": "무료 타로", "url": "./tarot.html", "description": "하루 1장 무료 타로" },
+    { "name": "타로 도감", "url": "./dex.html", "description": "모은 카드와 완성률" }
+  ]
+}

@@ -52,7 +52,8 @@
   function cardImage(card, thumb) { return KPF.data.cardImagePath(card, 'neon-v1', thumb); }
 
   /* i18n 사전이 도착한 뒤에 첫 화면을 그립니다(키 문자열 노출 방지). */
-  Promise.all([KPF.data.load(), (I && I.ready ? I.ready() : Promise.resolve())]).then(function (res) {
+  Promise.all([KPF.data.load(), (I && I.ready ? I.ready() : Promise.resolve()),
+    (KPF.messages && KPF.messages.ready ? KPF.messages.ready() : Promise.resolve())]).then(function (res) {
     var data = res[0];
     D = data.tarot;
     members = data.members.filter(function (m) { return m.active !== false; });
@@ -63,7 +64,10 @@
     render();
     registerSW();
   });
-  document.addEventListener('kpf:lang', function () { if (D && state.phase === 'setup') render(); });
+  document.addEventListener('kpf:lang', function () {
+    if (KPF.messages && KPF.messages.loadTarot) KPF.messages.loadTarot(I ? I.current() : 'ko');
+    if (D && state.phase === 'setup') render();
+  });
 
   function spread() {
     return D.spreads.filter(function (s) { return s.id === state.spreadId; })[0] || D.spreads[0];
@@ -562,12 +566,13 @@
     var front = slot.querySelector('.slot-front');
     if (!front) return;
     var url = cardImage(card, true) || cardImage(card, false);
+    var nm = cardName(card);
     front.classList.toggle('reverse', rev);
     front.classList.toggle('has-image', !!url);
     front.innerHTML =
       (url ? '<span class="sf-img" style="background-image:url(\'' + url + '\')"></span>' : '') +
       '<span class="sf-text">' +
-      '<b>' + esc(card.name) + '</b>' +
+      '<b>' + esc(nm) + '</b>' +
       '<small>' + card.num + ' · ' + esc(card.en) + '</small>' +
       '<em class="' + (rev ? 'dn' : 'up') + '">' + (rev ? '역방향' : '정방향') + '</em>' +
       '</span>' +
@@ -615,6 +620,14 @@
 
     stage.appendChild(box);
     stage.appendChild(interpretations(picked, sp));
+    /* 도감 기록 + 오늘의 미션(타로 1장) — Phase 5-2 */
+    try {
+      picked.forEach(function (p) { S.recordDex(p.card.id, p.reversed); });
+      S.completeMission('tarot');
+    } catch (e) { }
+    var adHost = document.createElement('div');
+    adHost.innerHTML = ui.adSlot('result');
+    if (adHost.firstChild) stage.appendChild(adHost.firstChild);
     var rev = document.getElementById('reveal');
     if (rev) rev.style.display = 'none';
     setTimeout(function () { ui.reveal(); }, 60);
@@ -638,20 +651,35 @@
     wrap.innerHTML = picked.map(function (p, i) {
       var pos = sp.positions[i] || ('카드 ' + (i + 1));
       var c = p.card;
-      var theme = c.themes && c.themes[sp.themeKey];
-      var text = (theme && (p.reversed ? theme.reversed : theme.upright)) || (p.reversed ? c.reversed : c.upright);
+      var ct = cardTextOf(c, sp.themeKey, p.reversed);
       var kw = (p.reversed ? c.keywords.rev : c.keywords.up) || [];
       return '<div class="tarot-block in">' +
         '<div class="pos">' + esc(pos) + '</div>' +
-        '<h4>' + esc(c.name) + ' <span class="tiny muted">' + esc(c.en) + '</span></h4>' +
+        '<h4>' + esc(ct.name) + ' <span class="tiny muted">' + esc(c.en) + '</span></h4>' +
         '<div class="kw">' + kw.map(function (k) { return '<span>' + esc(k) + '</span>'; }).join('') + '</div>' +
-        '<p>' + esc(text) + '</p>' +
+        '<p>' + esc(ct.text) + '</p>' +
         (m ? '<p class="tiny" style="margin-top:8px;color:var(--violet-2)">' + esc(m.name) + ' 기준: ' + esc(idolCardLine(m, c, p.reversed)) + '</p>' : '') +
-        '<p class="tiny muted" style="margin-top:8px">Tip · ' + esc(c.advice) + '</p>' +
+        '<p class="tiny muted" style="margin-top:8px">Tip · ' + esc(ct.advice) + '</p>' +
         '</div>';
     }).join('') +
       (m ? '<p class="tiny muted" style="margin:6px 0 0">' + esc(idolLine(m)) + '</p>' : '');
     return wrap;
+  }
+
+  /* 카드 이름·해석을 현재 언어로 (data/messages/{lang}/tarot.json → en → ko) */
+  function cardTextOf(card, themeKey, reversed) {
+    if (KPF.messages && KPF.messages.cardText) {
+      try { return KPF.messages.cardText(card, themeKey, reversed); } catch (e) { }
+    }
+    var theme = card.themes && card.themes[themeKey];
+    return {
+      name: card.name,
+      text: (theme && (reversed ? theme.reversed : theme.upright)) || (reversed ? card.reversed : card.upright),
+      advice: card.advice
+    };
+  }
+  function cardName(card) {
+    try { return cardTextOf(card, null, false).name || card.name; } catch (e) { return card.name; }
   }
 
   /* 아이돌 궁합 타로: 카드 해석에 선택 아이돌의 기운을 실제로 반영 */
@@ -678,6 +706,7 @@
 
   function shareCard(picked, sp, summary, shareNow) {
     ui.track('share_click', { template: 'tarot', spread: sp.id });
+    try { S.completeMission('share'); } catch (e) { }
     var data = {
       template: 'tarot',
       cards: picked.map(function (p, i) {

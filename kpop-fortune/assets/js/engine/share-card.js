@@ -375,7 +375,7 @@
       lines.push('☀️ ' + (d.title || '오늘의 운세') + ' · ' + (d.date || '') + (d.score ? ' · ' + d.score + '점' : ''));
       (d.lines || []).forEach(function (l, i) { lines.push(['✔ ', '⚠ ', '👉 '][i] + l); });
     }
-    lines.push('https://tehygh-hue.github.io/kpop-fortune/');
+    lines.push((global.KPF.ui && global.KPF.ui.siteBase) ? global.KPF.ui.siteBase() : 'https://tehygh-hue.github.io/kpop-fortune/');
     lines.push('#KSTAR사주 #오늘의운세 #최애궁합');
     return lines.filter(Boolean).join('\n');
   }

@@ -2,3 +2,7 @@
 tools/out/qa/
 __pycache__/
 *.pyc
+tools/out/i18n-report.json
+tools/out/image-report.json
+tools/out/image-candidates.csv
+tools/out/image-candidates.csv.json

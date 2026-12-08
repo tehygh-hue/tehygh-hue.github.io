@@ -1,11 +1,12 @@
 {
-  "version": 1,
+  "version": 2,
   "updated": "2026-12-08",
   "siteUrl": "https://tehygh-hue.github.io/kpop-fortune/",
   "adminPinHash": "",
   "supportUrl": "",
   "analyticsUrl": "",
   "feedbackUrl": "",
+  "apiBase": "",
   "beta": {
     "freePremium": true,
     "label": "베타 기간"
@@ -29,11 +30,77 @@
     "extraCost": 3,
     "rareRate": 0.03
   },
+  "missions": {
+    "enabled": true,
+    "fortune": 1,
+    "tarot": 1,
+    "share": 1,
+    "allDone": 3
+  },
+  "streak": {
+    "shieldCost": 10,
+    "shieldMax": 3,
+    "day30Stars": 500,
+    "day100Stars": 1000
+  },
+  "dex": {
+    "enabled": true,
+    "hiddenLabel": "???"
+  },
   "features": {
     "checkout": false,
     "sfx": true,
     "serviceWorker": true,
-    "ads": false
+    "ads": false,
+    "newyear": true
+  },
+  "newyear": {
+    "from": "2026-12-26",
+    "to": "2027-01-31",
+    "year": 2027
+  },
+  "ads": {
+    "enabled": false,
+    "provider": "",
+    "scriptUrl": "",
+    "resultSlot": {
+      "enabled": true,
+      "slotId": ""
+    },
+    "rewardDraw": {
+      "enabled": true
+    }
+  },
+  "payments": {
+    "enabled": false,
+    "webhookPath": "/webhook/payment",
+    "products": [
+      {
+        "code": "stars_4900",
+        "name": "별 120개",
+        "amount": 4900,
+        "currency": "KRW",
+        "stars": 120,
+        "paymentUrl": ""
+      },
+      {
+        "code": "stars_9900",
+        "name": "별 280개",
+        "amount": 9900,
+        "currency": "KRW",
+        "stars": 280,
+        "paymentUrl": ""
+      },
+      {
+        "code": "season_2027",
+        "name": "2027 시즌 패스",
+        "amount": 12900,
+        "currency": "KRW",
+        "plan": "season2027",
+        "months": 3,
+        "paymentUrl": ""
+      }
+    ]
   },
   "notice": {
     "enabled": false,

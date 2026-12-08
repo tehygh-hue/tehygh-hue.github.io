@@ -526,24 +526,130 @@
     var today = todayISO();
     if (a.last === today) return { isNew: false, streak: a.streak, reward: null };
     var yesterday = global.KPF.saju.isoDate(global.KPF.saju.addDays(global.KPF.saju.todayParts(), -1));
-    a.streak = a.last === yesterday ? a.streak + 1 : 1;
+    var usedShield = false;
+    if (a.last === yesterday) {
+      a.streak = a.streak + 1;
+    } else if (a.last && (s.settings.streakShields || 0) > 0) {
+      /* 하루를 건너뛰었지만 보호권이 있으면 연속 출석을 지켜 줍니다 (Phase 5-2). */
+      s.settings.streakShields = (s.settings.streakShields || 0) - 1;
+      usedShield = true;
+      a.streak = a.streak + 1;
+    } else {
+      a.streak = 1;
+    }
     a.last = today;
     a.total = (a.total || 0) + 1;
     if (a.days.indexOf(today) < 0) a.days.push(today);
     a.days = a.days.slice(-120);
     var reward = null;
+    if (usedShield) {
+      reward = { type: 'shield', text: '보호권으로 연속 출석을 지켰어요 (' + a.streak + '일째)' };
+    }
     if (a.streak % 7 === 0) {
       if (!s.coupons[k]) s.coupons[k] = {};
       s.coupons[k].detail = (s.coupons[k].detail || 0) + 1;
       reward = { type: 'coupon', text: a.streak + '일 연속 출석! 상세 궁합 무료 열람권 1장을 받았어요.' };
     }
     if (a.streak % 30 === 0) {
-      s.stars[k] = (s.stars[k] || 0) + 500;
-      reward = { type: 'stars', text: a.streak + '일 연속 출석! 별 500개를 받았어요.' };
+      var cfg30 = global.KPF.config ? Number(global.KPF.config.val('streak.day30Stars', 500)) : 500;
+      s.stars[k] = (s.stars[k] || 0) + cfg30;
+      reward = { type: 'stars', text: a.streak + '일 연속 출석! 별 ' + cfg30 + '개를 받았어요.' };
+    }
+    if (a.streak % 100 === 0) {
+      var cfg100 = global.KPF.config ? Number(global.KPF.config.val('streak.day100Stars', 1000)) : 1000;
+      s.stars[k] = (s.stars[k] || 0) + cfg100;
+      s.settings.streak100Badge = today;
+      reward = { type: 'badge', text: a.streak + '일 연속 출석! 배지와 별 ' + cfg100 + '개를 받았어요.' };
     }
     save();
-    return { isNew: true, streak: a.streak, reward: reward };
+    return { isNew: true, streak: a.streak, reward: reward, shieldUsed: usedShield };
   }
+
+  /* ---------- Phase 5-2: 타로 도감 · 오늘의 미션 · 스트릭 보호권 ---------- */
+  function dexMap() {
+    var s = load();
+    if (!s.settings.dex || typeof s.settings.dex !== 'object') s.settings.dex = {};
+    return s.settings.dex;
+  }
+  function recordDex(cardId, reversed) {
+    var s = load();
+    var d = dexMap();
+    var key = String(cardId);
+    var rec = d[key] || { up: 0, rev: 0, first: todayISO() };
+    if (reversed) rec.rev = (rec.rev || 0) + 1; else rec.up = (rec.up || 0) + 1;
+    rec.last = todayISO();
+    d[key] = rec;
+    s.settings.dex = d;
+    save();
+    return rec;
+  }
+  function dexOf(cardId) { return dexMap()[String(cardId)] || null; }
+  function dexStats(totalIds) {
+    var d = dexMap();
+    var ids = Object.keys(d);
+    var up = 0, rev = 0, both = 0;
+    ids.forEach(function (id) {
+      if (d[id].up) up += 1;
+      if (d[id].rev) rev += 1;
+      if (d[id].up && d[id].rev) both += 1;
+    });
+    var total = totalIds || 22;
+    return {
+      cards: ids.length, upright: up, reversed: rev, both: both, total: total,
+      rate: Math.round((up + rev) / (total * 2) * 100), full: Math.round(both / total * 100)
+    };
+  }
+  function luckyBadges() { var s = load(); return s.settings.luckyBadges || []; }
+  function streakShields() { return load().settings.streakShields || 0; }
+  function buyStreakShield(cost) {
+    var cfg = global.KPF.config;
+    var c = cost !== undefined ? cost : (cfg ? Number(cfg.val('streak.shieldCost', 10)) : 10);
+    var max = cfg ? Number(cfg.val('streak.shieldMax', 3)) : 3;
+    if (streakShields() >= max) return { ok: false, message: '보호권은 최대 ' + max + '장까지 보유할 수 있어요.' };
+    if (!spendStars(c, '스트릭 보호권')) return { ok: false, message: '별이 부족합니다 (필요 ' + c + '개)' };
+    var s = load();
+    s.settings.streakShields = (s.settings.streakShields || 0) + 1;
+    save();
+    return { ok: true, shields: s.settings.streakShields, cost: c };
+  }
+
+  function missions() {
+    var s = load();
+    var today = todayISO();
+    if (!s.settings.missions || s.settings.missions.date !== today) {
+      s.settings.missions = { date: today, fortune: false, tarot: false, share: false, claimed: {}, allClaimed: false };
+      save();
+    }
+    var m = s.settings.missions;
+    if (!m.claimed) m.claimed = {};
+    return m;
+  }
+  function missionRules() {
+    var cfg = global.KPF.config;
+    function n(k, d) { return cfg ? Number(cfg.val('missions.' + k, d)) : d; }
+    return { fortune: n('fortune', 1), tarot: n('tarot', 1), share: n('share', 1), all: n('allDone', 3) };
+  }
+  function completeMission(key) {
+    var m = missions();
+    if (m[key]) return false;
+    m[key] = true;
+    save();
+    return true;
+  }
+  /* 완료한 미션 보상을 한 번에 수령 (항목별 1회 + 모두 완료 보너스) */
+  function claimMissions() {
+    var m = missions();
+    var r = missionRules();
+    var gained = 0;
+    ['fortune', 'tarot', 'share'].forEach(function (k) {
+      if (m[k] && !m.claimed[k]) { gained += r[k]; m.claimed[k] = true; }
+    });
+    var allDone = !!(m.fortune && m.tarot && m.share);
+    if (allDone && !m.claimed.all) { gained += r.all; m.claimed.all = true; m.allClaimed = true; }
+    if (gained > 0) { addStars(gained, '오늘의 미션'); save(); }
+    return { ok: gained > 0, gained: gained, allDone: allDone, missions: m };
+  }
+
 
   function coupons() {
     var s = load();
@@ -801,6 +907,9 @@
     requestRefund: requestRefund, refunds: refunds, approveRefund: approveRefund,
     stars: stars, addStars: addStars, spendStars: spendStars,
     attendance: attendance, checkIn: checkIn, coupons: coupons, useDetailCoupon: useDetailCoupon,
+    dexMap: dexMap, recordDex: recordDex, dexOf: dexOf, dexStats: dexStats, luckyBadges: luckyBadges,
+    streakShields: streakShields, buyStreakShield: buyStreakShield,
+    missions: missions, missionRules: missionRules, completeMission: completeMission, claimMissions: claimMissions,
     tarotQuota: tarotQuota, useTarotFree: useTarotFree, useTarotAd: useTarotAd, useTarotStars: useTarotStars,
     adminUnlock: adminUnlock, adminLock: adminLock, isAdmin: isAdmin, adminAttempts: adminAttempts,
     overrides: overrides, setOverrides: setOverrides,

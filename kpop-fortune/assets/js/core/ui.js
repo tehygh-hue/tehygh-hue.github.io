@@ -14,6 +14,7 @@
     { href: 'idols.html', label: 'nav.idols', icon: '★', key: 'idols' },
     { href: 'match.html', label: 'nav.match', icon: '♥', key: 'match' },
     { href: 'tarot.html', label: 'nav.tarot', icon: '☾', key: 'tarot' },
+    { href: 'dex.html', label: 'nav.dex', icon: '◈', key: 'dex' },
     { href: 'favorites.html', label: 'nav.my', icon: '☰', key: 'my' }
   ];
 
@@ -30,28 +31,86 @@
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
 
+  /* ---------- 색 유틸 (응원봉 테마) ---------- */
+  function hexToRgb(h) {
+    var s = String(h || '').replace('#', '');
+    if (s.length === 3) s = s[0] + s[0] + s[1] + s[1] + s[2] + s[2];
+    var n = parseInt(s, 16);
+    if (!isFinite(n)) return [124, 58, 237];
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  function mix(a, b, t) {
+    var A = hexToRgb(a), B = hexToRgb(b);
+    var c = A.map(function (v, i) { return Math.round(v + (B[i] - v) * t); });
+    return '#' + c.map(function (v) { return ('0' + v.toString(16)).slice(-2); }).join('');
+  }
+
+  /* 최애 그룹 색으로 사이트 강조색 바꾸기 (Phase 5-4) */
+  function applyTheme() {
+    try {
+      var favs = S.favorites();
+      if (!favs || !favs.length) return;
+      var m = global.KPF.data && global.KPF.data.member(favs[0]);
+      if (!m) return;
+      var g = global.KPF.data.group(m.group);
+      if (!g || !g.color) return;
+      var root = document.documentElement.style;
+      root.setProperty('--violet', g.color);
+      root.setProperty('--violet-2', mix(g.color, '#ffffff', 0.38));
+      root.setProperty('--pink', mix(g.color, '#EC4899', 0.4));
+      root.setProperty('--pink-2', mix(g.color, '#ffffff', 0.62));
+      root.setProperty('--accent', g.color);
+      root.setProperty('--accent-rgb', hexToRgb(g.color).join(', '));
+      document.documentElement.setAttribute('data-theme', 'bias');
+    } catch (e) { }
+  }
+
   /* ---------- 헤더/하단 내비 ---------- */
+  function langPicker() {
+    var list = I ? I.languages() : [{ code: 'ko', nativeName: '한국어' }, { code: 'en', nativeName: 'English' }];
+    var cur = I ? I.current() : 'ko';
+    var entry = I && I.entry ? I.entry(cur) : null;
+    var feedback = global.KPF.config ? (global.KPF.config.val('feedbackUrl', '') || '') : '';
+    var html = '<div class="lang-wrap">' +
+      '<select class="chip-lang-sel" id="kpf-lang-sel" aria-label="' + escapeHtml(t('lang.picker')) + '">' +
+      list.map(function (l) {
+        return '<option value="' + escapeHtml(l.code) + '"' + (l.code === cur ? ' selected' : '') + '>' +
+          escapeHtml(l.nativeName) + (l.beta ? ' · ' + t('common.beta') : '') + '</option>';
+      }).join('') + '</select>' +
+      (entry && (entry.beta || entry.tier === 2)
+        ? '<span class="lang-beta">' + t('lang.beta') + '</span>' +
+          (feedback ? '<a class="lang-fb" href="' + escapeHtml(feedback) + '" target="_blank" rel="noopener">' + t('lang.feedback') + '</a>' : '')
+        : '') +
+      '</div>';
+    return html;
+  }
+
   function header(page) {
     var host = document.getElementById('kpf-header');
     if (!host) return;
     var u = S.currentUser();
-    var authLabel = u ? escapeHtml(u.name || u.email.split('@')[0]) + (I && I.isEN() ? '' : '님') : t('로그인');
+    var authLabel = u ? escapeHtml(u.name || u.email.split('@')[0]) + (I && I.isEN() ? '' : '님') : t('nav.login');
     var stars = S.stars();
-    var lang = I ? I.current() : 'ko';
+    var cur = I ? I.current() : 'ko';
+    var entry = I && I.entry ? I.entry(cur) : null;
+    var kstNote = (cur !== 'ko')
+      ? '<div class="kst-note">🌏 ' + t('lang.kstNote') + '</div>'
+      : '';
     host.innerHTML =
       '<div class="topbar">' +
       '<a class="brand" href="index.html"><span class="brand-mark">✦</span><span class="brand-text">K-STAR<em>' + t('brand.sub') + '</em></span></a>' +
       '<div class="top-actions">' +
-      '<button class="chip-lang" id="kpf-lang" aria-label="Language">' + (lang === 'en' ? 'KO' : 'EN') + '</button>' +
+      langPicker() +
       '<a class="chip-stars" href="premium.html#earn" aria-label="star points">★ ' + stars + '</a>' +
       '<a class="chip-auth' + (u ? ' on' : '') + '" href="auth.html">' + authLabel + '</a>' +
       (S.isAdmin() ? '<a class="chip-admin" href="admin.html">' + t('nav.admin') + '</a>' : '') +
-      '</div></div>';
-    var lb = document.getElementById('kpf-lang');
-    if (lb) lb.addEventListener('click', function () {
-      lb.disabled = true;
-      I.set(I.isEN() ? 'ko' : 'en').then(function () {
-        header(page); bottomNav(page);
+      '</div></div>' + kstNote;
+    var sel = document.getElementById('kpf-lang-sel');
+    if (sel) sel.addEventListener('change', function () {
+      var next = this.value;
+      sel.disabled = true;
+      (I ? I.set(next) : Promise.resolve()).then(function () {
+        header(page); bottomNav(page); applyTheme();
         try { document.dispatchEvent(new CustomEvent('kpf:rerender')); } catch (e) { }
       });
     });
@@ -114,8 +173,15 @@
   function avatar(member, size, groupColor) {
     var full = size === 'full';
     size = full ? 100 : (size || 72);
-    var color = groupColor || '#7C3AED';
     var m = member || {};
+    var color = groupColor || '#7C3AED';
+    /* 그룹 강조색(응원봉 테마·이니셜 아바타) — Phase 3-1 / 5-4 */
+    if (!groupColor && m.group && global.KPF.data && global.KPF.data.group) {
+      try {
+        var g = global.KPF.data.group(m.group);
+        if (g && g.color) color = g.color;
+      } catch (e) { }
+    }
     var spanStyle = full ? 'width:100%;height:auto;display:block' : 'width:' + size + 'px;height:' + size + 'px';
     var inner = svgAvatar(m, size, color, full);
     var url = m.imageUrl || m.photo || '';
@@ -540,7 +606,7 @@
       data.badge ? '🔥 ' + data.badge : '',
       data.line || '',
       (data.subs || []).map(function (s) { return s.label + ' ' + s.value; }).join(' · '),
-      'https://tehygh-hue.github.io/kpop-fortune/',
+      siteBase(),
       '재미로 보는 가상 궁합 · 실제 인물·소속사와 무관'
     ].filter(Boolean);
     return lines.join('\n');
@@ -565,6 +631,15 @@
 
   function fmtWon(n) { return Number(n).toLocaleString('ko-KR') + '원'; }
 
+  /* 공유 링크·문구에 쓰는 사이트 주소 — config.json 의 siteUrl 을 우선합니다(커스텀 도메인 대비). */
+  function siteBase() {
+    try {
+      var u = (global.KPF.config && global.KPF.config.val('siteUrl', '')) || '';
+      if (u) return u.charAt(u.length - 1) === '/' ? u : u + '/';
+    } catch (e) { }
+    return (global.location && location.origin ? location.origin : '') + '/';
+  }
+
   /* 날짜 표기: 12.08 (화) */
   function fmtDate(p) {
     var w = ['일', '월', '화', '수', '목', '금', '토'];
@@ -574,6 +649,29 @@
 
   var _page = 'home';
   function refreshHeader(page) { header(page || _page); }
+
+  /* 다국어 안내 배너 — 사전이 준비된 뒤 번역된 문장으로 다시 그립니다. */
+  function langNote() {
+    var app = document.querySelector('.app');
+    if (!app || !I) return;
+    var existing = document.getElementById('kpf-en-note');
+    if (I.is('ko')) { if (existing) existing.remove(); return; }
+    var entry = I.entry ? I.entry(I.current()) : null;
+    var feedback = (global.KPF.config && global.KPF.config.val('feedbackUrl', '')) || '';
+    var html = '<span>🌐</span><div>' + escapeHtml(t('lang.aiDraft')) + ' · ' + escapeHtml(t('beta.feedbackHint')) +
+      (feedback ? ' <a href="' + escapeHtml(feedback) + '" target="_blank" rel="noopener" style="text-decoration:underline">' + escapeHtml(t('lang.feedback')) + '</a>' : '') +
+      (entry && (entry.beta || entry.tier === 2) ? ' <span class="lang-beta">' + escapeHtml(t('lang.beta')) + '</span>' : '') +
+      '</div>';
+    if (existing) { existing.innerHTML = html; return; }
+    var nb = document.createElement('div');
+    nb.id = 'kpf-en-note';
+    nb.className = 'notice';
+    nb.style.margin = '8px 0 0';
+    nb.innerHTML = html;
+    var hd = document.getElementById('kpf-header');
+    if (hd && hd.parentNode === app) app.insertBefore(nb, hd.nextSibling);
+    else app.insertBefore(nb, app.firstChild);
+  }
 
   function boot(page, opts) {
     opts = opts || {};
@@ -604,28 +702,56 @@
     } catch (e) { }
     header(page);
     bottomNav(page);
+    applyTheme();
+    registerSW();
     reveal();
     if (opts.stars !== false) stars('kpf-stars', opts.starCount || 70);
     if (I) {
       I.translateDom(document.body);
       I.watch();
-      /* 사전이 늦게 도착해도 헤더·내비가 키 문자열로 남지 않도록 한 번 더 그립니다. */
-      if (I.ready) I.ready().then(function () { header(page); bottomNav(page); });
-      if (I.isEN()) {
-        var app = document.querySelector('.app');
-        if (app && !document.getElementById('kpf-en-note')) {
-          var nb = document.createElement('div');
-          nb.id = 'kpf-en-note';
-          nb.className = 'notice';
-          nb.style.margin = '8px 0 0';
-          nb.innerHTML = '<span>🌐</span><div>English UI (beta). Saju readings and idol data are shown in Korean.</div>';
-          app.insertBefore(nb, app.firstChild.nextSibling);
-        }
-      }
+      langNote();
+      /* 사전이 늦게 도착해도 헤더·내비·본문이 키 문자열로 남지 않도록 한 번 더 그립니다. */
+      if (I.ready) I.ready().then(function () {
+        I.apply(document);
+        header(page); bottomNav(page); langNote();
+        try { document.dispatchEvent(new CustomEvent('kpf:rerender')); } catch (e) { }
+      }).catch(function () { });
     }
     lazyImages();
     bindTerms(document);
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
+  }
+
+  /* ---------- PWA ---------- */
+  function registerSW() {
+    if (!global.navigator || !('serviceWorker' in global.navigator)) return;
+    var cfg = global.KPF.config;
+    if (cfg && !cfg.val('features.serviceWorker', true)) return;
+    try {
+      global.navigator.serviceWorker.register('sw.js', { scope: './' }).catch(function () { });
+    } catch (e) { }
+  }
+
+  /* ---------- 광고 슬롯 (Phase 6-4) ----------
+   * 노출 위치: 결과 화면 하단(result) + 리워드형 추가 뽑기(reward). config.json 으로 켜고 끕니다.
+   */
+  function adSlot(placement) {
+    var cfg = global.KPF.config;
+    if (!cfg) return '';
+    if (!cfg.val('ads.enabled', false)) return '';
+    var key = placement === 'reward' ? 'ads.rewardDraw.enabled' : 'ads.resultSlot.enabled';
+    if (!cfg.val(key, true)) return '';
+    var slotId = cfg.val('ads.resultSlot.slotId', '');
+    var url = cfg.val('ads.scriptUrl', '');
+    if (url && !global.__kpfAdLoaded) {
+      global.__kpfAdLoaded = 1;
+      var sc = document.createElement('script');
+      sc.src = url; sc.async = true;
+      document.head.appendChild(sc);
+    }
+    return '<div class="ad-slot" data-ad="' + escapeHtml(placement) + '">' +
+      '<div class="ad-tag">' + t('ad.label') + '</div>' +
+      '<div id="' + escapeHtml(slotId || ('kpf-ad-' + placement)) + '" style="min-height:44px">·</div></div>';
   }
 
   global.KPF = global.KPF || {};
@@ -633,8 +759,9 @@
     el: el, escapeHtml: escapeHtml, avatar: avatar, initials: initials,
     toast: toast, modal: modal, closeModal: closeModal, needLogin: needLogin, lockBox: lockBox,
     reveal: reveal, stars: stars, boot: boot, refreshHeader: refreshHeader,
+    applyTheme: applyTheme, mix: mix, registerSW: registerSW, adSlot: adSlot,
     drawShareCard: drawShareCard, shareImage: shareImage, cardModal: cardModal, download: download, fmtWon: fmtWon,
-    shareText: shareText, copyText: copyText, fmtDate: fmtDate,
+    shareText: shareText, copyText: copyText, fmtDate: fmtDate, siteBase: siteBase,
     track: track, glossary: glossary, term: term, bindTerms: bindTerms
   };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "default": "ko",
   "detect": [
     "query",
@@ -7,6 +7,8 @@
     "navigator",
     "default"
   ],
+  "timezone": "Asia/Seoul",
+  "note": "날짜·숫자는 Intl API로 표시하며, 운세 기준일은 한국 시간(Asia/Seoul) 자정입니다.",
   "langs": [
     {
       "code": "ko",
@@ -14,6 +16,7 @@
       "nativeName": "한국어",
       "tier": 1,
       "dir": "ltr",
+      "font": "",
       "fallback": [
         "en"
       ]
@@ -24,9 +27,119 @@
       "nativeName": "English",
       "tier": 1,
       "dir": "ltr",
+      "font": "",
       "fallback": [
         "ko"
       ]
+    },
+    {
+      "code": "ja",
+      "name": "Japanese",
+      "nativeName": "日本語",
+      "tier": 1,
+      "dir": "ltr",
+      "font": "Noto Sans JP",
+      "fallback": [
+        "en",
+        "ko"
+      ]
+    },
+    {
+      "code": "zh-Hans",
+      "name": "Chinese (Simplified)",
+      "nativeName": "简体中文",
+      "tier": 1,
+      "dir": "ltr",
+      "font": "Noto Sans SC",
+      "fallback": [
+        "en",
+        "ko"
+      ]
+    },
+    {
+      "code": "zh-Hant",
+      "name": "Chinese (Traditional)",
+      "nativeName": "繁體中文",
+      "tier": 1,
+      "dir": "ltr",
+      "font": "Noto Sans TC",
+      "fallback": [
+        "en",
+        "ko"
+      ]
+    },
+    {
+      "code": "es",
+      "name": "Spanish",
+      "nativeName": "Español",
+      "tier": 1,
+      "dir": "ltr",
+      "font": "",
+      "fallback": [
+        "en",
+        "ko"
+      ]
+    },
+    {
+      "code": "id",
+      "name": "Indonesian",
+      "nativeName": "Bahasa Indonesia",
+      "tier": 1,
+      "dir": "ltr",
+      "font": "",
+      "fallback": [
+        "en",
+        "ko"
+      ]
+    },
+    {
+      "code": "th",
+      "name": "Thai",
+      "nativeName": "ไทย",
+      "tier": 1,
+      "dir": "ltr",
+      "font": "Noto Sans Thai",
+      "fallback": [
+        "en",
+        "ko"
+      ]
+    },
+    {
+      "code": "vi",
+      "name": "Vietnamese",
+      "nativeName": "Tiếng Việt",
+      "tier": 1,
+      "dir": "ltr",
+      "font": "",
+      "fallback": [
+        "en",
+        "ko"
+      ]
+    },
+    {
+      "code": "pt-BR",
+      "name": "Portuguese (Brazil)",
+      "nativeName": "Português (BR)",
+      "tier": 1,
+      "dir": "ltr",
+      "font": "",
+      "fallback": [
+        "en",
+        "ko"
+      ]
+    },
+    {
+      "code": "ar",
+      "name": "Arabic",
+      "nativeName": "العربية",
+      "tier": 2,
+      "dir": "rtl",
+      "font": "Noto Naskh Arabic",
+      "fallback": [
+        "en",
+        "ko"
+      ],
+      "beta": true
     }
   ],
   "fallbackChain": {
@@ -34,6 +147,42 @@
       "en"
     ],
     "en": [
+      "ko"
+    ],
+    "ja": [
+      "en",
+      "ko"
+    ],
+    "zh-Hans": [
+      "en",
+      "ko"
+    ],
+    "zh-Hant": [
+      "en",
+      "ko"
+    ],
+    "es": [
+      "en",
+      "ko"
+    ],
+    "id": [
+      "en",
+      "ko"
+    ],
+    "th": [
+      "en",
+      "ko"
+    ],
+    "vi": [
+      "en",
+      "ko"
+    ],
+    "pt-BR": [
+      "en",
+      "ko"
+    ],
+    "ar": [
+      "en",
       "ko"
     ]
   }

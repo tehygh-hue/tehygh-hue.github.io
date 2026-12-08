@@ -77,6 +77,7 @@
     model = build(saju);
     paint();
     ui.track('fortune_view', { cat: activeCat, total: model.f.total });
+    try { S.completeMission('fortune'); } catch (e) { }
   }
 
   function paint() {
@@ -289,6 +290,11 @@
     });
   }
 
-  document.addEventListener('kpf:lang', function () { if (model) paint(); });
+  document.addEventListener('kpf:lang', function () {
+    M.load(I && I.current ? I.current() : 'ko').then(function () {
+      var s = U.saju();
+      if (s) { model = build(s); paint(); }
+    });
+  });
   boot();
 })();

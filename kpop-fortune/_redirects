@@ -1,0 +1,8 @@
+# 예전 GitHub Pages 하위 경로(/kpop-fortune/...)로 들어온 링크를 루트로 보냅니다.
+/kpop-fortune/*  /:splat  301
+/kpop-fortune    /        301
+
+# 짧은 주소
+/tarot   /tarot.html   301
+/dex     /dex.html     301
+/newyear /newyear.html 301

@@ -108,6 +108,32 @@
         : '<button class="btn block" id="support-soon">후원 링크 준비 중</button>') +
       '</div></section>' +
 
+      '<section class="section" id="redeem">' +
+      '<div class="section-head"><h2>후원 코드 등록</h2><span class="tiny muted">서버 연결 시</span></div>' +
+      '<div class="card tight">' +
+      '<p class="small muted" style="margin:0 0 8px;line-height:1.7">후원·결제로 받은 코드를 넣으면 열람 권한 토큰이 발급됩니다. 토큰은 이 브라우저에만 저장됩니다.</p>' +
+      '<div class="row" style="gap:8px"><input id="redeem-code" class="input grow" placeholder="KPF-XXXXXX" autocomplete="off">' +
+      '<button class="btn sm primary" id="redeem-go">등록</button></div>' +
+      '<p class="tiny muted" id="redeem-msg" style="margin:8px 0 0">' + (apiMode() === 'remote' ? '서버 연결됨 · 코드 등록 가능' : '서버(Worker) 미연결 · 코드 등록은 apiBase 설정 후 사용할 수 있습니다.') + '</p>' +
+      (KPF.api && KPF.api.licenseToken && KPF.api.licenseToken()
+        ? '<button class="btn sm block mt8" id="report-fetch">서버 리포트 열기</button>'
+        : '') +
+      '</div></section>' +
+
+      '<section class="section">' +
+      '<div class="section-head"><h2>' + (paymentsOn() ? '별 구매 · 시즌 패스' : '별 구매 · 시즌 패스 (준비 중)') + '</h2></div>' +
+      '<div class="card tight">' +
+      (paymentsOn()
+        ? (C.val('payments.products', []) || []).map(function (pr) {
+            return '<div class="list-row"><div class="grow"><div class="t">' + ui.escapeHtml(pr.name || pr.code) + '</div>' +
+              '<div class="d">' + ui.fmtWon(pr.amount || 0) + (pr.stars ? ' · 별 ' + pr.stars + '개' : '') + '</div></div>' +
+              (pr.paymentUrl
+                ? '<a class="btn sm primary" href="' + ui.escapeHtml(pr.paymentUrl) + '" target="_blank" rel="noopener">구매</a>'
+                : '<span class="tag">링크 준비 중</span>') + '</div>';
+          }).join('')
+        : '<p class="small muted" style="margin:0;line-height:1.7">정식 결제 전까지는 별을 출석·공유·초대로 모아 씁니다. 상품 구성과 결제 링크는 <code>data/config.json</code> 의 <code>payments</code> 에서 켜고 끕니다.</p>') +
+      '</div></section>' +
+
       '<section class="section">' +
       '<div class="section-head"><h2>내 권한</h2><span class="tiny muted">' + ui.escapeHtml((S.currentUser() && S.currentUser().email) || '비회원') + '</span></div>' +
       (ent.length ? '<div class="list">' + ent.slice(-8).reverse().map(function (e) {
@@ -151,8 +177,41 @@
     if (soon) soon.addEventListener('click', function () { ui.toast('후원 링크를 준비 중이에요'); });
     var cs = document.getElementById('checkout-soon');
     if (cs) cs.addEventListener('click', function () { startCheckout('saju'); });
+    var rf = document.getElementById('report-fetch');
+    if (rf) rf.addEventListener('click', function () {
+      rf.disabled = true;
+      KPF.api.premiumReport().then(function (r) {
+        rf.disabled = false;
+        var text = r && r.report ? String(r.report).replace(/\n/g, '<br>') : (r.note || '리포트가 비어 있습니다.');
+        ui.modal({ title: '정통 사주 리포트 (서버)', body: '<div class="small" style="line-height:1.8">' + text + '</div>' });
+      }).catch(function (e) {
+        rf.disabled = false;
+        ui.toast('리포트를 불러오지 못했습니다: ' + (e && e.message ? e.message : ''));
+      });
+    });
+    var rg = document.getElementById('redeem-go');
+    if (rg) rg.addEventListener('click', function () {
+      var code = (document.getElementById('redeem-code').value || '').trim();
+      var msg = document.getElementById('redeem-msg');
+      if (!code) { ui.toast('코드를 입력해 주세요'); return; }
+      rg.disabled = true;
+      KPF.api.redeem(code).then(function (r) {
+        rg.disabled = false;
+        if (msg) msg.textContent = '등록 완료 · ' + (r.plan || 'premium') + ' · ' + new Date((r.exp || 0) * 1000).toLocaleDateString('ko-KR') + '까지';
+        ui.toast('후원 코드를 등록했어요');
+        ui.track('redeem', { plan: r.plan });
+      }).catch(function (e) {
+        rg.disabled = false;
+        if (msg) msg.textContent = '등록 실패: ' + (e && e.message ? e.message : '알 수 없는 오류');
+      });
+    });
     renderStarLog();
     ui.track('premium_view', { stars: stars });
+  }
+
+  function apiMode() { return (KPF.api && KPF.api.mode) || 'static'; }
+  function paymentsOn() {
+    return !!(C.val('payments.enabled', false) && (C.val('payments.products', []) || []).some(function (p) { return p.paymentUrl; }));
   }
 
   function earnRow(icon, label, value) {
