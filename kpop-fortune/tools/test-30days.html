@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>운세 엔진 30일 시뮬레이션 — K-STAR 사주</title>
+<style>
+  body { font: 13.5px/1.65 system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif; background:#0B0816; color:#EDE9FE; padding:20px; }
+  h1 { font-size:18px; } .ok { color:#6EE7B7; } .fail { color:#FCA5A5; }
+  table { border-collapse:collapse; margin-top:10px; } th,td { border:1px solid #2E2646; padding:3px 7px; font-size:12px; }
+  th { background:#1A1230; } code { color:#F9A8D4; }
+</style>
+</head>
+<body>
+<h1>운세 엔진 30일 시뮬레이션</h1>
+<p>사용자 5명 × 30일 × 카테고리 8개를 돌려 <b>14일 안에 같은 문장이 다시 나오는지</b> 확인합니다.</p>
+<div id="summary">실행 중…</div>
+<div id="detail"></div>
+
+<script src="../assets/js/core/guard.js"></script>
+<script src="../assets/js/core/config.js"></script>
+<script src="../assets/js/engine/seed.js"></script>
+<script src="../assets/js/core/astro.js"></script>
+<script src="../assets/js/core/saju.js"></script>
+<script src="../assets/js/core/store.js"></script>
+<script src="../assets/js/engine/message-engine.js"></script>
+<script>
+(function () {
+  'use strict';
+  var SJ = KPF.saju, M = KPF.messages, S = KPF.store;
+  var USERS = [
+    { key: 'A', birth: { y: 1993, m: 9, d: 17, hour: 10 } },
+    { key: 'B', birth: { y: 2001, m: 2, d: 3, hour: null } },
+    { key: 'C', birth: { y: 1988, m: 12, d: 25, hour: 22 } },
+    { key: 'D', birth: { y: 1999, m: 6, d: 8, hour: 6 } },
+    { key: 'E', birth: { y: 1975, m: 4, d: 30, hour: null } }
+  ];
+  var DAYS = 30;
+  var FIELDS = ['headline', 'good', 'caution', 'action', 'fandom'];
+
+  function scoreFor(f, cat, key) {
+    var jitter = (SJ.hash(key + '|' + cat) % 13) - 6;
+    var v;
+    if (cat === 'total') v = f.total;
+    else if (cat === 'love') v = f.love;
+    else if (cat === 'work') v = f.work;
+    else if (cat === 'money') v = f.money;
+    else if (cat === 'health') v = f.health;
+    else if (cat === 'study') v = Math.round((f.total + f.work) / 2 + jitter);
+    else if (cat === 'social') v = Math.round((f.total + f.love) / 2 + jitter);
+    else v = Math.round((f.total + f.love) / 2 + jitter + 3);
+    return Math.max(38, Math.min(98, v));
+  }
+
+  function runUser(u) {
+    S.setSetting('fortuneSeen', {});
+    var saju = SJ.analyze({ year: u.birth.y, month: u.birth.m, day: u.birth.d, hour: u.birth.hour, minute: 0, lunar: false, gender: '' });
+    var key = saju.pillars.day.stem + '|' + saju.pillars.day.branch + '|' + saju.pillars.year.branch + '|' + saju.dayMaster.elementIndex;
+    var log = {};   /* cat -> [{date, field, text}] */
+    var dups = [];
+    var lengths = [];
+    for (var d = 0; d < DAYS; d++) {
+      var dateKey = KPF.seed.todayKey(undefined, d - (DAYS - 1)); /* 오늘 기준 30일 (KST) */
+      var parts = SJ.parseDate(dateKey);
+      var f = SJ.fortune(saju, parts);
+      var recentIds = M.recent(dateKey).ids;
+      var ids = [];
+      var sharedHeadline = null;
+      M.CATS.forEach(function (cat) {
+        var score = scoreFor(f, cat, key);
+        var opt = {
+          dateKey: dateKey, sajuKey: key, cat: cat, score: score, level: M.levelOf(score),
+          god: f.tenGod, relation: f.relation, dayElement: saju.dayMaster.element,
+          todayElement: f.ganji.stemElem, lucky: f.luck,
+          biasName: '영케이', groupName: 'DAY6', recentIds: recentIds.slice()
+        };
+        if (sharedHeadline) opt.headline = sharedHeadline;
+        var item = M.generate(opt);
+        if (!sharedHeadline) sharedHeadline = item.headline;
+        ids = ids.concat(item.ids);
+        FIELDS.forEach(function (field) {
+          var text = item[field];
+          if (!text) return;
+          lengths.push(text.length);
+          var arr = (log[cat + '|' + field] = log[cat + '|' + field] || []);
+          /* 최근 14일(이번 포함) 안에 같은 문장이 있는지 */
+          var recent = arr.filter(function (x) { return dayIndex(dateKey) - dayIndex(x.date) < 14; });
+          if (recent.some(function (x) { return x.text === text; })) {
+            dups.push({ date: dateKey, cat: cat, field: field, text: text, prev: recent.filter(function (x) { return x.text === text; })[0].date });
+          }
+          arr.push({ date: dateKey, field: field, text: text });
+        });
+      });
+      M.remember(ids, dateKey);
+    }
+    return { user: u.key, dups: dups, maxLen: Math.max.apply(null, lengths), overflow: lengths.filter(function (l) { return l > 40; }).length };
+  }
+
+  function dayIndex(dateKey) {
+    return Math.round(new Date(dateKey + 'T00:00:00Z').getTime() / 86400000);
+  }
+
+  M.load('ko').then(function () {
+  var results = [];
+  USERS.forEach(function (u) { results.push(runUser(u)); });
+  var totalDups = results.reduce(function (a, r) { return a + r.dups.length; }, 0);
+  var totalOverflow = results.reduce(function (a, r) { return a + r.overflow; }, 0);
+  var maxLen = Math.max.apply(null, results.map(function (r) { return r.maxLen; }));
+
+  var html = '<table><thead><tr><th>사용자</th><th>14일 내 중복</th><th>40자 초과</th><th>최대 길이</th></tr></thead><tbody>' +
+    results.map(function (r) {
+      return '<tr><td>' + r.user + '</td><td>' + r.dups.length + '</td><td>' + r.overflow + '</td><td>' + r.maxLen + '</td></tr>';
+    }).join('') + '</tbody></table>';
+
+  if (totalDups) {
+    html += '<h3 class="fail">중복 예시</h3><ul>' + results.filter(function (r) { return r.dups.length; }).slice(0, 3).map(function (r) {
+      return r.dups.slice(0, 5).map(function (x) {
+        return '<li>' + r.user + ' ' + x.date + ' ' + x.cat + '/' + x.field + ': ' + x.text + ' <code>(이전 ' + x.prev + ')</code></li>';
+      }).join('');
+    }).join('') + '</ul>';
+  }
+  document.getElementById('detail').innerHTML = html;
+  document.getElementById('summary').innerHTML =
+    '<span class="' + (totalDups || totalOverflow ? 'fail' : 'ok') + '">' +
+    (totalDups || totalOverflow ? 'FAIL' : 'PASS') + '</span> · 사용자 ' + USERS.length + '명 × ' + DAYS + '일 · ' +
+    '14일 내 중복 ' + totalDups + '건 · 40자 초과 ' + totalOverflow + '건 · 최대 길이 ' + maxLen + '자';
+
+  window.__test30 = { pass: totalDups === 0 && totalOverflow === 0, duplicates: totalDups, overflow: totalOverflow, maxLen: maxLen, results: results };
+  }).catch(function (e) {
+    document.getElementById('summary').innerHTML = '<span class="fail">FAIL</span> · 엔진 로드 실패: ' + e.message;
+    window.__test30 = { pass: false, duplicates: -1, overflow: -1, maxLen: 0, error: String(e) };
+  });
+})();
+</script>
+</body>
+</html>

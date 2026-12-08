@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "updated": "2026-12-08",
+  "siteUrl": "https://tehygh-hue.github.io/kpop-fortune/",
+  "adminPinHash": "",
+  "supportUrl": "",
+  "analyticsUrl": "",
+  "feedbackUrl": "",
+  "beta": {
+    "freePremium": true,
+    "label": "베타 기간"
+  },
+  "starRules": {
+    "attendance": 1,
+    "streak7Bonus": 5,
+    "share": 1,
+    "shareDailyLimit": 3,
+    "invite": 5,
+    "planCost": {
+      "detail": 3,
+      "anniv": 8,
+      "saju": 15,
+      "monthly": 30
+    },
+    "welcome": 5
+  },
+  "tarot": {
+    "freePerDay": 1,
+    "extraCost": 3,
+    "rareRate": 0.03
+  },
+  "features": {
+    "checkout": false,
+    "sfx": true,
+    "serviceWorker": true,
+    "ads": false
+  },
+  "notice": {
+    "enabled": false,
+    "text": ""
+  }
+}

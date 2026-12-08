@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "default": "ko",
+  "detect": [
+    "query",
+    "stored",
+    "navigator",
+    "default"
+  ],
+  "langs": [
+    {
+      "code": "ko",
+      "name": "한국어",
+      "nativeName": "한국어",
+      "tier": 1,
+      "dir": "ltr",
+      "fallback": [
+        "en"
+      ]
+    },
+    {
+      "code": "en",
+      "name": "English",
+      "nativeName": "English",
+      "tier": 1,
+      "dir": "ltr",
+      "fallback": [
+        "ko"
+      ]
+    }
+  ],
+  "fallbackChain": {
+    "ko": [
+      "en"
+    ],
+    "en": [
+      "ko"
+    ]
+  }
+}

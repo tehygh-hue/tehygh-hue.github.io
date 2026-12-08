@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>seed.js 단위 테스트 — K-STAR 사주</title>
+<style>
+  body { font: 14px/1.6 system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif; background:#0B0816; color:#E9E3FF; padding:20px; }
+  h1 { font-size:18px; }
+  .ok { color:#6EE7B7; } .fail { color:#FCA5A5; }
+  li { margin:4px 0; }
+  code { color:#F9A8D4; }
+  #summary { font-weight:800; margin:12px 0; }
+</style>
+</head>
+<body>
+<h1>seed.js 단위 테스트</h1>
+<p class="small">같은 seedStr → 항상 같은 결과 / pick 가중치·회피 / todayKey(Asia/Seoul)</p>
+<div id="summary">…</div>
+<ol id="out"></ol>
+<script src="../assets/js/engine/seed.js"></script>
+<script>
+(function () {
+  'use strict';
+  var out = document.getElementById('out');
+  var pass = 0, fail = 0;
+  function check(name, cond, detail) {
+    var li = document.createElement('li');
+    li.innerHTML = '<span class="' + (cond ? 'ok' : 'fail') + '">' + (cond ? 'PASS' : 'FAIL') + '</span> ' + name +
+      (detail ? ' <code>' + String(detail).replace(/</g, '&lt;') + '</code>' : '');
+    out.appendChild(li);
+    if (cond) pass++; else fail++;
+  }
+  var S = window.KPF.seed;
+
+  check('KPF.seed 로드', !!S);
+  if (S) {
+    check('hash 결정성', S.hash('hello') === S.hash('hello'), S.hash('hello'));
+    check('hash 다른 입력 구분', S.hash('a') !== S.hash('b'));
+    check('hash 32bit 범위', S.hash('x') >= 0 && S.hash('x') <= 4294967295);
+
+    var r1 = S.seeded(42), r2 = S.seeded(42);
+    var seq1 = [r1(), r1(), r1()].join(','), seq2 = [r2(), r2(), r2()].join(',');
+    check('seeded 결정성', seq1 === seq2, seq1);
+    check('seeded 0~1 범위', [r1(), r1()].every(function (v) { return v >= 0 && v < 1; }));
+
+    var list = ['a', 'b', 'c', 'd', 'e'];
+    var p1 = S.pick(list, '2026-12-08|user1');
+    var p2 = S.pick(list, '2026-12-08|user1');
+    check('pick 같은 시드 → 같은 결과', p1 === p2, p1);
+    var diff = 0;
+    for (var i = 0; i < 50; i++) if (S.pick(list, 'seed-' + i) !== p1) diff++;
+    check('pick 시드가 다르면 결과도 다양', diff > 3, diff + '/50 differ');
+
+    var avoided = S.pick(list, 'fixed', { avoidIds: [p1] });
+    check('pick avoidIds 회피', avoided !== p1, avoided);
+
+    var w = S.pick([{ id: 'zero', weight: 0 }, { id: 'big', weight: 10 }], 'w', { weights: [] });
+    check('pick 가중치 0 제외', w.id === 'big', w.id);
+
+    var obj = S.pick([{ id: 'x', weight: 1 }, { id: 'y', weight: 1 }], 'obj', { avoidIds: ['x'] });
+    check('pick 객체 id 회피', obj.id === 'y', obj.id);
+
+    var allAvoid = S.pick(list, 'seed', { avoidIds: list.slice() });
+    check('전부 회피 대상이면 전체에서 선택', list.indexOf(allAvoid) >= 0, allAvoid);
+
+    var tk = S.todayKey(new Date('2026-12-08T15:30:00Z'));
+    check('todayKey Asia/Seoul 자정 기준', tk === '2026-12-09', tk);
+    var tk2 = S.todayKey(new Date('2026-12-08T14:30:00Z'));
+    check('todayKey 자정 직전', tk2 === '2026-12-08', tk2);
+    check('todayKey offset -1', S.todayKey(new Date('2026-12-08T14:30:00Z'), -1) === '2026-12-07');
+    check('todayKey 형식', /^\d{4}-\d{2}-\d{2}$/.test(S.todayKey()));
+  }
+
+  document.getElementById('summary').innerHTML =
+    '<span class="' + (fail ? 'fail' : 'ok') + '">' + (fail ? 'FAIL' : 'ALL PASS') + '</span> · ' + pass + ' passed / ' + fail + ' failed';
+  window.__seedTest = { pass: pass, fail: fail };
+})();
+</script>
+</body>
+</html>

@@ -10,11 +10,11 @@
   function t(s) { return I ? I.t(s) : s; }
 
   var NAV = [
-    { href: 'index.html', label: '홈', icon: '✦', key: 'home' },
-    { href: 'idols.html', label: '아이돌', icon: '★', key: 'idols' },
-    { href: 'match.html', label: '궁합', icon: '♥', key: 'match' },
-    { href: 'tarot.html', label: '타로', icon: '☾', key: 'tarot' },
-    { href: 'favorites.html', label: 'MY', icon: '☰', key: 'my' }
+    { href: 'index.html', label: 'nav.home', icon: '✦', key: 'home' },
+    { href: 'idols.html', label: 'nav.idols', icon: '★', key: 'idols' },
+    { href: 'match.html', label: 'nav.match', icon: '♥', key: 'match' },
+    { href: 'tarot.html', label: 'nav.tarot', icon: '☾', key: 'tarot' },
+    { href: 'favorites.html', label: 'nav.my', icon: '☰', key: 'my' }
   ];
 
   function el(tag, cls, html) {
@@ -40,17 +40,20 @@
     var lang = I ? I.current() : 'ko';
     host.innerHTML =
       '<div class="topbar">' +
-      '<a class="brand" href="index.html"><span class="brand-mark">✦</span><span class="brand-text">K-STAR<em>사주</em></span></a>' +
+      '<a class="brand" href="index.html"><span class="brand-mark">✦</span><span class="brand-text">K-STAR<em>' + t('brand.sub') + '</em></span></a>' +
       '<div class="top-actions">' +
       '<button class="chip-lang" id="kpf-lang" aria-label="Language">' + (lang === 'en' ? 'KO' : 'EN') + '</button>' +
-      '<a class="chip-stars" href="premium.html#stars" aria-label="star points">★ ' + stars + '</a>' +
+      '<a class="chip-stars" href="premium.html#earn" aria-label="star points">★ ' + stars + '</a>' +
       '<a class="chip-auth' + (u ? ' on' : '') + '" href="auth.html">' + authLabel + '</a>' +
-      (S.isAdmin() ? '<a class="chip-admin" href="admin.html">' + t('관리') + '</a>' : '') +
+      (S.isAdmin() ? '<a class="chip-admin" href="admin.html">' + t('nav.admin') + '</a>' : '') +
       '</div></div>';
     var lb = document.getElementById('kpf-lang');
     if (lb) lb.addEventListener('click', function () {
-      I.set(I.isEN() ? 'ko' : 'en');
-      location.reload();
+      lb.disabled = true;
+      I.set(I.isEN() ? 'ko' : 'en').then(function () {
+        header(page); bottomNav(page);
+        try { document.dispatchEvent(new CustomEvent('kpf:rerender')); } catch (e) { }
+      });
     });
   }
 
@@ -262,7 +265,68 @@
     Array.prototype.forEach.call(items, function (i) { io.observe(i); });
   }
 
-  /* ---------- 별 배경 ---------- */
+  /* ---------- 측정(track) — 분석 주소는 data/config.json ---------- */
+  function track(name, props) {
+    try {
+      var ev = { name: name, props: props || {}, at: new Date().toISOString(), path: (global.location && global.location.pathname) || '' };
+      global.__kpfEvents = global.__kpfEvents || [];
+      global.__kpfEvents.push(ev);
+      if (global.__kpfEvents.length > 200) global.__kpfEvents.shift();
+      var url = (global.KPF.config && global.KPF.config.val('analyticsUrl', '')) || '';
+      if (!url) return; /* 미설정이면 noop */
+      var qs = 'event=' + encodeURIComponent(name);
+      Object.keys(ev.props).forEach(function (k) {
+        qs += '&' + encodeURIComponent(k) + '=' + encodeURIComponent(ev.props[k]);
+      });
+      if (global.navigator && navigator.sendBeacon) {
+        var payload = new Blob([JSON.stringify(ev)], { type: 'application/json' });
+        if (navigator.sendBeacon(url + (url.indexOf('?') < 0 ? '?' : '&') + qs, payload)) return;
+      }
+      var img = new Image();
+      img.src = url + (url.indexOf('?') < 0 ? '?' : '&') + qs;
+    } catch (e) { /* 측정 실패는 화면에 영향 없음 */ }
+  }
+
+  /* ---------- 쉬운 말 용어 툴팁 (data/glossary.json) ---------- */
+  var _glossary = null, _glossaryP = null;
+  function glossary() {
+    if (_glossaryP) return _glossaryP;
+    _glossaryP = fetch('data/glossary.json', { cache: 'no-cache' }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(function (d) { _glossary = d; return d; }).catch(function () { _glossary = { terms: [] }; return _glossary; });
+    return _glossaryP;
+  }
+  /* 용어를 '쉬운 표기 + 툴팁'으로 감싼 HTML */
+  function term(termName, display) {
+    var easy = display || termName;
+    if (_glossary && (_glossary.terms || []).some(function (x) { return x.term === termName; })) {
+      var hit = _glossary.terms.filter(function (x) { return x.term === termName; })[0];
+      easy = display || hit.easy;
+    }
+    return '<span class="term" role="button" tabindex="0" data-term="' + escapeHtml(termName) + '">' + escapeHtml(easy) + '</span>';
+  }
+  function bindTerms(root) {
+    var host = root || document;
+    if (host.__kpfTermBound) return;
+    host.__kpfTermBound = true;
+    function open(e) {
+      var el = e.target && e.target.closest ? e.target.closest('[data-term]') : null;
+      if (!el) return;
+      e.preventDefault();
+      var key = el.getAttribute('data-term');
+      glossary().then(function (g) {
+        var hit = (g.terms || []).filter(function (x) { return x.term === key || x.easy === key; })[0];
+        modal({
+          title: hit ? hit.easy : key,
+          body: '<p class="small" style="margin:0 0 6px;line-height:1.7">' + escapeHtml(hit ? hit.desc : '') + '</p>' +
+            (hit ? '<p class="tiny muted" style="margin:0">원래 말: ' + escapeHtml(hit.term) + '</p>' : '')
+        });
+      });
+    }
+    host.addEventListener('click', open);
+    host.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') open(e); });
+  }
   function stars(hostId, count) {
     var host = document.getElementById(hostId);
     if (!host) return;
@@ -516,9 +580,27 @@
     _page = page;
     if (I) I.apply(document);
     try {
+      /* 베타 웰컴 별 — 처음 온 사람도 프리미엄을 한 번 열어 볼 수 있게 */
+      if (!S.setting('welcomeGranted')) {
+        S.setSetting('welcomeGranted', new Date().toISOString());
+        var wl = global.KPF.config ? Number(global.KPF.config.val('starRules.welcome', 0)) : 0;
+        if (wl > 0) S.addStars(wl, '베타 웰컴');
+      }
       if (S.setting('scoreCoef') && global.KPF.saju) global.KPF.saju.setScoreConfig(S.setting('scoreCoef'));
       if (S.load().session === undefined) { /* noop */ }
-      if (S.checkIn) S.checkIn();
+      if (S.checkIn) {
+        var ci = S.checkIn();
+        if (ci && ci.isNew) {
+          var cfg = global.KPF.config;
+          var att = cfg ? Number(cfg.val('starRules.attendance', 1)) : 1;
+          if (att > 0) S.addStars(att, '출석');
+          if (ci.streak % 7 === 0) {
+            var bonus = cfg ? Number(cfg.val('starRules.streak7Bonus', 5)) : 5;
+            if (bonus > 0) S.addStars(bonus, ci.streak + '일 연속 출석 보너스');
+          }
+          track('attendance', { streak: ci.streak });
+        }
+      }
     } catch (e) { }
     header(page);
     bottomNav(page);
@@ -527,6 +609,8 @@
     if (I) {
       I.translateDom(document.body);
       I.watch();
+      /* 사전이 늦게 도착해도 헤더·내비가 키 문자열로 남지 않도록 한 번 더 그립니다. */
+      if (I.ready) I.ready().then(function () { header(page); bottomNav(page); });
       if (I.isEN()) {
         var app = document.querySelector('.app');
         if (app && !document.getElementById('kpf-en-note')) {
@@ -540,6 +624,7 @@
       }
     }
     lazyImages();
+    bindTerms(document);
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
   }
 
@@ -549,6 +634,7 @@
     toast: toast, modal: modal, closeModal: closeModal, needLogin: needLogin, lockBox: lockBox,
     reveal: reveal, stars: stars, boot: boot, refreshHeader: refreshHeader,
     drawShareCard: drawShareCard, shareImage: shareImage, cardModal: cardModal, download: download, fmtWon: fmtWon,
-    shareText: shareText, copyText: copyText, fmtDate: fmtDate
+    shareText: shareText, copyText: copyText, fmtDate: fmtDate,
+    track: track, glossary: glossary, term: term, bindTerms: bindTerms
   };
 })(typeof window !== 'undefined' ? window : globalThis);

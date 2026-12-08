@@ -44,8 +44,12 @@
     '정인': { short: '돌봄의 기운', desc: '배움과 도움을 받기 좋은 날입니다. 모르는 것을 물어보면 답이 옵니다.' }
   };
 
-  function hash(str) {
+  /* 해시·시드는 assets/js/engine/seed.js로 분리했습니다. 기존 호출부 호환을 위해 별칭을 유지합니다. */
+  function hash(strFn) {
+    var sd = global.KPF && global.KPF.seed;
+    if (sd && sd.hash) return sd.hash(strFn);
     var h = 2166136261;
+    var str = String(strFn === undefined || strFn === null ? '' : strFn);
     for (var i = 0; i < str.length; i++) {
       h ^= str.charCodeAt(i);
       h = Math.imul(h, 16777619);
@@ -53,6 +57,8 @@
     return h >>> 0;
   }
   function seeded(seed) {
+    var sd = global.KPF && global.KPF.seed;
+    if (sd && sd.seeded) return sd.seeded(seed);
     var s = seed >>> 0 || 1;
     return function () {
       s ^= s << 13; s >>>= 0;
@@ -379,10 +385,10 @@
       gi = ELEMENTS.indexOf(ELEMENTS[order[order.length - 1]]);
     }
     var reason = strength.indexOf('신약') === 0
-      ? '일간의 힘이 약해 나를 살려 주는 ' + ELEMENTS[cand] + '(인성·비겁) 기운이 용신입니다. 배움·사람·휴식으로 기운을 채우면 좋습니다.'
+      ? '나의 기운이 약한 편이라, 나를 살려 주는 ' + ELEMENTS[cand] + ' 기운이 필요해요. 배움·사람·휴식으로 기운을 채우면 좋습니다.'
       : strength.indexOf('신강') === 0
-        ? '일간의 힘이 강해 밖으로 쓰는 ' + ELEMENTS[cand] + '(식상·재성·관성) 기운이 용신입니다. 표현하고 움직이며 기운을 빼는 쪽이 길합니다.'
-        : '오행이 비교적 고르지만 ' + ELEMENTS[cand] + ' 기운이 가장 얇아, 이를 채우는 것이 용신입니다.';
+        ? '나의 기운이 강한 편이라, 밖으로 쓰는 ' + ELEMENTS[cand] + ' 기운이 필요해요. 표현하고 움직이며 기운을 빼는 쪽이 좋습니다.'
+        : '다섯 기운이 비교적 고르지만 ' + ELEMENTS[cand] + ' 기운이 가장 얇아, 이를 채우는 게 좋습니다.';
     return {
       element: ELEMENTS[cand], hanja: ELEMENTS_HANJA[cand], hex: ELEM_HEX[cand],
       heeshin: ELEMENTS[hee], heeshinHex: ELEM_HEX[hee],
@@ -689,11 +695,11 @@
     var ui = userSaju.dayMaster.elementIndex, ii = idolSaju.dayMaster.elementIndex;
     var rel = elemRelation(ui, ii);
     var map = {
-      '상생': ue + ' 일간인 당신이 ' + ie + ' 일간인 상대를 키워 주는 구조입니다. 당신이 먼저 움직일 때 관계가 부드러워집니다.',
-      '피생': ie + ' 일간인 상대가 ' + ue + ' 일간인 당신을 살려 주는 구조입니다. 상대의 말 한마디에 힘이 나는 이유가 여기 있습니다.',
-      '비화': '같은 ' + ue + ' 기운끼리 만났습니다. 편하고 빠르게 가까워지지만, 서로 물러서지 않으면 부딪힙니다.',
-      '상극': ue + ' 일간이 ' + ie + ' 일간을 누르는 구조입니다. 당신이 주도권을 쥐기 쉬운 대신, 상대가 지칠 수 있습니다.',
-      '피극': ie + ' 일간이 ' + ue + ' 일간을 누르는 구조입니다. 상대에게 끌리면서도 자존심이 상하는 날이 있습니다.'
+      '상생': '당신의 ' + ue + ' 기운이 상대의 ' + ie + ' 기운을 키워 주는 사이예요. 당신이 먼저 움직일 때 관계가 부드러워집니다.',
+      '피생': '상대의 ' + ie + ' 기운이 당신의 ' + ue + ' 기운을 살려 주는 사이예요. 상대의 말 한마디에 힘이 나는 이유가 여기 있습니다.',
+      '비화': '같은 ' + ue + ' 기운끼리 만났어요. 편하고 빠르게 가까워지지만, 서로 물러서지 않으면 부딪힙니다.',
+      '상극': '당신의 ' + ue + ' 기운이 상대의 ' + ie + ' 기운을 누르는 사이예요. 주도권을 쥐기 쉬운 대신 상대가 지칠 수 있어요.',
+      '피극': '상대의 ' + ie + ' 기운이 당신의 ' + ue + ' 기운을 누르는 사이예요. 끌리면서도 자존심이 상하는 날이 있습니다.'
     };
     return { type: rel, text: map[rel] };
   }
@@ -702,8 +708,8 @@
   function specialReasons(todayParts, userSaju, idolSaju) {
     var g = dayGanji(todayParts);
     var out = [];
-    if (isYukhap(g.branch, idolSaju.pillars.day.branch)) out.push('오늘 일진 ' + g.name + '일이 최애의 일지와 육합(六合)');
-    if (isYukhap(g.branch, userSaju.pillars.day.branch)) out.push('오늘 일진이 당신의 일지와 육합(六合)');
+    if (isYukhap(g.branch, idolSaju.pillars.day.branch)) out.push('오늘 기운 ' + g.name + '일이 최애의 바닥 기운과 잘 맞물림');
+    if (isYukhap(g.branch, userSaju.pillars.day.branch)) out.push('오늘 기운이 당신의 바닥 기운과 잘 맞물림');
     if (isCheonganHap(g.stem, idolSaju.pillars.day.stem)) out.push('오늘 천간이 최애의 일간과 천간합');
     return out;
   }

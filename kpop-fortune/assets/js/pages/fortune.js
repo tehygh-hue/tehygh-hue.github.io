@@ -1,83 +1,198 @@
-/* 오늘의 운세 — 일진 × 일간, 게이지, 행운, 오늘의 아이돌 궁합 TOP3 */
+/* 오늘의 운세 — ① 한 줄 요약 ② 오늘의 3가지 ③ 왜 그럴까? + 8개 카테고리 탭 (Phase 1) */
 (function () {
   'use strict';
-  var S = KPF.store, ui = KPF.ui, SJ = KPF.saju, U = KPF.user, A = KPF.astro;
+  var S = KPF.store, ui = KPF.ui, SJ = KPF.saju, U = KPF.user, I = KPF.i18n;
+  var M = KPF.messages;
   ui.boot('home');
 
   var root = document.getElementById('fortune-root');
   var today = SJ.todayParts();
+  var dateKey = SJ.isoDate(today);
   var weekday = ['일', '월', '화', '수', '목', '금', '토'][today.date.getDay()];
+  var activeCat = 'total';
+  var model = null;
+
+  function t(k, vars) { return I ? I.t(k, vars) : k; }
+  function esc(s) { return ui.escapeHtml(s); }
+
+  function sajuKey(saju) {
+    return saju.pillars.day.stem + '|' + saju.pillars.day.branch + '|' + saju.pillars.year.branch + '|' + saju.dayMaster.elementIndex;
+  }
+
+  function scoreFor(f, cat, key) {
+    var jitter = (SJ.hash(key + '|' + cat) % 13) - 6;
+    var v;
+    if (cat === 'total') v = f.total;
+    else if (cat === 'love') v = f.love;
+    else if (cat === 'work') v = f.work;
+    else if (cat === 'money') v = f.money;
+    else if (cat === 'health') v = f.health;
+    else if (cat === 'study') v = Math.round((f.total + f.work) / 2 + jitter);
+    else if (cat === 'social') v = Math.round((f.total + f.love) / 2 + jitter);
+    else v = Math.round((f.total + f.love) / 2 + jitter + 3);
+    return Math.max(38, Math.min(98, v));
+  }
+
+  function build(saju) {
+    var f = SJ.fortune(saju, today);
+    var key = sajuKey(saju);
+    var recentIds = M.recent(dateKey).ids;
+    var bias = KPF.data.member(S.favorites()[0] || '');
+    var group = bias ? (KPF.data.group(bias.group) || {}) : {};
+    var common = {
+      dateKey: dateKey, sajuKey: key, god: f.tenGod,
+      relation: f.relation, dayElement: saju.dayMaster.element,
+      todayElement: f.ganji.stemElem, lucky: f.luck,
+      biasName: bias ? bias.name : '최애', groupName: group.name || '최애 그룹',
+      recentIds: recentIds
+    };
+    var scores = {};
+    M.CATS.forEach(function (cat) { scores[cat] = scoreFor(f, cat, key); });
+    var items = {};
+    var sharedHeadline = null;
+    M.CATS.forEach(function (cat) {
+      var opt = Object.assign({}, common, {
+        cat: cat, score: scores[cat], level: M.levelOf(scores[cat])
+      });
+      if (sharedHeadline) opt.headline = sharedHeadline;
+      items[cat] = M.generate(opt);
+      if (!sharedHeadline) sharedHeadline = items[cat].headline;
+    });
+    /* 오늘 본 문장 id를 기록 → 14일 중복 회피 */
+    var ids = [];
+    M.CATS.forEach(function (c) { ids = ids.concat(items[c].ids); });
+    M.remember(ids, dateKey);
+    return { f: f, scores: scores, items: items, saju: saju, key: key };
+  }
 
   function render() {
     var saju = U.saju();
     if (!saju) {
-      root.innerHTML = '<h1 style="margin:6px 0 4px;font-size:22px;letter-spacing:-.03em">오늘의 운세</h1>' +
-        '<p class="small muted" style="margin:0 0 16px">내 사주를 알아야 오늘의 기운을 계산할 수 있어요.</p>' +
+      root.innerHTML = '<h1 style="margin:6px 0 4px;font-size:22px;letter-spacing:-.03em">' + t('fortune.title') + '</h1>' +
+        '<p class="small muted" style="margin:0 0 16px">' + t('fortune.needBirth') + '</p>' +
         '<div class="card"><div id="birth-host"></div></div>';
-      U.birthForm(document.getElementById('birth-host'), { onDone: render, cta: '오늘 운세 보기' });
+      U.birthForm(document.getElementById('birth-host'), { onDone: render, cta: t('fortune.birthCta') });
       return;
     }
+    model = build(saju);
+    paint();
+    ui.track('fortune_view', { cat: activeCat, total: model.f.total });
+  }
 
-    var f = SJ.fortune(saju, today);
-    var ym = f.yearMonth;
-    var pillars = pillarTable(saju);
+  function paint() {
+    var m = model, f = m.f, saju = m.saju, item = m.items[activeCat];
+    var weather = M.weatherOf(m.scores[activeCat]);
+    var typeTerm = ui.term('일간', '나의 기본 타입');
+    var energyTerm = ui.term('일진', '오늘의 기운');
+    var godTerm = ui.term('십신', '기운의 이름');
 
     root.innerHTML =
       '<div class="row between" style="margin:6px 0 10px">' +
-      '<h1 style="margin:0;font-size:22px;letter-spacing:-.03em">오늘의 운세</h1>' +
+      '<h1 style="margin:0;font-size:22px;letter-spacing:-.03em">' + t('fortune.title') + '</h1>' +
       '<span class="tiny muted">' + today.m + '월 ' + today.d + '일 (' + weekday + ')</span>' +
       '</div>' +
 
-      '<div class="card">' +
-      '<div class="row between">' +
-      '<div>' +
-      '<div class="tiny" style="color:var(--violet-2);font-weight:800;letter-spacing:.06em">' + ym.year.name + '년 · ' + ym.month.name + '월 · ' + f.ganji.name + '일</div>' +
-      '<h2 style="margin:4px 0 0;font-size:17px">' + ui.escapeHtml(f.headline) + '</h2>' +
+      /* ① 한 줄 요약 */
+      '<div class="card fortune-hero">' +
+      '<div class="row between" style="align-items:flex-start">' +
+      '<div class="grow">' +
+      '<div class="tiny" style="color:var(--violet-2);font-weight:800;letter-spacing:.05em">' +
+      typeTerm + ' · ' + saju.dayMaster.element + ' 기운' +
       '</div>' +
-      '<div style="text-align:center;flex:none">' +
-      '<div style="font-size:40px;font-weight:800;line-height:1;letter-spacing:-.04em">' + f.total + '</div>' +
-      '<div class="tiny muted">총운</div>' +
+      '<h2 class="fortune-headline">' + esc(item.headline) + '</h2>' +
+      '<p class="small muted" style="margin:6px 0 0">' + energyTerm + '과 나의 결이 만나 ' +
+      esc(M.levelOf(m.scores[activeCat]) === 'good' ? '힘이 실리는' : M.levelOf(m.scores[activeCat]) === 'neutral' ? '무난한' : '한 번 쉬어 가면 좋은') +
+      ' 흐름이에요.</p>' +
+      '</div>' +
+      '<div class="weather-badge" aria-label="' + esc(weather.word) + '">' +
+      '<div class="wb-icon">' + weather.icon + '</div>' +
+      '<div class="wb-score">' + m.scores[activeCat] + '</div>' +
+      '<div class="wb-word">' + t(weather.key) + '</div>' +
       '</div></div>' +
-      '<p class="small" style="margin:12px 0 0;color:#E9E3FF;line-height:1.75">' + ui.escapeHtml(f.message) + '</p>' +
-      '<div class="mt16" style="display:grid;gap:9px">' +
-      gauge('애정', f.love) + gauge('일·커리어', f.work) + gauge('금전', f.money) + gauge('건강', f.health) +
-      '</div>' +
+      '<div class="weather-scale mt12">' + [5, 4, 3, 2, 1].map(function (g) {
+        return '<span class="' + (g <= weather.grade ? 'on' : '') + '" data-g="' + g + '"></span>';
+      }).join('') + '</div>' +
       '</div>' +
 
+      /* 카테고리 탭 */
+      '<div class="chips chips-scroll mt12" id="ftabs">' + M.CATS.map(function (cat) {
+        var s = m.scores[cat];
+        var w = M.weatherOf(s);
+        return '<button class="chip ' + (cat === activeCat ? 'on' : '') + '" data-cat="' + cat + '">' +
+          w.icon + ' ' + t('fortune.tab.' + cat) + '</button>';
+      }).join('') + '</div>' +
+
+      /* ② 오늘의 3가지 */
       '<div class="card mt12">' +
-      '<div class="section-head" style="margin-bottom:10px"><h2 style="font-size:14.5px">행운 포인트</h2></div>' +
-      '<div class="row wrap" style="gap:8px">' +
-      '<span class="tag" style="padding:6px 12px;font-size:11.5px">숫자 <b style="color:#fff">' + f.luck.number + '</b></span>' +
-      '<span class="tag" style="padding:6px 12px;font-size:11.5px">' + f.luck.color + ' <b style="color:' + f.luck.colorHex + '">■</b></span>' +
-      '<span class="tag" style="padding:6px 12px;font-size:11.5px">' + f.luck.timeBranch + ' ' + f.luck.timeRange + '</span>' +
-      '</div>' +
-      '<p class="tiny muted" style="margin:10px 0 0">오늘 천간 ' + f.ganji.stemElem + '·지지 ' + f.ganji.branchElem +
-      ' · 당신의 일간과 ' + ({ 상생: '상생', 피생: '피생', 비화: '비화', 상극: '상극', 피극: '피극' }[f.relation]) +
-      ' 관계(' + f.tenGod + ')</p>' +
+      '<div class="section-head" style="margin-bottom:10px"><h2 style="font-size:14.5px">' + t('fortune.section.three') + '</h2>' +
+      '<span class="tiny muted">' + t('fortune.tab.' + activeCat) + ' · ' + m.scores[activeCat] + t('common.points') + '</span></div>' +
+      threeRow('good', '🌿', t('fortune.good'), item.good) +
+      threeRow('caution', '🪶', t('fortune.caution'), item.caution) +
+      threeRow('action', '👉', t('fortune.action'), item.action) +
+      (item.fandom ? '<p class="tiny" style="margin:10px 0 0;color:var(--violet-2)">' + esc(item.fandom) + '</p>' : '') +
       '</div>' +
 
-      '<section class="section"><div class="section-head"><h2>내 사주팔자</h2><a href="saju.html">정통 리포트 →</a></div>' +
-      '<div class="card">' + pillars +
-      '<div class="row between mt12 tiny muted"><span>일간 ' + saju.dayMaster.name + '(' + saju.dayMaster.hanja + ') ' + saju.dayMaster.element + '</span><span>' + saju.strength + '</span></div>' +
-      '</div></section>' +
+      /* 행운 포인트 */
+      '<div class="card mt12">' +
+      '<div class="section-head" style="margin-bottom:10px"><h2 style="font-size:14.5px">' + t('fortune.lucky') + '</h2></div>' +
+      '<div class="row wrap" style="gap:8px">' +
+      '<span class="tag" style="padding:6px 12px;font-size:11.5px">' + t('fortune.luckyNumber') + ' <b style="color:#fff">' + f.luck.number + '</b></span>' +
+      '<span class="tag" style="padding:6px 12px;font-size:11.5px">' + t('fortune.luckyColor') + ' <b style="color:' + f.luck.colorHex + '">' + esc(f.luck.color) + ' ■</b></span>' +
+      '<span class="tag" style="padding:6px 12px;font-size:11.5px">' + t('fortune.luckyTime') + ' <b style="color:#fff">' + esc(f.luck.timeRange) + '</b></span>' +
+      '</div></div>' +
+
+      /* ③ 왜 그럴까? */
+      '<details class="adv mt12 fortune-why">' +
+      '<summary>' + t('fortune.why') + '</summary>' +
+      '<div class="card tight" style="margin-top:8px">' +
+      '<p class="small" style="margin:0 0 8px;line-height:1.8">' + esc(item.why) + '</p>' +
+      '<div class="kv"><span>' + typeTerm + '</span><b class="tiny">' + saju.dayMaster.name + '(' + saju.dayMaster.hanja + ') · ' + saju.dayMaster.element + '</b></div>' +
+      '<div class="kv"><span>' + energyTerm + '</span><b class="tiny">' + esc(f.ganji.name) + '(' + esc(f.ganji.hanja) + ') · ' + esc(f.ganji.stemElem) + '·' + esc(f.ganji.branchElem) + '</b></div>' +
+      '<div class="kv"><span>' + godTerm + '</span><b class="tiny">' + esc(f.tenGod) + '</b></div>' +
+      '<div class="kv"><span>' + ui.term('일지', '오늘의 바닥 기운') + '</span><b class="tiny">' + esc(f.branchRelation.label) + '</b></div>' +
+      '<p class="tiny muted" style="margin:10px 0 0">원래 쓰는 말은 접기 안에서만 보여 드려요. 화면의 쉬운 말을 눌러도 설명이 나옵니다.</p>' +
+      '</div></details>' +
+
+      /* 내 사주 네 기둥 (접기) */
+      '<details class="adv mt12">' +
+      '<summary>내 사주 네 기둥 자세히 보기</summary>' +
+      '<div class="card tight" style="margin-top:8px">' + pillarTable(saju) +
+      '<div class="row between mt12 tiny muted"><span>' + esc(saju.strength) + ' (' + saju.strengthRatio + '%)</span>' +
+      '<span>' + (saju.lack.length ? '부족한 기운: ' + esc(saju.lack.join('·')) : '다섯 기운이 고른 편') + '</span></div>' +
+      '</div></details>' +
+
+      '<div class="row mt12" style="gap:8px">' +
+      '<button class="btn grow" id="share-fortune">📸 ' + t('fortune.share') + '</button>' +
+      '<a class="btn grow ghost" href="saju.html">사주 리포트 →</a>' +
+      '</div>' +
 
       '<section class="section"><div class="section-head"><h2>오늘 궁합 좋은 아이돌 TOP 3</h2><a href="idols.html">전체 →</a></div>' +
       '<div id="top3" class="list"></div></section>' +
 
-      '<section class="section" id="year-section"></section>' +
+      '<section class="section" id="year-section"></section>';
 
-      '<a class="btn primary block mt24" href="premium.html">정통 사주 리포트 열기 →</a>';
-
+    var tabs = document.getElementById('ftabs');
+    tabs.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-cat]');
+      if (!b) return;
+      activeCat = b.getAttribute('data-cat');
+      paint();
+      ui.track('fortune_tab', { cat: activeCat });
+    });
+    document.getElementById('share-fortune').addEventListener('click', shareFortune);
     renderTop3(saju);
     renderYear(saju);
   }
 
-  function gauge(label, v) {
-    return '<div class="gauge"><span class="muted">' + label + '</span><div class="bar"><i style="width:' + v + '%"></i></div><b>' + v + '</b></div>';
+  function threeRow(kind, icon, label, text) {
+    return '<div class="three-row ' + kind + '">' +
+      '<span class="tr-ico">' + icon + '</span>' +
+      '<div class="grow"><div class="tr-label">' + esc(label) + '</div>' +
+      '<p class="tr-text">' + esc(text) + '</p></div></div>';
   }
 
   function pillarTable(saju) {
-    var labels = { year: '년주', month: '월주', day: '일주', hour: '시주' };
+    var labels = { year: '해', month: '달', day: '나', hour: '시간' };
     return '<div class="pillar-table">' + ['year', 'month', 'day', 'hour'].map(function (k) {
       var c = saju.chars.filter(function (x) { return x.pillar === k; })[0];
       if (!c) return '<div class="pillar-col empty"><h5>' + labels[k] + '</h5><span class="pillar-char">—</span><span class="pillar-hanja">시간 모름</span></div>';
@@ -86,11 +201,7 @@
         '<span class="pillar-char" style="color:' + color + '">' + c.stemName + c.branchName + '</span>' +
         '<span class="pillar-hanja">' + c.stemHanja + c.branchHanja + '</span>' +
         '<span class="el">' + c.stemElem + '·' + c.branchElem + '</span></div>';
-    }).join('') + '</div>' +
-      '<div class="ohaeng mt16">' + SJ.ELEMENTS.map(function (e, i) {
-        var max = Math.max.apply(null, saju.counts) || 1;
-        return '<div class="ohaeng-row"><span>' + e + '</span><div class="ohaeng-bar"><i style="width:' + (saju.counts[i] / max * 100) + '%;background:' + SJ.ELEM_HEX[i] + '"></i></div><b class="tiny">' + saju.counts[i] + '</b></div>';
-      }).join('') + '</div>';
+    }).join('') + '</div>';
   }
 
   function renderTop3(saju) {
@@ -106,8 +217,8 @@
         var g = D.groupMap[x.m.group] || {};
         return '<a class="list-row" href="match.html?id=' + x.m.id + '">' +
           ui.avatar({ name: x.m.name, groupId: g.name || x.m.group }, 40) +
-          '<div class="grow"><div class="t">' + ui.escapeHtml(x.m.name) + '</div>' +
-          '<div class="d">' + ui.escapeHtml(g.name || '') + ' · ' + x.c.relation + '</div></div>' +
+          '<div class="grow"><div class="t">' + esc(x.m.name) + '</div>' +
+          '<div class="d">' + esc(g.name || '') + ' · ' + esc(x.c.relation) + '</div></div>' +
           '<div class="r" style="color:var(--pink-2);font-weight:800;font-size:16px">' + x.c.total + '점</div>' +
           '</a>';
       }).join('');
@@ -118,17 +229,64 @@
     var host = document.getElementById('year-section');
     var yf = SJ.yearFortune(saju, today);
     var mf = SJ.monthFortune(saju, today);
-    var unlocked = S.hasEntitlement('saju');
-    host.innerHTML = '<div class="section-head"><h2>' + today.y + '년 운세</h2><span class="tiny muted">' + (unlocked ? '열람 가능' : '프리미엄') + '</span></div>' +
+    var unlocked = S.hasEntitlement('saju') || S.isPremium();
+    host.innerHTML = '<div class="section-head"><h2>' + today.y + '년 흐름</h2><span class="tiny muted">' + (unlocked ? '열람 가능' : '프리미엄') + '</span></div>' +
       '<div class="card">' +
-      '<div class="row between"><b style="font-size:14px">' + yf.ganji.name + '년 · ' + yf.tenGod + '</b>' +
+      '<div class="row between"><b style="font-size:14px">올해의 결 · ' + esc(yf.tenGod) + '</b>' +
       '<span style="font-size:20px;font-weight:800;color:var(--pink-2)">' + yf.score + '</span></div>' +
       (unlocked
-        ? '<p class="small mt8" style="margin:8px 0 0;line-height:1.75;color:#E9E3FF">' + ui.escapeHtml(yf.summary) + '</p>' +
-        '<p class="small mt8" style="margin:8px 0 0;line-height:1.75">' + ui.escapeHtml(mf.summary) + '</p>'
-        : '<p class="small muted mt8" style="margin:8px 0 12px">올해·이번 달 기운과 월별 흐름은 정통 사주 리포트에서 확인할 수 있습니다.</p>' + ui.lockBox('올해운세 · 월간 리포트', '세운·월운과 십신 분석을 함께 봅니다.', 'saju', '리포트 열기')) +
+        ? '<p class="small mt8" style="margin:8px 0 0;line-height:1.75;color:#E9E3FF">' + esc(yf.summary) + '</p>' +
+        '<p class="small mt8" style="margin:8px 0 0;line-height:1.75">' + esc(mf.summary) + '</p>'
+        : '<p class="small muted mt8" style="margin:8px 0 12px">올해와 이번 달의 큰 흐름은 사주 리포트에서 이어서 볼 수 있어요.</p>' +
+        ui.lockBox('올해·이번 달 흐름', '나에게 필요한 기운과 10년 단위 큰 흐름까지 함께 봅니다.', 'saju', '리포트 열기')) +
       '</div>';
   }
 
-  render();
+  function shareFortune() {
+    if (!model) return;
+    var m = model.items[activeCat];
+    var data = {
+      template: 'fortune', format: 'story',
+      date: dateKey,
+      title: m.headline,
+      lines: [m.good, m.caution, m.action],
+      words: [['기운', m.level === 'good' ? '좋음' : m.level === 'neutral' ? '무난' : '쉬어감']],
+      score: model.scores[activeCat],
+      badge: M.weatherOf(model.scores[activeCat]).icon + ' ' + t(M.weatherOf(model.scores[activeCat]).key),
+      site: 'kpop-fortune · 오늘의 운세'
+    };
+    ui.track('share_click', { template: 'fortune', cat: activeCat });
+    if (global_shareCard()) return;
+    /* 공유 엔진이 없으면 기존 카드로 폴백 */
+    ui.modal({ title: '공유', body: '<p class="small muted">공유 카드를 준비 중이에요.</p>' });
+  }
+
+  function global_shareCard() {
+    if (!KPF.shareCard || !KPF.shareCard.open) return false;
+    var m = model.items[activeCat];
+    var w = M.weatherOf(model.scores[activeCat]);
+    KPF.shareCard.open({
+      template: 'fortune',
+      title: m.headline,
+      lines: [m.good, m.caution, m.action],
+      score: model.scores[activeCat],
+      badge: w.icon + ' ' + t(w.key),
+      date: dateKey,
+      site: 'kpop-fortune · 오늘의 운세',
+      filename: 'kpop-fortune-' + dateKey
+    });
+    return true;
+  }
+
+  function boot() {
+    KPF.data.load().then(function () {
+      return M.load(I && I.current ? I.current() : 'ko');
+    }).then(render).catch(function (e) {
+      console.error(e);
+      render();
+    });
+  }
+
+  document.addEventListener('kpf:lang', function () { if (model) paint(); });
+  boot();
 })();

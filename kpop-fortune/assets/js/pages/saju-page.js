@@ -18,7 +18,7 @@
     var saju = U.saju();
     if (!saju) {
       root.innerHTML = '<h1 style="margin:6px 0 4px;font-size:22px;letter-spacing:-.03em">정통 사주 리포트</h1>' +
-        '<p class="small muted" style="margin:0 0 16px">생년월일과 태어난 시간으로 사주팔자를 세웁니다.</p>' +
+        '<p class="small muted" style="margin:0 0 16px">생년월일과 태어난 시간으로 사주 네 기둥을 세웁니다. 어려운 용어는 접어 두고 쉬운 말로 먼저 보여 드려요.</p>' +
         '<div class="card"><div id="birth-host"></div></div>';
       U.birthForm(document.getElementById('birth-host'), { onDone: render, cta: '사주 보기' });
       return;
@@ -41,26 +41,27 @@
       '<div class="card mt12">' +
       '<div class="row between" style="margin-bottom:12px">' +
       '<div><div class="tiny muted">' + ui.escapeHtml(U.birthLabel(b)) + '</div>' +
-      '<h2 style="margin:3px 0 0;font-size:16px">' + saju.dayMaster.name + '(' + saju.dayMaster.hanja + ') ' + saju.dayMaster.element + ' 일간 · ' + saju.zodiac + '띠</h2></div>' +
+      '<h2 style="margin:3px 0 0;font-size:16px">' + saju.dayMaster.element + ' 기운 · ' + saju.zodiac + '띠 <span class="tiny muted">(' + ui.term('일간', '나의 기본 타입') + ')</span></h2></div>' +
       '<button class="btn sm ghost" id="edit-birth">수정</button>' +
       '</div>' +
       pillarTable(saju) +
       (lunarLine ? '<p class="tiny muted mt8">' + lunarLine + ' · 진태양시 ' + (saju.input.trueSolar ? '보정' : '미보정') + ' · ' + (saju.input.jasi === 'jo' ? '조자시' : '야자시') + '</p>' : '') +
       '<div class="row between mt12 tiny muted"><span>' + saju.strength + ' (' + saju.strengthRatio + '%)</span>' +
-      '<span>' + (saju.lack.length ? '부족 오행: ' + saju.lack.join('·') : '오행 고른 편') + '</span></div>' +
+      '<span>' + (saju.lack.length ? '부족한 기운: ' + saju.lack.join('·') : '다섯 기운이 고른 편') + '</span></div>' +
       '</div>' +
 
-      '<div class="card mt12"><div class="section-head" style="margin-bottom:8px"><h2 style="font-size:14.5px">오행 분포</h2><span class="tiny muted">목·화·토·금·수</span></div>' +
+      '<div class="card mt12"><div class="section-head" style="margin-bottom:8px"><h2 style="font-size:14.5px">다섯 기운의 분포</h2><span class="tiny muted">나무·불·흙·쇠·물</span></div>' +
       elementChart(saju) + '</div>' +
 
       '<div class="card mt12" style="border-color:rgba(251,191,36,.35)">' +
-      '<div class="tiny" style="color:var(--gold);font-weight:800;letter-spacing:.06em">용신(用神) · 무료</div>' +
-      '<div class="row between mt8"><b style="font-size:16px">' + y.element + '(' + y.hanja + ') <span style="color:' + y.hex + '">■</span></b>' +
-      '<span class="tiny muted">희신 ' + y.heeshin + ' · 기신 ' + y.gishin + '</span></div>' +
+      '<div class="tiny" style="color:var(--gold);font-weight:800;letter-spacing:.06em">' + ui.term('용신', '나에게 필요한 기운') + ' · 무료</div>' +
+      '<div class="row between mt8"><b style="font-size:16px">' + y.element + ' <span style="color:' + y.hex + '">■</span></b>' +
+      '<span class="tiny muted">도움 기운 ' + y.heeshin + ' · 피하면 좋은 기운 ' + y.gishin + '</span></div>' +
       '<p class="small" style="margin:8px 0 0;line-height:1.75">' + ui.escapeHtml(y.reason) + '</p>' +
+      '<p class="tiny muted" style="margin:8px 0 0">원래 쓰는 말(용신·인성·식상)은 리포트의 ‘왜 그럴까?’와 툴팁에서 볼 수 있어요.</p>' +
       '</div>' +
 
-      '<div class="card mt12"><div class="card-head"><h2 style="font-size:14.5px">신살(神煞) · 천간합</h2></div>' +
+      '<div class="card mt12"><div class="card-head"><h2 style="font-size:14.5px">' + ui.term('신살', '특별한 별') + ' · 기운의 합</h2></div>' +
       (saju.sinsal.length ? saju.sinsal.map(function (s) {
         return '<div class="kv"><span>' + s.name + ' <span class="tiny muted">' + s.where.join(', ') + '</span></span><b class="tiny">' + ui.escapeHtml(s.hanja) + '</b></div>';
       }).join('') : '<p class="small muted" style="margin:0">두드러진 신살이 없습니다. 담백한 인연형입니다.</p>') +
@@ -70,34 +71,34 @@
       '</div>' +
 
       '<section class="section">' +
-      '<div class="section-head"><h2>십신(十神) 분석</h2><span class="tiny muted">' + (unlocked ? '열람 가능' : '프리미엄') + '</span></div>' +
+      '<div class="section-head"><h2>' + ui.term('십신', '기운의 이름') + ' 분석</h2><span class="tiny muted">' + (unlocked ? '열람 가능' : '베타 · 별로 열람') + '</span></div>' +
       (unlocked ? tenGodSection(saju) : '<div class="card">' +
         '<div class="tagrow">' + Object.keys(saju.tenGodCounts).map(function (k) {
           return '<span class="tag">' + k + ' ' + saju.tenGodCounts[k] + '</span>';
         }).join('') + '</div>' +
-        '<p class="small muted" style="margin:12px 0">내 사주에 들어온 십신 분포입니다. 각 십신의 작용과 보완점은 리포트에서 풀어 드립니다.</p>' +
-        ui.lockBox('십신·용신·세운 전체', '십신 해석, 일간 강약, 올해운세, 12개월 흐름을 한 번에 열람합니다.', 'saju', '4,900원으로 열람하기') +
+        '<p class="small muted" style="margin:12px 0">내 사주에 들어온 기운의 분포입니다. 각 기운의 작용과 보완점은 리포트에서 풀어 드립니다.</p>' +
+        ui.lockBox('기운의 이름 · 올해 흐름 전체', '기운 해석, 나의 강약, 올해 운세, 12개월 흐름을 한 번에 열람합니다.', 'saju', '별로 열람하기') +
         '</div>') +
       '</section>' +
 
       '<section class="section">' +
       '<div class="section-head"><h2>운세 5종</h2><span class="tiny muted">' + (unlocked ? '열람 가능' : '프리미엄') + '</span></div>' +
-      (unlocked ? sectionList(saju) : '<div class="card tight"><p class="small muted" style="margin:0 0 10px">연애운·재물운·직장운·결혼운·인연운과 대운 흐름은 리포트에 포함됩니다.</p>' +
-        ui.lockBox('운세 5종 + 대운', '용신·신살을 근거로 계산한 5개 운세와 10년 단위 대운 8개.', 'saju', '리포트 열람하기') + '</div>') +
+      (unlocked ? sectionList(saju) : '<div class="card tight"><p class="small muted" style="margin:0 0 10px">연애운·재물운·직장운·결혼운·인연운과 10년 단위 큰 흐름은 리포트에 포함됩니다.</p>' +
+        ui.lockBox('운세 5종 + 큰 흐름', '나에게 필요한 기운과 특별한 별을 근거로 계산한 5개 운세와 10년 단위 흐름 8개.', 'saju', '리포트 열람하기') + '</div>') +
       '</section>' +
 
       '<section class="section">' +
-      '<div class="section-head"><h2>대운 흐름</h2><span class="tiny muted">10년 단위 8개</span></div>' +
-      (unlocked ? daeunTable(saju) : '<div class="card tight"><p class="small muted" style="margin:0">대운은 리포트 열람 시 확인할 수 있습니다.</p></div>') +
+      '<div class="section-head"><h2>' + ui.term('대운', '10년 단위 큰 흐름') + '</h2><span class="tiny muted">10년 단위 8개</span></div>' +
+      (unlocked ? daeunTable(saju) : '<div class="card tight"><p class="small muted" style="margin:0">10년 단위 큰 흐름은 리포트 열람 시 확인할 수 있습니다.</p></div>') +
       '</section>' +
 
       '<section class="section">' +
-      '<div class="section-head"><h2>' + today.y + '년 운세</h2></div>' +
+      '<div class="section-head"><h2>' + today.y + '년 흐름</h2></div>' +
       (unlocked ? yearSection(saju) : '<div class="card tight"><p class="small muted" style="margin:0">올해 세운과 월별 흐름은 리포트 열람 시 확인할 수 있습니다.</p></div>') +
       '</section>' +
 
       '<div class="row mt24" style="gap:10px">' +
-      '<a class="btn primary grow" href="premium.html?plan=saju">' + (unlocked ? '결제 내역 보기' : '리포트 4,900원 열람') + '</a>' +
+      '<a class="btn primary grow" href="premium.html?plan=saju">' + (unlocked ? '내 권한 보기' : '별로 리포트 열람') + '</a>' +
       '<a class="btn grow ghost" href="fortune.html">오늘 운세 →</a>' +
       '</div>';
 
@@ -138,8 +139,8 @@
   function elementAdvice(saju) {
     var dayElem = saju.dayMaster.element;
     var lacking = saju.lack.length ? saju.lack : [SJ.ELEMENTS[(saju.counts.indexOf(Math.min.apply(null, saju.counts)))]];
-    return '일간 ' + saju.dayMaster.name + '은 ' + dayElem + ' 기운입니다. ' +
-      (lacking.length ? '부족한 ' + lacking.join('·') + ' 기운을 채우는 색과 공간이 도움이 됩니다.' : '오행이 고르게 퍼져 있어 균형이 좋습니다.');
+    return '나의 기본 타입은 ' + dayElem + ' 기운이에요. ' +
+      (lacking.length ? '부족한 ' + lacking.join('·') + ' 기운을 채우는 색과 공간이 도움이 됩니다.' : '다섯 기운이 고르게 퍼져 있어 균형이 좋습니다.');
   }
 
   function tenGodSection(saju) {

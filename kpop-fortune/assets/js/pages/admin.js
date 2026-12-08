@@ -55,14 +55,26 @@
       '<div class="field"><label>PIN</label><input id="pin" type="password" inputmode="numeric" placeholder="••••" autocomplete="current-password"></div>' +
       '<div class="form-err" id="pinerr"></div>' +
       '<button class="btn primary block" id="go">들어가기</button>' +
-      '<p class="tiny muted center" style="margin:10px 0 0">PIN은 운영 담당자만 알고 있어야 합니다. 화면에 표시하지 않습니다.</p>' +
+      '<p class="tiny muted" style="margin:10px 0 0">PIN은 운영 담당자만 알고 있어야 합니다. 비교용 해시만 <code>data/config.json</code>의 <code>adminPinHash</code>에 넣습니다.</p>' +
+      '<p class="tiny muted" style="margin:6px 0 0">이 화면은 <b>편집 도구</b>입니다. 수정 내용은 이 브라우저에만 저장되고, <b>overrides.json 내보내기 → 저장소 커밋</b>으로 모든 방문자에게 반영됩니다. (정식 인증은 Phase 6 Worker로 교체 예정)</p>' +
       '</div>';
-    document.getElementById('go').addEventListener('click', submit);
+    var btn = document.getElementById('go');
     document.getElementById('pin').addEventListener('keydown', function (e) { if (e.key === 'Enter') submit(); });
+    btn.addEventListener('click', submit);
     function submit() {
       var pin = document.getElementById('pin').value;
-      if (S.adminUnlock(pin)) { ui.toast('관리자 모드'); render(); }
-      else document.getElementById('pinerr').textContent = 'PIN이 맞지 않습니다. (연속 실패 시 잠시 잠깁니다)';
+      var err = document.getElementById('pinerr');
+      err.textContent = '';
+      btn.disabled = true;
+      S.adminUnlock(pin).then(function (r) {
+        btn.disabled = false;
+        if (r && r.ok) { ui.toast('관리자 모드'); render(); return; }
+        var code = r && r.code;
+        if (code === 'no-hash') err.textContent = '관리자 PIN 해시가 설정되지 않았습니다. data/config.json의 adminPinHash를 먼저 채워 주세요.';
+        else if (code === 'locked') err.textContent = '연속 실패로 잠겼습니다. ' + (r.lockedFor || 10) + '분 뒤 다시 시도해 주세요.';
+        else if (code === 'crypto-error') err.textContent = '이 브라우저에서는 보안 해시를 쓸 수 없습니다. 최신 브라우저에서 https로 접속해 주세요.';
+        else err.textContent = 'PIN이 맞지 않습니다.' + (r && r.attemptsLeft !== undefined ? ' (' + r.attemptsLeft + '회 남음)' : '');
+      });
     }
   }
 
@@ -331,8 +343,9 @@
 
     panel.querySelectorAll('[data-card]').forEach(function (b) {
       b.addEventListener('click', function () {
-        var id = +b.getAttribute('data-card');
-        var c = D.tarot.cards.filter(function (x) { return x.id === id; })[0];
+        var id = b.getAttribute('data-card');
+        var c = D.tarot.byId[id] || D.tarot.cards.filter(function (x) { return String(x.id) === id; })[0];
+        if (!c) return;
         ui.modal({
           title: c.name + ' 수정',
           body: '<div class="field"><label>정방향 해석</label><textarea id="t-up" rows="4">' + ui.escapeHtml(c.upright) + '</textarea></div>' +
@@ -476,15 +489,36 @@
   /* ---------- 데이터 ---------- */
   function dataTab(panel) {
     var ov = S.overrides();
+    var notices = (ov.notices || []).filter(function (n) { return n && n.text; });
+    var featured = ov.featured || { date: '', memberId: '' };
     panel.innerHTML =
-      '<div class="card tight">' +
-      '<p class="small muted" style="margin:0 0 12px">관리자에서 수정한 내용은 이 브라우저에 저장됩니다. 아래 JSON을 내려받아 <code>data/idols.json</code>·<code>data/tarot.json</code>을 교체하면 모든 방문자에게 반영됩니다.</p>' +
-      '<button class="btn block" id="ex-idols">idols.json 내려받기 (' + D.members.length + '명)</button>' +
+      '<div class="card tight" style="border-color:rgba(251,191,36,.4)">' +
+      '<div class="tiny" style="color:var(--gold);font-weight:800;letter-spacing:.06em">사이트 반영 방법</div>' +
+      '<p class="small" style="margin:6px 0 10px;line-height:1.7">여기서 편집한 내용은 <b>이 브라우저에만</b> 저장됩니다. 아래 <b>overrides.json 내보내기</b>로 파일을 받아 저장소 <code>data/overrides.json</code>에 커밋하면 모든 방문자에게 적용됩니다.</p>' +
+      '<button class="btn block primary" id="ex-overrides">overrides.json 내보내기</button>' +
+      '<button class="btn block ghost" id="ex-idols">idols.json 내려받기 (' + D.members.length + '명)</button>' +
       '<button class="btn block ghost" id="ex-tarot">tarot.json 내려받기 (' + D.tarot.cards.length + '장)</button>' +
       '<button class="btn block ghost" id="ex-state">전체 상태 백업 (JSON)</button>' +
       '</div>' +
       '<div class="card mt12">' +
-      '<div class="section-head" style="margin-bottom:8px"><h2 style="font-size:14.5px">JSON 가져오기</h2></div>' +
+      '<div class="section-head" style="margin-bottom:8px"><h2 style="font-size:14.5px">overrides.json 가져오기</h2></div>' +
+      '<textarea id="imp-ov" rows="5" class="ta" placeholder="저장소에 커밋된 data/overrides.json 내용을 붙여넣으세요."></textarea>' +
+      '<button class="btn block primary" id="do-imp-ov">이 브라우저에 불러오기</button>' +
+      '<p class="tiny muted" style="margin:10px 0 0">가져온 내용은 편집 상태로 복원되어 화면에서 이어서 고칠 수 있습니다.</p>' +
+      '</div>' +
+      '<div class="card mt12">' +
+      '<div class="section-head" style="margin-bottom:8px"><h2 style="font-size:14.5px">공지 · 오늘의 메인</h2></div>' +
+      (notices.length ? notices.map(function (n, i) {
+        return '<div class="kv"><span>' + ui.escapeHtml(String(n.text).slice(0, 60)) + '</span><button class="btn sm ghost" data-del-notice="' + i + '">삭제</button></div>';
+      }).join('') : '<p class="tiny muted" style="margin:0 0 8px">등록된 공지가 없습니다.</p>') +
+      '<div class="field" style="margin-top:8px"><label>공지 추가 (홈 상단에 표시)</label><input id="notice-text" placeholder="예: 12월 26일 신년 운세 오픈!"></div>' +
+      '<button class="btn sm" id="add-notice">공지 추가</button>' +
+      '<div class="field" style="margin-top:12px"><label>오늘의 메인 아이돌 (memberId)</label><input id="featured-id" value="' + ui.escapeHtml(featured.memberId || '') + '" placeholder="예: bts-rm"></div>' +
+      '<div class="row" style="gap:8px"><input id="featured-date" type="date" class="input grow" value="' + ui.escapeHtml(featured.date || '') + '">' +
+      '<button class="btn sm" id="save-featured">저장</button></div>' +
+      '</div>' +
+      '<div class="card mt12">' +
+      '<div class="section-head" style="margin-bottom:8px"><h2 style="font-size:14.5px">JSON 가져오기 (idols)</h2></div>' +
       '<textarea id="imp" rows="6" class="ta" placeholder="idols.json 형식(배열 또는 {members:[...]})을 붙여넣으세요. imageUrl 포함 가능."></textarea>' +
       '<button class="btn block primary" id="do-imp">병합 적용</button>' +
       '<p class="tiny muted" style="margin:10px 0 0">같은 id는 수정, 새 id는 추가됩니다. 적용 후 페이지를 새로고침합니다.</p>' +
@@ -496,6 +530,43 @@
       (ov.members.length + (ov.removed || []).length + Object.keys(ov.membersEdited || {}).length + (ov.groups || []).length + (ov.inactive || []).length) + '건)</button>' +
       '</div>';
 
+    document.getElementById('ex-overrides').addEventListener('click', function () {
+      var payload = buildOverridesFile();
+      ui.download(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }), 'overrides.json');
+      ui.toast('overrides.json 내려받음 · data/overrides.json 에 커밋하세요');
+    });
+    document.getElementById('do-imp-ov').addEventListener('click', function () {
+      var txt = document.getElementById('imp-ov').value.trim();
+      if (!txt) { ui.toast('JSON을 붙여넣어 주세요'); return; }
+      try {
+        var raw = JSON.parse(txt);
+        applyOverridesFile(raw);
+        ui.toast('가져왔습니다 · 새로고침합니다');
+        setTimeout(function () { location.reload(); }, 700);
+      } catch (e) { ui.toast('JSON 오류: ' + e.message); }
+    });
+    document.getElementById('add-notice').addEventListener('click', function () {
+      var el = document.getElementById('notice-text');
+      var text = el.value.trim();
+      if (!text) { ui.toast('공지 내용을 입력해 주세요'); return; }
+      S.setOverrides(function (o) {
+        o.notices = (o.notices || []).concat([{ id: 'n' + Date.now().toString(36), text: text, at: SJ.isoDate(SJ.todayParts()) }]);
+      });
+      render(); ui.toast('공지를 추가했습니다');
+    });
+    panel.querySelectorAll('[data-del-notice]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var i = +b.getAttribute('data-del-notice');
+        S.setOverrides(function (o) { o.notices = (o.notices || []).filter(function (x, idx) { return idx !== i; }); });
+        render();
+      });
+    });
+    document.getElementById('save-featured').addEventListener('click', function () {
+      var id = document.getElementById('featured-id').value.trim();
+      var date = document.getElementById('featured-date').value;
+      S.setOverrides(function (o) { o.featured = { date: date, memberId: id }; });
+      ui.toast('저장했습니다'); render();
+    });
     document.getElementById('ex-idols').addEventListener('click', function () {
       var payload = {
         version: (D.idols.version || 1) + 1, updated: SJ.isoDate(SJ.todayParts()),
@@ -544,11 +615,53 @@
             S.setOverrides(function (o) {
               o.groups = []; o.members = []; o.membersEdited = {}; o.removed = []; o.inactive = [];
               o.tarotCards = {}; o.groupsEdited = {}; o.spreads = []; o.sajuTexts = {};
+              o.notices = []; o.featured = { date: '', memberId: '' };
             });
             ui.closeModal(); location.reload();
           });
         }
       });
+    });
+  }
+
+  /* 로컬 편집 → 저장소에 커밋할 overrides.json 형식 */
+  function buildOverridesFile() {
+    var ov = S.overrides();
+    var idols = {};
+    (ov.inactive || []).forEach(function (id) { idols[id] = Object.assign(idols[id] || {}, { active: false }); });
+    Object.keys(ov.membersEdited || {}).forEach(function (id) { idols[id] = Object.assign(idols[id] || {}, ov.membersEdited[id]); });
+    (ov.members || []).forEach(function (m) { idols[m.id] = Object.assign(idols[m.id] || {}, m); });
+    return {
+      version: 1,
+      updated: SJ.isoDate(SJ.todayParts()),
+      idols: idols,
+      groups: ov.groupsEdited || {},
+      tarot: { cards: ov.tarotCards || {}, spreads: ov.spreads || [] },
+      notices: ov.notices || [],
+      featured: ov.featured || { date: '', memberId: '' }
+    };
+  }
+
+  /* 저장소 overrides.json → 로컬 편집 상태 */
+  function applyOverridesFile(raw) {
+    var idols = (raw && raw.idols) || {};
+    var tarot = (raw && raw.tarot) || {};
+    S.setOverrides(function (o) {
+      Object.keys(idols).forEach(function (id) {
+        var patch = idols[id] || {};
+        if (patch.active === false && o.inactive.indexOf(id) < 0) o.inactive.push(id);
+        if (patch.active === true) o.inactive = o.inactive.filter(function (x) { return x !== id; });
+        var rest = Object.assign({}, patch); delete rest.active;
+        if (Object.keys(rest).length) {
+          if (D && D.memberMap[id]) o.membersEdited[id] = Object.assign({}, o.membersEdited[id] || {}, rest);
+          else o.members.push(Object.assign({ id: id, group: rest.group || 'etc' }, rest));
+        }
+      });
+      if (raw && raw.groups) { o.groupsEdited = Object.assign({}, o.groupsEdited || {}, raw.groups); }
+      o.tarotCards = Object.assign({}, o.tarotCards || {}, tarot.cards || {});
+      if (tarot.spreads) o.spreads = tarot.spreads;
+      if (raw && raw.notices) o.notices = raw.notices;
+      if (raw && raw.featured) o.featured = raw.featured;
     });
   }
 

@@ -1,4 +1,4 @@
-# K-STAR 사주 — K-POP 아이돌 궁합 & AI 운세 (v2)
+# K-STAR 사주 — K-POP 아이돌 궁합 & AI 운세 (v2 · Phase 0~2)
 
 `https://tehygh-hue.github.io/kpop-fortune/` 에 배포된 정적(Static) 웹 앱입니다.
 GitHub Pages 위에서 서버 없이 동작하며, 사주·궁합 계산과 저장은 모두 브라우저에서 이루어집니다.
@@ -29,6 +29,41 @@ data/tarot.json   타로 데이터 (카드 22 · 스프레드 7)
 assets/js/core/   astro.js · saju.js(엔진 v2) · store.js · data.js · ui.js · user.js · i18n.js · api.js
 assets/js/pages/  화면별 스크립트
 tools/            build_pages.py · build_defaults.py · patch_idols.py · fetch_images.py · fix_images.py · run_tests.py
+```
+
+## Phase 0~2 고도화 (2026-12-08)
+
+### Phase 0 — 보안·기반
+- **관리자 PIN 평문 제거**: `store.js`의 `ADMIN_PIN` 삭제. `data/config.json`의 `adminPinHash`(SHA-256 hex)와 `crypto.subtle.digest` 비교. 8회 연속 실패 시 10분 잠금, 2시간 후 재잠금. 해시가 비어 있으면 잠금 해제 불가.
+  - 해시 만들기: `python3 tools/pin_hash.py 1234` → 나온 값을 `data/config.json`의 `adminPinHash`에 넣고 커밋(코드·문서에는 PIN을 적지 않습니다).
+  - 관리자 화면은 **편집 + overrides.json 내보내기 도구**로 한정되며, 실제 반영은 파일 커밋으로만 이뤄집니다(Phase 6에서 Worker 인증으로 교체 예정).
+- **overrides.json**: `data/overrides.json`을 `data.js`가 추가 로드·병합(없으면 무시). 형식 `{version, updated, idols:{id:{active,imagePin,...}}, groups, tarot:{cards,spreads}, notices:[], featured:{date,memberId}}`.
+- **결제 모사 화면 정리**: `premium.html/js`를 "베타 기간 + 별로 열람 + 후원" 구조로 전환. 가격·환불·구독 UI는 '정식 오픈 예정' 접기로 이동, `KPF.api.checkout` 호출은 기능 플래그(`features.checkout=false`)로 차단(코드 유지).
+- **i18n 키 기반**: `/i18n/ko.json`·`/en.json` fetch, `t('page.section.item', vars)`, `Intl.PluralRules`, `data-i18n` 새로고침 없는 전환, `/data/i18n-meta.json` 폴백 체인. 기존 `t('한국어')` 호출은 en.json의 `aliases`로 그대로 호환.
+- **측정·캐시**: `ui.track(event, props)`(분석 주소는 `config.json`의 `analyticsUrl`, 비면 noop) — fortune_view / tarot_complete / share_click / attendance / lang_change. `tools/bump_version.py`로 모든 HTML의 `?v=`를 한 번에 갱신.
+
+### Phase 1 — 운세 메시지 엔진·쉬운 말
+- `assets/js/engine/seed.js`: `hash`·`seeded`·`pick(list, seed, {weights, avoidIds})`·`todayKey()`(Asia/Seoul). `saju.js`는 별칭 유지. 단위 테스트 `tools/test-seed.html`.
+- `data/messages/ko/fortune.json` 스키마 + `tools/gen_messages.py`(CSV 생성) + `tools/build_messages.py`(CSV→JSON, 40자/금지어/변수/커버리지 검증, HTML 리포트 `tools/out/messages-coverage.html`).
+  - 십신 10 × 강도 3 × 카테고리 8 × 2문장 = 480개 + 헤드라인 60 + 팁 128 + 팬덤 16.
+- `assets/js/engine/message-engine.js`: 조합형 생성, 하루 1개 헤드라인 공유, 최근 14일 id 회피(`settings.fortuneSeen`), 이벤트 레이어.
+- `fortune.html/js`: ① 한 줄 요약 ② 오늘의 3가지(좋은 것·조심할 것·추천 행동) ③ '왜 그럴까?' 접기 + 8개 카테고리 탭 + 날씨 5단계 아이콘·한 단어 평가.
+- `data/glossary.json` + `ui.term()` 툴팁: 화면 기본 표기는 쉬운 말, 원어(일진·일간·십신·용신·대운 등)는 접기/툴팁에서만.
+- 검증: `tools/test-30days.py`(사용자 5명 × 30일 × 8카테고리, 14일 내 중복 0건·40자 초과 0건).
+
+### Phase 2 — 타로 경험
+- `data/tarot.json`: `decks[]` + 카드 id 문자열(`major-00`)과 숫자 별칭 유지. `assets/tarot/neon-v1/`에 600×1000 WebP 플레이스홀더 22장 + 뒷면(`tools/gen_tarot_art.py`), 실패 시 텍스트 카드 폴백, `sw.js` cache-first.
+- `tarot.js` 5단계: 질문(3초 숨쉬기) → 길게 눌러 셔플(1.2~1.8초) → 반원형 부채꼴 드래그 → 슬롯 FLIP 이동 → 한 장씩 뒤집기·종합 리딩. 카드 DOM 1회 생성, `prefers-reduced-motion`·키보드 지원, 1일 1회 무료/별 차감 유지.
+- `assets/js/engine/sfx.js`: Web Audio 합성 효과음 3종 + 음소거 저장 + `navigator.vibrate(10~20ms)`, `data/tarot-fx.json`의 `rareRate`(0.03)로 금색 테두리 '럭키 리딩' + 도감 배지.
+- `assets/js/engine/share-card.js`: 타로/운세/궁합/한마디 × 9:16·1:1 포토카드, Web Share API 파일 공유 → 저장+텍스트 복사 폴백, CORS 실패 시 이니셜 아바타, 공유 별 지급(하루 3회 한도) + track.
+
+### 검증 도구
+```
+python3 -m http.server 8811 --bind 127.0.0.1        # kpop-fortune 루트에서
+python3 tools/qa_smoke.py --base http://127.0.0.1:8811   # 15페이지 × 모바일/데스크톱 + 상호작용, tools/out/qa/
+python3 tools/test-30days.py --base http://127.0.0.1:8811
+python3 tools/build_messages.py                      # CSV 검증 · JSON · 커버리지 리포트
+python3 tools/bump_version.py                        # ?v= 일괄 갱신
 ```
 
 ## 사주 엔진 v2 핵심
@@ -81,8 +116,10 @@ python3 tools/run_tests.py
 
 ## 관리자
 
-`admin.html`에서 PIN 입력. PIN은 공개 저장소에 적지 않으며 `store.js`의 `ADMIN_PIN` 상수로 관리합니다(운영 시 변경 권장).
-멤버 노출 ON/OFF, 사진·MBTI·메시지 편집, 사주 문구 편집, 회원 구독 해지/환불, 점수 계수 조정, JSON 내려받기/병합.
+`admin.html`에서 PIN 입력. PIN 평문은 저장소에 없고, `data/config.json`의 `adminPinHash`(SHA-256)와 비교합니다.
+해시 생성: `python3 tools/pin_hash.py <PIN>` → 나온 값을 `adminPinHash`에 넣고 커밋.
+멤버 노출 ON/OFF, 사진·MBTI·메시지 편집, 사주 문구 편집, 공지·오늘의 메인, 점수 계수 조정, **overrides.json 내보내기/가져오기**.
+운영 반영은 내보낸 `overrides.json`을 `data/overrides.json`에 커밋하는 방식입니다(Phase 6에서 Worker 저장으로 교체 예정).
 
 ## 결제·AI 연동
 

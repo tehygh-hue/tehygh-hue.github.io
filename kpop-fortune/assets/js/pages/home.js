@@ -18,15 +18,15 @@
     if (saju) {
       var rel = SJ.elemRelation(saju.dayMaster.elementIndex, SJ.STEM_ELEM[dg.stem]);
       var relTxt = { 상생: '기운이 잘 통하는 날', 피생: '도움을 받는 날', 비화: '내 페이스가 통하는 날', 상극: '부딪히기 쉬운 날', 피극: '압박이 있는 날' }[rel];
-      extra = saju.dayMaster.name + ' ' + saju.dayMaster.element + ' 일간 · 오늘은 ' + relTxt;
+      extra = saju.dayMaster.element + ' 기운 · 오늘은 ' + relTxt;
     } else {
-      extra = ym.year.name + '년 ' + ym.month.name + '월 · 오늘의 기운을 내 사주로 확인해 보세요';
+      extra = '오늘의 기운을 나의 생년월일로 확인해 보세요';
     }
     host.innerHTML =
       '<div class="iljin">' +
-      '<div class="iljin-ganji">' + dg.name + '<small>' + dg.hanja + '</small></div>' +
+      '<div class="iljin-ganji">' + dg.name + '</div>' +
       '<div class="iljin-body">' +
-      '<b>' + today.m + '월 ' + today.d + '일 (' + weekday + ') 오늘의 일진</b>' +
+      '<b>' + today.m + '월 ' + today.d + '일 (' + weekday + ') 오늘의 기운</b>' +
       '<span>' + extra + '</span>' +
       '</div>' +
       '<a class="iljin-go" href="fortune.html">운세 →</a>' +
@@ -63,8 +63,8 @@
     var b = document.getElementById('checkin');
     if (b) b.addEventListener('click', function () {
       var r = S.checkIn();
-      if (r.reward) { ui.toast(r.reward.text, 4200); S.addStars(1, '출석'); }
-      else if (r.isNew) { S.addStars(1, '출석'); ui.toast('출석 완료 · ' + r.streak + '일째 (별 +1)'); }
+      if (r.reward) ui.toast(r.reward.text, 4200);
+      else if (r.isNew) ui.toast('출석 완료 · ' + r.streak + '일째');
       renderStreak();
       ui.refreshHeader('home');
     });
@@ -77,6 +77,18 @@
     var closed = S.setting('bannerClosed');
     var key = SJ.isoDate(today);
     if (closed === key) return;
+
+    /* 운영자가 data/overrides.json에 넣은 공지 (0-2) */
+    var adminNotices = (KPF.data.get() && KPF.data.get().notices) || [];
+    if (adminNotices.length) {
+      host.innerHTML = '<div class="notice"><span>📢</span><div>' + ui.escapeHtml(adminNotices[0].text) + '</div>' +
+        '<button class="notice-close" aria-label="닫기">✕</button></div>';
+      host.querySelector('.notice-close').addEventListener('click', function () {
+        S.setSetting('bannerClosed', key);
+        host.innerHTML = '';
+      });
+      return;
+    }
 
     var saju = U.saju();
     var favs = S.favorites();
@@ -132,6 +144,14 @@
     var rnd = SJ.seeded(seed);
     var pool = KPF.data.filterMembers({ sort: 'popular' }).slice(0, 30);
     var picked = [];
+    var feat = KPF.data.get() && KPF.data.get().featured;
+    if (feat && feat.date === SJ.isoDate(today) && feat.memberId) {
+      var fm = KPF.data.member(feat.memberId);
+      if (fm && fm.active !== false) {
+        picked.push(fm);
+        pool = pool.filter(function (x) { return x.id !== fm.id; });
+      }
+    }
     var used = {};
     while (picked.length < 4 && pool.length) {
       var i = Math.floor(rnd() * pool.length);
@@ -188,7 +208,7 @@
     host.innerHTML =
       '<div class="row between" style="align-items:flex-start">' +
       '<div class="grow">' +
-      '<div class="tiny" style="color:var(--violet-2);font-weight:700;letter-spacing:.06em">' + saju.dayMaster.name + '(' + saju.dayMaster.hanja + ') ' + saju.dayMaster.element + ' 일간</div>' +
+      '<div class="tiny" style="color:var(--violet-2);font-weight:700;letter-spacing:.06em">' + '나의 기본 타입 · ' + saju.dayMaster.element + ' 기운</div>' +
       '<h3 style="margin:4px 0 2px;font-size:15.5px">' + ui.escapeHtml(f.headline) + '</h3>' +
       '<p class="small muted" style="margin:0">' + ui.escapeHtml(f.message) + '</p>' +
       '</div>' +
@@ -217,7 +237,7 @@
     document.querySelectorAll('[data-count-members]').forEach(function (el) { el.textContent = st.active; });
     document.querySelectorAll('[data-count-groups]').forEach(function (el) { el.textContent = st.groups; });
     var h = document.getElementById('home-sub');
-    if (h) h.textContent = '생년월일로 계산한 사주팔자와 오늘의 일진으로, ' + st.active + '명 아이돌과의 인연을 숫자로 확인하세요.';
+    if (h) h.textContent = '생년월일로 읽은 나의 기본 타입과 오늘의 기운으로, ' + st.active + '명 아이돌과의 인연을 숫자로 확인하세요.';
   }
 
   /* ---------- 실행 ---------- */

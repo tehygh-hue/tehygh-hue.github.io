@@ -587,24 +587,78 @@
     return spendStars(TAROT_EXTRA_COST, '타로 추가 뽑기');
   }
 
-  /* ---------- 관리자 ---------- */
-  var ADMIN_PIN = '8391';
+  /* ---------- 관리자 ----------
+   * PIN 평문은 코드에 두지 않습니다. data/config.json 의 adminPinHash(SHA-256 hex)와
+   * crypto.subtle.digest('SHA-256', ...) 결과를 비교합니다. 해시가 비어 있으면 잠금 해제 불가.
+   * 관리자 화면은 '편집 후 overrides.json 내보내기' 도구로만 씁니다(실제 반영은 파일 커밋).
+   * TODO(Phase 6): Cloudflare Worker /admin/login(환경변수 ADMIN_PIN_HASH + 토큰)으로 교체 예정.
+   */
+  var ADMIN_LOCK_ATTEMPTS = 8;
+  var ADMIN_LOCK_MS = 10 * 60 * 1000; /* 8회 연속 실패 시 10분 잠금 */
+
+  function sha256Hex(str) {
+    var subtle = global.crypto && global.crypto.subtle;
+    if (!subtle || typeof TextEncoder === 'undefined') return Promise.reject(new Error('이 브라우저에서는 보안 해시를 사용할 수 없습니다.'));
+    return subtle.digest('SHA-256', new TextEncoder().encode(String(str))).then(toHex);
+  }
+
+  /* 반환: Promise<{ok:boolean, code?:string, lockedFor?:number}> */
   function adminUnlock(pin) {
     var s = load();
-    s.admin.attempts = (s.admin.attempts || 0);
-    if (s.admin.attempts >= 8) return false;
-    if (String(pin) !== ADMIN_PIN) { s.admin.attempts++; save(); return false; }
-    s.admin.unlocked = true;
-    s.admin.attempts = 0;
-    save();
-    return true;
+    var now = Date.now();
+    s.admin.attempts = s.admin.attempts || 0;
+    if (s.admin.lockedUntil && s.admin.lockedUntil > now) {
+      return Promise.resolve({ ok: false, code: 'locked', lockedFor: Math.ceil((s.admin.lockedUntil - now) / 60000) });
+    }
+    if (s.admin.lockedUntil && s.admin.lockedUntil <= now) { s.admin.lockedUntil = 0; s.admin.attempts = 0; }
+    if (s.admin.attempts >= ADMIN_LOCK_ATTEMPTS) {
+      s.admin.lockedUntil = now + ADMIN_LOCK_MS;
+      s.admin.attempts = 0;
+      save();
+      return Promise.resolve({ ok: false, code: 'locked', lockedFor: Math.ceil(ADMIN_LOCK_MS / 60000) });
+    }
+    var cfg = (global.KPF && global.KPF.config) ? global.KPF.config : null;
+    return (cfg ? cfg.ready() : Promise.resolve({})).then(function (c) {
+      var hash = String((c && c.adminPinHash) || '').trim().toLowerCase();
+      if (!hash) return { ok: false, code: 'no-hash' };
+      return sha256Hex(pin).then(function (h) {
+        if (h !== hash) {
+          s.admin.attempts = (s.admin.attempts || 0) + 1;
+          if (s.admin.attempts >= ADMIN_LOCK_ATTEMPTS) {
+            s.admin.lockedUntil = Date.now() + ADMIN_LOCK_MS;
+            s.admin.attempts = 0;
+            save();
+            return { ok: false, code: 'locked', lockedFor: Math.ceil(ADMIN_LOCK_MS / 60000) };
+          }
+          save();
+          return { ok: false, code: 'mismatch', attemptsLeft: ADMIN_LOCK_ATTEMPTS - s.admin.attempts };
+        }
+        s.admin.unlocked = true;
+        s.admin.attempts = 0;
+        s.admin.lockedUntil = 0;
+        s.admin.unlockedAt = new Date().toISOString();
+        save();
+        return { ok: true };
+      });
+    }).catch(function (e) {
+      return { ok: false, code: 'crypto-error', message: e && e.message };
+    });
   }
   function adminLock() {
     var s = load();
     s.admin.unlocked = false;
     save();
   }
-  function isAdmin() { return !!load().admin.unlocked; }
+  function isAdmin() {
+    var a = load().admin;
+    if (!a.unlocked) return false;
+    /* 2시간이 지나면 다시 잠급니다(공용 기기 대비). */
+    if (a.unlockedAt && Date.now() - new Date(a.unlockedAt).getTime() > 2 * 3600 * 1000) {
+      a.unlocked = false; save(); return false;
+    }
+    return true;
+  }
+  function adminAttempts() { var a = load().admin; return { attempts: a.attempts || 0, lockedUntil: a.lockedUntil || 0 }; }
   function overrides() { return load().admin.overrides; }
   function setOverrides(mutator) {
     var s = load();
@@ -707,7 +761,7 @@
   function applyTarotOverrides(base) {
     var ov = overrides();
     var cards = base.cards.map(function (c) {
-      var ed = ov.tarotCards && ov.tarotCards[c.id];
+      var ed = ov.tarotCards && (ov.tarotCards[c.id] || ov.tarotCards[String(c.num)]);
       return ed ? Object.assign({}, c, ed) : Object.assign({}, c);
     });
     var spreads = base.spreads.map(function (s) { return Object.assign({}, s); });
@@ -715,7 +769,7 @@
       var i = spreads.findIndex(function (x) { return x.id === s.id; });
       if (i >= 0) spreads[i] = Object.assign(spreads[i], s);
     });
-    return { cards: cards, spreads: spreads, version: base.version };
+    return { cards: cards, spreads: spreads, version: base.version, decks: base.decks };
   }
 
   function exportState() {
@@ -748,7 +802,7 @@
     stars: stars, addStars: addStars, spendStars: spendStars,
     attendance: attendance, checkIn: checkIn, coupons: coupons, useDetailCoupon: useDetailCoupon,
     tarotQuota: tarotQuota, useTarotFree: useTarotFree, useTarotAd: useTarotAd, useTarotStars: useTarotStars,
-    adminUnlock: adminUnlock, adminLock: adminLock, isAdmin: isAdmin,
+    adminUnlock: adminUnlock, adminLock: adminLock, isAdmin: isAdmin, adminAttempts: adminAttempts,
     overrides: overrides, setOverrides: setOverrides,
     setIdolActive: setIdolActive, isIdolActive: isIdolActive, setSajuText: setSajuText, sajuTexts: sajuTexts,
     adminCancelSubscription: adminCancelSubscription,

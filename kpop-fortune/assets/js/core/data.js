@@ -124,10 +124,36 @@
     destiny: { emoji: '🌸', themeKey: 'soulmate' }, money: { emoji: '🪙' }, idol: { emoji: '🎤', themeKey: 'idolCompatibility' }
   };
 
+  var DEFAULT_DECKS = [{
+    id: 'neon-v1', name: '네온 기본 덱', back: 'assets/tarot/neon-v1/back.webp',
+    path: 'assets/tarot/neon-v1/{id}.webp', thumbPath: 'assets/tarot/neon-v1/thumb/{id}.webp',
+    credit: 'K-STAR 자체 제작', unlock: 'free', default: true, status: 'live', ratio: '3:5'
+  }];
+
+  function normalizeDecks(raw) {
+    var decks = (!Array.isArray(raw) && raw && raw.decks) || [];
+    if (!decks.length) decks = DEFAULT_DECKS;
+    return decks.map(function (d, i) {
+      return {
+        id: d.id || ('deck-' + i),
+        name: d.name || d.id || '기본 덱',
+        back: d.back || '',
+        path: d.path || '',
+        thumbPath: d.thumbPath || '',
+        credit: d.credit || '',
+        unlock: d.unlock || 'free',
+        default: !!d.default || i === 0,
+        status: d.status || 'live',
+        ratio: d.ratio || '3:5'
+      };
+    });
+  }
+
   function normalizeTarot(raw) {
     var cards = Array.isArray(raw) ? raw : ((raw && raw.cards) || []);
     var spreads = (!Array.isArray(raw) && raw && raw.spreads) || [];
     if (!spreads.length && global.KPF_DEFAULT_TAROT) spreads = global.KPF_DEFAULT_TAROT.spreads || [];
+    var decks = normalizeDecks(raw);
 
     cards = cards.map(function (c, i) {
       var themes = {};
@@ -138,14 +164,23 @@
         if (t[k] && (t[k].upright || t[k].reversed)) themes[key] = t[k];
       });
       var kw = c.keywords || {};
+      var num = String(c.num !== undefined ? c.num : (typeof c.id === 'number' ? c.id : i));
+      /* 카드 id는 문자열(major-00)로 확장하되, 기존 숫자 id는 별칭으로 유지 */
+      var id = typeof c.id === 'string' ? c.id : ('major-' + String(num).padStart(2, '0'));
+      var aliases = [];
+      (c.aliasIds || []).forEach(function (a) { aliases.push(a); });
+      aliases.push(num, c.id, i);
       return {
-        id: typeof c.id === 'number' ? c.id : i,
-        num: String(c.num !== undefined ? c.num : (typeof c.id === 'number' ? c.id : i)),
+        id: id,
+        aliasIds: aliases.filter(function (a, idx) { return a !== undefined && a !== null && aliases.indexOf(a) === idx; }),
+        deck: c.deck || decks[0].id,
+        num: num,
         name: c.nameKo || c.name || ('카드 ' + i),
         en: c.nameEn || c.en || c.name || '',
         element: c.element || '',
         keywords: { up: kw.up || c.keywordsUpright || [], rev: kw.rev || c.keywordsReversed || [] },
         upright: c.upright || '', reversed: c.reversed || '', advice: c.advice || '',
+        image: c.image || '', thumb: c.thumb || '',
         themes: themes
       };
     });
@@ -160,8 +195,28 @@
       };
     });
 
-    return { version: (raw && raw.version) || 1, spreads: spreads, cards: cards };
+    var byId = {};
+    cards.forEach(function (c) {
+      byId[c.id] = c;
+      (c.aliasIds || []).forEach(function (a) { byId[String(a)] = byId[String(a)] || c; });
+    });
+
+    return { version: (raw && raw.version) || 1, decks: decks, spreads: spreads, cards: cards, byId: byId };
   }
+
+  /* 덱 경로 템플릿({id}) → 실제 이미지 주소 */
+  function cardImagePath(card, deckId, thumb) {
+    if (!card) return '';
+    if (thumb && card.thumb) return card.thumb;
+    if (!thumb && card.image) return card.image;
+    var tarot = cache && cache.tarot;
+    var deck = ((tarot && tarot.decks) || []).filter(function (d) { return d.id === (deckId || card.deck); })[0] || ((tarot && tarot.decks) || [])[0];
+    if (!deck) return '';
+    var tpl = thumb ? (deck.thumbPath || deck.path) : deck.path;
+    if (!tpl) return '';
+    return tpl.replace('{id}', card.id);
+  }
+
 
   function ageOf(birth, today) {
     if (!birth) return null;
@@ -181,16 +236,64 @@
     return list;
   }
 
+  /* ---------- 저장소 data/overrides.json 병합 (운영자 커밋 반영) ---------- */
+  function applyFileOverrides(idols, tarot, ov) {
+    if (!ov) return;
+    var im = ov.idols || {};
+    idols.members.forEach(function (m) {
+      var p = im[m.id];
+      if (!p) return;
+      var patch = Object.assign({}, p);
+      var active = patch.active;
+      delete patch.active;
+      Object.assign(m, patch);
+      if (active === false) m.active = false;
+      if (active === true) m.active = true;
+    });
+    /* 파일에서 새로 추가한 멤버 */
+    Object.keys(im).forEach(function (id) {
+      if (idols.members.some(function (m) { return m.id === id; })) return;
+      var p = Object.assign({ id: id }, im[id]);
+      if (!p.birth) return;
+      idols.members.push(p);
+    });
+    var gm = ov.groups || {};
+    idols.groups.forEach(function (g) { if (gm[g.id]) Object.assign(g, gm[g.id]); });
+
+    var t = ov.tarot || {};
+    var cards = t.cards || {};
+    tarot.cards.forEach(function (c) {
+      var p = cards[c.id] !== undefined ? cards[c.id] : (typeof c.id === 'number' ? cards['major-' + String(c.id).padStart(2, '0')] : undefined);
+      if (p) Object.assign(c, p);
+    });
+    (t.spreads || []).forEach(function (s) {
+      var hit = tarot.spreads.filter(function (x) { return x.id === s.id; })[0];
+      if (hit) Object.assign(hit, s);
+    });
+  }
+
   function load() {
     if (cache) return Promise.resolve(cache);
     var store = global.KPF.store;
     var idolsP = getJSON('data/idols.json').catch(function () { return global.KPF_DEFAULT_IDOLS; });
     var tarotP = getJSON('data/tarot.json').catch(function () { return global.KPF_DEFAULT_TAROT; });
-    return Promise.all([idolsP, tarotP]).then(function (res) {
+    var ovP = getJSON('data/overrides.json').catch(function () { return null; });
+    return Promise.all([idolsP, tarotP, ovP]).then(function (res) {
       var idols = normalizeIdols(res[0] || { members: [], groups: [] });
       var tarot = normalizeTarot(res[1] || { cards: [], spreads: [] });
+      applyFileOverrides(idols, tarot, res[2] || null);
       var mergedIdols = store.applyIdolOverrides(idols);
       var mergedTarot = store.applyTarotOverrides(tarot);
+      /* store 병합 결과에는 덱·카드 색인이 없으므로 여기서 다시 채웁니다. */
+      mergedTarot.decks = tarot.decks;
+      mergedTarot.byId = {};
+      mergedTarot.cards.forEach(function (c) {
+        mergedTarot.byId[c.id] = c;
+        (c.aliasIds || []).forEach(function (a) {
+          var k = String(a);
+          if (!mergedTarot.byId[k]) mergedTarot.byId[k] = c;
+        });
+      });
       decorate(mergedIdols.members);
       cache = {
         idols: mergedIdols,
@@ -198,7 +301,10 @@
         groups: mergedIdols.groups,
         members: mergedIdols.members,
         groupMap: mergedIdols.groups.reduce(function (o, g) { o[g.id] = g; return o; }, {}),
-        memberMap: mergedIdols.members.reduce(function (o, m) { o[m.id] = m; return o; }, {})
+        memberMap: mergedIdols.members.reduce(function (o, m) { o[m.id] = m; return o; }, {}),
+        notices: ((res[2] && res[2].notices) || []).filter(function (n) { return n && n.text; }),
+        featured: (res[2] && res[2].featured) || null,
+        overridesFile: !!res[2]
       };
       cache.stats = stats();
       return cache;
@@ -217,6 +323,15 @@
   function reload() { cache = null; return load(); }
   function group(id) { return cache ? cache.groupMap[id] : null; }
   function member(id) { return cache ? cache.memberMap[id] : null; }
+  function card(id) {
+    if (!cache || !cache.tarot) return null;
+    return cache.tarot.byId[String(id)] || null;
+  }
+  function deck(id) {
+    if (!cache || !cache.tarot) return null;
+    var decks = cache.tarot.decks || [];
+    return decks.filter(function (d) { return d.id === id; })[0] || decks.filter(function (d) { return d.default; })[0] || decks[0] || null;
+  }
 
   /* 그룹 목록 + 인원 (필터 UI용) */
   function groupsWithCounts(opts) {
@@ -265,7 +380,9 @@
 
   global.KPF = global.KPF || {};
   global.KPF.data = {
-    load: load, reload: reload, group: group, member: member, filterMembers: filterMembers,
+    load: load, reload: reload, group: group, member: member, card: card, deck: deck,
+    cardImagePath: cardImagePath,
+    filterMembers: filterMembers,
     groupsWithCounts: groupsWithCounts, stats: stats, ageOf: ageOf,
     normalizeIdols: normalizeIdols, normalizeTarot: normalizeTarot, normalizeBirth: normalizeBirth,
     get: function () { return cache; }

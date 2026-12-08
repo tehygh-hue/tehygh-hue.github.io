@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "updated": "2026-12-08",
+  "note": "운영자(관리자 화면)에서 내보낸 overrides.json을 이 파일에 커밋하면 모든 방문자에게 적용됩니다. 비어 있으면 아무것도 바꾸지 않습니다.",
+  "idols": {},
+  "groups": {},
+  "tarot": {
+    "cards": {},
+    "spreads": []
+  },
+  "notices": [],
+  "featured": {
+    "date": "",
+    "memberId": ""
+  }
+}

@@ -1,0 +1,685 @@
+section,id,cat,god,level,text,status
+headline,h-bigyeon-good-01,*,비견,good,🌤️ '내 페이스'가 정답인 날,live
+headline,h-bigyeon-good-02,*,비견,good,🌟 혼자서도 잘 풀리는 날,live
+headline,h-bigyeon-neutral-01,*,비견,neutral,🌥️ 무리하지 않으면 되는 날,live
+headline,h-bigyeon-neutral-02,*,비견,neutral,🍃 내 속도대로 가는 날,live
+headline,h-bigyeon-caution-01,*,비견,caution,🌧️ 비교는 잠시 내려놓는 날,live
+headline,h-bigyeon-caution-02,*,비견,caution,🪞 남과 비교를 멈추는 날,live
+headline,h-geopjae-good-01,*,겁재,good,🔥 경쟁이 힘이 되는 날,live
+headline,h-geopjae-good-02,*,겁재,good,🏁 승부욕이 살아나는 날,live
+headline,h-geopjae-neutral-01,*,겁재,neutral,⚖️ 욕심을 덜어내는 날,live
+headline,h-geopjae-neutral-02,*,겁재,neutral,🤲 나눌수록 편해지는 날,live
+headline,h-geopjae-caution-01,*,겁재,caution,💸 지갑을 두 번 여는 날,live
+headline,h-geopjae-caution-02,*,겁재,caution,🧾 지출을 적어 보는 날,live
+headline,h-sikshin-good-01,*,식신,good,🍀 여유가 따라오는 날,live
+headline,h-sikshin-good-02,*,식신,good,😊 웃음이 잘 나는 날,live
+headline,h-sikshin-neutral-01,*,식신,neutral,🍵 천천히 즐기는 날,live
+headline,h-sikshin-neutral-02,*,식신,neutral,🍜 맛있는 게 당기는 날,live
+headline,h-sikshin-caution-01,*,식신,caution,🕰️ 늦어지기 쉬운 날,live
+headline,h-sikshin-caution-02,*,식신,caution,🐢 조금 느려도 괜찮은 날,live
+headline,h-sanggwan-good-01,*,상관,good,✨ 표현이 빛나는 날,live
+headline,h-sanggwan-good-02,*,상관,good,🎤 말솜씨가 통해 주는 날,live
+headline,h-sanggwan-neutral-01,*,상관,neutral,💬 말을 고르면 좋은 날,live
+headline,h-sanggwan-neutral-02,*,상관,neutral,🧠 한 번 더 생각할 날,live
+headline,h-sanggwan-caution-01,*,상관,caution,🤐 말이 앞서기 쉬운 날,live
+headline,h-sanggwan-caution-02,*,상관,caution,🤫 말을 아끼면 좋은 날,live
+headline,h-pyeonjae-good-01,*,편재,good,🎁 기회가 들어오는 날,live
+headline,h-pyeonjae-good-02,*,편재,good,🎈 새 제안이 들어오는 날,live
+headline,h-pyeonjae-neutral-01,*,편재,neutral,🧾 계산해 볼 일이 있는 날,live
+headline,h-pyeonjae-neutral-02,*,편재,neutral,🔎 작은 기회를 살피는 날,live
+headline,h-pyeonjae-caution-01,*,편재,caution,🪙 지출을 살피는 날,live
+headline,h-pyeonjae-caution-02,*,편재,caution,👛 지갑을 닫아 두는 날,live
+headline,h-jeongjae-good-01,*,정재,good,🌱 꾸준함이 쌓이는 날,live
+headline,h-jeongjae-good-02,*,정재,good,🧱 차분히 쌓기 좋은 날,live
+headline,h-jeongjae-neutral-01,*,정재,neutral,🗂️ 정리하기 좋은 날,live
+headline,h-jeongjae-neutral-02,*,정재,neutral,📚 순서대로 가면 되는 날,live
+headline,h-jeongjae-caution-01,*,정재,caution,🧱 확장은 잠시 멈추는 날,live
+headline,h-jeongjae-caution-02,*,정재,caution,🔒 확인이 필요한 날,live
+headline,h-pyeongwan-good-01,*,편관,good,⚡ 긴장이 성과가 되는 날,live
+headline,h-pyeongwan-good-02,*,편관,good,🚀 밀어붙이면 풀리는 날,live
+headline,h-pyeongwan-neutral-01,*,편관,neutral,📌 해야 할 일이 보이는 날,live
+headline,h-pyeongwan-neutral-02,*,편관,neutral,🫱 부담을 나눠 볼 날,live
+headline,h-pyeongwan-caution-01,*,편관,caution,🪨 부담이 크게 느껴지는 날,live
+headline,h-pyeongwan-caution-02,*,편관,caution,🧘 힘을 빼면 좋은 날,live
+headline,h-jeonggwan-good-01,*,정관,good,🤝 약속이 힘이 되는 날,live
+headline,h-jeonggwan-good-02,*,정관,good,🏅 인정받기 좋은 날,live
+headline,h-jeonggwan-neutral-01,*,정관,neutral,📋 순서대로 풀리는 날,live
+headline,h-jeonggwan-neutral-02,*,정관,neutral,🧭 기본을 지키면 되는 날,live
+headline,h-jeonggwan-caution-01,*,정관,caution,🔒 규칙이 답답한 날,live
+headline,h-jeonggwan-caution-02,*,정관,caution,⏳ 서두르지 않는 날,live
+headline,h-pyeonin-good-01,*,편인,good,💡 영감이 떠오르는 날,live
+headline,h-pyeonin-good-02,*,편인,good,🧩 아이디어가 트이는 날,live
+headline,h-pyeonin-neutral-01,*,편인,neutral,🌀 생각이 많아지는 날,live
+headline,h-pyeonin-neutral-02,*,편인,neutral,🗒️ 혼자 정리하기 좋은 날,live
+headline,h-pyeonin-caution-01,*,편인,caution,🌫️ 집중이 흩어지는 날,live
+headline,h-pyeonin-caution-02,*,편인,caution,💭 생각을 잠시 내려놓는 날,live
+headline,h-jeongin-good-01,*,정인,good,📚 배움이 따르는 날,live
+headline,h-jeongin-good-02,*,정인,good,🤝 도움을 받기 좋은 날,live
+headline,h-jeongin-neutral-01,*,정인,neutral,🙋 물어보면 답이 오는 날,live
+headline,h-jeongin-neutral-02,*,정인,neutral,🌱 차분히 배우면 되는 날,live
+headline,h-jeongin-caution-01,*,정인,caution,🫧 기대가 커지는 날,live
+headline,h-jeongin-caution-02,*,정인,caution,☕ 기대를 조금 낮추는 날,live
+category,c-total-bigyeon-good-01,total,비견,good,"내 페이스가 잘 맞는 날, 먼저 시작한 일에서 좋은 소식이 와요.",live
+category,c-total-bigyeon-good-02,total,비견,good,"혼자서도 잘 풀리는 날, 미뤄 둔 일을 꺼내면 술술 풀려요.",live
+category,c-love-bigyeon-good-01,love,비견,good,"내 페이스가 잘 맞는 날, 먼저 가볍게 안부를 건네 보세요.",live
+category,c-love-bigyeon-good-02,love,비견,good,"혼자서도 잘 풀리는 날, 칭찬 한마디가 관계를 데워 줘요.",live
+category,c-study-bigyeon-good-01,study,비견,good,"내 페이스가 잘 맞는 날, 오전에 어려운 문제부터 풀어 보세요.",live
+category,c-study-bigyeon-good-02,study,비견,good,"혼자서도 잘 풀리는 날, 새 단원을 먼저 펼치면 잘 들어와요.",live
+category,c-work-bigyeon-good-01,work,비견,good,"내 페이스가 잘 맞는 날, 보고는 먼저 하는 쪽이 유리해요.",live
+category,c-work-bigyeon-good-02,work,비견,good,"혼자서도 잘 풀리는 날, 작은 개선안을 하나 올려 보세요.",live
+category,c-money-bigyeon-good-01,money,비견,good,"내 페이스가 잘 맞는 날, 작게라도 저축을 시작해 보세요.",live
+category,c-money-bigyeon-good-02,money,비견,good,"혼자서도 잘 풀리는 날, 구독 결제를 한 번 점검해 보세요.",live
+category,c-social-bigyeon-good-01,social,비견,good,"내 페이스가 잘 맞는 날, 먼저 연락하면 관계가 부드러워져요.",live
+category,c-social-bigyeon-good-02,social,비견,good,"혼자서도 잘 풀리는 날, 모르는 사람에게 인사 한 번 해 보세요.",live
+category,c-health-bigyeon-good-01,health,비견,good,"내 페이스가 잘 맞는 날, 물 한 잔과 산책 10분이 잘 맞아요.",live
+category,c-health-bigyeon-good-02,health,비견,good,"혼자서도 잘 풀리는 날, 일찍 자면 내일이 가벼워져요.",live
+category,c-fandom-bigyeon-good-01,fandom,비견,good,"내 페이스가 잘 맞는 날, 직캠 한 편으로 기분을 충전해요.",live
+category,c-fandom-bigyeon-good-02,fandom,비견,good,"혼자서도 잘 풀리는 날, 최애 무대 하나 골라 끝까지 봐요.",live
+category,c-total-bigyeon-neutral-01,total,비견,neutral,"내 속도대로 가면 편한 날, 하던 일을 그대로 이어가면 무난해요.",live
+category,c-total-bigyeon-neutral-02,total,비견,neutral,"무리하지 않으면 좋은 날, 새 일은 하나만 골라 보세요.",live
+category,c-love-bigyeon-neutral-01,love,비견,neutral,"내 속도대로 가면 편한 날, 연락은 짧고 다정하게 해 보세요.",live
+category,c-love-bigyeon-neutral-02,love,비견,neutral,"무리하지 않으면 좋은 날, 상대의 속도를 한 번 확인해 보세요.",live
+category,c-study-bigyeon-neutral-01,study,비견,neutral,"내 속도대로 가면 편한 날, 복습 20분이면 감을 잡을 수 있어요.",live
+category,c-study-bigyeon-neutral-02,study,비견,neutral,"무리하지 않으면 좋은 날, 한 과목만 골라 집중해 보세요.",live
+category,c-work-bigyeon-neutral-01,work,비견,neutral,"내 속도대로 가면 편한 날, 할 일 목록을 세 개로 줄여 보세요.",live
+category,c-work-bigyeon-neutral-02,work,비견,neutral,"무리하지 않으면 좋은 날, 메일은 오전에 정리해 두세요.",live
+category,c-money-bigyeon-neutral-01,money,비견,neutral,"내 속도대로 가면 편한 날, 지출은 금액보다 횟수를 줄여요.",live
+category,c-money-bigyeon-neutral-02,money,비견,neutral,"무리하지 않으면 좋은 날, 살 것과 갖고 싶은 것을 나눠 봐요.",live
+category,c-social-bigyeon-neutral-01,social,비견,neutral,"내 속도대로 가면 편한 날, 약속은 두 개까지만 잡아 두세요.",live
+category,c-social-bigyeon-neutral-02,social,비견,neutral,"무리하지 않으면 좋은 날, 듣는 쪽으로 한 발 물러서 보세요.",live
+category,c-health-bigyeon-neutral-01,health,비견,neutral,"내 속도대로 가면 편한 날, 점심은 천천히, 저녁은 가볍게 먹어요.",live
+category,c-health-bigyeon-neutral-02,health,비견,neutral,"무리하지 않으면 좋은 날, 목과 어깨를 자주 펴 주세요.",live
+category,c-fandom-bigyeon-neutral-01,fandom,비견,neutral,"내 속도대로 가면 편한 날, 좋아하는 곡 하나만 다시 들어 봐요.",live
+category,c-fandom-bigyeon-neutral-02,fandom,비견,neutral,"무리하지 않으면 좋은 날, 덕질 예산은 미리 정해 두세요.",live
+category,c-total-bigyeon-caution-01,total,비견,caution,"남과 비교하면 흔들리는 날, 일정은 한 칸씩 비워 두고 움직여요.",live
+category,c-total-bigyeon-caution-02,total,비견,caution,"고집이 앞서기 쉬운 날, 중요한 결정은 내일로 미뤄도 괜찮아요.",live
+category,c-love-bigyeon-caution-01,love,비견,caution,"남과 비교하면 흔들리는 날, 서운한 마음은 메모해 두고 천천히 말해요.",live
+category,c-love-bigyeon-caution-02,love,비견,caution,"고집이 앞서기 쉬운 날, 확신 없는 약속은 잡지 않는 게 좋아요.",live
+category,c-study-bigyeon-caution-01,study,비견,caution,"남과 비교하면 흔들리는 날, 벼락치기보다 짧게 나눠 여러 번 봐요.",live
+category,c-study-bigyeon-caution-02,study,비견,caution,"고집이 앞서기 쉬운 날, 집중이 흐트러지면 5분 쉬고 앉아요.",live
+category,c-work-bigyeon-caution-01,work,비견,caution,"남과 비교하면 흔들리는 날, 일은 하나씩 끝내고 다음으로 가요.",live
+category,c-work-bigyeon-caution-02,work,비견,caution,"고집이 앞서기 쉬운 날, 말보다 문서로 남겨 두면 안전해요.",live
+category,c-money-bigyeon-caution-01,money,비견,caution,"남과 비교하면 흔들리는 날, 큰 결제는 하루 뒤에 다시 보세요.",live
+category,c-money-bigyeon-caution-02,money,비견,caution,"고집이 앞서기 쉬운 날, 현금이 나가는 일은 한 번 더 확인해요.",live
+category,c-social-bigyeon-caution-01,social,비견,caution,"남과 비교하면 흔들리는 날, 오해는 하루 뒤에 풀어도 늦지 않아요.",live
+category,c-social-bigyeon-caution-02,social,비견,caution,"고집이 앞서기 쉬운 날, 가벼운 농담은 한 번만 해요.",live
+category,c-health-bigyeon-caution-01,health,비견,caution,"남과 비교하면 흔들리는 날, 무리한 운동보다 스트레칭이 좋아요.",live
+category,c-health-bigyeon-caution-02,health,비견,caution,"고집이 앞서기 쉬운 날, 카페인은 오후 두 시 전까지만 마셔요.",live
+category,c-fandom-bigyeon-caution-01,fandom,비견,caution,"남과 비교하면 흔들리는 날, 굿즈 결제는 하루 묵혀 두세요.",live
+category,c-fandom-bigyeon-caution-02,fandom,비견,caution,"고집이 앞서기 쉬운 날, 알림은 잠깐 꺼 두고 쉬어 가요.",live
+category,c-total-geopjae-good-01,total,겁재,good,"경쟁이 힘이 되는 날, 먼저 시작한 일에서 좋은 소식이 와요.",live
+category,c-total-geopjae-good-02,total,겁재,good,"승부욕이 살아나는 날, 미뤄 둔 일을 꺼내면 술술 풀려요.",live
+category,c-love-geopjae-good-01,love,겁재,good,"경쟁이 힘이 되는 날, 먼저 가볍게 안부를 건네 보세요.",live
+category,c-love-geopjae-good-02,love,겁재,good,"승부욕이 살아나는 날, 칭찬 한마디가 관계를 데워 줘요.",live
+category,c-study-geopjae-good-01,study,겁재,good,"경쟁이 힘이 되는 날, 오전에 어려운 문제부터 풀어 보세요.",live
+category,c-study-geopjae-good-02,study,겁재,good,"승부욕이 살아나는 날, 새 단원을 먼저 펼치면 잘 들어와요.",live
+category,c-work-geopjae-good-01,work,겁재,good,"경쟁이 힘이 되는 날, 보고는 먼저 하는 쪽이 유리해요.",live
+category,c-work-geopjae-good-02,work,겁재,good,"승부욕이 살아나는 날, 작은 개선안을 하나 올려 보세요.",live
+category,c-money-geopjae-good-01,money,겁재,good,"경쟁이 힘이 되는 날, 작게라도 저축을 시작해 보세요.",live
+category,c-money-geopjae-good-02,money,겁재,good,"승부욕이 살아나는 날, 구독 결제를 한 번 점검해 보세요.",live
+category,c-social-geopjae-good-01,social,겁재,good,"경쟁이 힘이 되는 날, 먼저 연락하면 관계가 부드러워져요.",live
+category,c-social-geopjae-good-02,social,겁재,good,"승부욕이 살아나는 날, 모르는 사람에게 인사 한 번 해 보세요.",live
+category,c-health-geopjae-good-01,health,겁재,good,"경쟁이 힘이 되는 날, 물 한 잔과 산책 10분이 잘 맞아요.",live
+category,c-health-geopjae-good-02,health,겁재,good,"승부욕이 살아나는 날, 일찍 자면 내일이 가벼워져요.",live
+category,c-fandom-geopjae-good-01,fandom,겁재,good,"경쟁이 힘이 되는 날, 직캠 한 편으로 기분을 충전해요.",live
+category,c-fandom-geopjae-good-02,fandom,겁재,good,"승부욕이 살아나는 날, 최애 무대 하나 골라 끝까지 봐요.",live
+category,c-total-geopjae-neutral-01,total,겁재,neutral,"욕심을 덜어내면 좋은 날, 하던 일을 그대로 이어가면 무난해요.",live
+category,c-total-geopjae-neutral-02,total,겁재,neutral,"나눌수록 편해지는 날, 새 일은 하나만 골라 보세요.",live
+category,c-love-geopjae-neutral-01,love,겁재,neutral,"욕심을 덜어내면 좋은 날, 연락은 짧고 다정하게 해 보세요.",live
+category,c-love-geopjae-neutral-02,love,겁재,neutral,"나눌수록 편해지는 날, 상대의 속도를 한 번 확인해 보세요.",live
+category,c-study-geopjae-neutral-01,study,겁재,neutral,"욕심을 덜어내면 좋은 날, 복습 20분이면 감을 잡을 수 있어요.",live
+category,c-study-geopjae-neutral-02,study,겁재,neutral,"나눌수록 편해지는 날, 한 과목만 골라 집중해 보세요.",live
+category,c-work-geopjae-neutral-01,work,겁재,neutral,"욕심을 덜어내면 좋은 날, 할 일 목록을 세 개로 줄여 보세요.",live
+category,c-work-geopjae-neutral-02,work,겁재,neutral,"나눌수록 편해지는 날, 메일은 오전에 정리해 두세요.",live
+category,c-money-geopjae-neutral-01,money,겁재,neutral,"욕심을 덜어내면 좋은 날, 지출은 금액보다 횟수를 줄여요.",live
+category,c-money-geopjae-neutral-02,money,겁재,neutral,"나눌수록 편해지는 날, 살 것과 갖고 싶은 것을 나눠 봐요.",live
+category,c-social-geopjae-neutral-01,social,겁재,neutral,"욕심을 덜어내면 좋은 날, 약속은 두 개까지만 잡아 두세요.",live
+category,c-social-geopjae-neutral-02,social,겁재,neutral,"나눌수록 편해지는 날, 듣는 쪽으로 한 발 물러서 보세요.",live
+category,c-health-geopjae-neutral-01,health,겁재,neutral,"욕심을 덜어내면 좋은 날, 점심은 천천히, 저녁은 가볍게 먹어요.",live
+category,c-health-geopjae-neutral-02,health,겁재,neutral,"나눌수록 편해지는 날, 목과 어깨를 자주 펴 주세요.",live
+category,c-fandom-geopjae-neutral-01,fandom,겁재,neutral,"욕심을 덜어내면 좋은 날, 좋아하는 곡 하나만 다시 들어 봐요.",live
+category,c-fandom-geopjae-neutral-02,fandom,겁재,neutral,"나눌수록 편해지는 날, 덕질 예산은 미리 정해 두세요.",live
+category,c-total-geopjae-caution-01,total,겁재,caution,"서두르면 새기 쉬운 날, 일정은 한 칸씩 비워 두고 움직여요.",live
+category,c-total-geopjae-caution-02,total,겁재,caution,"지갑이 열리기 쉬운 날, 중요한 결정은 내일로 미뤄도 괜찮아요.",live
+category,c-love-geopjae-caution-01,love,겁재,caution,"서두르면 새기 쉬운 날, 서운한 마음은 메모해 두고 천천히 말해요.",live
+category,c-love-geopjae-caution-02,love,겁재,caution,"지갑이 열리기 쉬운 날, 확신 없는 약속은 잡지 않는 게 좋아요.",live
+category,c-study-geopjae-caution-01,study,겁재,caution,"서두르면 새기 쉬운 날, 벼락치기보다 짧게 나눠 여러 번 봐요.",live
+category,c-study-geopjae-caution-02,study,겁재,caution,"지갑이 열리기 쉬운 날, 집중이 흐트러지면 5분 쉬고 앉아요.",live
+category,c-work-geopjae-caution-01,work,겁재,caution,"서두르면 새기 쉬운 날, 일은 하나씩 끝내고 다음으로 가요.",live
+category,c-work-geopjae-caution-02,work,겁재,caution,"지갑이 열리기 쉬운 날, 말보다 문서로 남겨 두면 안전해요.",live
+category,c-money-geopjae-caution-01,money,겁재,caution,"서두르면 새기 쉬운 날, 큰 결제는 하루 뒤에 다시 보세요.",live
+category,c-money-geopjae-caution-02,money,겁재,caution,"지갑이 열리기 쉬운 날, 현금이 나가는 일은 한 번 더 확인해요.",live
+category,c-social-geopjae-caution-01,social,겁재,caution,"서두르면 새기 쉬운 날, 오해는 하루 뒤에 풀어도 늦지 않아요.",live
+category,c-social-geopjae-caution-02,social,겁재,caution,"지갑이 열리기 쉬운 날, 가벼운 농담은 한 번만 해요.",live
+category,c-health-geopjae-caution-01,health,겁재,caution,"서두르면 새기 쉬운 날, 무리한 운동보다 스트레칭이 좋아요.",live
+category,c-health-geopjae-caution-02,health,겁재,caution,"지갑이 열리기 쉬운 날, 카페인은 오후 두 시 전까지만 마셔요.",live
+category,c-fandom-geopjae-caution-01,fandom,겁재,caution,"서두르면 새기 쉬운 날, 굿즈 결제는 하루 묵혀 두세요.",live
+category,c-fandom-geopjae-caution-02,fandom,겁재,caution,"지갑이 열리기 쉬운 날, 알림은 잠깐 꺼 두고 쉬어 가요.",live
+category,c-total-sikshin-good-01,total,식신,good,"여유가 따라오는 날, 먼저 시작한 일에서 좋은 소식이 와요.",live
+category,c-total-sikshin-good-02,total,식신,good,"웃음이 잘 나는 날, 미뤄 둔 일을 꺼내면 술술 풀려요.",live
+category,c-love-sikshin-good-01,love,식신,good,"여유가 따라오는 날, 먼저 가볍게 안부를 건네 보세요.",live
+category,c-love-sikshin-good-02,love,식신,good,"웃음이 잘 나는 날, 칭찬 한마디가 관계를 데워 줘요.",live
+category,c-study-sikshin-good-01,study,식신,good,"여유가 따라오는 날, 오전에 어려운 문제부터 풀어 보세요.",live
+category,c-study-sikshin-good-02,study,식신,good,"웃음이 잘 나는 날, 새 단원을 먼저 펼치면 잘 들어와요.",live
+category,c-work-sikshin-good-01,work,식신,good,"여유가 따라오는 날, 보고는 먼저 하는 쪽이 유리해요.",live
+category,c-work-sikshin-good-02,work,식신,good,"웃음이 잘 나는 날, 작은 개선안을 하나 올려 보세요.",live
+category,c-money-sikshin-good-01,money,식신,good,"여유가 따라오는 날, 작게라도 저축을 시작해 보세요.",live
+category,c-money-sikshin-good-02,money,식신,good,"웃음이 잘 나는 날, 구독 결제를 한 번 점검해 보세요.",live
+category,c-social-sikshin-good-01,social,식신,good,"여유가 따라오는 날, 먼저 연락하면 관계가 부드러워져요.",live
+category,c-social-sikshin-good-02,social,식신,good,"웃음이 잘 나는 날, 모르는 사람에게 인사 한 번 해 보세요.",live
+category,c-health-sikshin-good-01,health,식신,good,"여유가 따라오는 날, 물 한 잔과 산책 10분이 잘 맞아요.",live
+category,c-health-sikshin-good-02,health,식신,good,"웃음이 잘 나는 날, 일찍 자면 내일이 가벼워져요.",live
+category,c-fandom-sikshin-good-01,fandom,식신,good,"여유가 따라오는 날, 직캠 한 편으로 기분을 충전해요.",live
+category,c-fandom-sikshin-good-02,fandom,식신,good,"웃음이 잘 나는 날, 최애 무대 하나 골라 끝까지 봐요.",live
+category,c-total-sikshin-neutral-01,total,식신,neutral,"천천히 즐기면 좋은 날, 하던 일을 그대로 이어가면 무난해요.",live
+category,c-total-sikshin-neutral-02,total,식신,neutral,"맛있는 게 당기는 날, 새 일은 하나만 골라 보세요.",live
+category,c-love-sikshin-neutral-01,love,식신,neutral,"천천히 즐기면 좋은 날, 연락은 짧고 다정하게 해 보세요.",live
+category,c-love-sikshin-neutral-02,love,식신,neutral,"맛있는 게 당기는 날, 상대의 속도를 한 번 확인해 보세요.",live
+category,c-study-sikshin-neutral-01,study,식신,neutral,"천천히 즐기면 좋은 날, 복습 20분이면 감을 잡을 수 있어요.",live
+category,c-study-sikshin-neutral-02,study,식신,neutral,"맛있는 게 당기는 날, 한 과목만 골라 집중해 보세요.",live
+category,c-work-sikshin-neutral-01,work,식신,neutral,"천천히 즐기면 좋은 날, 할 일 목록을 세 개로 줄여 보세요.",live
+category,c-work-sikshin-neutral-02,work,식신,neutral,"맛있는 게 당기는 날, 메일은 오전에 정리해 두세요.",live
+category,c-money-sikshin-neutral-01,money,식신,neutral,"천천히 즐기면 좋은 날, 지출은 금액보다 횟수를 줄여요.",live
+category,c-money-sikshin-neutral-02,money,식신,neutral,"맛있는 게 당기는 날, 살 것과 갖고 싶은 것을 나눠 봐요.",live
+category,c-social-sikshin-neutral-01,social,식신,neutral,"천천히 즐기면 좋은 날, 약속은 두 개까지만 잡아 두세요.",live
+category,c-social-sikshin-neutral-02,social,식신,neutral,"맛있는 게 당기는 날, 듣는 쪽으로 한 발 물러서 보세요.",live
+category,c-health-sikshin-neutral-01,health,식신,neutral,"천천히 즐기면 좋은 날, 점심은 천천히, 저녁은 가볍게 먹어요.",live
+category,c-health-sikshin-neutral-02,health,식신,neutral,"맛있는 게 당기는 날, 목과 어깨를 자주 펴 주세요.",live
+category,c-fandom-sikshin-neutral-01,fandom,식신,neutral,"천천히 즐기면 좋은 날, 좋아하는 곡 하나만 다시 들어 봐요.",live
+category,c-fandom-sikshin-neutral-02,fandom,식신,neutral,"맛있는 게 당기는 날, 덕질 예산은 미리 정해 두세요.",live
+category,c-total-sikshin-caution-01,total,식신,caution,"늦어지기 쉬운 날, 일정은 한 칸씩 비워 두고 움직여요.",live
+category,c-total-sikshin-caution-02,total,식신,caution,"먹는 데서 실수하기 쉬운 날, 중요한 결정은 내일로 미뤄도 괜찮아요.",live
+category,c-love-sikshin-caution-01,love,식신,caution,"늦어지기 쉬운 날, 서운한 마음은 메모해 두고 천천히 말해요.",live
+category,c-love-sikshin-caution-02,love,식신,caution,"먹는 데서 실수하기 쉬운 날, 확신 없는 약속은 잡지 않는 게 좋아요.",live
+category,c-study-sikshin-caution-01,study,식신,caution,"늦어지기 쉬운 날, 벼락치기보다 짧게 나눠 여러 번 봐요.",live
+category,c-study-sikshin-caution-02,study,식신,caution,"먹는 데서 실수하기 쉬운 날, 집중이 흐트러지면 5분 쉬고 앉아요.",live
+category,c-work-sikshin-caution-01,work,식신,caution,"늦어지기 쉬운 날, 일은 하나씩 끝내고 다음으로 가요.",live
+category,c-work-sikshin-caution-02,work,식신,caution,"먹는 데서 실수하기 쉬운 날, 말보다 문서로 남겨 두면 안전해요.",live
+category,c-money-sikshin-caution-01,money,식신,caution,"늦어지기 쉬운 날, 큰 결제는 하루 뒤에 다시 보세요.",live
+category,c-money-sikshin-caution-02,money,식신,caution,"먹는 데서 실수하기 쉬운 날, 현금이 나가는 일은 한 번 더 확인해요.",live
+category,c-social-sikshin-caution-01,social,식신,caution,"늦어지기 쉬운 날, 오해는 하루 뒤에 풀어도 늦지 않아요.",live
+category,c-social-sikshin-caution-02,social,식신,caution,"먹는 데서 실수하기 쉬운 날, 가벼운 농담은 한 번만 해요.",live
+category,c-health-sikshin-caution-01,health,식신,caution,"늦어지기 쉬운 날, 무리한 운동보다 스트레칭이 좋아요.",live
+category,c-health-sikshin-caution-02,health,식신,caution,"먹는 데서 실수하기 쉬운 날, 카페인은 오후 두 시 전까지만 마셔요.",live
+category,c-fandom-sikshin-caution-01,fandom,식신,caution,"늦어지기 쉬운 날, 굿즈 결제는 하루 묵혀 두세요.",live
+category,c-fandom-sikshin-caution-02,fandom,식신,caution,"먹는 데서 실수하기 쉬운 날, 알림은 잠깐 꺼 두고 쉬어 가요.",live
+category,c-total-sanggwan-good-01,total,상관,good,"표현이 빛을 발하는 날, 먼저 시작한 일에서 좋은 소식이 와요.",live
+category,c-total-sanggwan-good-02,total,상관,good,"말솜씨가 통해 주는 날, 미뤄 둔 일을 꺼내면 술술 풀려요.",live
+category,c-love-sanggwan-good-01,love,상관,good,"표현이 빛을 발하는 날, 먼저 가볍게 안부를 건네 보세요.",live
+category,c-love-sanggwan-good-02,love,상관,good,"말솜씨가 통해 주는 날, 칭찬 한마디가 관계를 데워 줘요.",live
+category,c-study-sanggwan-good-01,study,상관,good,"표현이 빛을 발하는 날, 오전에 어려운 문제부터 풀어 보세요.",live
+category,c-study-sanggwan-good-02,study,상관,good,"말솜씨가 통해 주는 날, 새 단원을 먼저 펼치면 잘 들어와요.",live
+category,c-work-sanggwan-good-01,work,상관,good,"표현이 빛을 발하는 날, 보고는 먼저 하는 쪽이 유리해요.",live
+category,c-work-sanggwan-good-02,work,상관,good,"말솜씨가 통해 주는 날, 작은 개선안을 하나 올려 보세요.",live
+category,c-money-sanggwan-good-01,money,상관,good,"표현이 빛을 발하는 날, 작게라도 저축을 시작해 보세요.",live
+category,c-money-sanggwan-good-02,money,상관,good,"말솜씨가 통해 주는 날, 구독 결제를 한 번 점검해 보세요.",live
+category,c-social-sanggwan-good-01,social,상관,good,"표현이 빛을 발하는 날, 먼저 연락하면 관계가 부드러워져요.",live
+category,c-social-sanggwan-good-02,social,상관,good,"말솜씨가 통해 주는 날, 모르는 사람에게 인사 한 번 해 보세요.",live
+category,c-health-sanggwan-good-01,health,상관,good,"표현이 빛을 발하는 날, 물 한 잔과 산책 10분이 잘 맞아요.",live
+category,c-health-sanggwan-good-02,health,상관,good,"말솜씨가 통해 주는 날, 일찍 자면 내일이 가벼워져요.",live
+category,c-fandom-sanggwan-good-01,fandom,상관,good,"표현이 빛을 발하는 날, 직캠 한 편으로 기분을 충전해요.",live
+category,c-fandom-sanggwan-good-02,fandom,상관,good,"말솜씨가 통해 주는 날, 최애 무대 하나 골라 끝까지 봐요.",live
+category,c-total-sanggwan-neutral-01,total,상관,neutral,"말을 고르면 좋은 날, 하던 일을 그대로 이어가면 무난해요.",live
+category,c-total-sanggwan-neutral-02,total,상관,neutral,"한 번 더 생각할 날, 새 일은 하나만 골라 보세요.",live
+category,c-love-sanggwan-neutral-01,love,상관,neutral,"말을 고르면 좋은 날, 연락은 짧고 다정하게 해 보세요.",live
+category,c-love-sanggwan-neutral-02,love,상관,neutral,"한 번 더 생각할 날, 상대의 속도를 한 번 확인해 보세요.",live
+category,c-study-sanggwan-neutral-01,study,상관,neutral,"말을 고르면 좋은 날, 복습 20분이면 감을 잡을 수 있어요.",live
+category,c-study-sanggwan-neutral-02,study,상관,neutral,"한 번 더 생각할 날, 한 과목만 골라 집중해 보세요.",live
+category,c-work-sanggwan-neutral-01,work,상관,neutral,"말을 고르면 좋은 날, 할 일 목록을 세 개로 줄여 보세요.",live
+category,c-work-sanggwan-neutral-02,work,상관,neutral,"한 번 더 생각할 날, 메일은 오전에 정리해 두세요.",live
+category,c-money-sanggwan-neutral-01,money,상관,neutral,"말을 고르면 좋은 날, 지출은 금액보다 횟수를 줄여요.",live
+category,c-money-sanggwan-neutral-02,money,상관,neutral,"한 번 더 생각할 날, 살 것과 갖고 싶은 것을 나눠 봐요.",live
+category,c-social-sanggwan-neutral-01,social,상관,neutral,"말을 고르면 좋은 날, 약속은 두 개까지만 잡아 두세요.",live
+category,c-social-sanggwan-neutral-02,social,상관,neutral,"한 번 더 생각할 날, 듣는 쪽으로 한 발 물러서 보세요.",live
+category,c-health-sanggwan-neutral-01,health,상관,neutral,"말을 고르면 좋은 날, 점심은 천천히, 저녁은 가볍게 먹어요.",live
+category,c-health-sanggwan-neutral-02,health,상관,neutral,"한 번 더 생각할 날, 목과 어깨를 자주 펴 주세요.",live
+category,c-fandom-sanggwan-neutral-01,fandom,상관,neutral,"말을 고르면 좋은 날, 좋아하는 곡 하나만 다시 들어 봐요.",live
+category,c-fandom-sanggwan-neutral-02,fandom,상관,neutral,"한 번 더 생각할 날, 덕질 예산은 미리 정해 두세요.",live
+category,c-total-sanggwan-caution-01,total,상관,caution,"말이 앞서기 쉬운 날, 일정은 한 칸씩 비워 두고 움직여요.",live
+category,c-total-sanggwan-caution-02,total,상관,caution,"받아들이기 어려운 날, 중요한 결정은 내일로 미뤄도 괜찮아요.",live
+category,c-love-sanggwan-caution-01,love,상관,caution,"말이 앞서기 쉬운 날, 서운한 마음은 메모해 두고 천천히 말해요.",live
+category,c-love-sanggwan-caution-02,love,상관,caution,"받아들이기 어려운 날, 확신 없는 약속은 잡지 않는 게 좋아요.",live
+category,c-study-sanggwan-caution-01,study,상관,caution,"말이 앞서기 쉬운 날, 벼락치기보다 짧게 나눠 여러 번 봐요.",live
+category,c-study-sanggwan-caution-02,study,상관,caution,"받아들이기 어려운 날, 집중이 흐트러지면 5분 쉬고 앉아요.",live
+category,c-work-sanggwan-caution-01,work,상관,caution,"말이 앞서기 쉬운 날, 일은 하나씩 끝내고 다음으로 가요.",live
+category,c-work-sanggwan-caution-02,work,상관,caution,"받아들이기 어려운 날, 말보다 문서로 남겨 두면 안전해요.",live
+category,c-money-sanggwan-caution-01,money,상관,caution,"말이 앞서기 쉬운 날, 큰 결제는 하루 뒤에 다시 보세요.",live
+category,c-money-sanggwan-caution-02,money,상관,caution,"받아들이기 어려운 날, 현금이 나가는 일은 한 번 더 확인해요.",live
+category,c-social-sanggwan-caution-01,social,상관,caution,"말이 앞서기 쉬운 날, 오해는 하루 뒤에 풀어도 늦지 않아요.",live
+category,c-social-sanggwan-caution-02,social,상관,caution,"받아들이기 어려운 날, 가벼운 농담은 한 번만 해요.",live
+category,c-health-sanggwan-caution-01,health,상관,caution,"말이 앞서기 쉬운 날, 무리한 운동보다 스트레칭이 좋아요.",live
+category,c-health-sanggwan-caution-02,health,상관,caution,"받아들이기 어려운 날, 카페인은 오후 두 시 전까지만 마셔요.",live
+category,c-fandom-sanggwan-caution-01,fandom,상관,caution,"말이 앞서기 쉬운 날, 굿즈 결제는 하루 묵혀 두세요.",live
+category,c-fandom-sanggwan-caution-02,fandom,상관,caution,"받아들이기 어려운 날, 알림은 잠깐 꺼 두고 쉬어 가요.",live
+category,c-total-pyeonjae-good-01,total,편재,good,"기회가 밖에서 오는 날, 먼저 시작한 일에서 좋은 소식이 와요.",live
+category,c-total-pyeonjae-good-02,total,편재,good,"새 제안이 들어오는 날, 미뤄 둔 일을 꺼내면 술술 풀려요.",live
+category,c-love-pyeonjae-good-01,love,편재,good,"기회가 밖에서 오는 날, 먼저 가볍게 안부를 건네 보세요.",live
+category,c-love-pyeonjae-good-02,love,편재,good,"새 제안이 들어오는 날, 칭찬 한마디가 관계를 데워 줘요.",live
+category,c-study-pyeonjae-good-01,study,편재,good,"기회가 밖에서 오는 날, 오전에 어려운 문제부터 풀어 보세요.",live
+category,c-study-pyeonjae-good-02,study,편재,good,"새 제안이 들어오는 날, 새 단원을 먼저 펼치면 잘 들어와요.",live
+category,c-work-pyeonjae-good-01,work,편재,good,"기회가 밖에서 오는 날, 보고는 먼저 하는 쪽이 유리해요.",live
+category,c-work-pyeonjae-good-02,work,편재,good,"새 제안이 들어오는 날, 작은 개선안을 하나 올려 보세요.",live
+category,c-money-pyeonjae-good-01,money,편재,good,"기회가 밖에서 오는 날, 작게라도 저축을 시작해 보세요.",live
+category,c-money-pyeonjae-good-02,money,편재,good,"새 제안이 들어오는 날, 구독 결제를 한 번 점검해 보세요.",live
+category,c-social-pyeonjae-good-01,social,편재,good,"기회가 밖에서 오는 날, 먼저 연락하면 관계가 부드러워져요.",live
+category,c-social-pyeonjae-good-02,social,편재,good,"새 제안이 들어오는 날, 모르는 사람에게 인사 한 번 해 보세요.",live
+category,c-health-pyeonjae-good-01,health,편재,good,"기회가 밖에서 오는 날, 물 한 잔과 산책 10분이 잘 맞아요.",live
+category,c-health-pyeonjae-good-02,health,편재,good,"새 제안이 들어오는 날, 일찍 자면 내일이 가벼워져요.",live
+category,c-fandom-pyeonjae-good-01,fandom,편재,good,"기회가 밖에서 오는 날, 직캠 한 편으로 기분을 충전해요.",live
+category,c-fandom-pyeonjae-good-02,fandom,편재,good,"새 제안이 들어오는 날, 최애 무대 하나 골라 끝까지 봐요.",live
+category,c-total-pyeonjae-neutral-01,total,편재,neutral,"작은 제안을 볼 날, 하던 일을 그대로 이어가면 무난해요.",live
+category,c-total-pyeonjae-neutral-02,total,편재,neutral,"계산해 볼 일이 있는 날, 새 일은 하나만 골라 보세요.",live
+category,c-love-pyeonjae-neutral-01,love,편재,neutral,"작은 제안을 볼 날, 연락은 짧고 다정하게 해 보세요.",live
+category,c-love-pyeonjae-neutral-02,love,편재,neutral,"계산해 볼 일이 있는 날, 상대의 속도를 한 번 확인해 보세요.",live
+category,c-study-pyeonjae-neutral-01,study,편재,neutral,"작은 제안을 볼 날, 복습 20분이면 감을 잡을 수 있어요.",live
+category,c-study-pyeonjae-neutral-02,study,편재,neutral,"계산해 볼 일이 있는 날, 한 과목만 골라 집중해 보세요.",live
+category,c-work-pyeonjae-neutral-01,work,편재,neutral,"작은 제안을 볼 날, 할 일 목록을 세 개로 줄여 보세요.",live
+category,c-work-pyeonjae-neutral-02,work,편재,neutral,"계산해 볼 일이 있는 날, 메일은 오전에 정리해 두세요.",live
+category,c-money-pyeonjae-neutral-01,money,편재,neutral,"작은 제안을 볼 날, 지출은 금액보다 횟수를 줄여요.",live
+category,c-money-pyeonjae-neutral-02,money,편재,neutral,"계산해 볼 일이 있는 날, 살 것과 갖고 싶은 것을 나눠 봐요.",live
+category,c-social-pyeonjae-neutral-01,social,편재,neutral,"작은 제안을 볼 날, 약속은 두 개까지만 잡아 두세요.",live
+category,c-social-pyeonjae-neutral-02,social,편재,neutral,"계산해 볼 일이 있는 날, 듣는 쪽으로 한 발 물러서 보세요.",live
+category,c-health-pyeonjae-neutral-01,health,편재,neutral,"작은 제안을 볼 날, 점심은 천천히, 저녁은 가볍게 먹어요.",live
+category,c-health-pyeonjae-neutral-02,health,편재,neutral,"계산해 볼 일이 있는 날, 목과 어깨를 자주 펴 주세요.",live
+category,c-fandom-pyeonjae-neutral-01,fandom,편재,neutral,"작은 제안을 볼 날, 좋아하는 곡 하나만 다시 들어 봐요.",live
+category,c-fandom-pyeonjae-neutral-02,fandom,편재,neutral,"계산해 볼 일이 있는 날, 덕질 예산은 미리 정해 두세요.",live
+category,c-total-pyeonjae-caution-01,total,편재,caution,"지출이 새기 쉬운 날, 일정은 한 칸씩 비워 두고 움직여요.",live
+category,c-total-pyeonjae-caution-02,total,편재,caution,"큰돈이 오가는 날, 중요한 결정은 내일로 미뤄도 괜찮아요.",live
+category,c-love-pyeonjae-caution-01,love,편재,caution,"지출이 새기 쉬운 날, 서운한 마음은 메모해 두고 천천히 말해요.",live
+category,c-love-pyeonjae-caution-02,love,편재,caution,"큰돈이 오가는 날, 확신 없는 약속은 잡지 않는 게 좋아요.",live
+category,c-study-pyeonjae-caution-01,study,편재,caution,"지출이 새기 쉬운 날, 벼락치기보다 짧게 나눠 여러 번 봐요.",live
+category,c-study-pyeonjae-caution-02,study,편재,caution,"큰돈이 오가는 날, 집중이 흐트러지면 5분 쉬고 앉아요.",live
+category,c-work-pyeonjae-caution-01,work,편재,caution,"지출이 새기 쉬운 날, 일은 하나씩 끝내고 다음으로 가요.",live
+category,c-work-pyeonjae-caution-02,work,편재,caution,"큰돈이 오가는 날, 말보다 문서로 남겨 두면 안전해요.",live
+category,c-money-pyeonjae-caution-01,money,편재,caution,"지출이 새기 쉬운 날, 큰 결제는 하루 뒤에 다시 보세요.",live
+category,c-money-pyeonjae-caution-02,money,편재,caution,"큰돈이 오가는 날, 현금이 나가는 일은 한 번 더 확인해요.",live
+category,c-social-pyeonjae-caution-01,social,편재,caution,"지출이 새기 쉬운 날, 오해는 하루 뒤에 풀어도 늦지 않아요.",live
+category,c-social-pyeonjae-caution-02,social,편재,caution,"큰돈이 오가는 날, 가벼운 농담은 한 번만 해요.",live
+category,c-health-pyeonjae-caution-01,health,편재,caution,"지출이 새기 쉬운 날, 무리한 운동보다 스트레칭이 좋아요.",live
+category,c-health-pyeonjae-caution-02,health,편재,caution,"큰돈이 오가는 날, 카페인은 오후 두 시 전까지만 마셔요.",live
+category,c-fandom-pyeonjae-caution-01,fandom,편재,caution,"지출이 새기 쉬운 날, 굿즈 결제는 하루 묵혀 두세요.",live
+category,c-fandom-pyeonjae-caution-02,fandom,편재,caution,"큰돈이 오가는 날, 알림은 잠깐 꺼 두고 쉬어 가요.",live
+category,c-total-jeongjae-good-01,total,정재,good,"꾸준함이 쌓이는 날, 먼저 시작한 일에서 좋은 소식이 와요.",live
+category,c-total-jeongjae-good-02,total,정재,good,"차분히 채우기 좋은 날, 미뤄 둔 일을 꺼내면 술술 풀려요.",live
+category,c-love-jeongjae-good-01,love,정재,good,"꾸준함이 쌓이는 날, 먼저 가볍게 안부를 건네 보세요.",live
+category,c-love-jeongjae-good-02,love,정재,good,"차분히 채우기 좋은 날, 칭찬 한마디가 관계를 데워 줘요.",live
+category,c-study-jeongjae-good-01,study,정재,good,"꾸준함이 쌓이는 날, 오전에 어려운 문제부터 풀어 보세요.",live
+category,c-study-jeongjae-good-02,study,정재,good,"차분히 채우기 좋은 날, 새 단원을 먼저 펼치면 잘 들어와요.",live
+category,c-work-jeongjae-good-01,work,정재,good,"꾸준함이 쌓이는 날, 보고는 먼저 하는 쪽이 유리해요.",live
+category,c-work-jeongjae-good-02,work,정재,good,"차분히 채우기 좋은 날, 작은 개선안을 하나 올려 보세요.",live
+category,c-money-jeongjae-good-01,money,정재,good,"꾸준함이 쌓이는 날, 작게라도 저축을 시작해 보세요.",live
+category,c-money-jeongjae-good-02,money,정재,good,"차분히 채우기 좋은 날, 구독 결제를 한 번 점검해 보세요.",live
+category,c-social-jeongjae-good-01,social,정재,good,"꾸준함이 쌓이는 날, 먼저 연락하면 관계가 부드러워져요.",live
+category,c-social-jeongjae-good-02,social,정재,good,"차분히 채우기 좋은 날, 모르는 사람에게 인사 한 번 해 보세요.",live
+category,c-health-jeongjae-good-01,health,정재,good,"꾸준함이 쌓이는 날, 물 한 잔과 산책 10분이 잘 맞아요.",live
+category,c-health-jeongjae-good-02,health,정재,good,"차분히 채우기 좋은 날, 일찍 자면 내일이 가벼워져요.",live
+category,c-fandom-jeongjae-good-01,fandom,정재,good,"꾸준함이 쌓이는 날, 직캠 한 편으로 기분을 충전해요.",live
+category,c-fandom-jeongjae-good-02,fandom,정재,good,"차분히 채우기 좋은 날, 최애 무대 하나 골라 끝까지 봐요.",live
+category,c-total-jeongjae-neutral-01,total,정재,neutral,"하던 일을 정리할 날, 하던 일을 그대로 이어가면 무난해요.",live
+category,c-total-jeongjae-neutral-02,total,정재,neutral,"순서대로 가면 되는 날, 새 일은 하나만 골라 보세요.",live
+category,c-love-jeongjae-neutral-01,love,정재,neutral,"하던 일을 정리할 날, 연락은 짧고 다정하게 해 보세요.",live
+category,c-love-jeongjae-neutral-02,love,정재,neutral,"순서대로 가면 되는 날, 상대의 속도를 한 번 확인해 보세요.",live
+category,c-study-jeongjae-neutral-01,study,정재,neutral,"하던 일을 정리할 날, 복습 20분이면 감을 잡을 수 있어요.",live
+category,c-study-jeongjae-neutral-02,study,정재,neutral,"순서대로 가면 되는 날, 한 과목만 골라 집중해 보세요.",live
+category,c-work-jeongjae-neutral-01,work,정재,neutral,"하던 일을 정리할 날, 할 일 목록을 세 개로 줄여 보세요.",live
+category,c-work-jeongjae-neutral-02,work,정재,neutral,"순서대로 가면 되는 날, 메일은 오전에 정리해 두세요.",live
+category,c-money-jeongjae-neutral-01,money,정재,neutral,"하던 일을 정리할 날, 지출은 금액보다 횟수를 줄여요.",live
+category,c-money-jeongjae-neutral-02,money,정재,neutral,"순서대로 가면 되는 날, 살 것과 갖고 싶은 것을 나눠 봐요.",live
+category,c-social-jeongjae-neutral-01,social,정재,neutral,"하던 일을 정리할 날, 약속은 두 개까지만 잡아 두세요.",live
+category,c-social-jeongjae-neutral-02,social,정재,neutral,"순서대로 가면 되는 날, 듣는 쪽으로 한 발 물러서 보세요.",live
+category,c-health-jeongjae-neutral-01,health,정재,neutral,"하던 일을 정리할 날, 점심은 천천히, 저녁은 가볍게 먹어요.",live
+category,c-health-jeongjae-neutral-02,health,정재,neutral,"순서대로 가면 되는 날, 목과 어깨를 자주 펴 주세요.",live
+category,c-fandom-jeongjae-neutral-01,fandom,정재,neutral,"하던 일을 정리할 날, 좋아하는 곡 하나만 다시 들어 봐요.",live
+category,c-fandom-jeongjae-neutral-02,fandom,정재,neutral,"순서대로 가면 되는 날, 덕질 예산은 미리 정해 두세요.",live
+category,c-total-jeongjae-caution-01,total,정재,caution,"무리한 확장은 금물인 날, 일정은 한 칸씩 비워 두고 움직여요.",live
+category,c-total-jeongjae-caution-02,total,정재,caution,"지출을 확인할 날, 중요한 결정은 내일로 미뤄도 괜찮아요.",live
+category,c-love-jeongjae-caution-01,love,정재,caution,"무리한 확장은 금물인 날, 서운한 마음은 메모해 두고 천천히 말해요.",live
+category,c-love-jeongjae-caution-02,love,정재,caution,"지출을 확인할 날, 확신 없는 약속은 잡지 않는 게 좋아요.",live
+category,c-study-jeongjae-caution-01,study,정재,caution,"무리한 확장은 금물인 날, 벼락치기보다 짧게 나눠 여러 번 봐요.",live
+category,c-study-jeongjae-caution-02,study,정재,caution,"지출을 확인할 날, 집중이 흐트러지면 5분 쉬고 앉아요.",live
+category,c-work-jeongjae-caution-01,work,정재,caution,"무리한 확장은 금물인 날, 일은 하나씩 끝내고 다음으로 가요.",live
+category,c-work-jeongjae-caution-02,work,정재,caution,"지출을 확인할 날, 말보다 문서로 남겨 두면 안전해요.",live
+category,c-money-jeongjae-caution-01,money,정재,caution,"무리한 확장은 금물인 날, 큰 결제는 하루 뒤에 다시 보세요.",live
+category,c-money-jeongjae-caution-02,money,정재,caution,"지출을 확인할 날, 현금이 나가는 일은 한 번 더 확인해요.",live
+category,c-social-jeongjae-caution-01,social,정재,caution,"무리한 확장은 금물인 날, 오해는 하루 뒤에 풀어도 늦지 않아요.",live
+category,c-social-jeongjae-caution-02,social,정재,caution,"지출을 확인할 날, 가벼운 농담은 한 번만 해요.",live
+category,c-health-jeongjae-caution-01,health,정재,caution,"무리한 확장은 금물인 날, 무리한 운동보다 스트레칭이 좋아요.",live
+category,c-health-jeongjae-caution-02,health,정재,caution,"지출을 확인할 날, 카페인은 오후 두 시 전까지만 마셔요.",live
+category,c-fandom-jeongjae-caution-01,fandom,정재,caution,"무리한 확장은 금물인 날, 굿즈 결제는 하루 묵혀 두세요.",live
+category,c-fandom-jeongjae-caution-02,fandom,정재,caution,"지출을 확인할 날, 알림은 잠깐 꺼 두고 쉬어 가요.",live
+category,c-total-pyeongwan-good-01,total,편관,good,"긴장이 성과로 바뀌는 날, 먼저 시작한 일에서 좋은 소식이 와요.",live
+category,c-total-pyeongwan-good-02,total,편관,good,"밀어붙이면 풀리는 날, 미뤄 둔 일을 꺼내면 술술 풀려요.",live
+category,c-love-pyeongwan-good-01,love,편관,good,"긴장이 성과로 바뀌는 날, 먼저 가볍게 안부를 건네 보세요.",live
+category,c-love-pyeongwan-good-02,love,편관,good,"밀어붙이면 풀리는 날, 칭찬 한마디가 관계를 데워 줘요.",live
+category,c-study-pyeongwan-good-01,study,편관,good,"긴장이 성과로 바뀌는 날, 오전에 어려운 문제부터 풀어 보세요.",live
+category,c-study-pyeongwan-good-02,study,편관,good,"밀어붙이면 풀리는 날, 새 단원을 먼저 펼치면 잘 들어와요.",live
+category,c-work-pyeongwan-good-01,work,편관,good,"긴장이 성과로 바뀌는 날, 보고는 먼저 하는 쪽이 유리해요.",live
+category,c-work-pyeongwan-good-02,work,편관,good,"밀어붙이면 풀리는 날, 작은 개선안을 하나 올려 보세요.",live
+category,c-money-pyeongwan-good-01,money,편관,good,"긴장이 성과로 바뀌는 날, 작게라도 저축을 시작해 보세요.",live
+category,c-money-pyeongwan-good-02,money,편관,good,"밀어붙이면 풀리는 날, 구독 결제를 한 번 점검해 보세요.",live
+category,c-social-pyeongwan-good-01,social,편관,good,"긴장이 성과로 바뀌는 날, 먼저 연락하면 관계가 부드러워져요.",live
+category,c-social-pyeongwan-good-02,social,편관,good,"밀어붙이면 풀리는 날, 모르는 사람에게 인사 한 번 해 보세요.",live
+category,c-health-pyeongwan-good-01,health,편관,good,"긴장이 성과로 바뀌는 날, 물 한 잔과 산책 10분이 잘 맞아요.",live
+category,c-health-pyeongwan-good-02,health,편관,good,"밀어붙이면 풀리는 날, 일찍 자면 내일이 가벼워져요.",live
+category,c-fandom-pyeongwan-good-01,fandom,편관,good,"긴장이 성과로 바뀌는 날, 직캠 한 편으로 기분을 충전해요.",live
+category,c-fandom-pyeongwan-good-02,fandom,편관,good,"밀어붙이면 풀리는 날, 최애 무대 하나 골라 끝까지 봐요.",live
+category,c-total-pyeongwan-neutral-01,total,편관,neutral,"해야 할 일이 보이는 날, 하던 일을 그대로 이어가면 무난해요.",live
+category,c-total-pyeongwan-neutral-02,total,편관,neutral,"부담을 나눠 볼 날, 새 일은 하나만 골라 보세요.",live
+category,c-love-pyeongwan-neutral-01,love,편관,neutral,"해야 할 일이 보이는 날, 연락은 짧고 다정하게 해 보세요.",live
+category,c-love-pyeongwan-neutral-02,love,편관,neutral,"부담을 나눠 볼 날, 상대의 속도를 한 번 확인해 보세요.",live
+category,c-study-pyeongwan-neutral-01,study,편관,neutral,"해야 할 일이 보이는 날, 복습 20분이면 감을 잡을 수 있어요.",live
+category,c-study-pyeongwan-neutral-02,study,편관,neutral,"부담을 나눠 볼 날, 한 과목만 골라 집중해 보세요.",live
+category,c-work-pyeongwan-neutral-01,work,편관,neutral,"해야 할 일이 보이는 날, 할 일 목록을 세 개로 줄여 보세요.",live
+category,c-work-pyeongwan-neutral-02,work,편관,neutral,"부담을 나눠 볼 날, 메일은 오전에 정리해 두세요.",live
+category,c-money-pyeongwan-neutral-01,money,편관,neutral,"해야 할 일이 보이는 날, 지출은 금액보다 횟수를 줄여요.",live
+category,c-money-pyeongwan-neutral-02,money,편관,neutral,"부담을 나눠 볼 날, 살 것과 갖고 싶은 것을 나눠 봐요.",live
+category,c-social-pyeongwan-neutral-01,social,편관,neutral,"해야 할 일이 보이는 날, 약속은 두 개까지만 잡아 두세요.",live
+category,c-social-pyeongwan-neutral-02,social,편관,neutral,"부담을 나눠 볼 날, 듣는 쪽으로 한 발 물러서 보세요.",live
+category,c-health-pyeongwan-neutral-01,health,편관,neutral,"해야 할 일이 보이는 날, 점심은 천천히, 저녁은 가볍게 먹어요.",live
+category,c-health-pyeongwan-neutral-02,health,편관,neutral,"부담을 나눠 볼 날, 목과 어깨를 자주 펴 주세요.",live
+category,c-fandom-pyeongwan-neutral-01,fandom,편관,neutral,"해야 할 일이 보이는 날, 좋아하는 곡 하나만 다시 들어 봐요.",live
+category,c-fandom-pyeongwan-neutral-02,fandom,편관,neutral,"부담을 나눠 볼 날, 덕질 예산은 미리 정해 두세요.",live
+category,c-total-pyeongwan-caution-01,total,편관,caution,"부담이 크게 느껴지는 날, 일정은 한 칸씩 비워 두고 움직여요.",live
+category,c-total-pyeongwan-caution-02,total,편관,caution,"압박이 세지는 날, 중요한 결정은 내일로 미뤄도 괜찮아요.",live
+category,c-love-pyeongwan-caution-01,love,편관,caution,"부담이 크게 느껴지는 날, 서운한 마음은 메모해 두고 천천히 말해요.",live
+category,c-love-pyeongwan-caution-02,love,편관,caution,"압박이 세지는 날, 확신 없는 약속은 잡지 않는 게 좋아요.",live
+category,c-study-pyeongwan-caution-01,study,편관,caution,"부담이 크게 느껴지는 날, 벼락치기보다 짧게 나눠 여러 번 봐요.",live
+category,c-study-pyeongwan-caution-02,study,편관,caution,"압박이 세지는 날, 집중이 흐트러지면 5분 쉬고 앉아요.",live
+category,c-work-pyeongwan-caution-01,work,편관,caution,"부담이 크게 느껴지는 날, 일은 하나씩 끝내고 다음으로 가요.",live
+category,c-work-pyeongwan-caution-02,work,편관,caution,"압박이 세지는 날, 말보다 문서로 남겨 두면 안전해요.",live
+category,c-money-pyeongwan-caution-01,money,편관,caution,"부담이 크게 느껴지는 날, 큰 결제는 하루 뒤에 다시 보세요.",live
+category,c-money-pyeongwan-caution-02,money,편관,caution,"압박이 세지는 날, 현금이 나가는 일은 한 번 더 확인해요.",live
+category,c-social-pyeongwan-caution-01,social,편관,caution,"부담이 크게 느껴지는 날, 오해는 하루 뒤에 풀어도 늦지 않아요.",live
+category,c-social-pyeongwan-caution-02,social,편관,caution,"압박이 세지는 날, 가벼운 농담은 한 번만 해요.",live
+category,c-health-pyeongwan-caution-01,health,편관,caution,"부담이 크게 느껴지는 날, 무리한 운동보다 스트레칭이 좋아요.",live
+category,c-health-pyeongwan-caution-02,health,편관,caution,"압박이 세지는 날, 카페인은 오후 두 시 전까지만 마셔요.",live
+category,c-fandom-pyeongwan-caution-01,fandom,편관,caution,"부담이 크게 느껴지는 날, 굿즈 결제는 하루 묵혀 두세요.",live
+category,c-fandom-pyeongwan-caution-02,fandom,편관,caution,"압박이 세지는 날, 알림은 잠깐 꺼 두고 쉬어 가요.",live
+category,c-total-jeonggwan-good-01,total,정관,good,"약속이 힘이 되는 날, 먼저 시작한 일에서 좋은 소식이 와요.",live
+category,c-total-jeonggwan-good-02,total,정관,good,"인정받기 좋은 날, 미뤄 둔 일을 꺼내면 술술 풀려요.",live
+category,c-love-jeonggwan-good-01,love,정관,good,"약속이 힘이 되는 날, 먼저 가볍게 안부를 건네 보세요.",live
+category,c-love-jeonggwan-good-02,love,정관,good,"인정받기 좋은 날, 칭찬 한마디가 관계를 데워 줘요.",live
+category,c-study-jeonggwan-good-01,study,정관,good,"약속이 힘이 되는 날, 오전에 어려운 문제부터 풀어 보세요.",live
+category,c-study-jeonggwan-good-02,study,정관,good,"인정받기 좋은 날, 새 단원을 먼저 펼치면 잘 들어와요.",live
+category,c-work-jeonggwan-good-01,work,정관,good,"약속이 힘이 되는 날, 보고는 먼저 하는 쪽이 유리해요.",live
+category,c-work-jeonggwan-good-02,work,정관,good,"인정받기 좋은 날, 작은 개선안을 하나 올려 보세요.",live
+category,c-money-jeonggwan-good-01,money,정관,good,"약속이 힘이 되는 날, 작게라도 저축을 시작해 보세요.",live
+category,c-money-jeonggwan-good-02,money,정관,good,"인정받기 좋은 날, 구독 결제를 한 번 점검해 보세요.",live
+category,c-social-jeonggwan-good-01,social,정관,good,"약속이 힘이 되는 날, 먼저 연락하면 관계가 부드러워져요.",live
+category,c-social-jeonggwan-good-02,social,정관,good,"인정받기 좋은 날, 모르는 사람에게 인사 한 번 해 보세요.",live
+category,c-health-jeonggwan-good-01,health,정관,good,"약속이 힘이 되는 날, 물 한 잔과 산책 10분이 잘 맞아요.",live
+category,c-health-jeonggwan-good-02,health,정관,good,"인정받기 좋은 날, 일찍 자면 내일이 가벼워져요.",live
+category,c-fandom-jeonggwan-good-01,fandom,정관,good,"약속이 힘이 되는 날, 직캠 한 편으로 기분을 충전해요.",live
+category,c-fandom-jeonggwan-good-02,fandom,정관,good,"인정받기 좋은 날, 최애 무대 하나 골라 끝까지 봐요.",live
+category,c-total-jeonggwan-neutral-01,total,정관,neutral,"순서대로 하면 풀리는 날, 하던 일을 그대로 이어가면 무난해요.",live
+category,c-total-jeonggwan-neutral-02,total,정관,neutral,"기본을 지키면 되는 날, 새 일은 하나만 골라 보세요.",live
+category,c-love-jeonggwan-neutral-01,love,정관,neutral,"순서대로 하면 풀리는 날, 연락은 짧고 다정하게 해 보세요.",live
+category,c-love-jeonggwan-neutral-02,love,정관,neutral,"기본을 지키면 되는 날, 상대의 속도를 한 번 확인해 보세요.",live
+category,c-study-jeonggwan-neutral-01,study,정관,neutral,"순서대로 하면 풀리는 날, 복습 20분이면 감을 잡을 수 있어요.",live
+category,c-study-jeonggwan-neutral-02,study,정관,neutral,"기본을 지키면 되는 날, 한 과목만 골라 집중해 보세요.",live
+category,c-work-jeonggwan-neutral-01,work,정관,neutral,"순서대로 하면 풀리는 날, 할 일 목록을 세 개로 줄여 보세요.",live
+category,c-work-jeonggwan-neutral-02,work,정관,neutral,"기본을 지키면 되는 날, 메일은 오전에 정리해 두세요.",live
+category,c-money-jeonggwan-neutral-01,money,정관,neutral,"순서대로 하면 풀리는 날, 지출은 금액보다 횟수를 줄여요.",live
+category,c-money-jeonggwan-neutral-02,money,정관,neutral,"기본을 지키면 되는 날, 살 것과 갖고 싶은 것을 나눠 봐요.",live
+category,c-social-jeonggwan-neutral-01,social,정관,neutral,"순서대로 하면 풀리는 날, 약속은 두 개까지만 잡아 두세요.",live
+category,c-social-jeonggwan-neutral-02,social,정관,neutral,"기본을 지키면 되는 날, 듣는 쪽으로 한 발 물러서 보세요.",live
+category,c-health-jeonggwan-neutral-01,health,정관,neutral,"순서대로 하면 풀리는 날, 점심은 천천히, 저녁은 가볍게 먹어요.",live
+category,c-health-jeonggwan-neutral-02,health,정관,neutral,"기본을 지키면 되는 날, 목과 어깨를 자주 펴 주세요.",live
+category,c-fandom-jeonggwan-neutral-01,fandom,정관,neutral,"순서대로 하면 풀리는 날, 좋아하는 곡 하나만 다시 들어 봐요.",live
+category,c-fandom-jeonggwan-neutral-02,fandom,정관,neutral,"기본을 지키면 되는 날, 덕질 예산은 미리 정해 두세요.",live
+category,c-total-jeonggwan-caution-01,total,정관,caution,"규칙이 답답한 날, 일정은 한 칸씩 비워 두고 움직여요.",live
+category,c-total-jeonggwan-caution-02,total,정관,caution,"책임이 무거운 날, 중요한 결정은 내일로 미뤄도 괜찮아요.",live
+category,c-love-jeonggwan-caution-01,love,정관,caution,"규칙이 답답한 날, 서운한 마음은 메모해 두고 천천히 말해요.",live
+category,c-love-jeonggwan-caution-02,love,정관,caution,"책임이 무거운 날, 확신 없는 약속은 잡지 않는 게 좋아요.",live
+category,c-study-jeonggwan-caution-01,study,정관,caution,"규칙이 답답한 날, 벼락치기보다 짧게 나눠 여러 번 봐요.",live
+category,c-study-jeonggwan-caution-02,study,정관,caution,"책임이 무거운 날, 집중이 흐트러지면 5분 쉬고 앉아요.",live
+category,c-work-jeonggwan-caution-01,work,정관,caution,"규칙이 답답한 날, 일은 하나씩 끝내고 다음으로 가요.",live
+category,c-work-jeonggwan-caution-02,work,정관,caution,"책임이 무거운 날, 말보다 문서로 남겨 두면 안전해요.",live
+category,c-money-jeonggwan-caution-01,money,정관,caution,"규칙이 답답한 날, 큰 결제는 하루 뒤에 다시 보세요.",live
+category,c-money-jeonggwan-caution-02,money,정관,caution,"책임이 무거운 날, 현금이 나가는 일은 한 번 더 확인해요.",live
+category,c-social-jeonggwan-caution-01,social,정관,caution,"규칙이 답답한 날, 오해는 하루 뒤에 풀어도 늦지 않아요.",live
+category,c-social-jeonggwan-caution-02,social,정관,caution,"책임이 무거운 날, 가벼운 농담은 한 번만 해요.",live
+category,c-health-jeonggwan-caution-01,health,정관,caution,"규칙이 답답한 날, 무리한 운동보다 스트레칭이 좋아요.",live
+category,c-health-jeonggwan-caution-02,health,정관,caution,"책임이 무거운 날, 카페인은 오후 두 시 전까지만 마셔요.",live
+category,c-fandom-jeonggwan-caution-01,fandom,정관,caution,"규칙이 답답한 날, 굿즈 결제는 하루 묵혀 두세요.",live
+category,c-fandom-jeonggwan-caution-02,fandom,정관,caution,"책임이 무거운 날, 알림은 잠깐 꺼 두고 쉬어 가요.",live
+category,c-total-pyeonin-good-01,total,편인,good,"영감이 잘 떠오르는 날, 먼저 시작한 일에서 좋은 소식이 와요.",live
+category,c-total-pyeonin-good-02,total,편인,good,"아이디어가 트이는 날, 미뤄 둔 일을 꺼내면 술술 풀려요.",live
+category,c-love-pyeonin-good-01,love,편인,good,"영감이 잘 떠오르는 날, 먼저 가볍게 안부를 건네 보세요.",live
+category,c-love-pyeonin-good-02,love,편인,good,"아이디어가 트이는 날, 칭찬 한마디가 관계를 데워 줘요.",live
+category,c-study-pyeonin-good-01,study,편인,good,"영감이 잘 떠오르는 날, 오전에 어려운 문제부터 풀어 보세요.",live
+category,c-study-pyeonin-good-02,study,편인,good,"아이디어가 트이는 날, 새 단원을 먼저 펼치면 잘 들어와요.",live
+category,c-work-pyeonin-good-01,work,편인,good,"영감이 잘 떠오르는 날, 보고는 먼저 하는 쪽이 유리해요.",live
+category,c-work-pyeonin-good-02,work,편인,good,"아이디어가 트이는 날, 작은 개선안을 하나 올려 보세요.",live
+category,c-money-pyeonin-good-01,money,편인,good,"영감이 잘 떠오르는 날, 작게라도 저축을 시작해 보세요.",live
+category,c-money-pyeonin-good-02,money,편인,good,"아이디어가 트이는 날, 구독 결제를 한 번 점검해 보세요.",live
+category,c-social-pyeonin-good-01,social,편인,good,"영감이 잘 떠오르는 날, 먼저 연락하면 관계가 부드러워져요.",live
+category,c-social-pyeonin-good-02,social,편인,good,"아이디어가 트이는 날, 모르는 사람에게 인사 한 번 해 보세요.",live
+category,c-health-pyeonin-good-01,health,편인,good,"영감이 잘 떠오르는 날, 물 한 잔과 산책 10분이 잘 맞아요.",live
+category,c-health-pyeonin-good-02,health,편인,good,"아이디어가 트이는 날, 일찍 자면 내일이 가벼워져요.",live
+category,c-fandom-pyeonin-good-01,fandom,편인,good,"영감이 잘 떠오르는 날, 직캠 한 편으로 기분을 충전해요.",live
+category,c-fandom-pyeonin-good-02,fandom,편인,good,"아이디어가 트이는 날, 최애 무대 하나 골라 끝까지 봐요.",live
+category,c-total-pyeonin-neutral-01,total,편인,neutral,"생각이 많아지는 날, 하던 일을 그대로 이어가면 무난해요.",live
+category,c-total-pyeonin-neutral-02,total,편인,neutral,"혼자 정리하기 좋은 날, 새 일은 하나만 골라 보세요.",live
+category,c-love-pyeonin-neutral-01,love,편인,neutral,"생각이 많아지는 날, 연락은 짧고 다정하게 해 보세요.",live
+category,c-love-pyeonin-neutral-02,love,편인,neutral,"혼자 정리하기 좋은 날, 상대의 속도를 한 번 확인해 보세요.",live
+category,c-study-pyeonin-neutral-01,study,편인,neutral,"생각이 많아지는 날, 복습 20분이면 감을 잡을 수 있어요.",live
+category,c-study-pyeonin-neutral-02,study,편인,neutral,"혼자 정리하기 좋은 날, 한 과목만 골라 집중해 보세요.",live
+category,c-work-pyeonin-neutral-01,work,편인,neutral,"생각이 많아지는 날, 할 일 목록을 세 개로 줄여 보세요.",live
+category,c-work-pyeonin-neutral-02,work,편인,neutral,"혼자 정리하기 좋은 날, 메일은 오전에 정리해 두세요.",live
+category,c-money-pyeonin-neutral-01,money,편인,neutral,"생각이 많아지는 날, 지출은 금액보다 횟수를 줄여요.",live
+category,c-money-pyeonin-neutral-02,money,편인,neutral,"혼자 정리하기 좋은 날, 살 것과 갖고 싶은 것을 나눠 봐요.",live
+category,c-social-pyeonin-neutral-01,social,편인,neutral,"생각이 많아지는 날, 약속은 두 개까지만 잡아 두세요.",live
+category,c-social-pyeonin-neutral-02,social,편인,neutral,"혼자 정리하기 좋은 날, 듣는 쪽으로 한 발 물러서 보세요.",live
+category,c-health-pyeonin-neutral-01,health,편인,neutral,"생각이 많아지는 날, 점심은 천천히, 저녁은 가볍게 먹어요.",live
+category,c-health-pyeonin-neutral-02,health,편인,neutral,"혼자 정리하기 좋은 날, 목과 어깨를 자주 펴 주세요.",live
+category,c-fandom-pyeonin-neutral-01,fandom,편인,neutral,"생각이 많아지는 날, 좋아하는 곡 하나만 다시 들어 봐요.",live
+category,c-fandom-pyeonin-neutral-02,fandom,편인,neutral,"혼자 정리하기 좋은 날, 덕질 예산은 미리 정해 두세요.",live
+category,c-total-pyeonin-caution-01,total,편인,caution,"집중이 흩어지기 쉬운 날, 일정은 한 칸씩 비워 두고 움직여요.",live
+category,c-total-pyeonin-caution-02,total,편인,caution,"생각이 꼬이기 쉬운 날, 중요한 결정은 내일로 미뤄도 괜찮아요.",live
+category,c-love-pyeonin-caution-01,love,편인,caution,"집중이 흩어지기 쉬운 날, 서운한 마음은 메모해 두고 천천히 말해요.",live
+category,c-love-pyeonin-caution-02,love,편인,caution,"생각이 꼬이기 쉬운 날, 확신 없는 약속은 잡지 않는 게 좋아요.",live
+category,c-study-pyeonin-caution-01,study,편인,caution,"집중이 흩어지기 쉬운 날, 벼락치기보다 짧게 나눠 여러 번 봐요.",live
+category,c-study-pyeonin-caution-02,study,편인,caution,"생각이 꼬이기 쉬운 날, 집중이 흐트러지면 5분 쉬고 앉아요.",live
+category,c-work-pyeonin-caution-01,work,편인,caution,"집중이 흩어지기 쉬운 날, 일은 하나씩 끝내고 다음으로 가요.",live
+category,c-work-pyeonin-caution-02,work,편인,caution,"생각이 꼬이기 쉬운 날, 말보다 문서로 남겨 두면 안전해요.",live
+category,c-money-pyeonin-caution-01,money,편인,caution,"집중이 흩어지기 쉬운 날, 큰 결제는 하루 뒤에 다시 보세요.",live
+category,c-money-pyeonin-caution-02,money,편인,caution,"생각이 꼬이기 쉬운 날, 현금이 나가는 일은 한 번 더 확인해요.",live
+category,c-social-pyeonin-caution-01,social,편인,caution,"집중이 흩어지기 쉬운 날, 오해는 하루 뒤에 풀어도 늦지 않아요.",live
+category,c-social-pyeonin-caution-02,social,편인,caution,"생각이 꼬이기 쉬운 날, 가벼운 농담은 한 번만 해요.",live
+category,c-health-pyeonin-caution-01,health,편인,caution,"집중이 흩어지기 쉬운 날, 무리한 운동보다 스트레칭이 좋아요.",live
+category,c-health-pyeonin-caution-02,health,편인,caution,"생각이 꼬이기 쉬운 날, 카페인은 오후 두 시 전까지만 마셔요.",live
+category,c-fandom-pyeonin-caution-01,fandom,편인,caution,"집중이 흩어지기 쉬운 날, 굿즈 결제는 하루 묵혀 두세요.",live
+category,c-fandom-pyeonin-caution-02,fandom,편인,caution,"생각이 꼬이기 쉬운 날, 알림은 잠깐 꺼 두고 쉬어 가요.",live
+category,c-total-jeongin-good-01,total,정인,good,"배움이 따르는 날, 먼저 시작한 일에서 좋은 소식이 와요.",live
+category,c-total-jeongin-good-02,total,정인,good,"도움을 받기 좋은 날, 미뤄 둔 일을 꺼내면 술술 풀려요.",live
+category,c-love-jeongin-good-01,love,정인,good,"배움이 따르는 날, 먼저 가볍게 안부를 건네 보세요.",live
+category,c-love-jeongin-good-02,love,정인,good,"도움을 받기 좋은 날, 칭찬 한마디가 관계를 데워 줘요.",live
+category,c-study-jeongin-good-01,study,정인,good,"배움이 따르는 날, 오전에 어려운 문제부터 풀어 보세요.",live
+category,c-study-jeongin-good-02,study,정인,good,"도움을 받기 좋은 날, 새 단원을 먼저 펼치면 잘 들어와요.",live
+category,c-work-jeongin-good-01,work,정인,good,"배움이 따르는 날, 보고는 먼저 하는 쪽이 유리해요.",live
+category,c-work-jeongin-good-02,work,정인,good,"도움을 받기 좋은 날, 작은 개선안을 하나 올려 보세요.",live
+category,c-money-jeongin-good-01,money,정인,good,"배움이 따르는 날, 작게라도 저축을 시작해 보세요.",live
+category,c-money-jeongin-good-02,money,정인,good,"도움을 받기 좋은 날, 구독 결제를 한 번 점검해 보세요.",live
+category,c-social-jeongin-good-01,social,정인,good,"배움이 따르는 날, 먼저 연락하면 관계가 부드러워져요.",live
+category,c-social-jeongin-good-02,social,정인,good,"도움을 받기 좋은 날, 모르는 사람에게 인사 한 번 해 보세요.",live
+category,c-health-jeongin-good-01,health,정인,good,"배움이 따르는 날, 물 한 잔과 산책 10분이 잘 맞아요.",live
+category,c-health-jeongin-good-02,health,정인,good,"도움을 받기 좋은 날, 일찍 자면 내일이 가벼워져요.",live
+category,c-fandom-jeongin-good-01,fandom,정인,good,"배움이 따르는 날, 직캠 한 편으로 기분을 충전해요.",live
+category,c-fandom-jeongin-good-02,fandom,정인,good,"도움을 받기 좋은 날, 최애 무대 하나 골라 끝까지 봐요.",live
+category,c-total-jeongin-neutral-01,total,정인,neutral,"물어보면 답이 오는 날, 하던 일을 그대로 이어가면 무난해요.",live
+category,c-total-jeongin-neutral-02,total,정인,neutral,"차분히 배우면 되는 날, 새 일은 하나만 골라 보세요.",live
+category,c-love-jeongin-neutral-01,love,정인,neutral,"물어보면 답이 오는 날, 연락은 짧고 다정하게 해 보세요.",live
+category,c-love-jeongin-neutral-02,love,정인,neutral,"차분히 배우면 되는 날, 상대의 속도를 한 번 확인해 보세요.",live
+category,c-study-jeongin-neutral-01,study,정인,neutral,"물어보면 답이 오는 날, 복습 20분이면 감을 잡을 수 있어요.",live
+category,c-study-jeongin-neutral-02,study,정인,neutral,"차분히 배우면 되는 날, 한 과목만 골라 집중해 보세요.",live
+category,c-work-jeongin-neutral-01,work,정인,neutral,"물어보면 답이 오는 날, 할 일 목록을 세 개로 줄여 보세요.",live
+category,c-work-jeongin-neutral-02,work,정인,neutral,"차분히 배우면 되는 날, 메일은 오전에 정리해 두세요.",live
+category,c-money-jeongin-neutral-01,money,정인,neutral,"물어보면 답이 오는 날, 지출은 금액보다 횟수를 줄여요.",live
+category,c-money-jeongin-neutral-02,money,정인,neutral,"차분히 배우면 되는 날, 살 것과 갖고 싶은 것을 나눠 봐요.",live
+category,c-social-jeongin-neutral-01,social,정인,neutral,"물어보면 답이 오는 날, 약속은 두 개까지만 잡아 두세요.",live
+category,c-social-jeongin-neutral-02,social,정인,neutral,"차분히 배우면 되는 날, 듣는 쪽으로 한 발 물러서 보세요.",live
+category,c-health-jeongin-neutral-01,health,정인,neutral,"물어보면 답이 오는 날, 점심은 천천히, 저녁은 가볍게 먹어요.",live
+category,c-health-jeongin-neutral-02,health,정인,neutral,"차분히 배우면 되는 날, 목과 어깨를 자주 펴 주세요.",live
+category,c-fandom-jeongin-neutral-01,fandom,정인,neutral,"물어보면 답이 오는 날, 좋아하는 곡 하나만 다시 들어 봐요.",live
+category,c-fandom-jeongin-neutral-02,fandom,정인,neutral,"차분히 배우면 되는 날, 덕질 예산은 미리 정해 두세요.",live
+category,c-total-jeongin-caution-01,total,정인,caution,"기대가 커지기 쉬운 날, 일정은 한 칸씩 비워 두고 움직여요.",live
+category,c-total-jeongin-caution-02,total,정인,caution,"의지하고 싶은 날, 중요한 결정은 내일로 미뤄도 괜찮아요.",live
+category,c-love-jeongin-caution-01,love,정인,caution,"기대가 커지기 쉬운 날, 서운한 마음은 메모해 두고 천천히 말해요.",live
+category,c-love-jeongin-caution-02,love,정인,caution,"의지하고 싶은 날, 확신 없는 약속은 잡지 않는 게 좋아요.",live
+category,c-study-jeongin-caution-01,study,정인,caution,"기대가 커지기 쉬운 날, 벼락치기보다 짧게 나눠 여러 번 봐요.",live
+category,c-study-jeongin-caution-02,study,정인,caution,"의지하고 싶은 날, 집중이 흐트러지면 5분 쉬고 앉아요.",live
+category,c-work-jeongin-caution-01,work,정인,caution,"기대가 커지기 쉬운 날, 일은 하나씩 끝내고 다음으로 가요.",live
+category,c-work-jeongin-caution-02,work,정인,caution,"의지하고 싶은 날, 말보다 문서로 남겨 두면 안전해요.",live
+category,c-money-jeongin-caution-01,money,정인,caution,"기대가 커지기 쉬운 날, 큰 결제는 하루 뒤에 다시 보세요.",live
+category,c-money-jeongin-caution-02,money,정인,caution,"의지하고 싶은 날, 현금이 나가는 일은 한 번 더 확인해요.",live
+category,c-social-jeongin-caution-01,social,정인,caution,"기대가 커지기 쉬운 날, 오해는 하루 뒤에 풀어도 늦지 않아요.",live
+category,c-social-jeongin-caution-02,social,정인,caution,"의지하고 싶은 날, 가벼운 농담은 한 번만 해요.",live
+category,c-health-jeongin-caution-01,health,정인,caution,"기대가 커지기 쉬운 날, 무리한 운동보다 스트레칭이 좋아요.",live
+category,c-health-jeongin-caution-02,health,정인,caution,"의지하고 싶은 날, 카페인은 오후 두 시 전까지만 마셔요.",live
+category,c-fandom-jeongin-caution-01,fandom,정인,caution,"기대가 커지기 쉬운 날, 굿즈 결제는 하루 묵혀 두세요.",live
+category,c-fandom-jeongin-caution-02,fandom,정인,caution,"의지하고 싶은 날, 알림은 잠깐 꺼 두고 쉬어 가요.",live
+tip,t-total-01,total,*,*,물 한 잔 마시고 5분 스트레칭해요.,live
+tip,t-total-02,total,*,*,오늘 할 일 세 가지만 적어 두세요.,live
+tip,t-total-03,total,*,*,미뤄 둔 연락 하나를 먼저 해 보세요.,live
+tip,t-total-04,total,*,*,가방을 정리하면 기분이 가벼워져요.,live
+tip,t-total-05,total,*,*,점심 뒤 10분 산책을 넣어 보세요.,live
+tip,t-total-06,total,*,*,저녁에 좋았던 일 하나를 적어 보세요.,live
+tip,t-total-07,total,*,*,새로 시작하기보다 마무리에 집중해요.,live
+tip,t-total-08,total,*,*,휴대폰 알림을 30분만 꺼 두세요.,live
+tip,t-total-09,total,*,*,{luckyTime}에 물 한 잔 마시고 5분 스트레칭해요.,live
+tip,t-total-10,total,*,*,{luckyTime}에 오늘 할 일 세 가지만 적어 두세요.,live
+tip,t-total-11,total,*,*,{luckyTime}에 미뤄 둔 연락 하나를 먼저 해 보세요.,live
+tip,t-total-12,total,*,*,{luckyTime}에 가방을 정리하면 기분이 가벼워져요.,live
+tip,t-total-13,total,*,*,{luckyTime}에 점심 뒤 10분 산책을 넣어 보세요.,live
+tip,t-total-14,total,*,*,{luckyTime}에 저녁에 좋았던 일 하나를 적어 보세요.,live
+tip,t-total-15,total,*,*,{luckyTime}에 새로 시작하기보다 마무리에 집중해요.,live
+tip,t-total-16,total,*,*,{luckyTime}에 휴대폰 알림을 30분만 꺼 두세요.,live
+tip,t-love-01,love,*,*,먼저 안부를 가볍게 건네 보세요.,live
+tip,t-love-02,love,*,*,칭찬은 구체적으로 한마디 해 보세요.,live
+tip,t-love-03,love,*,*,답장은 짧아도 다정하게 보내세요.,live
+tip,t-love-04,love,*,*,상대 이야기를 끝까지 들어 주세요.,live
+tip,t-love-05,love,*,*,약속 시간은 10분 일찍 도착해요.,live
+tip,t-love-06,love,*,*,서운한 건 메모해 두고 천천히 말해요.,live
+tip,t-love-07,love,*,*,사진 한 장을 함께 남겨 보세요.,live
+tip,t-love-08,love,*,*,고마운 마음을 말로 표현해 보세요.,live
+tip,t-love-09,love,*,*,{luckyTime}에 먼저 안부를 가볍게 건네 보세요.,live
+tip,t-love-10,love,*,*,{luckyTime}에 칭찬은 구체적으로 한마디 해 보세요.,live
+tip,t-love-11,love,*,*,{luckyTime}에 답장은 짧아도 다정하게 보내세요.,live
+tip,t-love-12,love,*,*,{luckyTime}에 상대 이야기를 끝까지 들어 주세요.,live
+tip,t-love-13,love,*,*,{luckyTime}에 약속 시간은 10분 일찍 도착해요.,live
+tip,t-love-14,love,*,*,{luckyTime}에 서운한 건 메모해 두고 천천히 말해요.,live
+tip,t-love-15,love,*,*,{luckyTime}에 사진 한 장을 함께 남겨 보세요.,live
+tip,t-love-16,love,*,*,{luckyTime}에 고마운 마음을 말로 표현해 보세요.,live
+tip,t-study-01,study,*,*,오늘 목표를 한 줄로 적어 두세요.,live
+tip,t-study-02,study,*,*,25분 공부하고 5분 쉬어 가요.,live
+tip,t-study-03,study,*,*,어려운 문제부터 먼저 풀어 보세요.,live
+tip,t-study-04,study,*,*,복습은 자기 전 10분이면 충분해요.,live
+tip,t-study-05,study,*,*,휴대폰은 다른 방에 두고 공부해요.,live
+tip,t-study-06,study,*,*,모르는 건 그 자리에서 질문해 두세요.,live
+tip,t-study-07,study,*,*,노트는 오른쪽 페이지에 정리해 보세요.,live
+tip,t-study-08,study,*,*,기출 한 문제만 풀어 감을 잡아요.,live
+tip,t-study-09,study,*,*,{luckyTime}에 오늘 목표를 한 줄로 적어 두세요.,live
+tip,t-study-10,study,*,*,{luckyTime}에 25분 공부하고 5분 쉬어 가요.,live
+tip,t-study-11,study,*,*,{luckyTime}에 어려운 문제부터 먼저 풀어 보세요.,live
+tip,t-study-12,study,*,*,{luckyTime}에 복습은 자기 전 10분이면 충분해요.,live
+tip,t-study-13,study,*,*,{luckyTime}에 휴대폰은 다른 방에 두고 공부해요.,live
+tip,t-study-14,study,*,*,{luckyTime}에 모르는 건 그 자리에서 질문해 두세요.,live
+tip,t-study-15,study,*,*,{luckyTime}에 노트는 오른쪽 페이지에 정리해 보세요.,live
+tip,t-study-16,study,*,*,{luckyTime}에 기출 한 문제만 풀어 감을 잡아요.,live
+tip,t-work-01,work,*,*,오늘 끝낼 일 하나를 먼저 정하세요.,live
+tip,t-work-02,work,*,*,보고는 결론부터 말해 보세요.,live
+tip,t-work-03,work,*,*,메일은 오전에 정리해 두세요.,live
+tip,t-work-04,work,*,*,회의 전에 할 말을 세 줄로 적어요.,live
+tip,t-work-05,work,*,*,도움을 요청하는 건 미루지 마세요.,live
+tip,t-work-06,work,*,*,작은 개선안을 하나 제안해 보세요.,live
+tip,t-work-07,work,*,*,일정 사이에 10분 여유를 두세요.,live
+tip,t-work-08,work,*,*,퇴근 전에 내일 할 일을 적어 두세요.,live
+tip,t-work-09,work,*,*,{luckyTime}에 오늘 끝낼 일 하나를 먼저 정하세요.,live
+tip,t-work-10,work,*,*,{luckyTime}에 보고는 결론부터 말해 보세요.,live
+tip,t-work-11,work,*,*,{luckyTime}에 메일은 오전에 정리해 두세요.,live
+tip,t-work-12,work,*,*,{luckyTime}에 회의 전에 할 말을 세 줄로 적어요.,live
+tip,t-work-13,work,*,*,{luckyTime}에 도움을 요청하는 건 미루지 마세요.,live
+tip,t-work-14,work,*,*,{luckyTime}에 작은 개선안을 하나 제안해 보세요.,live
+tip,t-work-15,work,*,*,{luckyTime}에 일정 사이에 10분 여유를 두세요.,live
+tip,t-work-16,work,*,*,{luckyTime}에 퇴근 전에 내일 할 일을 적어 두세요.,live
+tip,t-money-01,money,*,*,오늘 쓴 돈을 저녁에 적어 보세요.,live
+tip,t-money-02,money,*,*,구독 결제를 한 번 점검해 보세요.,live
+tip,t-money-03,money,*,*,장바구니는 하루 묵혀 두세요.,live
+tip,t-money-04,money,*,*,커피값 대신 물을 챙겨 보세요.,live
+tip,t-money-05,money,*,*,작게라도 저축을 시작해 보세요.,live
+tip,t-money-06,money,*,*,카드값과 통장을 한 번 맞춰 봐요.,live
+tip,t-money-07,money,*,*,충동구매 목록은 메모만 해 두세요.,live
+tip,t-money-08,money,*,*,중고로 팔 물건을 하나 골라 보세요.,live
+tip,t-money-09,money,*,*,{luckyTime}에 오늘 쓴 돈을 저녁에 적어 보세요.,live
+tip,t-money-10,money,*,*,{luckyTime}에 구독 결제를 한 번 점검해 보세요.,live
+tip,t-money-11,money,*,*,{luckyTime}에 장바구니는 하루 묵혀 두세요.,live
+tip,t-money-12,money,*,*,{luckyTime}에 커피값 대신 물을 챙겨 보세요.,live
+tip,t-money-13,money,*,*,{luckyTime}에 작게라도 저축을 시작해 보세요.,live
+tip,t-money-14,money,*,*,{luckyTime}에 카드값과 통장을 한 번 맞춰 봐요.,live
+tip,t-money-15,money,*,*,{luckyTime}에 충동구매 목록은 메모만 해 두세요.,live
+tip,t-money-16,money,*,*,{luckyTime}에 중고로 팔 물건을 하나 골라 보세요.,live
+tip,t-social-01,social,*,*,먼저 연락하면 관계가 풀려요.,live
+tip,t-social-02,social,*,*,고마운 사람에게 인사해 보세요.,live
+tip,t-social-03,social,*,*,약속은 두 개까지만 잡아 두세요.,live
+tip,t-social-04,social,*,*,말하기 전에 한 번 더 생각해요.,live
+tip,t-social-05,social,*,*,모르는 사람에게 먼저 인사해 보세요.,live
+tip,t-social-06,social,*,*,듣는 쪽으로 한 발 물러서 보세요.,live
+tip,t-social-07,social,*,*,오해는 하루 뒤에 풀어 보세요.,live
+tip,t-social-08,social,*,*,칭찬은 만난 자리에서 해 보세요.,live
+tip,t-social-09,social,*,*,{luckyTime}에 먼저 연락하면 관계가 풀려요.,live
+tip,t-social-10,social,*,*,{luckyTime}에 고마운 사람에게 인사해 보세요.,live
+tip,t-social-11,social,*,*,{luckyTime}에 약속은 두 개까지만 잡아 두세요.,live
+tip,t-social-12,social,*,*,{luckyTime}에 말하기 전에 한 번 더 생각해요.,live
+tip,t-social-13,social,*,*,{luckyTime}에 모르는 사람에게 먼저 인사해 보세요.,live
+tip,t-social-14,social,*,*,{luckyTime}에 듣는 쪽으로 한 발 물러서 보세요.,live
+tip,t-social-15,social,*,*,{luckyTime}에 오해는 하루 뒤에 풀어 보세요.,live
+tip,t-social-16,social,*,*,{luckyTime}에 칭찬은 만난 자리에서 해 보세요.,live
+tip,t-health-01,health,*,*,물은 두 잔 더 마셔 보세요.,live
+tip,t-health-02,health,*,*,목과 어깨를 3분 풀어 주세요.,live
+tip,t-health-03,health,*,*,점심은 천천히 먹어 보세요.,live
+tip,t-health-04,health,*,*,저녁은 가볍게 먹고 일찍 자요.,live
+tip,t-health-05,health,*,*,계단을 한 층만 걸어 보세요.,live
+tip,t-health-06,health,*,*,카페인은 오후 두 시 전까지만 마셔요.,live
+tip,t-health-07,health,*,*,눈을 감고 1분 쉬어 가세요.,live
+tip,t-health-08,health,*,*,스트레칭 10분을 넣어 보세요.,live
+tip,t-health-09,health,*,*,{luckyTime}에 물은 두 잔 더 마셔 보세요.,live
+tip,t-health-10,health,*,*,{luckyTime}에 목과 어깨를 3분 풀어 주세요.,live
+tip,t-health-11,health,*,*,{luckyTime}에 점심은 천천히 먹어 보세요.,live
+tip,t-health-12,health,*,*,{luckyTime}에 저녁은 가볍게 먹고 일찍 자요.,live
+tip,t-health-13,health,*,*,{luckyTime}에 계단을 한 층만 걸어 보세요.,live
+tip,t-health-14,health,*,*,{luckyTime}에 카페인은 오후 두 시 전까지만 마셔요.,live
+tip,t-health-15,health,*,*,{luckyTime}에 눈을 감고 1분 쉬어 가세요.,live
+tip,t-health-16,health,*,*,{luckyTime}에 스트레칭 10분을 넣어 보세요.,live
+tip,t-fandom-01,fandom,*,*,{biasName} 무대 한 편을 골라 봐요.,live
+tip,t-fandom-02,fandom,*,*,좋아하는 곡 하나만 다시 들어 봐요.,live
+tip,t-fandom-03,fandom,*,*,직캠 하나를 끝까지 봐요.,live
+tip,t-fandom-04,fandom,*,*,덕질 예산은 미리 정해 두세요.,live
+tip,t-fandom-05,fandom,*,*,굿즈 결제는 하루 묵혀 두세요.,live
+tip,t-fandom-06,fandom,*,*,팬 커뮤니티에 응원 댓글을 남겨요.,live
+tip,t-fandom-07,fandom,*,*,최애 사진 한 장을 저장해 두세요.,live
+tip,t-fandom-08,fandom,*,*,오늘 본 무대를 한 줄로 적어 봐요.,live
+tip,t-fandom-09,fandom,*,*,{luckyTime}에 {biasName} 무대 한 편을 골라 봐요.,live
+tip,t-fandom-10,fandom,*,*,{luckyTime}에 좋아하는 곡 하나만 다시 들어 봐요.,live
+tip,t-fandom-11,fandom,*,*,{luckyTime}에 직캠 하나를 끝까지 봐요.,live
+tip,t-fandom-12,fandom,*,*,{luckyTime}에 덕질 예산은 미리 정해 두세요.,live
+tip,t-fandom-13,fandom,*,*,{luckyTime}에 굿즈 결제는 하루 묵혀 두세요.,live
+tip,t-fandom-14,fandom,*,*,{luckyTime}에 팬 커뮤니티에 응원 댓글을 남겨요.,live
+tip,t-fandom-15,fandom,*,*,{luckyTime}에 최애 사진 한 장을 저장해 두세요.,live
+tip,t-fandom-16,fandom,*,*,{luckyTime}에 오늘 본 무대를 한 줄로 적어 봐요.,live
+fandom,f-01,fandom,*,*,최애 무대 하나만 골라 보고 하루를 시작해요!,live
+fandom,f-02,fandom,*,*,{biasName} 직캠 한 편이 오늘의 충전이 되어 줘요!,live
+fandom,f-03,fandom,*,*,좋아하는 곡 하나를 크게 틀어 기분을 올려요!,live
+fandom,f-04,fandom,*,*,{groupName} 노래로 이동 시간을 채워 보세요!,live
+fandom,f-05,fandom,*,*,덕질 예산은 오늘 미리 정해 두면 편해요!,live
+fandom,f-06,fandom,*,*,팬 커뮤니티에 짧은 응원 댓글을 남겨 보세요!,live
+fandom,f-07,fandom,*,*,최애 사진 한 장을 배경으로 바꿔 보세요!,live
+fandom,f-08,fandom,*,*,오늘 본 무대의 좋았던 장면을 메모해 둬요!,live
+fandom,f-09,fandom,*,*,최애 노래로 하루를 시작해 보세요.,live
+fandom,f-10,fandom,*,*,{biasName} 사진 한 장으로 기분을 올려요.,live
+fandom,f-11,fandom,*,*,오늘 본 무대를 친구에게 이야기해 줘요.,live
+fandom,f-12,fandom,*,*,좋아하는 멤버에게 짧은 응원을 남겨요.,live
+fandom,f-13,fandom,*,*,덕질 목표를 하나 적어 두면 좋아요.,live
+fandom,f-14,fandom,*,*,최애의 오래된 무대를 다시 찾아봐요.,live
+fandom,f-15,fandom,*,*,팬들끼리 오늘의 최애를 자랑해 봐요.,live
+fandom,f-16,fandom,*,*,{groupName} 노래로 기분을 바꿔 보세요.,live

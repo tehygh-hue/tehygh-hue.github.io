@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "updated": "2026-12-08",
+  "rareRate": 0.03,
+  "vibrateMs": 14,
+  "sfx": {
+    "enabled": true,
+    "volume": 0.5,
+    "files": { "shuffle": "", "pick": "", "flip": "" },
+    "note": "파일 경로가 비어 있으면 Web Audio API 합성음을 사용합니다."
+  },
+  "lucky": {
+    "label": "럭키 리딩",
+    "borderColor": "#FBBF24",
+    "badge": "lucky-reading",
+    "note": "해석 내용은 동일하고 금색 테두리·도감 배지만 추가됩니다."
+  },
+  "motion": {
+    "holdToShuffleMs": 1200,
+    "shuffleMaxMs": 1800,
+    "flipDelayMs": 320
+  }
+}

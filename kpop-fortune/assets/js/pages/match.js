@@ -57,7 +57,7 @@
       root.innerHTML = header +
         '<div class="card mt12">' +
         '<h3 style="margin:0 0 4px;font-size:15.5px">내 생년월일을 알려주세요</h3>' +
-        '<p class="small muted" style="margin:0 0 12px">사주팔자로 궁합을 계산합니다. 가입 없이도 볼 수 있어요.</p>' +
+        '<p class="small muted" style="margin:0 0 12px">생년월일로 읽은 기운으로 궁합을 계산해요. 가입 없이도 볼 수 있습니다.</p>' +
         '<div id="birth-host"></div>' +
         '</div>';
       bindFav();
@@ -94,13 +94,13 @@
       '<div class="subs">' + subs.map(function (s) {
         return '<div class="sub-item"><span>' + s.label + '</span><b>' + s.value + '</b></div>';
       }).join('') + '</div>' +
-      '<div class="row between mt12 tiny muted"><span>' + c.date + ' 기준 · 일진 ' + SJ.dayGanji(today).name + '일</span><span>' + ui.escapeHtml(c.branchLabel) + '</span></div>' +
+      '<div class="row between mt12 tiny muted"><span>' + c.date + ' 기준 · 오늘의 기운 ' + SJ.dayGanji(today).name + '일</span><span>' + ui.escapeHtml(c.branchLabel) + '</span></div>' +
       (best ? '<div class="divider"></div><div class="row between tiny"><span class="muted">이번 주 최고의 날</span><b>' +
         (best.offset === 0 ? '오늘!' : ui.fmtDate(SJ.parseDate(best.date))) + ' · ' + best.total + '점</b></div>' : '') +
       '</div>' +
 
       '<div class="card mt12">' +
-      '<div class="tiny" style="color:var(--violet-2);font-weight:800;letter-spacing:.06em">일간 관계 (무료)</div>' +
+      '<div class="tiny" style="color:var(--violet-2);font-weight:800;letter-spacing:.06em">' + ui.term('일간', '나의 기본 타입') + ' · 무료</div>' +
       '<p class="small" style="margin:6px 0 0;line-height:1.7">' + ui.escapeHtml(c.relationText) + '</p>' +
       '<div class="divider"></div>' +
       '<div class="row wrap" style="gap:8px">' +
@@ -154,12 +154,17 @@
       };
     };
 
-    document.getElementById('story-btn').addEventListener('click', function () {
-      ui.cardModal(ui.drawShareCard(shareData('story')), 'kpop-story-' + m.id + '-' + c.date + '.png', '9:16 스토리 카드');
-    });
-    document.getElementById('share-btn').addEventListener('click', function () {
-      ui.cardModal(ui.drawShareCard(shareData('square')), 'kpop-compat-' + m.id + '-' + c.date + '.png', '결과 카드');
-    });
+    function openShare(ratio) {
+      var d = shareData(ratio);
+      d.template = 'match';
+      d.filename = 'kpop-compat-' + m.id + '-' + c.date;
+      ui.track('share_click', { template: 'match', ratio: ratio });
+      grantShareReward();
+      if (KPF.shareCard && KPF.shareCard.open) { KPF.shareCard.open(d, { ratio: ratio }); return; }
+      ui.cardModal(ui.drawShareCard(d), 'kpop-compat-' + m.id + '-' + c.date + '.png', '결과 카드');
+    }
+    document.getElementById('story-btn').addEventListener('click', function () { openShare('story'); });
+    document.getElementById('share-btn').addEventListener('click', function () { openShare('square'); });
     document.getElementById('copy-btn').addEventListener('click', function () {
       ui.copyText(ui.shareText(shareData('square'))).then(function (ok) {
         ui.toast(ok ? '공유 문구를 복사했어요' : '복사를 지원하지 않는 브라우저입니다');
@@ -187,17 +192,17 @@
       (saju && saju.sinsal && saju.sinsal.length ? '<div class="card mt12"><div class="tiny" style="color:var(--violet-2);font-weight:800;letter-spacing:.06em">내 신살이 궁합에 미치는 영향</div>' +
         '<div class="tagrow mt8">' + saju.sinsal.map(function (s) { return '<span class="tag">' + s.name + '</span>'; }).join('') + '</div>' +
         '<p class="small muted" style="margin:8px 0 0;line-height:1.7">' + ui.escapeHtml(saju.sinsal.map(function (s) { return s.meaning; }).join(' ')) + '</p></div>' : '') +
-      '<div class="card mt12"><div class="tiny" style="color:var(--violet-2);font-weight:800;letter-spacing:.06em">오행 분포 비교</div>' +
+      '<div class="card mt12"><div class="tiny" style="color:var(--violet-2);font-weight:800;letter-spacing:.06em">다섯 기운 비교</div>' +
       elementCompare() + '</div>' +
-      '<p class="tiny muted mt12">점수 구성: 일간 ' + c.ilgan + '/30 · 지지 ' + c.ilji + '/25 · 오행보완 ' + c.ohaeng + '/20 · 오늘 일진 ' + c.iljin + '/15 · 인연지수 ' + c.inyeon + '/10</p>';
+      '<p class="tiny muted mt12">점수 구성: 기본 타입 ' + c.ilgan + '/30 · 바닥 기운 ' + c.ilji + '/25 · 기운 보완 ' + c.ohaeng + '/20 · 오늘의 기운 ' + c.iljin + '/15 · 인연 지수 ' + c.inyeon + '/10</p>';
   }
 
   function lockedDetailHtml(c, coupons) {
     var titles = [
-      ['일간(日干) 분석', '두 사람의 일간이 만드는 기운의 방향'],
-      ['지지(地支) 관계', '일지의 합·충·형으로 보는 속도와 마찰'],
-      ['오행 분포와 보완', '부족한 오행을 누가 채워 주는지'],
-      ['오늘의 일진', '오늘 하루의 기운이 두 사람에게 어떻게 작용하는지'],
+      ['나의 기본 타입 분석', '두 사람의 기본 타입이 만드는 기운의 방향'],
+      ['바닥 기운의 관계', '서로 맞물리고 부딪히는 지점으로 보는 속도와 마찰'],
+      ['다섯 기운의 균형', '서로 부족한 기운을 누가 채워 주는지'],
+      ['오늘의 기운', '오늘 하루의 기운이 두 사람에게 어떻게 작용하는지'],
       ['인연 지수', '생년월일로 계산한 오늘의 인연 확률']
     ];
     return '<div class="card" style="position:relative">' +
@@ -208,12 +213,12 @@
       '<div class="mt12">' +
       '<div class="lockbox">' +
       '<div class="lock-ico">🔒</div>' +
-      '<h4>오늘의 상세 궁합 · ' + ui.fmtWon(S.PLANS.detail.price) + '</h4>' +
-      '<p class="muted small">선택한 아이돌 <b>1명</b>의 <b>오늘</b> 상세 궁합만 열립니다. 내일은 다시 열람이 필요합니다.</p>' +
+      '<h4>오늘의 상세 궁합 · 별 ' + starCost('detail') + '개</h4>' +
+      '<p class="muted small">선택한 아이돌 <b>1명</b>의 <b>오늘</b> 상세 궁합만 열립니다. 베타 기간에는 별로 열어요.</p>' +
       (coupons && coupons.detail ? '<button class="btn primary block" id="use-coupon">무료 열람권 사용 (' + coupons.detail + '장)</button>' : '') +
       '<a class="btn ' + (coupons && coupons.detail ? 'ghost' : 'primary') + ' block" href="premium.html?plan=detail&idol=' + encodeURIComponent(current.member.id) + '">' +
-      ui.fmtWon(S.PLANS.detail.price) + '으로 오늘 열람하기</a>' +
-      '<a class="btn ghost block" href="premium.html?plan=monthly">월 구독으로 무제한 보기</a>' +
+      '별 ' + starCost('detail') + '개로 오늘 열람하기</a>' +
+      '<a class="btn ghost block" href="premium.html">별 모으러 가기</a>' +
       '</div>' +
       '</div></div>';
   }
@@ -255,6 +260,23 @@
       b.classList.toggle('on', on);
       ui.toast(on ? '즐겨찾기 ♥' : '즐겨찾기 해제');
     });
+  }
+
+  function starCost(plan) {
+    var c = KPF.config && KPF.config.val('starRules.planCost.' + plan, null);
+    return typeof c === 'number' ? c : ({ detail: 3, anniv: 8, saju: 15, monthly: 30 })[plan] || 3;
+  }
+  function grantShareReward() {
+    var key = SJ.isoDate(today);
+    var map = S.setting('shareRewards') || {};
+    var count = map[key] || 0;
+    var limit = Number(KPF.config.val('starRules.shareDailyLimit', 3));
+    if (count >= limit) return;
+    map[key] = count + 1;
+    S.setSetting('shareRewards', map);
+    var add = Number(KPF.config.val('starRules.share', 1));
+    S.addStars(add, '결과 공유');
+    ui.toast('공유 보상 · 별 +' + add);
   }
 
   function renderHistory(m) {
