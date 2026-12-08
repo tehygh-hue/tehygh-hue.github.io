@@ -1,4 +1,4 @@
-/* 정통 사주 리포트 — 사주팔자·십신·오행·세운·월운 */
+/* 정통 사주 리포트 — 사주팔자·십신·용신·신살·대운·연애/재물/직장/결혼/인연운 (v2) */
 (function () {
   'use strict';
   var S = KPF.store, ui = KPF.ui, SJ = KPF.saju, U = KPF.user;
@@ -9,14 +9,12 @@
   var LABELS = { year: '년주', month: '월주', day: '일주', hour: '시주' };
 
   var TEN_GOD_GROUP = {
-    '비견': '자기', '겁재': '자기',
-    '식신': '표현', '상관': '표현',
-    '편재': '재물', '정재': '재물',
-    '편관': '사회', '정관': '사회',
-    '편인': '학습', '정인': '학습'
+    '비견': '자기', '겁재': '자기', '식신': '표현', '상관': '표현', '편재': '재물',
+    '정재': '재물', '편관': '사회', '정관': '사회', '편인': '학습', '정인': '학습'
   };
 
   function render() {
+    SJ.setTextOverride(S.sajuTexts ? S.sajuTexts() : null);
     var saju = U.saju();
     if (!saju) {
       root.innerHTML = '<h1 style="margin:6px 0 4px;font-size:22px;letter-spacing:-.03em">정통 사주 리포트</h1>' +
@@ -26,9 +24,10 @@
       return;
     }
 
-    var unlocked = S.hasEntitlement('saju');
+    var unlocked = S.isPremium() || S.hasEntitlement('saju');
     var b = U.birth();
     var lunarLine = saju.lunar ? ('음력 ' + saju.lunar.year + '.' + saju.lunar.month + '.' + saju.lunar.day + (saju.lunar.leap ? ' (윤달)' : '') + ' → 양력 ' + saju.input.solar.y + '.' + saju.input.solar.m + '.' + saju.input.solar.d) : null;
+    var y = saju.yongsin;
 
     root.innerHTML =
       '<div class="row between" style="margin:6px 0 10px">' +
@@ -36,14 +35,17 @@
       '<span class="tiny muted">' + (unlocked ? 'PREMIUM 열람' : '무료 미리보기') + '</span>' +
       '</div>' +
 
-      '<div class="card">' +
+      (saju.warnings && saju.warnings.length ? '<div class="notice warn">⚠️<div>' +
+        saju.warnings.map(function (w) { return ui.escapeHtml(w); }).join('<br>') + '</div></div>' : '') +
+
+      '<div class="card mt12">' +
       '<div class="row between" style="margin-bottom:12px">' +
       '<div><div class="tiny muted">' + ui.escapeHtml(U.birthLabel(b)) + '</div>' +
       '<h2 style="margin:3px 0 0;font-size:16px">' + saju.dayMaster.name + '(' + saju.dayMaster.hanja + ') ' + saju.dayMaster.element + ' 일간 · ' + saju.zodiac + '띠</h2></div>' +
       '<button class="btn sm ghost" id="edit-birth">수정</button>' +
       '</div>' +
       pillarTable(saju) +
-      (lunarLine ? '<p class="tiny muted mt8">' + lunarLine + '</p>' : '') +
+      (lunarLine ? '<p class="tiny muted mt8">' + lunarLine + ' · 진태양시 ' + (saju.input.trueSolar ? '보정' : '미보정') + ' · ' + (saju.input.jasi === 'jo' ? '조자시' : '야자시') + '</p>' : '') +
       '<div class="row between mt12 tiny muted"><span>' + saju.strength + ' (' + saju.strengthRatio + '%)</span>' +
       '<span>' + (saju.lack.length ? '부족 오행: ' + saju.lack.join('·') : '오행 고른 편') + '</span></div>' +
       '</div>' +
@@ -51,15 +53,42 @@
       '<div class="card mt12"><div class="section-head" style="margin-bottom:8px"><h2 style="font-size:14.5px">오행 분포</h2><span class="tiny muted">목·화·토·금·수</span></div>' +
       elementChart(saju) + '</div>' +
 
+      '<div class="card mt12" style="border-color:rgba(251,191,36,.35)">' +
+      '<div class="tiny" style="color:var(--gold);font-weight:800;letter-spacing:.06em">용신(用神) · 무료</div>' +
+      '<div class="row between mt8"><b style="font-size:16px">' + y.element + '(' + y.hanja + ') <span style="color:' + y.hex + '">■</span></b>' +
+      '<span class="tiny muted">희신 ' + y.heeshin + ' · 기신 ' + y.gishin + '</span></div>' +
+      '<p class="small" style="margin:8px 0 0;line-height:1.75">' + ui.escapeHtml(y.reason) + '</p>' +
+      '</div>' +
+
+      '<div class="card mt12"><div class="card-head"><h2 style="font-size:14.5px">신살(神煞) · 천간합</h2></div>' +
+      (saju.sinsal.length ? saju.sinsal.map(function (s) {
+        return '<div class="kv"><span>' + s.name + ' <span class="tiny muted">' + s.where.join(', ') + '</span></span><b class="tiny">' + ui.escapeHtml(s.hanja) + '</b></div>';
+      }).join('') : '<p class="small muted" style="margin:0">두드러진 신살이 없습니다. 담백한 인연형입니다.</p>') +
+      (saju.cheonganHaps.length ? '<div class="divider"></div>' + saju.cheonganHaps.map(function (h) {
+        return '<div class="kv"><span>' + h.name + '</span><b class="tiny muted">' + h.between + '</b></div>';
+      }).join('') : '') +
+      '</div>' +
+
       '<section class="section">' +
       '<div class="section-head"><h2>십신(十神) 분석</h2><span class="tiny muted">' + (unlocked ? '열람 가능' : '프리미엄') + '</span></div>' +
       (unlocked ? tenGodSection(saju) : '<div class="card">' +
         '<div class="tagrow">' + Object.keys(saju.tenGodCounts).map(function (k) {
           return '<span class="tag">' + k + ' ' + saju.tenGodCounts[k] + '</span>';
         }).join('') + '</div>' +
-        '<p class="small muted" style="margin:12px 0 12px">내 사주에 들어온 십신의 분포는 위와 같습니다. 각 십신이 어느 자리에서 어떻게 작용하는지, 무엇을 보완해야 하는지는 정통 사주 리포트에서 풀어 드립니다.</p>' +
+        '<p class="small muted" style="margin:12px 0">내 사주에 들어온 십신 분포입니다. 각 십신의 작용과 보완점은 리포트에서 풀어 드립니다.</p>' +
         ui.lockBox('십신·용신·세운 전체', '십신 해석, 일간 강약, 올해운세, 12개월 흐름을 한 번에 열람합니다.', 'saju', '4,900원으로 열람하기') +
         '</div>') +
+      '</section>' +
+
+      '<section class="section">' +
+      '<div class="section-head"><h2>운세 5종</h2><span class="tiny muted">' + (unlocked ? '열람 가능' : '프리미엄') + '</span></div>' +
+      (unlocked ? sectionList(saju) : '<div class="card tight"><p class="small muted" style="margin:0 0 10px">연애운·재물운·직장운·결혼운·인연운과 대운 흐름은 리포트에 포함됩니다.</p>' +
+        ui.lockBox('운세 5종 + 대운', '용신·신살을 근거로 계산한 5개 운세와 10년 단위 대운 8개.', 'saju', '리포트 열람하기') + '</div>') +
+      '</section>' +
+
+      '<section class="section">' +
+      '<div class="section-head"><h2>대운 흐름</h2></div>' +
+      (unlocked ? daeunTable(saju) : '<div class="card tight"><p class="small muted" style="margin:0">대운은 리포트 열람 시 확인할 수 있습니다.</p></div>') +
       '</section>' +
 
       '<section class="section">' +
@@ -68,7 +97,7 @@
       '</section>' +
 
       '<div class="row mt24" style="gap:10px">' +
-      '<a class="btn primary grow" href="premium.html">리포트 ' + (unlocked ? '결제 내역' : '열람하기') + '</a>' +
+      '<a class="btn primary grow" href="premium.html?plan=saju">' + (unlocked ? '결제 내역 보기' : '리포트 4,900원 열람') + '</a>' +
       '<a class="btn grow ghost" href="fortune.html">오늘 운세 →</a>' +
       '</div>';
 
@@ -108,7 +137,7 @@
 
   function elementAdvice(saju) {
     var dayElem = saju.dayMaster.element;
-    var lacking = saju.lack.length ? saju.lack : [SJ.ELEMENTS[(saju.counts.indexOf(Math.min.apply(null, saju.counts))) ]];
+    var lacking = saju.lack.length ? saju.lack : [SJ.ELEMENTS[(saju.counts.indexOf(Math.min.apply(null, saju.counts)))]];
     return '일간 ' + saju.dayMaster.name + '은 ' + dayElem + ' 기운입니다. ' +
       (lacking.length ? '부족한 ' + lacking.join('·') + ' 기운을 채우는 색과 공간이 도움이 됩니다.' : '오행이 고르게 퍼져 있어 균형이 좋습니다.');
   }
@@ -117,7 +146,7 @@
     var counts = saju.tenGodCounts;
     var keys = Object.keys(counts);
     var max = Math.max.apply(null, keys.map(function (k) { return counts[k]; })) || 1;
-    var strongest = keys.sort(function (a, b) { return counts[b] - counts[a]; })[0] || '비견';
+    var strongest = keys.slice().sort(function (a, b) { return counts[b] - counts[a]; })[0] || '비견';
     return '<div class="card tight">' +
       saju.tenGods.map(function (t) {
         return '<div class="kv"><span>' + LABELS[t.pillar] + ' ' + t.target + '</span><b>' + t.name + '</b></div>';
@@ -144,11 +173,30 @@
     return map[d] + ' 지금은 ' + saju.strength + '이라, 이 기운을 밀어붙일지 눌러 줄지가 운의 방향을 바꿉니다.';
   }
 
+  function sectionList(saju) {
+    return saju.sections.map(function (s) {
+      return '<div class="card tight mt12">' +
+        '<div class="row between"><b style="font-size:14px">' + ui.escapeHtml(s.title) + '</b>' +
+        (s.score !== null && s.score !== undefined ? '<span class="score-pill">' + s.score + '점</span>' : '') + '</div>' +
+        '<p class="small" style="margin:8px 0 0;line-height:1.8">' + ui.escapeHtml(s.body) + '</p>' +
+        '</div>';
+    }).join('');
+  }
+
+  function daeunTable(saju) {
+    return '<div class="card tight"><p class="tiny muted" style="margin:0 0 8px">' +
+      (saju.daeun.forward ? '순행' : '역행') + ' · 만 ' + saju.daeun.startAge + '세 시작 · 기준 절기 ' + (saju.daeun.boundary || '-') + '</p>' +
+      '<div class="daeun-grid">' + saju.daeun.list.map(function (d) {
+        return '<div class="daeun-item"><span class="tiny muted">' + d.age + '~' + d.ageEnd + '세</span>' +
+          '<b>' + d.ganji + '</b><span class="tiny">' + d.tenGod + ' · ' + d.score + '점</span></div>';
+      }).join('') + '</div></div>';
+  }
+
   function yearSection(saju) {
     var yf = SJ.yearFortune(saju, today);
     var rows = [];
     for (var m = 1; m <= 12; m++) {
-      var p = { y: today.y, m: m, d: 15, date: new Date(today.y, m - 1, 15) };
+      var p = { y: today.y, m: m, d: 15, date: new Date(Date.UTC(today.y, m - 1, 15)) };
       var mf = SJ.monthFortune(saju, p);
       rows.push({ m: m, god: mf.tenGod, ganji: mf.ganji.name, text: SJ.TEN_GODS[mf.tenGod].short });
     }

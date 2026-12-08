@@ -1,9 +1,13 @@
 /*!
- * KPF UI — 공통 화면 틀, 토스트, 모달, 아바타, 결과 이미지(Canvas)
+ * KPF UI — 공통 화면 틀, 토스트, 모달, 아바타(사진/이니셜), 결과 이미지(Canvas)
+ * v2: 언어 전환 · 실제 사진(imageUrl) · 9:16 스토리 카드 · 공유 문구 복사
  */
 (function (global) {
   'use strict';
   var S = global.KPF.store;
+  var I = global.KPF.i18n;
+
+  function t(s) { return I ? I.t(s) : s; }
 
   var NAV = [
     { href: 'index.html', label: '홈', icon: '✦', key: 'home' },
@@ -31,15 +35,23 @@
     var host = document.getElementById('kpf-header');
     if (!host) return;
     var u = S.currentUser();
-    var authLabel = u ? escapeHtml(u.name || u.email.split('@')[0]) + '님' : '로그인';
-    var authHref = u ? 'auth.html' : 'auth.html';
+    var authLabel = u ? escapeHtml(u.name || u.email.split('@')[0]) + (I && I.isEN() ? '' : '님') : t('로그인');
+    var stars = S.stars();
+    var lang = I ? I.current() : 'ko';
     host.innerHTML =
       '<div class="topbar">' +
       '<a class="brand" href="index.html"><span class="brand-mark">✦</span><span class="brand-text">K-STAR<em>사주</em></span></a>' +
       '<div class="top-actions">' +
-      '<a class="chip-auth' + (u ? ' on' : '') + '" href="' + authHref + '">' + authLabel + '</a>' +
-      (S.isAdmin() ? '<a class="chip-admin" href="admin.html">관리</a>' : '') +
+      '<button class="chip-lang" id="kpf-lang" aria-label="Language">' + (lang === 'en' ? 'KO' : 'EN') + '</button>' +
+      '<a class="chip-stars" href="premium.html#stars" aria-label="star points">★ ' + stars + '</a>' +
+      '<a class="chip-auth' + (u ? ' on' : '') + '" href="auth.html">' + authLabel + '</a>' +
+      (S.isAdmin() ? '<a class="chip-admin" href="admin.html">' + t('관리') + '</a>' : '') +
       '</div></div>';
+    var lb = document.getElementById('kpf-lang');
+    if (lb) lb.addEventListener('click', function () {
+      I.set(I.isEN() ? 'ko' : 'en');
+      location.reload();
+    });
   }
 
   function bottomNav(page) {
@@ -48,11 +60,11 @@
     host.innerHTML = '<nav class="bottomnav">' + NAV.map(function (n) {
       var isOn = n.key === page || (n.key === 'my' && (page === 'favorites' || page === 'auth' || page === 'premium'));
       return '<a href="' + n.href + '" class="' + (isOn ? 'on' : '') + '">' +
-        '<span class="nav-ico">' + n.icon + '</span><span class="nav-label">' + n.label + '</span></a>';
+        '<span class="nav-ico">' + n.icon + '</span><span class="nav-label">' + t(n.label) + '</span></a>';
     }).join('') + '</nav>';
   }
 
-  /* ---------- 아바타 (외부 이미지 실패 시에도 깨지지 않음) ---------- */
+  /* ---------- 아바타 (실제 사진 → 실패 시 SVG 이니셜) ---------- */
   function initials(name) {
     var n = String(name || '☆').replace(/\s*\(.*?\)\s*/g, '').trim();
     if (!n) return '☆';
@@ -70,16 +82,10 @@
     return 18;
   }
 
-  function avatar(member, size, groupColor) {
-    var full = size === 'full';
-    size = full ? 100 : (size || 72);
-    var color = groupColor || '#7C3AED';
-    var m = member || {};
+  function svgAvatar(m, size, color, full) {
     var id = 'av' + Math.random().toString(36).slice(2, 8);
-    var photo = m.photo ? String(m.photo) : '';
     var dims = full ? '' : ' width="' + size + '" height="' + size + '"';
-    var svg =
-      '<svg viewBox="0 0 100 100"' + dims + ' class="avatar-svg" role="img" aria-label="' + escapeHtml(m.name) + '">' +
+    return '<svg viewBox="0 0 100 100"' + dims + ' class="avatar-svg" role="img" aria-label="' + escapeHtml(m.name) + '">' +
       '<defs>' +
       '<linearGradient id="g' + id + '" x1="0" y1="0" x2="1" y2="1">' +
       '<stop offset="0%" stop-color="' + color + '" stop-opacity="0.95"/>' +
@@ -97,27 +103,38 @@
       '<circle cx="82" cy="30" r="1.1" fill="#fff" opacity="0.6"/>' +
       '<circle cx="70" cy="14" r="0.9" fill="#fff" opacity="0.55"/>' +
       '<circle cx="30" cy="78" r="1" fill="#fff" opacity="0.45"/>' +
-      '<text x="50" y="' + (nameFontSize(initials(m.name)) > 24 ? 58 : 60) + '" text-anchor="middle" font-size="' + nameFontSize(initials(m.name)) + '" font-weight="700" fill="#ffffff" opacity="0.97" font-family="system-ui,-apple-system,\"Apple SD Gothic Neo\",sans-serif">' + escapeHtml(initials(m.name)) + '</text>' +
+      '<text x="50" y="' + (nameFontSize(initials(m.name)) > 24 ? 58 : 60) + '" text-anchor="middle" font-size="' + nameFontSize(initials(m.name)) + '"font-weight="700" fill="#ffffff" opacity="0.97" font-family="system-ui,-apple-system,\'Apple SD Gothic Neo\',sans-serif">' + escapeHtml(initials(m.name)) + '</text>' +
       '<text x="50" y="76" text-anchor="middle" font-size="8" font-weight="600" letter-spacing="1.6" fill="#ffffff" opacity="0.62" font-family="system-ui,sans-serif">' + escapeHtml((m.groupId || '').toUpperCase()) + '</text>' +
       '</svg>';
-    var spanStyle = full
-      ? 'width:100%;height:auto;display:block'
-      : 'width:' + size + 'px;height:' + size + 'px';
-    if (!photo) return '<span class="avatar" style="' + spanStyle + '">' + svg + '</span>';
-    return '<span class="avatar" style="' + spanStyle + '">' + svg + '</span>';
+  }
+
+  function avatar(member, size, groupColor) {
+    var full = size === 'full';
+    size = full ? 100 : (size || 72);
+    var color = groupColor || '#7C3AED';
+    var m = member || {};
+    var spanStyle = full ? 'width:100%;height:auto;display:block' : 'width:' + size + 'px;height:' + size + 'px';
+    var inner = svgAvatar(m, size, color, full);
+    var url = m.imageUrl || m.photo || '';
+    if (url) {
+      inner = '<img class="avatar-photo" src="' + escapeHtml(url) + '" alt="' + escapeHtml(m.name) + '" ' +
+        'loading="lazy" decoding="async" referrerpolicy="no-referrer" ' +
+        'onerror="this.style.display=\'none\'">' + inner;
+    }
+    return '<span class="avatar' + (url ? ' has-photo' : '') + '" style="' + spanStyle + '">' + inner + '</span>';
   }
 
   /* ---------- 토스트 ---------- */
   function toast(msg, ms) {
-    var t = document.getElementById('kpf-toast');
-    if (!t) {
-      t = el('div', 'toast'); t.id = 'kpf-toast';
-      document.body.appendChild(t);
+    var tEl = document.getElementById('kpf-toast');
+    if (!tEl) {
+      tEl = el('div', 'toast'); tEl.id = 'kpf-toast';
+      document.body.appendChild(tEl);
     }
-    t.textContent = msg;
-    t.classList.add('show');
-    clearTimeout(t._timer);
-    t._timer = setTimeout(function () { t.classList.remove('show'); }, ms || 2400);
+    tEl.textContent = msg;
+    tEl.classList.add('show');
+    clearTimeout(tEl._timer);
+    tEl._timer = setTimeout(function () { tEl.classList.remove('show'); }, ms || 2400);
   }
 
   /* ---------- 모달 ---------- */
@@ -159,12 +176,12 @@
   }
 
   /* ---------- 잠금 카드 ---------- */
-  function lockBox(title, desc, planId, cta) {
+  function lockBox(title, desc, planId, cta, extraQuery) {
     return '<div class="lockbox">' +
       '<div class="lock-ico">🔒</div>' +
       '<h4>' + escapeHtml(title) + '</h4>' +
       '<p class="muted small">' + escapeHtml(desc) + '</p>' +
-      '<a class="btn primary" href="premium.html?plan=' + encodeURIComponent(planId || 'detail') + '">' + escapeHtml(cta || '잠금 해제') + '</a>' +
+      '<a class="btn primary" href="premium.html?plan=' + encodeURIComponent(planId || 'detail') + (extraQuery || '') + '">' + escapeHtml(cta || '잠금 해제') + '</a>' +
       '</div>';
   }
 
@@ -225,8 +242,14 @@
     return lines.length;
   }
 
+  var FONT = 'system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif';
+
+  /**
+   * 결과 카드. opts.format: 'square'(1080×1350) | 'story'(1080×1920, 인스타 스토리 규격)
+   */
   function drawShareCard(data) {
-    var W = 1080, H = 1350;
+    var story = data.format === 'story';
+    var W = 1080, H = story ? 1920 : 1350;
     var c = document.createElement('canvas');
     c.width = W; c.height = H;
     var ctx = c.getContext('2d');
@@ -238,8 +261,7 @@
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, W, H);
 
-    /* 별 */
-    for (var i = 0; i < 160; i++) {
+    for (var i = 0; i < 190; i++) {
       ctx.globalAlpha = Math.random() * 0.5 + 0.15;
       ctx.fillStyle = '#fff';
       var r = Math.random() * 1.6 + 0.4;
@@ -249,8 +271,8 @@
     }
     ctx.globalAlpha = 1;
 
-    /* 오라 */
-    var aura = ctx.createRadialGradient(W / 2, 470, 60, W / 2, 470, 520);
+    var cy = story ? 640 : 470;
+    var aura = ctx.createRadialGradient(W / 2, cy, 60, W / 2, cy, 560);
     aura.addColorStop(0, 'rgba(124,58,237,0.55)');
     aura.addColorStop(0.55, 'rgba(236,72,153,0.16)');
     aura.addColorStop(1, 'rgba(11,8,22,0)');
@@ -259,15 +281,20 @@
 
     ctx.textAlign = 'center';
     ctx.fillStyle = 'rgba(255,255,255,0.72)';
-    ctx.font = '600 30px system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif';
-    ctx.fillText('K-STAR 사주 · 오늘의 궁합', W / 2, 120);
+    ctx.font = '600 30px ' + FONT;
+    ctx.fillText('K-STAR 사주 · 오늘의 궁합', W / 2, story ? 150 : 120);
 
     ctx.fillStyle = '#fff';
-    ctx.font = '700 46px system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif';
-    ctx.fillText(data.date + ' 기준', W / 2, 180);
+    ctx.font = '700 46px ' + FONT;
+    ctx.fillText(data.date + ' 기준', W / 2, story ? 214 : 180);
 
-    /* 점수 링 */
-    var cx = W / 2, cy = 470, R = 210;
+    if (data.badge) {
+      ctx.fillStyle = 'rgba(236,72,153,0.9)';
+      ctx.font = '800 34px ' + FONT;
+      ctx.fillText(data.badge, W / 2, story ? 274 : 236);
+    }
+
+    var cx = W / 2, R = story ? 240 : 210;
     ctx.lineWidth = 26;
     ctx.strokeStyle = 'rgba(255,255,255,0.10)';
     ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
@@ -278,48 +305,55 @@
     ctx.strokeStyle = grad;
     ctx.lineCap = 'round';
     ctx.beginPath();
-    ctx.arc(cx, cy, R, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (data.score / 100));
+    ctx.arc(cx, cy, R, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (Math.min(100, data.score) / 100));
     ctx.stroke();
 
     ctx.fillStyle = '#fff';
-    ctx.font = '800 132px system-ui,-apple-system,sans-serif';
-    ctx.fillText(String(data.score), cx, cy + 30);
-    ctx.font = '600 34px system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif';
+    ctx.font = '800 142px ' + FONT;
+    ctx.fillText(String(data.score), cx, cy + 34);
+    ctx.font = '600 34px ' + FONT;
     ctx.fillStyle = 'rgba(255,255,255,0.7)';
-    ctx.fillText('점', cx, cy + 84);
+    ctx.fillText('점', cx, cy + 92);
 
-    /* 이름 */
+    var ny = story ? 1010 : 790;
     ctx.fillStyle = '#fff';
-    ctx.font = '700 44px system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif';
-    ctx.fillText(data.userName + '  ♥  ' + data.idolName, W / 2, 790);
-    ctx.font = '500 30px system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif';
+    ctx.font = '700 46px ' + FONT;
+    ctx.fillText(data.userName + '  ♥  ' + data.idolName, W / 2, ny);
+    ctx.font = '500 30px ' + FONT;
     ctx.fillStyle = 'rgba(255,255,255,0.6)';
-    ctx.fillText(data.groupName || '', W / 2, 836);
+    ctx.fillText(data.groupName || '', W / 2, ny + 50);
 
-    /* 서브 점수 3개 */
     var subs = data.subs || [];
-    var bw = 240, gap = 40, sx = (W - (bw * subs.length + gap * (subs.length - 1))) / 2;
+    var bw = 240, gap = 40, sx = (W - (bw * Math.max(1, subs.length) + gap * (subs.length - 1))) / 2;
+    var sy = story ? 1170 : 900;
     subs.forEach(function (s, idx) {
       var x = sx + idx * (bw + gap);
       ctx.fillStyle = 'rgba(255,255,255,0.06)';
-      roundRect(ctx, x, 900, bw, 150, 24); ctx.fill();
+      roundRect(ctx, x, sy, bw, 150, 24); ctx.fill();
       ctx.fillStyle = 'rgba(255,255,255,0.6)';
-      ctx.font = '600 26px system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif';
-      ctx.fillText(s.label, x + bw / 2, 946);
+      ctx.font = '600 26px ' + FONT;
+      ctx.fillText(s.label, x + bw / 2, sy + 46);
       ctx.fillStyle = '#F9A8D4';
-      ctx.font = '800 52px system-ui,-apple-system,sans-serif';
-      ctx.fillText(String(s.value), x + bw / 2, 1012);
+      ctx.font = '800 52px ' + FONT;
+      ctx.fillText(String(s.value), x + bw / 2, sy + 112);
     });
 
-    /* 문구 */
     ctx.fillStyle = 'rgba(255,255,255,0.84)';
-    ctx.font = '500 32px system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif';
-    wrapText(ctx, data.line || '', W / 2, 1140, W - 180, 46, 3);
+    ctx.font = '500 32px ' + FONT;
+    wrapText(ctx, data.line || '', W / 2, story ? 1420 : 1140, W - 180, 48, 3);
 
-    ctx.fillStyle = 'rgba(255,255,255,0.42)';
-    ctx.font = '500 24px system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif';
-    ctx.fillText('재미로 보는 가상 궁합 · kpop-fortune', W / 2, H - 70);
-
+    if (story) {
+      ctx.fillStyle = 'rgba(255,255,255,0.55)';
+      ctx.font = '600 28px ' + FONT;
+      ctx.fillText('kpop-fortune · 오늘의 궁합 확인하기', W / 2, 1700);
+      ctx.font = '500 24px ' + FONT;
+      ctx.fillStyle = 'rgba(255,255,255,0.35)';
+      wrapText(ctx, '재미로 보는 가상 궁합 · 실제 인물·소속사와 무관', W / 2, 1750, W - 160, 34, 2);
+    } else {
+      ctx.fillStyle = 'rgba(255,255,255,0.42)';
+      ctx.font = '500 24px ' + FONT;
+      ctx.fillText('재미로 보는 가상 궁합 · kpop-fortune', W / 2, H - 70);
+    }
     return c;
   }
 
@@ -348,7 +382,45 @@
     return 'downloaded';
   }
 
+  /* 공유 문구 (인스타 스토리·카톡 공유용 텍스트) */
+  function shareText(data) {
+    var lines = [
+      'K-STAR 사주 · ' + data.date,
+      data.userName + ' ♥ ' + data.idolName + (data.groupName ? ' (' + data.groupName + ')' : '') + ' — 오늘의 궁합 ' + data.score + '점',
+      data.badge ? '🔥 ' + data.badge : '',
+      data.line || '',
+      (data.subs || []).map(function (s) { return s.label + ' ' + s.value; }).join(' · '),
+      'https://tehygh-hue.github.io/kpop-fortune/',
+      '재미로 보는 가상 궁합 · 실제 인물·소속사와 무관'
+    ].filter(Boolean);
+    return lines.join('\n');
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return fallbackCopy(text); });
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+  function fallbackCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = document.execCommand('copy');
+      ta.remove();
+      return ok;
+    } catch (e) { return false; }
+  }
+
   function fmtWon(n) { return Number(n).toLocaleString('ko-KR') + '원'; }
+
+  /* 날짜 표기: 12.08 (화) */
+  function fmtDate(p) {
+    var w = ['일', '월', '화', '수', '목', '금', '토'];
+    var dt = new Date(Date.UTC(p.y, p.m - 1, p.d));
+    return String(p.m).padStart(2, '0') + '.' + String(p.d).padStart(2, '0') + ' (' + w[dt.getUTCDay()] + ')';
+  }
 
   var _page = 'home';
   function refreshHeader(page) { header(page || _page); }
@@ -356,6 +428,12 @@
   function boot(page, opts) {
     opts = opts || {};
     _page = page;
+    if (I) I.apply(document);
+    try {
+      if (S.setting('scoreCoef') && global.KPF.saju) global.KPF.saju.setScoreConfig(S.setting('scoreCoef'));
+      if (S.load().session === undefined) { /* noop */ }
+      if (S.checkIn) S.checkIn();
+    } catch (e) { }
     header(page);
     bottomNav(page);
     reveal();
@@ -368,6 +446,7 @@
     el: el, escapeHtml: escapeHtml, avatar: avatar, initials: initials,
     toast: toast, modal: modal, closeModal: closeModal, needLogin: needLogin, lockBox: lockBox,
     reveal: reveal, stars: stars, boot: boot, refreshHeader: refreshHeader,
-    drawShareCard: drawShareCard, shareImage: shareImage, download: download, fmtWon: fmtWon
+    drawShareCard: drawShareCard, shareImage: shareImage, download: download, fmtWon: fmtWon,
+    shareText: shareText, copyText: copyText, fmtDate: fmtDate
   };
 })(typeof window !== 'undefined' ? window : globalThis);

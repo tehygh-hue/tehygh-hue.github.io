@@ -1,4 +1,4 @@
-/* 관리자 — 대시보드, 그룹/멤버, 타로 콘텐츠, 회원/결제, 데이터 */
+/* 관리자 — 대시보드 · 멤버(비활성화/사진) · 그룹 · 타로 · 사주 문구 · 회원/결제/환불 · 설정 (v2) */
 (function () {
   'use strict';
   var S = KPF.store, ui = KPF.ui, SJ = KPF.saju;
@@ -16,9 +16,10 @@
       '<h1 style="margin:0;font-size:22px;letter-spacing:-.03em">관리자</h1>' +
       '<button class="btn sm ghost" id="lock">잠그기</button>' +
       '</div>' +
-      '<div class="chips" id="tabs">' +
+      '<div class="chips chips-scroll" id="tabs">' +
       tabBtn('dash', '대시보드') + tabBtn('idols', '멤버') + tabBtn('groups', '그룹') +
-      tabBtn('tarot', '타로') + tabBtn('users', '회원·결제') + tabBtn('data', '데이터') +
+      tabBtn('tarot', '타로') + tabBtn('texts', '사주 문구') + tabBtn('users', '회원·결제') +
+      tabBtn('data', '데이터') + tabBtn('config', '설정') +
       '</div>' +
       '<div id="panel" class="mt12"></div>';
 
@@ -35,8 +36,10 @@
     if (tab === 'idols') idols(panel);
     if (tab === 'groups') groups(panel);
     if (tab === 'tarot') tarot(panel);
+    if (tab === 'texts') texts(panel);
     if (tab === 'users') users(panel);
     if (tab === 'data') dataTab(panel);
+    if (tab === 'config') config(panel);
   }
 
   function tabBtn(k, label) {
@@ -49,17 +52,17 @@
       '<h1 style="margin:6px 0 4px;font-size:22px;letter-spacing:-.03em">관리자</h1>' +
       '<p class="small muted" style="margin:0 0 16px">관리자 PIN을 입력하세요.</p>' +
       '<div class="card">' +
-      '<div class="field"><label>PIN</label><input id="pin" type="password" inputmode="numeric" placeholder="••••"></div>' +
+      '<div class="field"><label>PIN</label><input id="pin" type="password" inputmode="numeric" placeholder="••••" autocomplete="current-password"></div>' +
       '<div class="form-err" id="pinerr"></div>' +
       '<button class="btn primary block" id="go">들어가기</button>' +
-      '<p class="tiny muted center" style="margin:10px 0 0">데모 PIN: 2026</p>' +
+      '<p class="tiny muted center" style="margin:10px 0 0">PIN은 운영 담당자만 알고 있어야 합니다. 화면에 표시하지 않습니다.</p>' +
       '</div>';
     document.getElementById('go').addEventListener('click', submit);
     document.getElementById('pin').addEventListener('keydown', function (e) { if (e.key === 'Enter') submit(); });
     function submit() {
       var pin = document.getElementById('pin').value;
       if (S.adminUnlock(pin)) { ui.toast('관리자 모드'); render(); }
-      else document.getElementById('pinerr').textContent = 'PIN이 맞지 않습니다.';
+      else document.getElementById('pinerr').textContent = 'PIN이 맞지 않습니다. (연속 실패 시 잠시 잠깁니다)';
     }
   }
 
@@ -67,11 +70,9 @@
   function dash(panel) {
     var st = S.load();
     var users = Object.keys(st.users || {});
-    var payAll = [];
-    Object.keys(st.payments || {}).forEach(function (k) {
-      (st.payments[k] || []).forEach(function (p) { payAll.push(Object.assign({ _owner: k }, p)); });
-    });
-    var revenue = payAll.reduce(function (a, p) { return a + (p.amount || 0); }, 0);
+    var payAll = S.allPayments();
+    var revenue = payAll.filter(function (p) { return !p.refunded; }).reduce(function (a, p) { return a + (p.amount || 0); }, 0);
+    var refunds = S.refunds();
     var favCount = 0, histCount = 0;
     Object.keys(st.favorites || {}).forEach(function (k) { favCount += st.favorites[k].length; });
     Object.keys(st.history || {}).forEach(function (k) {
@@ -91,10 +92,17 @@
       stat('궁합 기록', histCount + '건') + stat('결제(데모)', payAll.length + '건 · ' + ui.fmtWon(revenue)) +
       '</div></div>' +
       '<div class="card mt12"><div class="section-head" style="margin-bottom:8px"><h2 style="font-size:14.5px">데이터 현황</h2></div>' +
-      '<div class="kv"><span>아이돌</span><b>' + D.members.length + '명 / ' + D.groups.length + '그룹</b></div>' +
+      '<div class="kv"><span>아이돌</span><b>' + D.stats.active + '명 노출 / 전체 ' + D.stats.members + '명 · ' + D.stats.groups + '그룹</b></div>' +
+      '<div class="kv"><span>비활성(숨김)</span><b>' + S.overrides().inactive.length + '명</b></div>' +
       '<div class="kv"><span>타로 카드</span><b>' + D.tarot.cards.length + '장 · 테마 ' + D.tarot.spreads.length + '종</b></div>' +
-      '<div class="kv"><span>테마별 해석</span><b>' + themeCount() + '개</b></div>' +
       '<div class="kv"><span>데이터 버전</span><b>v' + (D.idols.version || 1) + '</b></div>' +
+      '</div>' +
+      '<div class="card mt12"><div class="section-head" style="margin-bottom:8px"><h2 style="font-size:14.5px">환불 신청 ' + refunds.filter(function (r2) { return r2.status === 'requested'; }).length + '건</h2></div>' +
+      (refunds.length ? '<div class="list">' + refunds.slice(0, 5).map(function (r2) {
+        return '<div class="list-row"><div class="grow"><div class="t">' + r2.id + ' · ' + r2.status + '</div>' +
+          '<div class="d">' + ui.escapeHtml(r2.owner) + ' · ' + ui.fmtWon(r2.amount) + ' · ' + new Date(r2.at).toLocaleDateString('ko-KR') + '</div></div>' +
+          (r2.status === 'requested' ? '<button class="btn sm" data-refund="' + r2.id + '">승인</button>' : '') + '</div>';
+      }).join('') + '</div>' : '<p class="small muted" style="margin:0">환불 신청이 없습니다.</p>') +
       '</div>' +
       '<div class="card mt12"><div class="section-head" style="margin-bottom:8px"><h2 style="font-size:14.5px">인기 아이돌 (즐겨찾기 기준)</h2></div>' +
       (topList.length ? '<div class="list">' + topList.map(function (id) {
@@ -102,25 +110,20 @@
         return '<div class="list-row"><div class="grow"><div class="t">' + ui.escapeHtml(m.name || id) + '</div>' +
           '<div class="d">' + ui.escapeHtml((D.groupMap[m.group] || {}).name || '') + '</div></div><b>' + topFav[id] + '</b></div>';
       }).join('') + '</div>' : '<p class="small muted" style="margin:0">아직 데이터가 없습니다.</p>') +
-      '</div>' +
-      '<div class="card mt12"><div class="section-head" style="margin-bottom:8px"><h2 style="font-size:14.5px">최근 결제</h2></div>' +
-      (payAll.length ? '<div class="list">' + payAll.slice(0, 5).map(function (p) {
-        return '<div class="list-row"><div class="grow"><div class="t">' + ui.escapeHtml(p.planName) + '</div>' +
-          '<div class="d">' + ui.escapeHtml(p._owner) + ' · ' + new Date(p.at).toLocaleString('ko-KR') + '</div></div>' +
-          '<b>' + ui.fmtWon(p.amount) + '</b></div>';
-      }).join('') + '</div>' : '<p class="small muted" style="margin:0">결제 내역이 없습니다.</p>') +
       '</div>';
+
+    panel.querySelectorAll('[data-refund]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        S.approveRefund(b.getAttribute('data-refund'));
+        ui.toast('환불 처리했습니다');
+        render();
+      });
+    });
   }
 
   function stat(label, value) {
     return '<div style="padding:12px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--line)">' +
       '<div class="tiny muted">' + label + '</div><b style="font-size:15px">' + value + '</b></div>';
-  }
-
-  function themeCount() {
-    var n = 0;
-    D.tarot.cards.forEach(function (c) { n += Object.keys(c.themes || {}).length * 2; });
-    return n;
   }
 
   /* ---------- 멤버 관리 ---------- */
@@ -138,13 +141,15 @@
         '<div class="row between" style="gap:8px;margin-bottom:10px">' +
         '<div class="search grow"><span>🔍</span><input id="aq" placeholder="이름·그룹 검색" value="' + ui.escapeHtml(q) + '"></div>' +
         '<button class="btn sm primary" id="addm">+ 추가</button></div>' +
-        '<p class="tiny muted">' + list.length + '명 표시 중 (전체 ' + D.members.length + '명)</p>' +
-        '<div class="card tight" style="padding:8px 6px"><table class="data"><thead><tr><th>이름</th><th>그룹</th><th>생일</th><th>성별</th><th></th></tr></thead><tbody>' +
-        list.slice(0, 120).map(function (m) {
+        '<p class="tiny muted">' + list.length + '명 표시 중 (전체 ' + D.members.length + '명 · 숨김 ' + S.overrides().inactive.length + '명)</p>' +
+        '<div class="card tight" style="padding:8px 6px"><table class="data"><thead><tr><th>이름</th><th>그룹</th><th>생일</th><th>노출</th><th></th></tr></thead><tbody>' +
+        list.slice(0, 200).map(function (m) {
           var g = D.groupMap[m.group] || {};
-          return '<tr><td><b>' + ui.escapeHtml(m.name) + '</b><br><span class="muted tiny">' + ui.escapeHtml(m.nameKo || '') + '</span></td>' +
+          var active = m.active !== false && !S.overrides().inactive.length ? true : S.isIdolActive(m.id);
+          return '<tr><td><b>' + ui.escapeHtml(m.name) + '</b><br><span class="muted tiny">' + ui.escapeHtml(m.nameKo || '') + (m.imageUrl ? ' · 📷' : '') + '</span></td>' +
             '<td class="muted">' + ui.escapeHtml(g.name || m.group) + '</td>' +
-            '<td class="muted">' + m.birth + '</td><td class="muted">' + m.gender + '</td>' +
+            '<td class="muted">' + m.birth + '</td>' +
+            '<td><button class="btn sm ' + (active ? '' : 'ghost') + '" data-active="' + m.id + '" data-on="' + (active ? '1' : '0') + '">' + (active ? 'ON' : 'OFF') + '</button></td>' +
             '<td style="white-space:nowrap"><button class="btn sm ghost" data-edit="' + m.id + '">수정</button>' +
             '<button class="btn sm ghost" data-del="' + m.id + '" style="color:#FCA5A5">삭제</button></td></tr>';
         }).join('') + '</tbody></table></div>';
@@ -157,6 +162,14 @@
         el.focus(); el.setSelectionRange(pos, pos);
       });
       document.getElementById('addm').addEventListener('click', function () { editMember(null); });
+      panel.querySelectorAll('[data-active]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var id = b.getAttribute('data-active');
+          var on = b.getAttribute('data-on') === '1';
+          S.setIdolActive(id, !on);
+          KPF.data.reload().then(function (d) { D = d; paint(); });
+        });
+      });
       panel.querySelectorAll('[data-edit]').forEach(function (b) {
         b.addEventListener('click', function () { editMember(D.memberMap[b.getAttribute('data-edit')]); });
       });
@@ -182,15 +195,14 @@
 
   function editMember(m) {
     var isNew = !m;
-    var groups = D.groups;
     var body =
-      '<div class="field"><label>이름</label><input id="f-name" value="' + ui.escapeHtml(m ? m.name : '') + '"></div>' +
+      '<div class="field"><label>활동명 (name)</label><input id="f-name" value="' + ui.escapeHtml(m ? m.name : '') + '"></div>' +
       '<div class="field-row">' +
       '<div class="field"><label>영문명</label><input id="f-nameEn" value="' + ui.escapeHtml(m ? (m.nameEn || '') : '') + '"></div>' +
-      '<div class="field"><label>한글 이름</label><input id="f-nameKo" value="' + ui.escapeHtml(m ? (m.nameKo || '') : '') + '"></div>' +
+      '<div class="field"><label>본명 (nameKo)</label><input id="f-nameKo" value="' + ui.escapeHtml(m ? (m.nameKo || '') : '') + '"></div>' +
       '</div>' +
       '<div class="field"><label>그룹</label><select id="f-group" class="input">' +
-      groups.map(function (g) {
+      D.groups.map(function (g) {
         return '<option value="' + g.id + '"' + (m && m.group === g.id ? ' selected' : '') + '>' + ui.escapeHtml(g.name) + '</option>';
       }).join('') + '</select></div>' +
       '<div class="field"><label>생년월일 (사주 계산용)</label><input id="f-birth" type="date" value="' + (m ? m.birth : '') + '"></div>' +
@@ -198,9 +210,11 @@
       '<div class="field"><label>성별</label><select id="f-gender" class="input"><option value="F"' + (m && m.gender === 'F' ? ' selected' : '') + '>여성</option><option value="M"' + (m && m.gender === 'M' ? ' selected' : '') + '>남성</option></select></div>' +
       '<div class="field"><label>인기 점수</label><input id="f-pop" type="number" min="0" max="100" value="' + (m ? m.popularity : 80) + '"></div>' +
       '</div>' +
+      '<div class="field"><label>프로필 사진 URL (imageUrl)</label><input id="f-img" value="' + ui.escapeHtml(m ? (m.imageUrl || '') : '') + '" placeholder="https://..."></div>' +
+      '<div class="field"><label>사진 출처 (imageCredit)</label><input id="f-credit" value="' + ui.escapeHtml(m ? (m.imageCredit || '') : '') + '"></div>' +
       '<div class="field"><label>포지션</label><input id="f-pos" value="' + ui.escapeHtml(m ? (m.position || '') : '') + '"></div>' +
       '<div class="field"><label>MBTI</label><input id="f-mbti" value="' + ui.escapeHtml(m ? (m.mbti || '') : '') + '"></div>' +
-      '<div class="field"><label>아이돌 메시지 (줄바꿈으로 구분)</label><textarea id="f-msg" rows="4">' + ui.escapeHtml(m && m.messages ? m.messages.join('\n') : '') + '</textarea></div>' +
+      '<div class="field"><label>응원 메시지 (줄바꿈으로 구분 · {idol} {group} {elem} 치환)</label><textarea id="f-msg" rows="4">' + ui.escapeHtml(m && m.messages ? m.messages.join('\n') : '') + '</textarea></div>' +
       '<button class="btn primary block" id="save">저장</button>';
 
     ui.modal({
@@ -223,8 +237,11 @@
             position: w.querySelector('#f-pos').value.trim(),
             mbti: w.querySelector('#f-mbti').value.trim(),
             popularity: +w.querySelector('#f-pop').value || 80,
+            imageUrl: w.querySelector('#f-img').value.trim(),
+            imageCredit: w.querySelector('#f-credit').value.trim(),
             photo: m ? (m.photo || '') : '',
             tags: m ? m.tags : [],
+            active: m ? m.active !== false : true,
             messages: w.querySelector('#f-msg').value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean)
           };
           S.setOverrides(function (ov) {
@@ -244,7 +261,7 @@
     panel.innerHTML =
       '<button class="btn sm primary" id="addg" style="margin-bottom:10px">+ 그룹 추가</button>' +
       '<div class="list">' + D.groups.map(function (g) {
-        var count = D.members.filter(function (m) { return m.group === g.id; }).length;
+        var count = D.members.filter(function (m) { return (m.groups || [m.group]).indexOf(g.id) >= 0; }).length;
         return '<div class="list-row">' +
           '<span style="width:14px;height:34px;border-radius:6px;background:' + g.color + '"></span>' +
           '<div class="grow"><div class="t">' + ui.escapeHtml(g.name) + ' <span class="tiny muted">' + ui.escapeHtml(g.nameKo) + '</span></div>' +
@@ -349,7 +366,7 @@
           onMount: function (w) {
             w.querySelector('#sv').addEventListener('click', function () {
               S.setOverrides(function (ov) {
-                ov.spreads = ov.spreads.filter(function (x) { return x.id !== id; });
+                ov.spreads = (ov.spreads || []).filter(function (x) { return x.id !== id; });
                 ov.spreads.push({ id: id, intro: w.querySelector('#s-intro').value, closing: w.querySelector('#s-close').value });
               });
               ui.closeModal(); refresh(); ui.toast('저장했습니다');
@@ -360,7 +377,50 @@
     });
   }
 
-  /* ---------- 회원·결제 ---------- */
+  /* ---------- 사주 문구 편집 ---------- */
+  function texts(panel) {
+    var cur = S.sajuTexts();
+    panel.innerHTML =
+      '<p class="tiny muted" style="margin:0 0 10px">연애운·재물운·직장운·결혼운·인연운·대운 문구를 직접 고칠 수 있습니다. 저장하면 리포트에 바로 반영됩니다.</p>' +
+      Object.keys(SJ.SAJU_TEXTS).map(function (k) {
+        var def = SJ.SAJU_TEXTS[k];
+        var ov = cur[k] || {};
+        return '<div class="card tight mt12"><div class="row between"><b>' + (ov.title || def.title) + '</b>' +
+          '<button class="btn sm ghost" data-text="' + k + '">편집</button></div>' +
+          '<p class="tiny muted" style="margin:6px 0 0">' + ui.escapeHtml(ov.body ? String(ov.body).slice(0, 90) + '…' : '기본 자동 생성 문구 사용 중') + '</p></div>';
+      }).join('') +
+      '<div class="card tight mt12"><p class="tiny muted" style="margin:0 0 8px">기본값으로 되돌리려면 문구를 비우고 저장하세요.</p>' +
+      '<button class="btn block ghost" id="reset-texts" style="color:#FCA5A5">사주 문구 초기화</button></div>';
+
+    panel.querySelectorAll('[data-text]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var k = b.getAttribute('data-text');
+        var def = SJ.SAJU_TEXTS[k];
+        var ov = (S.sajuTexts()[k] || {});
+        ui.modal({
+          title: '문구 편집 · ' + (ov.title || def.title),
+          body: '<div class="field"><label>제목</label><input id="tx-title" value="' + ui.escapeHtml(ov.title || def.title) + '"></div>' +
+            '<div class="field"><label>본문 (비우면 자동 생성)</label><textarea id="tx-body" rows="6">' + ui.escapeHtml(ov.body || '') + '</textarea></div>' +
+            '<button class="btn primary block" id="sv">저장</button>',
+          onMount: function (w) {
+            w.querySelector('#sv').addEventListener('click', function () {
+              var title = w.querySelector('#tx-title').value.trim();
+              var body = w.querySelector('#tx-body').value.trim();
+              S.setSajuText(k, title || def.title, body);
+              ui.closeModal(); render(); ui.toast('저장했습니다');
+            });
+          }
+        });
+      });
+    });
+    var rt = document.getElementById('reset-texts');
+    if (rt) rt.addEventListener('click', function () {
+      S.setOverrides(function (ov) { ov.sajuTexts = {}; });
+      render(); ui.toast('초기화했습니다');
+    });
+  }
+
+  /* ---------- 회원·결제·환불 ---------- */
   function users(panel) {
     var st = S.load();
     var keys = Object.keys(st.users || {});
@@ -369,22 +429,48 @@
       (keys.length ? '<div class="list">' + keys.map(function (k) {
         var u = st.users[k];
         var pays = (st.payments[k] || []).length;
+        var sub = st.subscriptions[k];
         return '<div class="list-row"><div class="grow"><div class="t">' + ui.escapeHtml(u.name || '이용자') + '</div>' +
-          '<div class="d">' + ui.escapeHtml(k) + ' · ' + new Date(u.createdAt).toLocaleDateString('ko-KR') + ' 가입 · 결제 ' + pays + '건</div></div></div>';
+          '<div class="d">' + ui.escapeHtml(k) + ' · 결제 ' + pays + '건' + (sub ? ' · 구독 ' + sub.status : '') + '</div></div>' +
+          (sub && sub.status === 'active' ? '<button class="btn sm ghost" data-cancel="' + k + '">해지</button>' +
+            '<button class="btn sm ghost" data-refund-u="' + k + '">환불</button>' : '') + '</div>';
       }).join('') + '</div>' : '<div class="card tight"><p class="small muted" style="margin:0">가입한 회원이 없습니다.</p></div>') +
+
       '<div class="section-head mt16"><h2>전체 결제 내역</h2></div>' +
       (function () {
-        var all = [];
-        Object.keys(st.payments || {}).forEach(function (k) {
-          (st.payments[k] || []).forEach(function (p) { all.push(Object.assign({ _o: k }, p)); });
-        });
+        var all = S.allPayments();
         if (!all.length) return '<div class="card tight"><p class="small muted" style="margin:0">결제 내역이 없습니다.</p></div>';
-        return '<div class="card tight" style="padding:8px 6px"><table class="data"><thead><tr><th>영수증</th><th>상품</th><th>금액</th><th>일시</th></tr></thead><tbody>' +
-          all.map(function (p) {
-            return '<tr><td class="muted tiny">' + p.id + '<br>' + ui.escapeHtml(p._o) + '</td><td>' + ui.escapeHtml(p.planName) + '<br><span class="tag">데모</span></td>' +
-              '<td class="num">' + ui.fmtWon(p.amount) + '</td><td class="muted tiny">' + new Date(p.at).toLocaleString('ko-KR') + '</td></tr>';
+        return '<div class="card tight" style="padding:8px 6px"><table class="data"><thead><tr><th>영수증</th><th>상품</th><th>금액</th><th>상태</th></tr></thead><tbody>' +
+          all.slice(0, 40).map(function (p) {
+            return '<tr><td class="muted tiny">' + p.id + '<br>' + ui.escapeHtml(p._owner) + '</td><td>' + ui.escapeHtml(p.planName) + '</td>' +
+              '<td class="num">' + ui.fmtWon(p.amount) + '</td><td class="muted tiny">' + (p.refunded ? '환불됨' : p.status) + '</td></tr>';
           }).join('') + '</tbody></table></div>';
-      })();
+      })() +
+      '<div class="section-head mt16"><h2>환불 처리</h2></div>' +
+      (S.refunds().length ? '<div class="list">' + S.refunds().map(function (r) {
+        return '<div class="list-row"><div class="grow"><div class="t">' + r.id + ' · ' + r.status + '</div>' +
+          '<div class="d">' + ui.escapeHtml(r.owner) + ' · ' + ui.fmtWon(r.amount) + ' · ' + (r.reason || '') + '</div></div>' +
+          (r.status === 'requested' ? '<button class="btn sm" data-refund="' + r.id + '">승인</button>' : '') + '</div>';
+      }).join('') + '</div>' : '<p class="small muted">환불 신청이 없습니다.</p>');
+
+    panel.querySelectorAll('[data-cancel]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        S.adminCancelSubscription(b.getAttribute('data-cancel'), {});
+        ui.toast('구독을 해지했습니다'); render();
+      });
+    });
+    panel.querySelectorAll('[data-refund-u]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        S.adminCancelSubscription(b.getAttribute('data-refund-u'), { refund: true, reason: '관리자 환불' });
+        ui.toast('해지·환불 처리했습니다'); render();
+      });
+    });
+    panel.querySelectorAll('[data-refund]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        S.approveRefund(b.getAttribute('data-refund'));
+        ui.toast('환불 승인'); render();
+      });
+    });
   }
 
   /* ---------- 데이터 ---------- */
@@ -399,20 +485,20 @@
       '</div>' +
       '<div class="card mt12">' +
       '<div class="section-head" style="margin-bottom:8px"><h2 style="font-size:14.5px">JSON 가져오기</h2></div>' +
-      '<textarea id="imp" rows="6" style="width:100%;padding:11px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font-size:12px" placeholder="idols.json 형식(배열 또는 {members:[...]})을 붙여넣으세요."></textarea>' +
+      '<textarea id="imp" rows="6" class="ta" placeholder="idols.json 형식(배열 또는 {members:[...]})을 붙여넣으세요. imageUrl 포함 가능."></textarea>' +
       '<button class="btn block primary" id="do-imp">병합 적용</button>' +
       '<p class="tiny muted" style="margin:10px 0 0">같은 id는 수정, 새 id는 추가됩니다. 적용 후 페이지를 새로고침합니다.</p>' +
       '</div>' +
       '<div class="card mt12">' +
       '<div class="section-head" style="margin-bottom:8px"><h2 style="font-size:14.5px">편집 초기화</h2></div>' +
-      '<p class="small muted" style="margin:0 0 10px">지금까지 관리자에서 수정·추가·삭제한 내용을 모두 되돌리고 원본 JSON 상태로 돌립니다.</p>' +
+      '<p class="small muted" style="margin:0 0 10px">수정·추가·삭제·숨김을 모두 되돌리고 원본 JSON 상태로 돌립니다.</p>' +
       '<button class="btn block ghost" id="reset-ov" style="color:#FCA5A5">편집 내용 초기화 (' +
-      (ov.members.length + (ov.removed || []).length + Object.keys(ov.membersEdited || {}).length + (ov.groups || []).length) + '건)</button>' +
+      (ov.members.length + (ov.removed || []).length + Object.keys(ov.membersEdited || {}).length + (ov.groups || []).length + (ov.inactive || []).length) + '건)</button>' +
       '</div>';
 
     document.getElementById('ex-idols').addEventListener('click', function () {
       var payload = {
-        version: (D.idols.version || 1) + 1, updated: new Date().toISOString().slice(0, 10),
+        version: (D.idols.version || 1) + 1, updated: SJ.isoDate(SJ.todayParts()),
         groups: D.groups, members: D.members
       };
       ui.download(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }), 'idols.json');
@@ -456,7 +542,8 @@
         onMount: function (w) {
           w.querySelector('#ok').addEventListener('click', function () {
             S.setOverrides(function (o) {
-              o.groups = []; o.members = []; o.membersEdited = {}; o.removed = []; o.tarotCards = {}; o.groupsEdited = {}; o.spreads = [];
+              o.groups = []; o.members = []; o.membersEdited = {}; o.removed = []; o.inactive = [];
+              o.tarotCards = {}; o.groupsEdited = {}; o.spreads = []; o.sajuTexts = {};
             });
             ui.closeModal(); location.reload();
           });
@@ -465,9 +552,57 @@
     });
   }
 
+  /* ---------- 설정(궁합 계수) ---------- */
+  function config(panel) {
+    var cfg = S.setting('scoreCoef') || SJ.SCORE_CFG;
+    var fields = [
+      ['base', '기본값', '48'], ['stat', '고정 궁합 계수', '0.28'], ['iljin', '오늘 일진 계수', '1.1'],
+      ['inyeon', '인연 지수 계수', '0.9'], ['both', '양쪽 좋은 날 가산', '14'], ['one', '한쪽 좋은 날 가산', '5'],
+      ['chung', '일지 충 감점', '-6'], ['min', '최소 점수', '40'], ['max', '최대 점수', '99']
+    ];
+    panel.innerHTML =
+      '<p class="tiny muted" style="margin:0 0 10px">궁합 점수 v2 계수입니다. 바꾸면 전체 사용자 점수에 바로 반영됩니다.</p>' +
+      '<div class="card">' + fields.map(function (f) {
+        return '<div class="field-row"><div class="field"><label>' + f[1] + '</label>' +
+          '<input type="number" step="0.01" class="coef" data-k="' + f[0] + '" value="' + (cfg[f[0]] !== undefined ? cfg[f[0]] : f[2]) + '"></div></div>';
+      }).join('') +
+      '<button class="btn primary block" id="save-coef">저장</button>' +
+      '<button class="btn block ghost mt8" id="reset-coef">기본값(48 · 0.28 · 1.1 · 0.9 · 14 · 5 · −6)</button>' +
+      '</div>' +
+      '<div class="card mt12"><div class="tiny muted">미리보기</div><div id="coef-preview" class="small" style="margin-top:6px"></div></div>';
+
+    function preview() {
+      var o = {};
+      panel.querySelectorAll('.coef').forEach(function (i) { o[i.getAttribute('data-k')] = +i.value; });
+      var sample = SJ.scoreV2({ ilgan: 22, ilji: 16, ohaeng: 14, iljin: 9, inyeon: 5 }, 1, 7, 2);
+      document.getElementById('coef-preview').textContent =
+        '예시(일간22·지지16·오행14·일진9·인연5) → ' + sample.total + '점 · 특별한 날 ' + (sample.specialDay ? '예' : '아니오');
+    }
+    panel.querySelectorAll('.coef').forEach(function (i) { i.addEventListener('input', preview); });
+    preview();
+    document.getElementById('save-coef').addEventListener('click', function () {
+      var o = {};
+      panel.querySelectorAll('.coef').forEach(function (i) { o[i.getAttribute('data-k')] = +i.value; });
+      S.setSetting('scoreCoef', o);
+      SJ.setScoreConfig(o);
+      ui.toast('계수를 저장했습니다');
+      render();
+    });
+    document.getElementById('reset-coef').addEventListener('click', function () {
+      S.setSetting('scoreCoef', null);
+      SJ.setScoreConfig({ base: 48, stat: 0.28, iljin: 1.1, inyeon: 0.9, both: 14, one: 5, chung: -6, min: 40, max: 99 });
+      ui.toast('기본값으로 되돌렸습니다'); render();
+    });
+  }
+
   function refresh() {
     KPF.data.reload().then(function (d) { D = d; render(); });
   }
 
-  KPF.data.load().then(function (d) { D = d; render(); });
+  KPF.data.load().then(function (d) {
+    D = d;
+    var coef = S.setting('scoreCoef');
+    if (coef) SJ.setScoreConfig(coef);
+    render();
+  });
 })();

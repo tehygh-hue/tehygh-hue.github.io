@@ -1,10 +1,12 @@
 /*!
- * KPF Data — 아이돌/타로 데이터 로더 + 스키마 어댑터
+ * KPF Data — 아이돌/타로 데이터 로더 + 스키마 어댑터 (v2)
  * 1순위: data/idols.json, data/tarot.json
  * 실패 시: assets/js/data/*-default.js 내장 데이터
- * 어떤 스키마든 읽도록 정규화합니다.
- *   아이돌: {members,groups} | 배열 / birth|birthDate / popularity|popularityScore / messages|fandomMessageTemplates
- *   타로:  {cards,spreads} | 카드 배열 / themes{테마: {upright,reversed}}
+ *
+ * v2 (2026-12-08)
+ *  - imageUrl(실제 사진) · active(노출 여부) · source · minor(참고 표시) 반영
+ *  - 다중 그룹(member.groups) · 25개 이상 그룹 필터 지원(그룹별 인원·검색)
+ *  - 생년월일 표기(YYYY-MM-DD / YYYY.MM.DD / YYYYMMDD) 정규화
  */
 (function (global) {
   'use strict';
@@ -18,9 +20,7 @@
   }
 
   function slug(s) {
-    return String(s || '').toLowerCase().replace(/[^a-z0-9가-힣]+/g, '').replace(/[가-힣]+/g, function (k) {
-      return k;
-    });
+    return String(s || '').toLowerCase().replace(/[^a-z0-9가-힣]+/g, '');
   }
 
   var GROUP_FIX = {
@@ -31,6 +31,14 @@
     'day6': 'day6', '데이식스': 'day6', 'aespa': 'aespa', '에스파': 'aespa', 'ive': 'ive',
     '아이브': 'ive', 'twice': 'twice', '트와이스': 'twice', 'exo': 'exo', '엑소': 'exo'
   };
+
+  function normalizeBirth(v) {
+    if (!v) return '';
+    var s = String(v).trim();
+    var m = s.match(/^(\d{4})[.\-/]?(\d{1,2})[.\-/]?(\d{1,2})$/);
+    if (!m) return s;
+    return m[1] + '-' + String(+m[2]).padStart(2, '0') + '-' + String(+m[3]).padStart(2, '0');
+  }
 
   function groupId(raw, knownGroups) {
     if (!raw) return 'etc';
@@ -45,32 +53,43 @@
   function normalizeIdols(raw) {
     var list = Array.isArray(raw) ? raw : (raw && raw.members) || [];
     var groupsRaw = (!Array.isArray(raw) && raw && raw.groups) || [];
-    var palette = ['#7C3AED', '#EC4899', '#F59E0B', '#38BDF8', '#EF4444', '#A78BFA', '#F472B6', '#34D399', '#FBBF24', '#14B8A6', '#818CF8', '#F97316'];
+    var palette = ['#7C3AED', '#EC4899', '#F59E0B', '#38BDF8', '#EF4444', '#A78BFA', '#F472B6', '#34D399', '#FBBF24', '#14B8A6', '#818CF8', '#F97316', '#0EA5E9', '#D946EF', '#84CC16', '#FB7185'];
 
     var groups = groupsRaw.map(function (g) {
       return {
-        id: g.id, name: g.name || g.id, nameKo: g.nameKo || g.name || g.id,
+        id: g.id || slug(g.name),
+        name: g.name || g.id, nameKo: g.nameKo || g.name || g.id,
         debut: g.debut || '', agency: g.agency || '', color: g.color || '#7C3AED',
-        fandom: g.fandom || '', tags: g.tags || []
+        fandom: g.fandom || '', tags: g.tags || [],
+        generation: g.generation || '', active: g.active !== false
       };
     });
 
     var members = list.map(function (m, i) {
-      var gid = groupId(m.group || m.groupId || m.groupName, groups);
+      var gRaw = m.group || m.groupId || m.groupName || (m.groups && m.groups[0]);
+      var gid = groupId(gRaw, groups);
+      var extraGroups = (m.groups || []).map(function (x) { return groupId(x, groups); }).filter(function (x) { return x !== gid; });
       return {
         id: m.id || (gid + '-' + i),
         group: gid,
+        groups: [gid].concat(extraGroups),
         name: m.name || m.stageName || m.nameEn || '이름없음',
         nameEn: m.nameEn || m.nameEnFull || '',
         nameKo: m.nameKo || m.name || '',
-        birth: m.birth || m.birthDate || m.birthday || '',
-        gender: m.gender || 'F',
+        birth: normalizeBirth(m.birth || m.birthDate || m.birthday || ''),
+        gender: (m.gender || 'F').toUpperCase().slice(0, 1),
         position: m.position || '',
         mbti: m.mbti || '',
+        mbtiEstimated: !!m.mbtiEstimated,
         popularity: typeof m.popularity === 'number' ? m.popularity : (m.popularityScore || 80),
         photo: m.photo || '',
+        imageUrl: m.imageUrl || m.image || m.photoUrl || '',
+        imageCredit: m.imageCredit || '',
+        active: m.active !== false,
+        source: m.source || (raw && raw.source) || '',
         tags: m.tags || [],
-        messages: m.messages || m.fandomMessageTemplates || []
+        messages: m.messages || m.fandomMessageTemplates || [],
+        debutSolo: m.debutSolo || ''
       };
     });
 
@@ -85,8 +104,8 @@
           id: m.group,
           name: sample.groupRaw || sample.group || m.group,
           nameKo: sample.group || m.group,
-          debut: '', agency: '', fandom: '', tags: [],
-          color: palette[groups.length % palette.length]
+          debut: '', agency: '', fandom: '', tags: [], generation: '',
+          color: palette[groups.length % palette.length], active: true
         });
       }
     });
@@ -96,7 +115,7 @@
       updated: (raw && raw.updated) || '',
       source: (raw && raw.source) || '',
       groups: groups,
-      members: members.filter(function (m) { return !!m.birth; })
+      members: members.filter(function (m) { return !!m.birth || true; })
     };
   }
 
@@ -109,8 +128,6 @@
     var cards = Array.isArray(raw) ? raw : ((raw && raw.cards) || []);
     var spreads = (!Array.isArray(raw) && raw && raw.spreads) || [];
     if (!spreads.length && global.KPF_DEFAULT_TAROT) spreads = global.KPF_DEFAULT_TAROT.spreads || [];
-
-    var themeIds = { today: 1, love: 1, crush: 1, reunion: 1, soulmate: 1, destiny: 1, money: 1, idolCompatibility: 1, idol: 1 };
 
     cards = cards.map(function (c, i) {
       var themes = {};
@@ -127,13 +144,8 @@
         name: c.nameKo || c.name || ('카드 ' + i),
         en: c.nameEn || c.en || c.name || '',
         element: c.element || '',
-        keywords: {
-          up: kw.up || c.keywordsUpright || [],
-          rev: kw.rev || c.keywordsReversed || []
-        },
-        upright: c.upright || '',
-        reversed: c.reversed || '',
-        advice: c.advice || '',
+        keywords: { up: kw.up || c.keywordsUpright || [], rev: kw.rev || c.keywordsReversed || [] },
+        upright: c.upright || '', reversed: c.reversed || '', advice: c.advice || '',
         themes: themes
       };
     });
@@ -141,19 +153,32 @@
     spreads = spreads.map(function (s) {
       var style = SPREAD_STYLE[s.id] || {};
       return {
-        id: s.id,
-        name: s.name,
-        emoji: s.emoji || style.emoji || '✦',
-        desc: s.desc || '',
+        id: s.id, name: s.name, emoji: s.emoji || style.emoji || '✦', desc: s.desc || '',
         cards: s.cards || (s.positions ? s.positions.length : 1),
-        positions: s.positions || ['메시지'],
-        intro: s.intro || '',
-        closing: s.closing || '',
+        positions: s.positions || ['메시지'], intro: s.intro || '', closing: s.closing || '',
         themeKey: s.themeKey || style.themeKey || s.id
       };
     });
 
     return { version: (raw && raw.version) || 1, spreads: spreads, cards: cards };
+  }
+
+  function ageOf(birth, today) {
+    if (!birth) return null;
+    var p = birth.split('-').map(Number);
+    var t = today || (global.KPF.saju ? global.KPF.saju.todayParts() : { y: 2026, m: 12, d: 8 });
+    var age = t.y - p[0];
+    if (t.m < p[1] || (t.m === p[1] && t.d < p[2])) age -= 1;
+    return age;
+  }
+
+  function decorate(list) {
+    var today = global.KPF.saju ? global.KPF.saju.todayParts() : { y: 2026, m: 12, d: 8 };
+    list.forEach(function (m) {
+      m.age = ageOf(m.birth, today);
+      m.minor = m.age !== null && m.age < 19; /* 참고 표시용 — 노출·궁합 제한에는 사용하지 않습니다. */
+    });
+    return list;
   }
 
   function load() {
@@ -166,6 +191,7 @@
       var tarot = normalizeTarot(res[1] || { cards: [], spreads: [] });
       var mergedIdols = store.applyIdolOverrides(idols);
       var mergedTarot = store.applyTarotOverrides(tarot);
+      decorate(mergedIdols.members);
       cache = {
         idols: mergedIdols,
         tarot: mergedTarot,
@@ -174,20 +200,46 @@
         groupMap: mergedIdols.groups.reduce(function (o, g) { o[g.id] = g; return o; }, {}),
         memberMap: mergedIdols.members.reduce(function (o, m) { o[m.id] = m; return o; }, {})
       };
+      cache.stats = stats();
       return cache;
     });
+  }
+
+  function stats() {
+    if (!cache) return { members: 0, groups: 0, active: 0 };
+    return {
+      members: cache.members.length,
+      groups: cache.groups.length,
+      active: cache.members.filter(function (m) { return m.active !== false; }).length
+    };
   }
 
   function reload() { cache = null; return load(); }
   function group(id) { return cache ? cache.groupMap[id] : null; }
   function member(id) { return cache ? cache.memberMap[id] : null; }
 
+  /* 그룹 목록 + 인원 (필터 UI용) */
+  function groupsWithCounts(opts) {
+    opts = opts || {};
+    if (!cache) return [];
+    var counts = {};
+    cache.members.forEach(function (m) {
+      if (m.active === false && !opts.includeInactive) return;
+      (m.groups || [m.group]).forEach(function (g) { counts[g] = (counts[g] || 0) + 1; });
+    });
+    return cache.groups.map(function (g) {
+      return { id: g.id, name: g.name, nameKo: g.nameKo, color: g.color, fandom: g.fandom, count: counts[g.id] || 0 };
+    }).filter(function (g) { return g.count > 0 || opts.includeEmpty; })
+      .sort(function (a, b) { return b.count - a.count || a.name.localeCompare(b.name); });
+  }
+
   function filterMembers(opts) {
     opts = opts || {};
     if (!cache) return [];
     var list = cache.members.slice();
+    if (!opts.includeInactive) list = list.filter(function (m) { return m.active !== false; });
     if (opts.gender && opts.gender !== 'all') list = list.filter(function (m) { return m.gender === opts.gender; });
-    if (opts.group && opts.group !== 'all') list = list.filter(function (m) { return m.group === opts.group; });
+    if (opts.group && opts.group !== 'all') list = list.filter(function (m) { return (m.groups || [m.group]).indexOf(opts.group) >= 0; });
     if (opts.favoritesOnly) {
       var favs = global.KPF.store.favorites();
       list = list.filter(function (m) { return favs.indexOf(m.id) >= 0; });
@@ -196,7 +248,7 @@
       var q = opts.q.trim().toLowerCase();
       list = list.filter(function (m) {
         var g = cache.groupMap[m.group] || {};
-        return (m.name + m.nameEn + m.nameKo + m.position + (m.tags || []).join('') +
+        return (m.name + (m.nameEn || '') + (m.nameKo || '') + (m.position || '') + (m.tags || []).join('') +
           (g.name || '') + (g.nameKo || '')).toLowerCase().indexOf(q) >= 0;
       });
     }
@@ -214,7 +266,8 @@
   global.KPF = global.KPF || {};
   global.KPF.data = {
     load: load, reload: reload, group: group, member: member, filterMembers: filterMembers,
-    normalizeIdols: normalizeIdols, normalizeTarot: normalizeTarot,
+    groupsWithCounts: groupsWithCounts, stats: stats, ageOf: ageOf,
+    normalizeIdols: normalizeIdols, normalizeTarot: normalizeTarot, normalizeBirth: normalizeBirth,
     get: function () { return cache; }
   };
 })(typeof window !== 'undefined' ? window : globalThis);

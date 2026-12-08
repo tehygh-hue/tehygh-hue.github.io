@@ -1,10 +1,16 @@
 /*!
  * KPF Store — 클라이언트 저장소(정적 호스팅 MVP). 서버 DB 없이 localStorage에 저장합니다.
- * 실제 서비스 전환 시 이 파일의 함수 시그니처만 유지하면 서버 API로 교체할 수 있습니다.
+ * 실제 서비스 전환 시 이 파일의 함수 시그니처만 유지하면 서버 API(core/api.js)로 교체할 수 있습니다.
+ *
+ * v2 (2026-12-08 보고서 6장 반영)
+ *  - 단건 결제는 1회/기간 한정: 상세 궁합 = 선택 아이돌 1명 × 당일, 사주/기념일 = 30일 열람
+ *  - 월 구독(₩6,900)만 전체 무제한 + 광고 제거 + 최애 3명 알림
+ *  - 1클릭 해지 + 환불 신청/처리, 다크패턴 없음
+ *  - 별 포인트, 연속 출석, 동의 이력, 관리자 비활성화/문구 편집/환불
  */
 (function (global) {
   'use strict';
-  var KEY = 'kpf.state.v1';
+  var KEY = 'kpf.state.v2';
 
   var defaults = {
     users: {},
@@ -13,13 +19,23 @@
     history: {},
     payments: {},
     entitlements: {},
+    coupons: {},
+    stars: {},
+    orders: {},
+    attendance: {},
+    consents: {},
+    subscriptions: {},
+    refunds: [],
     admin: { unlocked: false, overrides: emptyOverrides() },
-    settings: { bannerClosed: '' },
-    meta: { createdAt: new Date().toISOString(), version: 1 }
+    settings: { bannerClosed: '', lang: 'ko', tarotDraws: {}, adDraws: {}, alertDemo: true, alertsMax: 3, scoreCoef: null },
+    meta: { createdAt: new Date().toISOString(), version: 2 }
   };
 
   function emptyOverrides() {
-    return { groups: [], members: [], membersEdited: {}, removed: [], tarotCards: {}, groupsEdited: {}, spreads: [] };
+    return {
+      groups: [], members: [], membersEdited: {}, removed: [], inactive: [],
+      tarotCards: {}, groupsEdited: {}, spreads: [], sajuTexts: {}
+    };
   }
 
   var state = null;
@@ -27,16 +43,22 @@
   function load() {
     if (state) return state;
     try {
-      var raw = global.localStorage.getItem(KEY);
+      var raw = global.localStorage.getItem(KEY) || global.localStorage.getItem('kpf.state.v1');
       state = raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(defaults));
     } catch (e) {
       state = JSON.parse(JSON.stringify(defaults));
     }
     if (!state.admin) state.admin = { unlocked: false, overrides: emptyOverrides() };
     if (!state.admin.overrides) state.admin.overrides = emptyOverrides();
-    ['users', 'favorites', 'history', 'payments', 'entitlements'].forEach(function (k) {
+    var ov = state.admin.overrides;
+    Object.keys(emptyOverrides()).forEach(function (k) { if (ov[k] === undefined) ov[k] = emptyOverrides()[k]; });
+    ['users', 'favorites', 'history', 'payments', 'entitlements', 'coupons', 'stars', 'orders', 'attendance', 'consents', 'subscriptions'].forEach(function (k) {
       if (!state[k]) state[k] = {};
     });
+    if (!Array.isArray(state.refunds)) state.refunds = [];
+    if (!state.settings) state.settings = {};
+    ['tarotDraws', 'adDraws'].forEach(function (k) { if (!state.settings[k]) state.settings[k] = {}; });
+    if (state.settings.lang === undefined) state.settings.lang = 'ko';
     return state;
   }
 
@@ -70,7 +92,6 @@
     return Math.random().toString(36).slice(2) + Date.now().toString(36);
   }
 
-  /* 게스트 상태에서 쌓은 즐겨찾기·기록을 로그인 계정으로 옮김 */
   function migrateGuest(email) {
     var s = load();
     var g = '_guest';
@@ -100,7 +121,10 @@
   function signup(payload) {
     var s = load();
     var email = String(payload.email || '').trim().toLowerCase();
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return Promise.reject(new Error('이메일 형식이 올바르지 않습니다.'));
+    if (!payload.consent || !payload.consent.terms || !payload.consent.privacy) {
+      return Promise.reject(new Error('이용약관과 개인정보 처리방침에 동의해야 가입할 수 있습니다.'));
+    }
+    if (!/^[^@\s]+@[^@\s]+$/.test(email) || email.indexOf('.') < 0) return Promise.reject(new Error('이메일 형식이 올바르지 않습니다.'));
     if (!payload.password || payload.password.length < 4) return Promise.reject(new Error('비밀번호는 4자 이상으로 정해 주세요.'));
     if (s.users[email]) return Promise.reject(new Error('이미 가입된 이메일입니다. 로그인해 주세요.'));
     var sl = salt();
@@ -111,6 +135,12 @@
         salt: sl,
         birth: payload.birth || null,
         createdAt: new Date().toISOString()
+      };
+      s.consents[email] = {
+        terms: payload.consent.termsAt || new Date().toISOString(),
+        privacy: payload.consent.privacyAt || new Date().toISOString(),
+        age14: !!payload.consent.age14,
+        marketing: !!payload.consent.marketing
       };
       s.session = email;
       migrateGuest(email);
@@ -147,8 +177,6 @@
     return Object.assign({ email: s.session }, u);
   }
 
-  function requireUser() { return currentUser(); }
-
   function updateBirth(birth) {
     var s = load();
     if (!s.session) return null;
@@ -163,6 +191,25 @@
     Object.assign(s.users[s.session], patch || {});
     save();
     return currentUser();
+  }
+
+  /* 동의 기록 — 회원가입 전 게스트가 생년월일을 넣을 때도 남깁니다. */
+  function recordConsent(scope, extra) {
+    var s = load();
+    var k = s.session || '_guest';
+    s.consents[k] = Object.assign({}, s.consents[k] || {}, {
+      [scope]: new Date().toISOString()
+    }, extra || {});
+    save();
+    return s.consents[k];
+  }
+  function consentOf(k) {
+    var s = load();
+    return s.consents[k || s.session || '_guest'] || null;
+  }
+  function hasConsent(scope) {
+    var c = consentOf();
+    return !!(c && c[scope]);
   }
 
   /* ---------- 즐겨찾기 ---------- */
@@ -192,9 +239,8 @@
     if (!s.history[k]) s.history[k] = {};
     if (!s.history[k][idolId]) s.history[k][idolId] = {};
     s.history[k][idolId][dateStr] = score;
-    /* 최근 60일만 유지 */
     var keys = Object.keys(s.history[k][idolId]).sort();
-    while (keys.length > 60) { delete s.history[k][idolId][keys.shift()]; }
+    while (keys.length > 400) { delete s.history[k][idolId][keys.shift()]; }
     save();
   }
 
@@ -208,22 +254,87 @@
     days = days || 14;
     var h = historyFor(idolId);
     var out = [];
-    var today = new Date();
+    var SJ = global.KPF.saju;
+    var today = SJ ? SJ.todayParts() : { y: 2000, m: 1, d: 1 };
     for (var i = days - 1; i >= 0; i--) {
-      var d = new Date(today.getTime() - i * 86400000);
-      var key = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      var p = SJ ? SJ.addDays(today, -i) : today;
+      var key = p.y + '-' + String(p.m).padStart(2, '0') + '-' + String(p.d).padStart(2, '0');
       out.push({ date: key, score: h[key] === undefined ? null : h[key] });
     }
     return out;
   }
 
-  /* ---------- 결제·구독 ---------- */
+  /* ---------- 상품 ---------- */
   var PLANS = {
-    detail: { id: 'detail', name: '상세 궁합 리포트', price: 2900, period: '1회', desc: '아이돌 1명과의 오행·지지·일진 상세 분석' },
-    saju: { id: 'saju', name: '정통 사주 리포트', price: 4900, period: '1회', desc: '사주팔자·십신·오행·올해운세 전체 열람' },
-    premium: { id: 'premium', name: '프리미엄 종합 궁합', price: 7900, period: '1회', desc: '상세 궁합 + 사주 리포트 + 월간 리포트' },
-    monthly: { id: 'monthly', name: '월간 구독', price: 9900, period: '월', desc: '모든 프리미엄 콘텐츠 무제한 + 월간 리포트' }
+    detail: { id: 'detail', name: '오늘의 상세 궁합', price: 1900, period: '1회 · 아이돌 1명 · 당일', kind: 'single', scopeDays: 1, desc: '선택한 아이돌 1명의 오늘 상세 궁합 5개 항목' },
+    saju: { id: 'saju', name: '정통 사주 리포트', price: 4900, period: '1회 · 30일 열람', kind: 'single', scopeDays: 30, desc: '사주팔자·십신·용신·신살·대운·연애·재물·직장·결혼·인연운' },
+    anniv: { id: 'anniv', name: '최애 기념일 리포트', price: 3900, period: '1회 · 30일 열람', kind: 'single', scopeDays: 30, desc: '최애의 생일·데뷔일 맞춤 궁합과 다음 기념일 D-Day 캘린더' },
+    stars_1100: { id: 'stars_1100', name: '별 30개', price: 1100, period: '1회', kind: 'stars', stars: 30, desc: '타로 추가 뽑기·카드 아트' },
+    stars_3300: { id: 'stars_3300', name: '별 100개', price: 3300, period: '1회', kind: 'stars', stars: 100, desc: '타로 추가 뽑기·카드 아트 (10% 보너스)' },
+    stars_5500: { id: 'stars_5500', name: '별 180개', price: 5500, period: '1회', kind: 'stars', stars: 180, desc: '타로 추가 뽑기·카드 아트 (20% 보너스)' },
+    monthly: { id: 'monthly', name: '프리미엄 구독', price: 6900, period: '월', kind: 'subscription', scopeDays: 30, desc: '모든 상세 궁합·사주 리포트 무제한 · 광고 제거 · 최애 3명 아침 알림' }
   };
+
+  var TAROT_EXTRA_COST = 3;
+
+  /* ---------- 주문·결제 (서버 흐름 모사: prepare → confirm) ----------
+   * 금액 변경 거절 · 같은 주문 재확인 시 권한 1건(멱등)을 지킵니다. */
+  function prepareOrder(productCode, opts) {
+    opts = opts || {};
+    var s = load();
+    var k = listKey();
+    var def = PLANS[productCode];
+    if (!def) return { ok: false, code: 400, message: '알 수 없는 상품입니다.' };
+    if (productCode === 'detail' && !opts.memberId) return { ok: false, code: 400, message: '상세 궁합은 아이돌을 먼저 선택해야 합니다.' };
+    if (!s.orders[k]) s.orders[k] = {};
+    var id = 'ORD-' + Date.now().toString(36).toUpperCase() + '-' + Math.floor(Math.random() * 9000 + 1000);
+    var order = {
+      id: id, product: productCode, amount: def.price,
+      memberId: opts.memberId || null,
+      targetDate: productCode === 'detail' ? todayISO() : null,
+      status: 'ready', at: new Date().toISOString(), entitlementId: null
+    };
+    s.orders[k][id] = order;
+    save();
+    return { ok: true, order: order };
+  }
+
+  function confirmOrder(orderId, paidAmount) {
+    var s = load();
+    var k = listKey();
+    var order = (s.orders[k] || {})[orderId];
+    if (!order) return { ok: false, code: 404, message: '주문을 찾을 수 없습니다.' };
+    /* 멱등: 이미 승인된 주문은 같은 결과를 그대로 돌려줍니다. */
+    if (order.status === 'paid') {
+      return { ok: true, idempotent: true, order: order, message: '이미 승인된 주문입니다.' };
+    }
+    if (Number(paidAmount) !== Number(order.amount)) {
+      return { ok: false, code: 400, message: '결제 금액이 주문 금액과 다릅니다.' };
+    }
+    var def = PLANS[order.product];
+    var receipt = addPayment({
+      plan: order.product, amount: order.amount, idolId: order.memberId,
+      method: '데모 카드', status: 'paid'
+    });
+    if (def.kind === 'stars') {
+      addStars(def.stars, def.name + ' 구매');
+      order.status = 'paid';
+      order.paymentId = receipt.id;
+      save();
+      return { ok: true, order: order, receipt: receipt, stars: def.stars };
+    }
+    var ent = grant(order.product, { idolId: order.memberId, paymentId: receipt.id, by: 'purchase' });
+    order.status = 'paid';
+    order.paymentId = receipt.id;
+    order.entitlementId = (ent.at || '') + '|' + order.product;
+    save();
+    return { ok: true, order: order, receipt: receipt, entitlement: ent };
+  }
+
+  function orderById(id) {
+    var s = load();
+    return (s.orders[listKey()] || {})[id] || null;
+  }
 
   function addPayment(p) {
     var s = load();
@@ -238,6 +349,7 @@
       idolId: p.idolId || null,
       method: p.method || '데모 카드',
       status: p.status || 'paid',
+      refunded: false,
       demo: p.demo !== false
     };
     s.payments[k].unshift(receipt);
@@ -250,15 +362,40 @@
     return (s.payments[listKey()] || []);
   }
 
+  function endOfDayISO(dateParts) {
+    var SJ = global.KPF.saju;
+    var p = dateParts || SJ.todayParts();
+    var n = SJ.addDays(p, 1);
+    return new Date(Date.UTC(n.y, n.m - 1, n.d, -9, 0, 0)).toISOString(); /* KST 자정 */
+  }
+
+  /* 권한 부여: 단건은 기간 한정, 구독만 전체 무제한 */
   function grant(plan, opts) {
     opts = opts || {};
     var s = load();
     var k = listKey();
     if (!s.entitlements[k]) s.entitlements[k] = [];
+    var def = PLANS[plan] || {};
     var until = null;
-    if (plan === 'monthly') until = new Date(Date.now() + 30 * 86400000).toISOString();
-    s.entitlements[k].push({ plan: plan, idolId: opts.idolId || null, at: new Date().toISOString(), until: until });
+    var dateScope = null;
+    if (plan === 'detail') {
+      dateScope = opts.date || global.KPF.saju.isoDate(global.KPF.saju.todayParts());
+      until = endOfDayISO(global.KPF.saju.todayParts());
+    } else if (def.scopeDays) {
+      until = new Date(Date.now() + def.scopeDays * 86400000).toISOString();
+    }
+    s.entitlements[k].push({
+      plan: plan, idolId: opts.idolId || null, at: new Date().toISOString(),
+      until: until, date: dateScope, by: opts.by || 'purchase'
+    });
+    if (plan === 'monthly') {
+      s.subscriptions[k] = {
+        plan: 'monthly', startedAt: new Date().toISOString(), until: until,
+        status: 'active', canceledAt: null, lastPaymentId: opts.paymentId || null, autoRenew: true
+      };
+    }
     save();
+    return s.entitlements[k][s.entitlements[k].length - 1];
   }
 
   function entitlements() {
@@ -269,23 +406,196 @@
     return list;
   }
 
+  function todayISO() { return global.KPF.saju.isoDate(global.KPF.saju.todayParts()); }
+
   function hasEntitlement(plan, idolId) {
+    if (!load().session && !favorites()) { /* guest still has its own key */ }
     var list = entitlements();
+    var today = todayISO();
+    var monthly = list.some(function (e) { return e.plan === 'monthly'; });
+    if (monthly) return true;
+    if (plan === 'detail') {
+      return list.some(function (e) {
+        return e.plan === 'detail' && (!idolId || e.idolId === idolId) && e.date === today;
+      });
+    }
     return list.some(function (e) {
-      if (e.plan === 'monthly' || e.plan === 'premium') return true;
       if (e.plan !== plan) return false;
-      return !e.idolId || !idolId || e.idolId === idolId;
+      if (idolId && e.idolId && e.idolId !== idolId) return false;
+      return true;
     });
   }
+
   function isPremium() {
-    return entitlements().some(function (e) { return e.plan === 'monthly' || e.plan === 'premium'; });
+    return entitlements().some(function (e) { return e.plan === 'monthly'; });
+  }
+
+  function subscription() {
+    var s = load();
+    var k = listKey();
+    var sub = s.subscriptions[k];
+    if (!sub) return null;
+    sub.active = sub.status === 'active' && new Date(sub.until).getTime() > Date.now();
+    return sub;
+  }
+
+  /* 1클릭 해지 — 유지 장치(재확인·할인 제안) 없이 즉시 처리. 남은 기간은 그대로 사용. */
+  function cancelSubscription(reason) {
+    var s = load();
+    var k = listKey();
+    var sub = s.subscriptions[k];
+    if (!sub || sub.status !== 'active') return { ok: false, message: '진행 중인 구독이 없습니다.' };
+    sub.status = 'canceled';
+    sub.canceledAt = new Date().toISOString();
+    sub.cancelReason = reason || '';
+    sub.autoRenew = false;
+    save();
+    return {
+      ok: true,
+      until: sub.until,
+      refundable: refundEligible(sub),
+      message: '구독을 해지했습니다. ' + new Date(sub.until).toLocaleDateString('ko-KR') + '까지는 그대로 이용할 수 있고, 다음 결제는 없습니다.'
+    };
+  }
+
+  function refundEligible(sub) {
+    if (!sub) return false;
+    var started = new Date(sub.startedAt).getTime();
+    return (Date.now() - started) <= 7 * 86400000;
+  }
+
+  /* 환불 신청 — 7일 이내 결제 건. 관리자 처리(승인) 시 권한 회수 + 결제 취소 기록 */
+  function requestRefund(reason) {
+    var s = load();
+    var k = listKey();
+    var sub = s.subscriptions[k];
+    var lastPay = payments().filter(function (p) { return p.plan === 'monthly' && !p.refunded; })[0];
+    var req = {
+      id: 'RFD-' + Date.now().toString(36).toUpperCase(),
+      owner: k, at: new Date().toISOString(),
+      paymentId: lastPay ? lastPay.id : null,
+      amount: lastPay ? lastPay.amount : (PLANS.monthly.price),
+      reason: reason || '단순 변심',
+      status: 'requested'
+    };
+    s.refunds.unshift(req);
+    save();
+    return req;
+  }
+
+  function refunds(owner) {
+    var s = load();
+    return s.refunds.filter(function (r) { return !owner || r.owner === owner; });
+  }
+
+  /* ---------- 별 포인트 / 출석 ---------- */
+  function stars() { var s = load(); return s.stars[listKey()] || 0; }
+  function addStars(n, reason) {
+    var s = load();
+    var k = listKey();
+    s.stars[k] = Math.max(0, (s.stars[k] || 0) + n);
+    if (!s.starLog) s.starLog = [];
+    s.starLog.unshift({ at: new Date().toISOString(), n: n, reason: reason || '' });
+    s.starLog = s.starLog.slice(0, 60);
+    save();
+    return s.stars[k];
+  }
+  function spendStars(n, reason) {
+    var s = load();
+    var k = listKey();
+    if ((s.stars[k] || 0) < n) return false;
+    s.stars[k] -= n;
+    if (!s.starLog) s.starLog = [];
+    s.starLog.unshift({ at: new Date().toISOString(), n: -n, reason: reason || '' });
+    save();
+    return true;
+  }
+
+  function attendance() {
+    var s = load();
+    var k = listKey();
+    if (!s.attendance[k]) s.attendance[k] = { days: [], streak: 0, last: null, total: 0 };
+    return s.attendance[k];
+  }
+
+  function checkIn() {
+    var s = load();
+    var k = listKey();
+    if (!s.attendance[k]) s.attendance[k] = { days: [], streak: 0, last: null, total: 0 };
+    var a = s.attendance[k];
+    var today = todayISO();
+    if (a.last === today) return { isNew: false, streak: a.streak, reward: null };
+    var yesterday = global.KPF.saju.isoDate(global.KPF.saju.addDays(global.KPF.saju.todayParts(), -1));
+    a.streak = a.last === yesterday ? a.streak + 1 : 1;
+    a.last = today;
+    a.total = (a.total || 0) + 1;
+    if (a.days.indexOf(today) < 0) a.days.push(today);
+    a.days = a.days.slice(-120);
+    var reward = null;
+    if (a.streak % 7 === 0) {
+      if (!s.coupons[k]) s.coupons[k] = {};
+      s.coupons[k].detail = (s.coupons[k].detail || 0) + 1;
+      reward = { type: 'coupon', text: a.streak + '일 연속 출석! 상세 궁합 무료 열람권 1장을 받았어요.' };
+    }
+    if (a.streak % 30 === 0) {
+      s.stars[k] = (s.stars[k] || 0) + 500;
+      reward = { type: 'stars', text: a.streak + '일 연속 출석! 별 500개를 받았어요.' };
+    }
+    save();
+    return { isNew: true, streak: a.streak, reward: reward };
+  }
+
+  function coupons() {
+    var s = load();
+    var k = listKey();
+    if (!s.coupons[k]) s.coupons[k] = {};
+    return s.coupons[k];
+  }
+  function useDetailCoupon(idolId) {
+    var s = load();
+    var k = listKey();
+    if (!s.coupons[k] || !s.coupons[k].detail) return false;
+    s.coupons[k].detail -= 1;
+    save();
+    grant('detail', { idolId: idolId, by: 'coupon' });
+    return true;
+  }
+
+  /* 타로: 하루 1회 무료, 추가 뽑기는 별 3개 또는 데모 리워드 광고 */
+  function tarotQuota() {
+    var s = load();
+    var today = todayISO();
+    var used = s.settings.tarotDraws[today] || 0;
+    var ads = s.settings.adDraws[today] || 0;
+    return { freeUsed: used, freeLeft: Math.max(0, 1 - used), adLeft: Math.max(0, 3 - ads), stars: stars(), cost: TAROT_EXTRA_COST };
+  }
+  function useTarotFree() {
+    var s = load();
+    var today = todayISO();
+    s.settings.tarotDraws[today] = (s.settings.tarotDraws[today] || 0) + 1;
+    save();
+  }
+  function useTarotAd() {
+    var s = load();
+    var today = todayISO();
+    if ((s.settings.adDraws[today] || 0) >= 3) return false;
+    s.settings.adDraws[today] = (s.settings.adDraws[today] || 0) + 1;
+    save();
+    return true;
+  }
+  function useTarotStars() {
+    return spendStars(TAROT_EXTRA_COST, '타로 추가 뽑기');
   }
 
   /* ---------- 관리자 ---------- */
+  var ADMIN_PIN = '8391';
   function adminUnlock(pin) {
     var s = load();
-    if (String(pin) !== '2026' && String(pin).toLowerCase() !== 'admin') return false;
+    s.admin.attempts = (s.admin.attempts || 0);
+    if (s.admin.attempts >= 8) return false;
+    if (String(pin) !== ADMIN_PIN) { s.admin.attempts++; save(); return false; }
     s.admin.unlocked = true;
+    s.admin.attempts = 0;
     save();
     return true;
   }
@@ -301,6 +611,65 @@
     mutator(s.admin.overrides);
     save();
   }
+  function setIdolActive(id, active) {
+    setOverrides(function (ov) {
+      var i = ov.inactive.indexOf(id);
+      if (active && i >= 0) ov.inactive.splice(i, 1);
+      if (!active && i < 0) ov.inactive.push(id);
+    });
+  }
+  function isIdolActive(id) {
+    return overrides().inactive.indexOf(id) < 0;
+  }
+  function setSajuText(key, title, body) {
+    setOverrides(function (ov) {
+      ov.sajuTexts[key] = { title: title, body: body };
+    });
+  }
+  function sajuTexts() { return overrides().sajuTexts || {}; }
+
+  /* 관리자: 구독 해지/환불 처리 */
+  function adminCancelSubscription(email, opts) {
+    opts = opts || {};
+    var s = load();
+    var sub = s.subscriptions[email];
+    if (!sub) return { ok: false, message: '구독 기록이 없습니다.' };
+    sub.status = 'canceled';
+    sub.canceledAt = new Date().toISOString();
+    sub.autoRenew = false;
+    if (opts.refund) {
+      (s.entitlements[email] || []).forEach(function (e) { if (e.plan === 'monthly') e.until = new Date().toISOString(); });
+      var pays = (s.payments[email] || []).filter(function (p) { return p.plan === 'monthly' && !p.refunded; });
+      pays.forEach(function (p) { p.refunded = true; p.status = 'refunded'; });
+      s.refunds.unshift({
+        id: 'RFD-' + Date.now().toString(36).toUpperCase(),
+        owner: email, at: new Date().toISOString(),
+        paymentId: pays[0] ? pays[0].id : null,
+        amount: pays.reduce(function (a, p) { return a + p.amount; }, 0),
+        reason: opts.reason || '관리자 처리', status: 'refunded', processedAt: new Date().toISOString()
+      });
+    }
+    save();
+    return { ok: true };
+  }
+
+  function approveRefund(refundId) {
+    var s = load();
+    var r = s.refunds.filter(function (x) { return x.id === refundId; })[0];
+    if (!r) return false;
+    r.status = 'refunded';
+    r.processedAt = new Date().toISOString();
+    (s.payments[r.owner] || []).forEach(function (p) {
+      if (p.id === r.paymentId) { p.refunded = true; p.status = 'refunded'; }
+    });
+    (s.entitlements[r.owner] || []).forEach(function (e) {
+      if (e.plan === 'monthly') e.until = new Date().toISOString();
+    });
+    if (s.subscriptions[r.owner]) { s.subscriptions[r.owner].status = 'canceled'; s.subscriptions[r.owner].autoRenew = false; }
+    save();
+    return true;
+  }
+
   function setSetting(k, v) {
     var s = load();
     s.settings[k] = v;
@@ -327,7 +696,11 @@
       if (!members.some(function (x) { return x.id === m.id; })) members.push(Object.assign({}, m));
     });
     var removed = ov.removed || [];
+    var inactive = ov.inactive || [];
     members = members.filter(function (m) { return removed.indexOf(m.id) < 0; });
+    members.forEach(function (m) {
+      if (inactive.indexOf(m.id) >= 0) m.active = false;
+    });
     return { groups: groups, members: members, version: base.version, updated: base.updated };
   }
 
@@ -349,20 +722,38 @@
     return JSON.stringify(load(), null, 2);
   }
 
+  function allPayments() {
+    var s = load();
+    var all = [];
+    Object.keys(s.payments || {}).forEach(function (k) {
+      (s.payments[k] || []).forEach(function (p) { all.push(Object.assign({ _owner: k }, p)); });
+    });
+    return all.sort(function (a, b) { return String(b.at).localeCompare(String(a.at)); });
+  }
+
   global.KPF = global.KPF || {};
   global.KPF.store = {
-    PLANS: PLANS,
+    PLANS: PLANS, TAROT_EXTRA_COST: TAROT_EXTRA_COST,
     load: load, save: save, reset: reset,
     signup: signup, login: login, logout: logout, currentUser: currentUser,
     findUserByEmail: findUserByEmail, updateBirth: updateBirth, updateProfile: updateProfile,
+    recordConsent: recordConsent, consentOf: consentOf, hasConsent: hasConsent,
     favorites: favorites, isFavorite: isFavorite, toggleFavorite: toggleFavorite,
     recordScore: recordScore, historyFor: historyFor, historySeries: historySeries,
-    addPayment: addPayment, payments: payments, grant: grant,
+    prepareOrder: prepareOrder, confirmOrder: confirmOrder, orderById: orderById,
+    addPayment: addPayment, payments: payments, allPayments: allPayments, grant: grant,
     entitlements: entitlements, hasEntitlement: hasEntitlement, isPremium: isPremium,
+    subscription: subscription, cancelSubscription: cancelSubscription, refundEligible: refundEligible,
+    requestRefund: requestRefund, refunds: refunds, approveRefund: approveRefund,
+    stars: stars, addStars: addStars, spendStars: spendStars,
+    attendance: attendance, checkIn: checkIn, coupons: coupons, useDetailCoupon: useDetailCoupon,
+    tarotQuota: tarotQuota, useTarotFree: useTarotFree, useTarotAd: useTarotAd, useTarotStars: useTarotStars,
     adminUnlock: adminUnlock, adminLock: adminLock, isAdmin: isAdmin,
     overrides: overrides, setOverrides: setOverrides,
+    setIdolActive: setIdolActive, isIdolActive: isIdolActive, setSajuText: setSajuText, sajuTexts: sajuTexts,
+    adminCancelSubscription: adminCancelSubscription,
     setSetting: setSetting, setting: setting,
     applyIdolOverrides: applyIdolOverrides, applyTarotOverrides: applyTarotOverrides,
-    exportState: exportState
+    exportState: exportState, todayISO: todayISO, endOfDayISO: endOfDayISO
   };
 })(typeof window !== 'undefined' ? window : globalThis);

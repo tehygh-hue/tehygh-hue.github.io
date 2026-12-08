@@ -1,7 +1,7 @@
-/* 홈 — 오늘의 일진, 진입 카드, 추천 아이돌, 운세 미리보기 */
+/* 홈 — 오늘의 일진, 출석 스트릭, 진입 카드, 추천 아이돌, 운세 미리보기 (v2) */
 (function () {
   'use strict';
-  var S = KPF.store, U = KPF.user, SJ = KPF.saju, A = KPF.astro, ui = KPF.ui;
+  var S = KPF.store, U = KPF.user, SJ = KPF.saju, ui = KPF.ui;
 
   ui.boot('home');
 
@@ -16,7 +16,7 @@
     var saju = U.saju();
     var extra = '';
     if (saju) {
-      var rel = SJ.elemRelation(saju.dayMaster.elementIndex, SJ.STEM_ELEM ? SJ.STEM_ELEM[dg.stem] : 0);
+      var rel = SJ.elemRelation(saju.dayMaster.elementIndex, SJ.STEM_ELEM[dg.stem]);
       var relTxt = { 상생: '기운이 잘 통하는 날', 피생: '도움을 받는 날', 비화: '내 페이스가 통하는 날', 상극: '부딪히기 쉬운 날', 피극: '압박이 있는 날' }[rel];
       extra = saju.dayMaster.name + ' ' + saju.dayMaster.element + ' 일간 · 오늘은 ' + relTxt;
     } else {
@@ -34,6 +34,43 @@
   }
   renderStrip();
 
+  /* ---------- 연속 출석 스트릭 ---------- */
+  function renderStreak() {
+    var host = document.getElementById('streak-host');
+    if (!host) return;
+    var a = S.attendance();
+    var todayStr = SJ.isoDate(today);
+    var done = a.last === todayStr;
+    var coupon = S.coupons().detail || 0;
+    var nextGift = 7 - (a.streak % 7 || 7);
+    host.innerHTML =
+      '<div class="card tight streak-card">' +
+      '<div class="row between">' +
+      '<div><div class="tiny muted">연속 출석</div>' +
+      '<b style="font-size:18px">' + a.streak + '일</b>' +
+      '<span class="tiny muted"> · 누적 ' + (a.total || 0) + '일</span></div>' +
+      '<button class="btn sm ' + (done ? 'ghost' : 'primary') + '" id="checkin"' + (done ? ' disabled' : '') + '>' +
+      (done ? '오늘 출석 완료' : '출석 체크 +별 1') + '</button>' +
+      '</div>' +
+      '<div class="streak-dots mt8">' + Array.from({ length: 7 }).map(function (_, i) {
+        var filled = (a.streak % 7 === 0 && a.streak > 0 && done) ? true : (i < (a.streak % 7));
+        return '<span class="' + (filled ? 'on' : '') + '"></span>';
+      }).join('') + '</div>' +
+      '<p class="tiny muted" style="margin:8px 0 0">7일 연속 시 <b>상세 궁합 무료 열람권 1장</b>' +
+      (coupon ? ' (보유 ' + coupon + '장)' : '') +
+      ', 30일 연속 시 별 500개. ' + (done ? '다음 보상까지 ' + (nextGift === 0 ? 7 : nextGift) + '일' : '오늘 체크하면 ' + (a.streak + 1) + '일째') + '</p>' +
+      '</div>';
+    var b = document.getElementById('checkin');
+    if (b) b.addEventListener('click', function () {
+      var r = S.checkIn();
+      if (r.reward) { ui.toast(r.reward.text, 4200); S.addStars(1, '출석'); }
+      else if (r.isNew) { S.addStars(1, '출석'); ui.toast('출석 완료 · ' + r.streak + '일째 (별 +1)'); }
+      renderStreak();
+      ui.refreshHeader('home');
+    });
+  }
+  renderStreak();
+
   /* ---------- 알림 배너 ---------- */
   function renderNotice() {
     var host = document.getElementById('notice-host');
@@ -43,30 +80,36 @@
 
     var saju = U.saju();
     var favs = S.favorites();
-    var name = null, score = null, href = 'match.html';
+    var name = null, score = null, href = 'match.html', badge = false;
 
     if (saju && favs.length) {
       var best = null;
       favs.forEach(function (id) {
         var m = KPF.data.member(id);
-        if (!m) return;
+        if (!m || m.active === false) return;
         var isj = U.idolSaju(m);
         if (!isj) return;
-        var c = SJ.compatibility(saju, isj, today);
-        if (!best || c.total > best.total) best = { total: c.total, m: m };
+        var c = SJ.compatibility(saju, isj, today, m);
+        if (!best || c.total > best.total) best = { total: c.total, m: m, special: c.special.is };
       });
-      if (best) { name = best.m.name.replace(/\s*\(.*?\)\s*/, ''); score = best.total; href = 'match.html?id=' + best.m.id; }
+      if (best) {
+        name = best.m.name.replace(/\s*\(.*?\)\s*/, '');
+        score = best.total;
+        href = 'match.html?id=' + best.m.id;
+        badge = best.special;
+      }
     }
     var body;
     if (name) {
-      body = '<b>오늘 ' + ui.escapeHtml(name) + '와의 궁합은 ' + score + '점!</b> ' +
+      body = (badge ? '<b>오늘은 ' + ui.escapeHtml(name) + '와 운명의 날! ' + score + '점</b> ' : '<b>오늘 ' + ui.escapeHtml(name) + '와의 궁합은 ' + score + '점!</b> ') +
         '<a href="' + href + '" style="text-decoration:underline;text-underline-offset:2px">결과 보기</a>';
     } else if (saju) {
       body = '최애를 즐겨찾기에 추가하면 <b>매일 아침 궁합 점수</b>를 알려드려요. ' +
         '<a href="idols.html" style="text-decoration:underline;text-underline-offset:2px">최애 찾기</a>';
     } else {
-      body = '<b>오늘 영케이와의 궁합은 94점!</b> <span class="tiny muted">(예시)</span> ' +
-        '<a href="match.html?id=day6-youngk" style="text-decoration:underline;text-underline-offset:2px">직접 확인</a>';
+      var m0 = KPF.data.member('day6-youngk') || KPF.data.filterMembers({ sort: 'popular' })[0];
+      body = '<b>오늘 ' + (m0 ? ui.escapeHtml(m0.name) : '최애') + '와의 궁합을 확인해 보세요!</b> ' +
+        '<a href="match.html' + (m0 ? '?id=' + m0.id : '') + '" style="text-decoration:underline;text-underline-offset:2px">바로 보기</a>';
     }
 
     host.innerHTML =
@@ -87,24 +130,24 @@
     if (!host) return;
     var seed = SJ.hash(SJ.isoDate(today) + 'rec');
     var rnd = SJ.seeded(seed);
-    var pool = KPF.data.filterMembers({ sort: 'popular' }).slice(0, 24);
+    var pool = KPF.data.filterMembers({ sort: 'popular' }).slice(0, 30);
     var picked = [];
     var used = {};
-    while (picked.length < 3 && pool.length) {
+    while (picked.length < 4 && pool.length) {
       var i = Math.floor(rnd() * pool.length);
       var m = pool.splice(i, 1)[0];
       if (used[m.id]) continue;
       used[m.id] = 1;
       picked.push(m);
     }
+    var saju = U.saju();
     host.innerHTML = picked.map(function (m) {
       var g = KPF.data.group(m.group) || {};
       var isj = U.idolSaju(m);
-      var saju = U.saju();
-      var score = saju && isj ? SJ.compatibility(saju, isj, today).total : null;
+      var score = saju && isj ? SJ.compatibility(saju, isj, today, m).total : null;
       return '<article class="idol-card" data-id="' + m.id + '">' +
         '<button class="fav-btn ' + (S.isFavorite(m.id) ? 'on' : '') + '" data-fav="' + m.id + '" aria-label="즐겨찾기">♥</button>' +
-        ui.avatar({ name: m.name, groupId: g.name || m.group }, 'full') +
+        ui.avatar({ name: m.name, groupId: g.name || m.group, imageUrl: m.imageUrl }, 'full') +
         '<div class="idol-name">' + ui.escapeHtml(m.name) + '</div>' +
         '<div class="idol-sub">' + ui.escapeHtml(g.name || '') + (score !== null ? ' · <b style="color:var(--pink-2)">' + score + '점</b>' : '') + '</div>' +
         '</article>';
@@ -121,11 +164,9 @@
         e.stopPropagation();
         var on = S.toggleFavorite(b.getAttribute('data-fav'));
         b.classList.toggle('on', on);
-        if (on && !S.currentUser()) ui.toast('즐겨찾기는 이 브라우저에 저장됩니다');
-        else ui.toast(on ? '즐겨찾기에 추가했어요' : '즐겨찾기에서 뺐어요');
+        ui.toast(on ? '즐겨찾기에 추가했어요' : '즐겨찾기에서 뺐어요');
       });
     });
-
   }
 
   /* ---------- 운세 미리보기 ---------- */
@@ -170,8 +211,18 @@
     return '<div class="gauge"><span class="muted">' + label + '</span><div class="bar"><i style="width:' + v + '%"></i></div><b>' + v + '</b></div>';
   }
 
+  /* ---------- 인원 표기(동적) ---------- */
+  function fillCounts() {
+    var st = KPF.data.stats();
+    document.querySelectorAll('[data-count-members]').forEach(function (el) { el.textContent = st.active; });
+    document.querySelectorAll('[data-count-groups]').forEach(function (el) { el.textContent = st.groups; });
+    var h = document.getElementById('home-sub');
+    if (h) h.textContent = '생년월일로 계산한 사주팔자와 오늘의 일진으로, ' + st.active + '명 아이돌과의 인연을 숫자로 확인하세요.';
+  }
+
   /* ---------- 실행 ---------- */
   KPF.data.load().then(function () {
+    fillCounts();
     renderRecommend();
     renderNotice();
     renderTeaser();

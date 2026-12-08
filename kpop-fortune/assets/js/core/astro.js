@@ -39,6 +39,37 @@
     return jdFromYMD(y, m, d) - 0.5 + h / 24;
   }
 
+  /* 기기 시간대와 무관하게 한국 시간(Asia/Seoul, UTC+9)의 오늘 날짜를 구합니다. */
+  function todayKST(now) {
+    var t = now === undefined ? Date.now() : (now instanceof Date ? now.getTime() : now);
+    var d = new Date(t + 9 * 3600 * 1000);
+    return {
+      y: d.getUTCFullYear(),
+      m: d.getUTCMonth() + 1,
+      d: d.getUTCDate(),
+      h: d.getUTCHours(),
+      min: d.getUTCMinutes(),
+      weekday: d.getUTCDay()
+    };
+  }
+
+  var TERM_NAMES = {
+    315: '입춘', 330: '우수', 345: '경칩', 0: '춘분', 15: '청명', 30: '곡우',
+    45: '입하', 60: '소만', 75: '망종', 90: '하지', 105: '소서', 120: '대서',
+    135: '입추', 150: '처서', 165: '백로', 180: '추분', 195: '한로', 210: '상강',
+    225: '입동', 240: '소설', 255: '대설', 270: '동지', 285: '소한', 300: '대한'
+  };
+
+  /* 해당 날짜가 절입일(절기 변경일)이면 절기 이름을 돌려줍니다. */
+  function termNameOn(y, m, d) {
+    var jdn = jdFromYMD(y, m, d);
+    var lons = Object.keys(TERM_NAMES).map(Number);
+    for (var i = 0; i < lons.length; i++) {
+      if (termDay(y, lons[i]) === jdn) return TERM_NAMES[lons[i]];
+    }
+    return null;
+  }
+
   function jdToKST(jde) { return jde + 9 / 24; }
 
   /* KST 기준 '일' 번호(정오 기준 정수 JDN) */
@@ -279,6 +310,7 @@
   global.KPF.astro = {
     RAD: RAD, mod: mod, mod360: mod360,
     jdFromYMD: jdFromYMD, ymdFromJD: ymdFromJD, jdJ2000: jdJ2000, jdToKST: jdToKST,
+    todayKST: todayKST, termNameOn: termNameOn, TERM_NAMES: TERM_NAMES,
     sunLon: sunLon, termJD: termJD, termDay: termDay,
     newMoonJDE: newMoonJDE, newMoonDay: newMoonDay,
     solarToLunar: solarToLunar, lunarToSolar: lunarToSolar,
