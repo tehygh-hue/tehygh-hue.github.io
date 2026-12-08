@@ -475,7 +475,7 @@
     });
     lines.push({
       title: '지지(地支) 관계',
-      body: '두 사람의 일지는 ' + A.BRANCHES[userSaju.pillars.day.branch] + '와 ' + A.BRANCHES[idolSaju.pillars.day.branch] +
+      body: '두 사람의 일지는 ' + A.BRANCHES[userSaju.pillars.day.branch] + ' · ' + A.BRANCHES[idolSaju.pillars.day.branch] +
         ', ' + branchRelation(userSaju.pillars.day.branch, idolSaju.pillars.day.branch).label + ' 관계입니다. ' +
         (comp.ilji >= 20 ? '가까워지는 속도가 빠르고 대화가 잘 통하는 조합입니다.' : comp.ilji >= 14 ? '큰 마찰 없이 오래 갈 수 있습니다.' : '감정이 올라올 때 한 박자 쉬어 가면 좋습니다.')
     });
@@ -486,7 +486,7 @@
     var lackText = !userSaju.lack.length
       ? '오행이 비교적 고르게 퍼져 있어 상대의 기운을 유연하게 받아들입니다.'
       : (fill.length
-        ? '내게 부족한 ' + userSaju.lack.join('·') + ' 기운 가운데 ' + fill.join('·') + '을(를) 상대가 채워 줍니다.'
+        ? '내게 부족한 ' + userSaju.lack.join('·') + ' 기운 가운데 ' + fill.join('·') + ' 기운을 상대가 채워 줍니다.'
         : '내게 부족한 ' + userSaju.lack.join('·') + ' 기운이 상대에게도 약해, 서로 같은 자리에서 채워야 합니다.');
     lines.push({
       title: '오행 분포와 보완',
