@@ -125,34 +125,47 @@
   }
 
 
-  /* ---------- 사진 지연 로딩(순차) ---------- */
-  var _imgQueue = [], _imgTimer = null;
+  /* ---------- 사진 지연 로딩 (동시 4장, 실패 시 SVG 아바타 유지) ---------- */
+  var _imgQueue = [], _imgTimer = null, _inFlight = 0, _MAX = 4;
   function enqueueImage(img) { _imgQueue.push(img); pumpImages(); }
   function pumpImages() {
     if (_imgTimer) return;
-    _imgTimer = setTimeout(function () {
-      _imgTimer = null;
-      var img = _imgQueue.shift();
-      if (!img) return;
-      var url = img.getAttribute('data-src');
-      if (!url) { pumpImages(); return; }
-      img.onload = function () { img.classList.add('loaded'); pumpImages(); };
-      img.onerror = function () {
-        if (!img.getAttribute('data-retried')) {
-          img.setAttribute('data-retried', '1');
-          setTimeout(function () { img.src = url; }, 1500);
-          pumpImages();
-        } else {
-          img.style.display = 'none';
-          img.classList.add('failed');
-          pumpImages();
-        }
-      };
-      img.src = url;
-      pumpImages();
-    }, 90);
+    _imgTimer = setInterval(function () {
+      if (!_imgQueue.length && _inFlight === 0) { clearInterval(_imgTimer); _imgTimer = null; return; }
+      if (_inFlight >= _MAX || !_imgQueue.length) return;
+      startImage(_imgQueue.shift());
+    }, 120);
+  }
+  function startImage(img) {
+    var url = img.getAttribute('data-src');
+    if (!url) return;
+    _inFlight += 1;
+    var done = false;
+    function finish() { if (!done) { done = true; _inFlight -= 1; } }
+    var timer = setTimeout(function () {
+      if (!img.complete || !img.naturalWidth) {
+        img.style.display = 'none';
+        img.classList.add('failed');
+      }
+      finish();
+    }, 8000);
+    img.onload = function () { clearTimeout(timer); img.classList.add('loaded'); finish(); };
+    img.onerror = function () {
+      clearTimeout(timer);
+      if (!img.getAttribute('data-retried')) {
+        img.setAttribute('data-retried', '1');
+        setTimeout(function () { img.src = url; }, 1200);
+        finish();
+        return;
+      }
+      img.style.display = 'none';
+      img.classList.add('failed');
+      finish();
+    };
+    img.src = url;
   }
   function lazyImages() {
+    var io = null;
     function scan() {
       var imgs = document.querySelectorAll('img[data-src]:not([data-queued])');
       Array.prototype.forEach.call(imgs, function (img) {
@@ -160,13 +173,12 @@
         if (io) io.observe(img); else enqueueImage(img);
       });
     }
-    var io = null;
     if ('IntersectionObserver' in global) {
       io = new IntersectionObserver(function (entries) {
         entries.forEach(function (en) {
           if (en.isIntersecting) { io.unobserve(en.target); enqueueImage(en.target); }
         });
-      }, { rootMargin: '240px' });
+      }, { rootMargin: '400px' });
     }
     scan();
     if ('MutationObserver' in global) {
@@ -407,6 +419,30 @@
     return c;
   }
 
+
+  /* 결과 카드 미리보기 + 저장 (모바일 공유 시트 지원) */
+  function cardModal(canvas, filename, title) {
+    var url = canvas.toDataURL('image/png');
+    ui.modal({
+      title: title || '결과 카드',
+      body: '<div class="card-preview"><img src="' + url + '" alt="결과 카드"></div>' +
+        '<div class="row mt12" style="gap:8px">' +
+        '<button class="btn grow primary" id="card-save">이미지 저장</button>' +
+        '<button class="btn grow ghost" id="card-share">공유하기</button></div>' +
+        '<p class="tiny muted" style="margin:10px 0 0">' + (canvas.width + '×' + canvas.height) + ' PNG · 인스타그램 스토리 규격</p>',
+      onMount: function (w) {
+        w.querySelector('#card-save').addEventListener('click', function () {
+          canvas.toBlob(function (blob) {
+            if (blob) { download(blob, filename); ui.toast('이미지를 저장했어요'); }
+          }, 'image/png');
+        });
+        w.querySelector('#card-share').addEventListener('click', function () {
+          shareImage(canvas, filename).then(function () { ui.toast('공유했어요'); });
+        });
+      }
+    });
+  }
+
   function shareImage(canvas, filename) {
     return new Promise(function (resolve) {
       canvas.toBlob(function (blob) {
@@ -497,7 +533,7 @@
     el: el, escapeHtml: escapeHtml, avatar: avatar, initials: initials,
     toast: toast, modal: modal, closeModal: closeModal, needLogin: needLogin, lockBox: lockBox,
     reveal: reveal, stars: stars, boot: boot, refreshHeader: refreshHeader,
-    drawShareCard: drawShareCard, shareImage: shareImage, download: download, fmtWon: fmtWon,
+    drawShareCard: drawShareCard, shareImage: shareImage, cardModal: cardModal, download: download, fmtWon: fmtWon,
     shareText: shareText, copyText: copyText, fmtDate: fmtDate
   };
 })(typeof window !== 'undefined' ? window : globalThis);

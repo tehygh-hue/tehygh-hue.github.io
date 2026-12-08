@@ -14,7 +14,13 @@ SCRIPTS = [
 ]
 
 
+LEGAL = ('  <p class="footnote legal"><a href="terms.html">이용약관</a> · <a href="privacy.html">개인정보처리방침</a>'
+         ' · <a href="premium.html">결제·환불</a> · 재미로 보는 가상 궁합(실제 인물·소속사와 무관)</p>')
+
+
 def page(name, title, desc, body, page_script=None, extra_head='', noindex=False, lang='ko'):
+    if page_script and page_script != 'pages/static.js' and name != 'index.html' and 'legal' not in body:
+        body = body + '\n' + LEGAL
     scripts = SCRIPTS + ([page_script] if page_script else [])
     tags = '\n'.join('  <script defer src="assets/js/%s?v=%s"></script>' % (s, V) for s in scripts)
     head_extra = ''

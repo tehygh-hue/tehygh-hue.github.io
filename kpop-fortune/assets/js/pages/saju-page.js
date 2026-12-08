@@ -87,7 +87,7 @@
       '</section>' +
 
       '<section class="section">' +
-      '<div class="section-head"><h2>대운 흐름</h2></div>' +
+      '<div class="section-head"><h2>대운 흐름</h2><span class="tiny muted">10년 단위 8개</span></div>' +
       (unlocked ? daeunTable(saju) : '<div class="card tight"><p class="small muted" style="margin:0">대운은 리포트 열람 시 확인할 수 있습니다.</p></div>') +
       '</section>' +
 
@@ -174,7 +174,7 @@
   }
 
   function sectionList(saju) {
-    return saju.sections.map(function (s) {
+    return saju.sections.filter(function (s) { return s.key !== 'daeun'; }).map(function (s) {
       return '<div class="card tight mt12">' +
         '<div class="row between"><b style="font-size:14px">' + ui.escapeHtml(s.title) + '</b>' +
         (s.score !== null && s.score !== undefined ? '<span class="score-pill">' + s.score + '점</span>' : '') + '</div>' +
@@ -184,7 +184,9 @@
   }
 
   function daeunTable(saju) {
-    return '<div class="card tight"><p class="tiny muted" style="margin:0 0 8px">' +
+    var narr = (saju.sections.filter(function (x) { return x.key === 'daeun'; })[0] || {}).body || '';
+    return '<div class="card tight"><p class="small" style="margin:0 0 10px;line-height:1.75">' + ui.escapeHtml(narr) + '</p>' +
+      '<p class="tiny muted" style="margin:0 0 8px">' +
       (saju.daeun.forward ? '순행' : '역행') + ' · 만 ' + saju.daeun.startAge + '세 시작 · 기준 절기 ' + (saju.daeun.boundary || '-') + '</p>' +
       '<div class="daeun-grid">' + saju.daeun.list.map(function (d) {
         return '<div class="daeun-item"><span class="tiny muted">' + d.age + '~' + d.ageEnd + '세</span>' +

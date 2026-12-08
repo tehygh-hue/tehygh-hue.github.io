@@ -155,16 +155,10 @@
     };
 
     document.getElementById('story-btn').addEventListener('click', function () {
-      var canvas = ui.drawShareCard(shareData('story'));
-      ui.shareImage(canvas, 'kpop-story-' + m.id + '-' + c.date + '.png').then(function (r) {
-        if (r === 'downloaded') ui.toast('9:16 스토리 카드(1080×1920)를 저장했어요');
-      });
+      ui.cardModal(ui.drawShareCard(shareData('story')), 'kpop-story-' + m.id + '-' + c.date + '.png', '9:16 스토리 카드');
     });
     document.getElementById('share-btn').addEventListener('click', function () {
-      var canvas = ui.drawShareCard(shareData('square'));
-      ui.shareImage(canvas, 'kpop-compat-' + m.id + '-' + c.date + '.png').then(function (r) {
-        if (r === 'downloaded') ui.toast('결과 이미지를 저장했어요');
-      });
+      ui.cardModal(ui.drawShareCard(shareData('square')), 'kpop-compat-' + m.id + '-' + c.date + '.png', '결과 카드');
     });
     document.getElementById('copy-btn').addEventListener('click', function () {
       ui.copyText(ui.shareText(shareData('square'))).then(function (ok) {

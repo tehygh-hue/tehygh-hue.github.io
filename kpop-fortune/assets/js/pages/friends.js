@@ -49,7 +49,9 @@
       var host = document.getElementById('friend-form');
       if (host) {
         U.birthForm(host, {
+          blank: true,
           cta: '친구 사주로 3인 궁합 보기',
+          note: '친구의 동의를 받은 생년월일만 입력하세요. 이 브라우저에만 저장됩니다.',
           onDone: function (b) {
             state.friend = Object.assign({ name: '친구' }, b);
             render();

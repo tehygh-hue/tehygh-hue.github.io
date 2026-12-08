@@ -288,5 +288,6 @@
     });
   }
 
-  render();
+  /* 아이돌 데이터가 준비된 뒤 렌더(자동 결제 흐름이 아이돌을 못 찾는 문제 방지) */
+  KPF.data.load().then(render).catch(render);
 })();

@@ -106,10 +106,11 @@
   /* ---------- 생년월일 입력 폼 ---------- */
   function birthForm(host, opts) {
     opts = opts || {};
-    var b = birth() || {};
+    var blank = !!opts.blank;
+    var b = blank ? {} : (birth() || {});
     var st = {
       cal: b.lunar ? 'lunar' : 'solar',
-      y: b.y || 1995, m: b.m || 1, d: b.d || 1, leap: !!b.leap,
+      y: b.y || (blank ? '' : 1995), m: b.m || (blank ? '' : 1), d: b.d || (blank ? '' : 1), leap: !!b.leap,
       hour: (b.hour === '' || b.hour === undefined || b.hour === null) ? '' : String(b.hour),
       minute: b.minute || 0,
       gender: b.gender || '',
@@ -121,9 +122,9 @@
 
     function paint() {
       var consent = S().hasConsent('birth') || S().hasConsent('terms');
-      var solarVal = st.y + '-' + String(st.m).padStart(2, '0') + '-' + String(st.d).padStart(2, '0');
+      var solarVal = st.y ? (st.y + '-' + String(st.m).padStart(2, '0') + '-' + String(st.d).padStart(2, '0')) : '';
       var timeVal = st.hour === '' ? '' : (String(st.hour).padStart(2, '0') + ':' + String(st.minute || 0).padStart(2, '0'));
-      var maxDay = st.cal === 'lunar' ? (lunarMonthLen(st.y, st.m, st.leap) || 30) : 31;
+      var maxDay = st.cal === 'lunar' ? (st.y && st.m ? (lunarMonthLen(st.y, st.m, st.leap) || 30) : 30) : 31;
       if (st.d > maxDay) st.d = maxDay;
 
       var html =
@@ -206,6 +207,7 @@
         var ly = host.querySelector('[name=ly]'), lm = host.querySelector('[name=lm]'), ld = host.querySelector('[name=ld]');
         if (ly) ly.addEventListener('change', function () {
           st.y = +this.value;
+          if (!st.m) st.m = 1;
           if (!hasLeapMonth(st.y, st.m)) st.leap = false;
           paint();
         });
@@ -247,6 +249,7 @@
         gender: st.gender, trueSolar: !!st.trueSolar, jasi: st.jasi
       };
       if (!birth.y || !birth.m || !birth.d) { global.KPF.ui.toast('생년월일을 입력해 주세요'); return; }
+      if (!birth.lunar && (birth.y < 1900 || birth.y > thisYear)) { global.KPF.ui.toast('연도를 확인해 주세요 (1900~' + thisYear + ')'); return; }
       if (birth.lunar) {
         var conv = global.KPF.astro.lunarToSolar(birth.y, birth.m, birth.d, birth.leap);
         if (!conv) { global.KPF.ui.toast('음력 날짜를 확인해 주세요 (1900~2100 지원)'); return; }
