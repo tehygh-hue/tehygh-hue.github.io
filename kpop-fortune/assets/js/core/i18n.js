@@ -185,6 +185,8 @@
       return;
     }
     /* 숫자 + 단위 */
+    var comp = key.match(/^(\d[\d,]*)\s*명\s*·\s*(\d[\d,]*)\s*개 그룹에서 찾기$/);
+    if (comp) { node.nodeValue = raw.replace(key, comp[1] + ' idols · ' + comp[2] + ' groups'); return; }
     var m = key.match(/^(\d[\d,]*)\s*(명|점|일|원|개|장|건)$/);
     if (m) {
       var unit = { '명': '', '점': ' pts', '일': ' days', '원': ' KRW', '개': '', '장': '', '건': '' }[m[2]];

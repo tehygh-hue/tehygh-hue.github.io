@@ -4,7 +4,7 @@
 import io, os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = '12'
+V = '13'
 BASE = 'https://tehygh-hue.github.io/kpop-fortune/'
 
 SCRIPTS = [
