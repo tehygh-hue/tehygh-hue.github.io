@@ -126,7 +126,7 @@
 
 
   /* ---------- 사진 지연 로딩 (동시 4장, 실패 시 SVG 아바타 유지) ---------- */
-  var _imgQueue = [], _imgTimer = null, _inFlight = 0, _MAX = 4;
+  var _imgQueue = [], _imgTimer = null, _inFlight = 0, _MAX = 6;
   function enqueueImage(img) { _imgQueue.push(img); pumpImages(); }
   function pumpImages() {
     if (_imgTimer) return;

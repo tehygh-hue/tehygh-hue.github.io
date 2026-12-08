@@ -843,3 +843,4 @@ details.adv[open] summary { color: var(--violet-2); margin-bottom: 8px; }
 /* 결과 카드 미리보기 */
 .card-preview { border-radius: 16px; overflow: hidden; background: #0B0816; border: 1px solid var(--line); }
 .card-preview img { display: block; width: 100%; height: auto; }
+.avatar { background: linear-gradient(135deg, rgba(124,58,237,.22), rgba(236,72,153,.12)); }
