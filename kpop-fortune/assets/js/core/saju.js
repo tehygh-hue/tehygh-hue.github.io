@@ -513,7 +513,7 @@
     var rel = elemRelation(saju.dayMaster.elementIndex, STEM_ELEM[ym.year.stem]);
     var br = branchRelation(saju.pillars.year.branch, ym.year.branch);
     var score = Math.round(clamp(
-      ({ '상생': 78, '피생': 74, '비화': 68, '상극': 52, '피극': 48 })[rel] + (br.score - 16) + 6, 40, 96));
+      ({ '상생': 88, '피생': 85, '비화': 79, '상극': 68, '피극': 64 })[rel] + (br.score - 16) * 0.8 + 4, 55, 96));
     return {
       year: dateParts.y,
       ganji: ym.year,
