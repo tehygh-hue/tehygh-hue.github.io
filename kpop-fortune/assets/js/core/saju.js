@@ -268,11 +268,11 @@
     var seed = hash(isoDate(dateParts) + '|' + saju.pillars.day.stem + saju.pillars.day.branch + '|' + saju.pillars.year.branch);
     var rnd = seeded(seed);
 
-    var base = { '상생': 76, '피생': 72, '비화': 68, '상극': 54, '피극': 50 }[rel];
-    base += (brel.score - 16) * 0.9;
-    base += rnd() * 10 - 3;
+    var base = { '상생': 84, '피생': 81, '비화': 77, '상극': 69, '피극': 66 }[rel];
+    base += (brel.score - 16) * 0.8;
+    base += rnd() * 8 - 2;
 
-    var total = Math.round(clamp(base, 40, 97));
+    var total = Math.round(clamp(base, 55, 96));
     function sub(w1, w2) {
       return Math.round(clamp(total * w1 + (rnd() * 14 - 7) + w2, 35, 99));
     }
