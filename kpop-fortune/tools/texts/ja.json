@@ -192,5 +192,11 @@
   "dyn.relname.pisaeng": "被生",
   "dyn.relname.bihwa": "比和",
   "dyn.relname.sanggeuk": "相剋",
-  "dyn.relname.pigeuk": "被剋"
+  "dyn.relname.pigeuk": "被剋",
+  "dyn.birthLabel.date": "{y}年{m}月{d}日",
+  "dyn.birthLabel.lunar": "旧暦 {date}{leap}",
+  "dyn.birthLabel.leap": "（閏月）",
+  "dyn.birthLabel.trueSolar": "（真太陽時で補正）",
+  "dyn.birthLabel.noTime": "（時刻不明）",
+  "dyn.fortune.dayBranch": "今日の土台の気"
 }

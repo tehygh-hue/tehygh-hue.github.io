@@ -234,7 +234,13 @@
   "dyn.relname.pisaeng": "피생",
   "dyn.relname.bihwa": "비화",
   "dyn.relname.sanggeuk": "상극",
-  "dyn.relname.pigeuk": "피극"
+  "dyn.relname.pigeuk": "피극",
+  "dyn.birthLabel.date": "{y}년 {m}월 {d}일",
+  "dyn.birthLabel.lunar": "음력 {date}{leap}",
+  "dyn.birthLabel.leap": " (윤달)",
+  "dyn.birthLabel.trueSolar": " (진태양시 보정)",
+  "dyn.birthLabel.noTime": " (시간 모름)",
+  "dyn.fortune.dayBranch": "오늘의 바닥 기운"
  },
  "aliases": {}
 }

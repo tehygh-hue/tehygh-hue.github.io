@@ -618,7 +618,13 @@
   "dyn.relname.pisaeng": "membantu",
   "dyn.relname.bihwa": "sejenis",
   "dyn.relname.sanggeuk": "benturan",
-  "dyn.relname.pigeuk": "menekan"
+  "dyn.relname.pigeuk": "menekan",
+  "dyn.birthLabel.date": "{d}/{m}/{y}",
+  "dyn.birthLabel.lunar": "Lunar {date}{leap}",
+  "dyn.birthLabel.leap": " (bulan kabisat)",
+  "dyn.birthLabel.trueSolar": " (waktu matahari sejati)",
+  "dyn.birthLabel.noTime": " (jam tidak diketahui)",
+  "dyn.fortune.dayBranch": "dasar hari ini"
  },
  "aliases": {}
 }

@@ -192,5 +192,11 @@
   "dyn.relname.pisaeng": "ถูกหนุน",
   "dyn.relname.bihwa": "ญาติกัน",
   "dyn.relname.sanggeuk": "ขัด",
-  "dyn.relname.pigeuk": "กด"
+  "dyn.relname.pigeuk": "กด",
+  "dyn.birthLabel.date": "{d}/{m}/{y}",
+  "dyn.birthLabel.lunar": "จันทรคติ {date}{leap}",
+  "dyn.birthLabel.leap": " (เดือนอธิกมาส)",
+  "dyn.birthLabel.trueSolar": " (ปรับเวลาสุริยะจริง)",
+  "dyn.birthLabel.noTime": " (ไม่ทราบเวลา)",
+  "dyn.fortune.dayBranch": "ฐานของวันนี้"
 }

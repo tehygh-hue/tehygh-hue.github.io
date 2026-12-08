@@ -79,12 +79,13 @@
 
   function birthLabel(b) {
     if (!b) return '';
-    var base = b.y + '년 ' + b.m + '월 ' + b.d + '일';
-    if (b.lunar) base = '음력 ' + base + (b.leap ? ' (윤달)' : '');
+    var L = function (k, vars, ko) { return Tr('dyn.birthLabel.' + k, vars, ko); };
+    var base = L('date', { y: b.y, m: b.m, d: b.d }, b.y + '년 ' + b.m + '월 ' + b.d + '일');
+    if (b.lunar) base = L('lunar', { date: base, leap: b.leap ? L('leap', null, ' (윤달)') : '' }, '음력 ' + base + (b.leap ? ' (윤달)' : ''));
     if (b.hour !== '' && b.hour !== undefined && b.hour !== null) {
       base += ' ' + String(b.hour).padStart(2, '0') + ':' + String(b.minute || 0).padStart(2, '0');
-      if (b.trueSolar) base += ' (진태양시 보정)';
-    } else base += ' (시간 모름)';
+      if (b.trueSolar) base += L('trueSolar', null, ' (진태양시 보정)');
+    } else base += L('noTime', null, ' (시간 모름)');
     return base;
   }
 

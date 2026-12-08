@@ -24,9 +24,25 @@
     if (!I || !I.tr) return ko;
     try { return I.tr(key, vars, ko); } catch (e) { return ko; }
   }
+  /* 오행 이름 — 언어별 표기 (메시지 엔진이 없어도 동작하도록 표를 함께 둡니다) */
+  var ELEM_LANG = {
+    ko: { '목': '목', '화': '화', '토': '토', '금': '금', '수': '수' },
+    en: { '목': 'wood', '화': 'fire', '토': 'earth', '금': 'metal', '수': 'water' },
+    ja: { '목': '木', '화': '火', '토': '土', '금': '金', '수': '水' },
+    'zh-Hans': { '목': '木', '화': '火', '토': '土', '금': '金', '수': '水' },
+    'zh-Hant': { '목': '木', '화': '火', '토': '土', '금': '金', '수': '水' },
+    es: { '목': 'madera', '화': 'fuego', '토': 'tierra', '금': 'metal', '수': 'agua' },
+    id: { '목': 'kayu', '화': 'api', '토': 'tanah', '금': 'logam', '수': 'air' },
+    th: { '목': 'ไม้', '화': 'ไฟ', '토': 'ดิน', '금': 'ทอง', '수': 'น้ำ' },
+    vi: { '목': 'mộc', '화': 'hỏa', '토': 'thổ', '금': 'kim', '수': 'thủy' },
+    'pt-BR': { '목': 'madeira', '화': 'fogo', '토': 'terra', '금': 'metal', '수': 'água' },
+    ar: { '목': 'الخشب', '화': 'النار', '토': 'التراب', '금': 'المعدن', '수': 'الماء' }
+  };
   function elT(e) {
-    var M = global.KPF && global.KPF.messages;
-    try { return M && M.elem ? M.elem(e) : e; } catch (x) { return e; }
+    var I = global.KPF && global.KPF.i18n;
+    var l = (I && I.current && I.current()) || 'ko';
+    var t = ELEM_LANG[l] || ELEM_LANG.ko;
+    return t[e] || e;
   }
   function godDesc(god) {
     var d = TEN_GODS[god];

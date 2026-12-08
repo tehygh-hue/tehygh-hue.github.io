@@ -54,7 +54,7 @@
       '<h2 style="margin:3px 0 0;font-size:16px">' + esc(T('dyn.saju.cardTitle', {
         el: SJ.elT(saju.dayMaster.element),
         zodiac: isKo() ? saju.zodiac + '띠' : ''
-      }, saju.dayMaster.element + ' 기운 · ' + saju.zodiac + '띠')) + ' <span class="tiny muted">(' + ui.term('일간', '나의 기본 타입') + ')</span></h2></div>' +
+      }, saju.dayMaster.element + ' 기운 · ' + saju.zodiac + '띠')) + ' <span class="tiny muted">(' + ui.term('일간', isKo() ? '나의 기본 타입' : T('fortune.typeLabel', null, 'Base type')) + ')</span></h2></div>' +
       '<button class="btn sm ghost" id="edit-birth">' + esc(T('dyn.edit', null, '수정')) + '</button>' +
       '</div>' +
       pillarTable(saju) +
@@ -139,10 +139,11 @@
       if (!c) return '<div class="pillar-col empty"><h5>' + LABELS(k) + '</h5><span class="pillar-char">—</span><span class="pillar-hanja">시간 모름</span></div>';
       var color = SJ.ELEM_HEX[SJ.ELEMENTS.indexOf(c.stemElem)];
       var bcolor = SJ.ELEM_HEX[SJ.ELEMENTS.indexOf(c.branchElem)];
+      var ko = isKo();
       return '<div class="pillar-col"><h5>' + LABELS(k) + '</h5>' +
-        '<span class="pillar-char" style="color:' + color + '">' + c.stemName + '</span>' +
-        '<span class="pillar-char" style="color:' + bcolor + ';margin-top:-2px">' + c.branchName + '</span>' +
-        '<span class="pillar-hanja">' + c.stemHanja + c.branchHanja + '</span></div>';
+        '<span class="pillar-char" style="color:' + color + '">' + esc(ko ? c.stemName : c.stemHanja) + '</span>' +
+        '<span class="pillar-char" style="color:' + bcolor + ';margin-top:-2px">' + esc(ko ? c.branchName : c.branchHanja) + '</span>' +
+        '<span class="pillar-hanja">' + (ko ? c.stemElem + '·' + c.branchElem : '') + '</span></div>';
     }).join('') + '</div>';
   }
 

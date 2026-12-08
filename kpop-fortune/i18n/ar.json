@@ -618,7 +618,13 @@
   "dyn.relname.pisaeng": "يساعدك",
   "dyn.relname.bihwa": "الطبع نفسه",
   "dyn.relname.sanggeuk": "تصادم",
-  "dyn.relname.pigeuk": "يضغط عليك"
+  "dyn.relname.pigeuk": "يضغط عليك",
+  "dyn.birthLabel.date": "{d}/{m}/{y}",
+  "dyn.birthLabel.lunar": "قمري {date}{leap}",
+  "dyn.birthLabel.leap": " (شهر كبيس)",
+  "dyn.birthLabel.trueSolar": " (التوقيت الشمسي الحقيقي)",
+  "dyn.birthLabel.noTime": " (الساعة غير معروفة)",
+  "dyn.fortune.dayBranch": "أساس اليوم"
  },
  "aliases": {}
 }

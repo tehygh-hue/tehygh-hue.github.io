@@ -173,7 +173,7 @@
       '<div class="kv"><span>' + typeTerm + '</span><b class="tiny">' + esc(isKo() ? saju.dayMaster.name : saju.dayMaster.hanja) + '(' + saju.dayMaster.hanja + ') · ' + esc(EL(saju.dayMaster.element)) + '</b></div>' +
       '<div class="kv"><span>' + energyTerm + '</span><b class="tiny">' + esc(isKo() ? f.ganji.name : f.ganji.hanja) + '(' + esc(f.ganji.hanja) + ') · ' + esc(EL(f.ganji.stemElem)) + '·' + esc(EL(f.ganji.branchElem)) + '</b></div>' +
       '<div class="kv"><span>' + godTerm + '</span><b class="tiny">' + esc(T('dyn.god.' + f.tenGod + '.name', null, f.tenGod)) + '</b></div>' +
-      '<div class="kv"><span>' + ui.term('일지', '오늘의 바닥 기운') + '</span><b class="tiny">' + esc(T('dyn.branch.' + f.branchRelation.type, null, f.branchRelation.label)) + '</b></div>' +
+      '<div class="kv"><span>' + ui.term('일지', isKo() ? '오늘의 바닥 기운' : T('dyn.fortune.dayBranch', null, "today's base")) + '</span><b class="tiny">' + esc(T('dyn.branch.' + f.branchRelation.type, null, f.branchRelation.label)) + '</b></div>' +
       '<p class="tiny muted" style="margin:10px 0 0">' + esc(T('dyn.fortune.origNote', null, '원래 쓰는 말은 접기 안에서만 보여 드려요. 화면의 쉬운 말을 눌러도 설명이 나옵니다.')) + '</p>' +
       '</div></details>' +
 

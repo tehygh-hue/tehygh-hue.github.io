@@ -618,7 +618,13 @@
   "dyn.relname.pisaeng": "被生",
   "dyn.relname.bihwa": "比和",
   "dyn.relname.sanggeuk": "相克",
-  "dyn.relname.pigeuk": "被克"
+  "dyn.relname.pigeuk": "被克",
+  "dyn.birthLabel.date": "{y}年{m}月{d}日",
+  "dyn.birthLabel.lunar": "阴历 {date}{leap}",
+  "dyn.birthLabel.leap": "（闰月）",
+  "dyn.birthLabel.trueSolar": "（真太阳时校正）",
+  "dyn.birthLabel.noTime": "（时间未知）",
+  "dyn.fortune.dayBranch": "今天的底氣"
  },
  "aliases": {}
 }

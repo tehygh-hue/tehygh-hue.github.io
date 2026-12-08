@@ -192,5 +192,11 @@
   "dyn.relname.pisaeng": "te sustenta",
   "dyn.relname.bihwa": "mesma fibra",
   "dyn.relname.sanggeuk": "choque",
-  "dyn.relname.pigeuk": "pressiona"
+  "dyn.relname.pigeuk": "pressiona",
+  "dyn.birthLabel.date": "{d}/{m}/{y}",
+  "dyn.birthLabel.lunar": "Lunar {date}{leap}",
+  "dyn.birthLabel.leap": " (mês bissexto)",
+  "dyn.birthLabel.trueSolar": " (hora solar verdadeira)",
+  "dyn.birthLabel.noTime": " (hora desconhecida)",
+  "dyn.fortune.dayBranch": "a base do dia"
 }

@@ -618,7 +618,13 @@
   "dyn.relname.pisaeng": "được sinh",
   "dyn.relname.bihwa": "đồng khí",
   "dyn.relname.sanggeuk": "tương khắc",
-  "dyn.relname.pigeuk": "bị khắc"
+  "dyn.relname.pigeuk": "bị khắc",
+  "dyn.birthLabel.date": "{d}/{m}/{y}",
+  "dyn.birthLabel.lunar": "Âm lịch {date}{leap}",
+  "dyn.birthLabel.leap": " (tháng nhuận)",
+  "dyn.birthLabel.trueSolar": " (giờ mặt trời thật)",
+  "dyn.birthLabel.noTime": " (không rõ giờ)",
+  "dyn.fortune.dayBranch": "nền của hôm nay"
  },
  "aliases": {}
 }

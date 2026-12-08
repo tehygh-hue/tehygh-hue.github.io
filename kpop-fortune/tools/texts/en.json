@@ -192,5 +192,11 @@
   "dyn.relname.pisaeng": "helps you",
   "dyn.relname.bihwa": "same grain",
   "dyn.relname.sanggeuk": "clashes",
-  "dyn.relname.pigeuk": "presses on you"
+  "dyn.relname.pigeuk": "presses on you",
+  "dyn.birthLabel.date": "{y} {m}/{d}",
+  "dyn.birthLabel.lunar": "Lunar {date}{leap}",
+  "dyn.birthLabel.leap": " (leap month)",
+  "dyn.birthLabel.trueSolar": " (true solar time)",
+  "dyn.birthLabel.noTime": " (time unknown)",
+  "dyn.fortune.dayBranch": "base of the day"
 }
