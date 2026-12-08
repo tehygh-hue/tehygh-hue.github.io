@@ -16,7 +16,11 @@
       "footer.newyearNote",
       "footer.rankingNote",
       "footer.refund",
-      "footer.tarotNote"
+      "footer.tarotNote",
+      "fortune.flow.good",
+      "fortune.flow.ok",
+      "fortune.flow.rest",
+      "fortune.pillars.open"
     ]
   },
   "keys": {
@@ -220,7 +224,11 @@
     "footer.authNote": "This MVP stores accounts in your browser (localStorage) with no server. A real service should use server authentication.",
     "footer.idolsNote": "Idol information comes from public profiles, and birth dates are used only for saju calculation. This is a fictional compatibility, unrelated to the real people.",
     "footer.calendarNote": "Birthdays and debut dates follow public profiles and may change.",
-    "footer.homeNote": "Compatibility and readings here are fictional results that reinterpret saju rules for fun, unrelated to the real people or their agencies. Saju: 24 solar terms from solar longitude, lunisolar conversion, 60-day cycle (Asia/Seoul). Idol photos: public Wikipedia/Wikimedia images."
+    "footer.homeNote": "Compatibility and readings here are fictional results that reinterpret saju rules for fun, unrelated to the real people or their agencies. Saju: 24 solar terms from solar longitude, lunisolar conversion, 60-day cycle (Asia/Seoul). Idol photos: public Wikipedia/Wikimedia images.",
+    "fortune.flow.good": "{energy} meets your grain in a flow that carries force.",
+    "fortune.flow.ok": "{energy} meets your grain in an even flow.",
+    "fortune.flow.rest": "{energy} meets your grain in a flow that asks for a rest.",
+    "fortune.pillars.open": "See my four pillars in detail"
   },
   "aliases": {
     "1일": "1 day",

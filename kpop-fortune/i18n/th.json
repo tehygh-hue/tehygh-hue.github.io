@@ -72,12 +72,16 @@
       "fortune.birthCta",
       "fortune.caution",
       "fortune.energyLabel",
+      "fortune.flow.good",
+      "fortune.flow.ok",
+      "fortune.flow.rest",
       "fortune.good",
       "fortune.lucky",
       "fortune.luckyColor",
       "fortune.luckyNumber",
       "fortune.luckyTime",
       "fortune.needBirth",
+      "fortune.pillars.open",
       "fortune.section.three",
       "fortune.share",
       "fortune.subtitle",
@@ -416,7 +420,11 @@
     "footer.authNote": "MVP นี้เก็บบัญชีในเบราว์เซอร์ (localStorage) โดยไม่มีเซิร์ฟเวอร์ บริการจริงควรใช้การยืนยันตัวตนฝั่งเซิร์ฟเวอร์",
     "footer.idolsNote": "ข้อมูลไอดอลอ้างอิงโปรไฟล์สาธารณะ และวันเกิดใช้เพียงคำนวณซาจู นี่คือความเข้ากันแบบสมมติ ไม่เกี่ยวกับบุคคลจริง",
     "footer.calendarNote": "วันเกิดและวันเดบิวต์อ้างอิงโปรไฟล์สาธารณะและอาจเปลี่ยนแปลงได้",
-    "footer.homeNote": "ความเข้ากันและดวงในบริการนี้เป็นผลสมมติจากการตีความกฎซาจูเพื่อความบันเทิง ไม่เกี่ยวข้องกับบุคคลหรือต้นสังกัดจริง การคำนวณซาจู: 24 ฤดูกาลตามลองจิจูดสุริยะ แปลงปฏิทินจันทรคติ วัฏจักร 60 วัน (Asia/Seoul) รูปไอดอล: ภาพสาธารณะ Wikipedia/Wikimedia"
+    "footer.homeNote": "ความเข้ากันและดวงในบริการนี้เป็นผลสมมติจากการตีความกฎซาจูเพื่อความบันเทิง ไม่เกี่ยวข้องกับบุคคลหรือต้นสังกัดจริง การคำนวณซาจู: 24 ฤดูกาลตามลองจิจูดสุริยะ แปลงปฏิทินจันทรคติ วัฏจักร 60 วัน (Asia/Seoul) รูปไอดอล: ภาพสาธารณะ Wikipedia/Wikimedia",
+    "fortune.flow.good": "{energy}มาบรรจบกับธาตุของคุณ เป็นช่วงที่พลังผลักดัน",
+    "fortune.flow.ok": "{energy}มาบรรจบกับธาตุของคุณ เป็นช่วงที่ราบรื่น",
+    "fortune.flow.rest": "{energy}มาบรรจบกับธาตุของคุณ ควรพักสักหน่อย",
+    "fortune.pillars.open": "ดูสี่เสาหลักของฉัน"
   },
   "aliases": {}
 }

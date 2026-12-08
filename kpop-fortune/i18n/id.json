@@ -72,12 +72,16 @@
       "fortune.birthCta",
       "fortune.caution",
       "fortune.energyLabel",
+      "fortune.flow.good",
+      "fortune.flow.ok",
+      "fortune.flow.rest",
       "fortune.good",
       "fortune.lucky",
       "fortune.luckyColor",
       "fortune.luckyNumber",
       "fortune.luckyTime",
       "fortune.needBirth",
+      "fortune.pillars.open",
       "fortune.section.three",
       "fortune.share",
       "fortune.subtitle",
@@ -416,7 +420,11 @@
     "footer.authNote": "MVP ini menyimpan akun di browser (localStorage) tanpa server. Layanan nyata sebaiknya memakai autentikasi server.",
     "footer.idolsNote": "Info idol berasal dari profil publik dan tanggal lahir hanya dipakai untuk hitungan saju. Ini kecocokan fiktif, tidak terkait orang sebenarnya.",
     "footer.calendarNote": "Ulang tahun dan tanggal debut mengikuti profil publik dan bisa berubah.",
-    "footer.homeNote": "Kecocokan dan ramalan di sini adalah hasil fiktif yang menafsirkan aturan saju untuk hiburan, tidak terkait orang atau agensi nyata. Saju: 24 istilah matahari, konversi kalender lunar, siklus 60 hari (Asia/Seoul). Foto idol: gambar publik Wikipedia/Wikimedia."
+    "footer.homeNote": "Kecocokan dan ramalan di sini adalah hasil fiktif yang menafsirkan aturan saju untuk hiburan, tidak terkait orang atau agensi nyata. Saju: 24 istilah matahari, konversi kalender lunar, siklus 60 hari (Asia/Seoul). Foto idol: gambar publik Wikipedia/Wikimedia.",
+    "fortune.flow.good": "{energy} bertemu dengan tenagamu dalam aliran yang mendorong.",
+    "fortune.flow.ok": "{energy} bertemu dengan tenagamu dalam aliran yang stabil.",
+    "fortune.flow.rest": "{energy} bertemu dengan tenagamu dalam aliran yang minta istirahat.",
+    "fortune.pillars.open": "Lihat empat pilar saya"
   },
   "aliases": {}
 }

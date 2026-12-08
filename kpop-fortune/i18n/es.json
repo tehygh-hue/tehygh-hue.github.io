@@ -72,12 +72,16 @@
       "fortune.birthCta",
       "fortune.caution",
       "fortune.energyLabel",
+      "fortune.flow.good",
+      "fortune.flow.ok",
+      "fortune.flow.rest",
       "fortune.good",
       "fortune.lucky",
       "fortune.luckyColor",
       "fortune.luckyNumber",
       "fortune.luckyTime",
       "fortune.needBirth",
+      "fortune.pillars.open",
       "fortune.section.three",
       "fortune.share",
       "fortune.subtitle",
@@ -416,7 +420,11 @@
     "footer.authNote": "Este MVP guarda las cuentas en el navegador (localStorage) sin servidor. Un servicio real debería usar autenticación en servidor.",
     "footer.idolsNote": "La información de los idols proviene de perfiles públicos y la fecha de nacimiento solo se usa para el cálculo saju. Es una compatibilidad ficticia, sin relación con las personas reales.",
     "footer.calendarNote": "Los cumpleaños y debuts siguen perfiles públicos y pueden cambiar.",
-    "footer.homeNote": "La compatibilidad y las lecturas son resultados ficticios que reinterpretan reglas de saju por diversión, sin relación con las personas reales ni sus agencias. Saju: 24 términos solares por longitud solar, conversión lunisolar, ciclo de 60 días (Asia/Seoul). Fotos de idols: imágenes públicas de Wikipedia/Wikimedia."
+    "footer.homeNote": "La compatibilidad y las lecturas son resultados ficticios que reinterpretan reglas de saju por diversión, sin relación con las personas reales ni sus agencias. Saju: 24 términos solares por longitud solar, conversión lunisolar, ciclo de 60 días (Asia/Seoul). Fotos de idols: imágenes públicas de Wikipedia/Wikimedia.",
+    "fortune.flow.good": "{energy} se encuentra con tu fibra en un flujo que empuja.",
+    "fortune.flow.ok": "{energy} se encuentra con tu fibra en un flujo parejo.",
+    "fortune.flow.rest": "{energy} se encuentra con tu fibra en un flujo que pide descanso.",
+    "fortune.pillars.open": "Ver mis cuatro pilares en detalle"
   },
   "aliases": {}
 }

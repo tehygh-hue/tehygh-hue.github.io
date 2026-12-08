@@ -14,6 +14,22 @@
 
   function t(k, vars) { return I ? I.t(k, vars) : k; }
   function esc(s) { return ui.escapeHtml(s); }
+  function isKo() { try { return !I || !I.current || I.current() === 'ko'; } catch (e) { return true; } }
+  /* 오행·원소 이름을 현재 언어로 (타로 언어팩의 elem 사전 재사용) */
+  function EL(x) {
+    try { return KPF.messages && KPF.messages.elem ? KPF.messages.elem(x) : x; } catch (e) { return x; }
+  }
+  function fmtDay(parts) {
+    if (isKo()) return parts.m + '월 ' + parts.d + '일 (' + weekday + ')';
+    try { return I.fmtDate({ y: 2026, m: parts.m, d: parts.d }, { month: 'short', day: 'numeric', weekday: 'short' }); }
+    catch (e) { return parts.m + '/' + parts.d; }
+  }
+  function flowLine(energyTerm, model) {
+    var lv = M.levelOf(model.scores[activeCat]);
+    var key = lv === 'good' ? 'fortune.flow.good' : lv === 'neutral' ? 'fortune.flow.ok' : 'fortune.flow.rest';
+    var sentence = t(key, { energy: energyTerm });
+    return sentence === key ? (energyTerm + ' meets your grain in a flow.') : sentence;
+  }
 
   function sajuKey(saju) {
     return saju.pillars.day.stem + '|' + saju.pillars.day.branch + '|' + saju.pillars.year.branch + '|' + saju.dayMaster.elementIndex;
@@ -83,14 +99,14 @@
   function paint() {
     var m = model, f = m.f, saju = m.saju, item = m.items[activeCat];
     var weather = M.weatherOf(m.scores[activeCat]);
-    var typeTerm = ui.term('일간', '나의 기본 타입');
-    var energyTerm = ui.term('일진', '오늘의 기운');
+    var typeTerm = isKo() ? ui.term('일간', '나의 기본 타입') : esc(t('fortune.typeLabel'));
+    var energyTerm = t('fortune.energyLabel');
     var godTerm = ui.term('십신', '기운의 이름');
 
     root.innerHTML =
       '<div class="row between" style="margin:6px 0 10px">' +
       '<h1 style="margin:0;font-size:22px;letter-spacing:-.03em">' + t('fortune.title') + '</h1>' +
-      '<span class="tiny muted">' + today.m + '월 ' + today.d + '일 (' + weekday + ')</span>' +
+      '<span class="tiny muted">' + esc(fmtDay(today)) + '</span>' +
       '</div>' +
 
       /* ① 한 줄 요약 */
@@ -98,12 +114,10 @@
       '<div class="row between" style="align-items:flex-start">' +
       '<div class="grow">' +
       '<div class="tiny" style="color:var(--violet-2);font-weight:800;letter-spacing:.05em">' +
-      typeTerm + ' · ' + saju.dayMaster.element + ' 기운' +
+      typeTerm + ' · ' + esc(EL(saju.dayMaster.element)) + (isKo() ? ' 기운' : '') +
       '</div>' +
       '<h2 class="fortune-headline">' + esc(item.headline) + '</h2>' +
-      '<p class="small muted" style="margin:6px 0 0">' + energyTerm + '과 나의 결이 만나 ' +
-      esc(M.levelOf(m.scores[activeCat]) === 'good' ? '힘이 실리는' : M.levelOf(m.scores[activeCat]) === 'neutral' ? '무난한' : '한 번 쉬어 가면 좋은') +
-      ' 흐름이에요.</p>' +
+      '<p class="small muted" style="margin:6px 0 0">' + esc(flowLine(energyTerm, m)) + '</p>' +
       '</div>' +
       '<div class="weather-badge" aria-label="' + esc(weather.word) + '">' +
       '<div class="wb-icon">' + weather.icon + '</div>' +
@@ -138,7 +152,7 @@
       '<div class="section-head" style="margin-bottom:10px"><h2 style="font-size:14.5px">' + t('fortune.lucky') + '</h2></div>' +
       '<div class="row wrap" style="gap:8px">' +
       '<span class="tag" style="padding:6px 12px;font-size:11.5px">' + t('fortune.luckyNumber') + ' <b style="color:#fff">' + f.luck.number + '</b></span>' +
-      '<span class="tag" style="padding:6px 12px;font-size:11.5px">' + t('fortune.luckyColor') + ' <b style="color:' + f.luck.colorHex + '">' + esc(f.luck.color) + ' ■</b></span>' +
+      '<span class="tag" style="padding:6px 12px;font-size:11.5px">' + t('fortune.luckyColor') + ' <b style="color:' + f.luck.colorHex + '">' + esc(EL(f.luck.color)) + ' ■</b></span>' +
       '<span class="tag" style="padding:6px 12px;font-size:11.5px">' + t('fortune.luckyTime') + ' <b style="color:#fff">' + esc(f.luck.timeRange) + '</b></span>' +
       '</div></div>' +
 
@@ -156,7 +170,7 @@
 
       /* 내 사주 네 기둥 (접기) */
       '<details class="adv mt12">' +
-      '<summary>내 사주 네 기둥 자세히 보기</summary>' +
+      '<summary>' + esc(t('fortune.pillars.open')) + '</summary>' +
       '<div class="card tight" style="margin-top:8px">' + pillarTable(saju) +
       '<div class="row between mt12 tiny muted"><span>' + esc(saju.strength) + ' (' + saju.strengthRatio + '%)</span>' +
       '<span>' + (saju.lack.length ? '부족한 기운: ' + esc(saju.lack.join('·')) : '다섯 기운이 고른 편') + '</span></div>' +

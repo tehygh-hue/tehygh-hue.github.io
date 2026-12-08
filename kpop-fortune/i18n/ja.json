@@ -72,12 +72,16 @@
       "fortune.birthCta",
       "fortune.caution",
       "fortune.energyLabel",
+      "fortune.flow.good",
+      "fortune.flow.ok",
+      "fortune.flow.rest",
       "fortune.good",
       "fortune.lucky",
       "fortune.luckyColor",
       "fortune.luckyNumber",
       "fortune.luckyTime",
       "fortune.needBirth",
+      "fortune.pillars.open",
       "fortune.section.three",
       "fortune.share",
       "fortune.subtitle",
@@ -416,7 +420,11 @@
     "footer.authNote": "このMVPはサーバーなしでブラウザ（localStorage）にアカウントを保存します。実サービスではサーバー認証に置き換える必要があります。",
     "footer.idolsNote": "アイドル情報は公開プロフィール基準で、生年月日は四柱計算にのみ使われます。実在の人物とは無関係な仮想の相性です。",
     "footer.calendarNote": "誕生日・デビュー日は公開プロフィール基準で、変更されることがあります。",
-    "footer.homeNote": "このサービスの相性・運勢は四柱推命の計算規則を遊びとして解釈した仮想の結果で、実在の人物・事務所とは無関係です。四柱計算：太陽黄経による24節気・朔望による陰陽暦変換・60干支（Asia/Seoul）。アイドル写真：Wikipedia/Wikimedia の公開画像。"
+    "footer.homeNote": "このサービスの相性・運勢は四柱推命の計算規則を遊びとして解釈した仮想の結果で、実在の人物・事務所とは無関係です。四柱計算：太陽黄経による24節気・朔望による陰陽暦変換・60干支（Asia/Seoul）。アイドル写真：Wikipedia/Wikimedia の公開画像。",
+    "fortune.flow.good": "{energy}と私の気が出会い、力が乗る流れです。",
+    "fortune.flow.ok": "{energy}と私の気が出会い、無難な流れです。",
+    "fortune.flow.rest": "{energy}と私の気が出会い、少し休むのがよい流れです。",
+    "fortune.pillars.open": "私の四柱を詳しく見る"
   },
   "aliases": {}
 }

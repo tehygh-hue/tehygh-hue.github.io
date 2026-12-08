@@ -72,12 +72,16 @@
       "fortune.birthCta",
       "fortune.caution",
       "fortune.energyLabel",
+      "fortune.flow.good",
+      "fortune.flow.ok",
+      "fortune.flow.rest",
       "fortune.good",
       "fortune.lucky",
       "fortune.luckyColor",
       "fortune.luckyNumber",
       "fortune.luckyTime",
       "fortune.needBirth",
+      "fortune.pillars.open",
       "fortune.section.three",
       "fortune.share",
       "fortune.subtitle",
@@ -416,7 +420,11 @@
     "footer.authNote": "MVP này lưu tài khoản trong trình duyệt (localStorage), không có máy chủ. Dịch vụ thật nên dùng xác thực máy chủ.",
     "footer.idolsNote": "Thông tin idol dựa trên hồ sơ công khai và ngày sinh chỉ dùng để tính saju. Đây là độ hợp hư cấu, không liên quan người thật.",
     "footer.calendarNote": "Sinh nhật và ngày debut theo hồ sơ công khai và có thể thay đổi.",
-    "footer.homeNote": "Độ hợp và vận may ở đây là kết quả hư cấu diễn giải quy tắc saju cho vui, không liên quan người thật hay công ty. Cách tính saju: 24 tiết khí theo kinh độ mặt trời, chuyển lịch âm dương, chu kỳ 60 ngày (Asia/Seoul). Ảnh idol: hình công khai Wikipedia/Wikimedia."
+    "footer.homeNote": "Độ hợp và vận may ở đây là kết quả hư cấu diễn giải quy tắc saju cho vui, không liên quan người thật hay công ty. Cách tính saju: 24 tiết khí theo kinh độ mặt trời, chuyển lịch âm dương, chu kỳ 60 ngày (Asia/Seoul). Ảnh idol: hình công khai Wikipedia/Wikimedia.",
+    "fortune.flow.good": "{energy} gặp chất của bạn, dòng chảy có thêm lực.",
+    "fortune.flow.ok": "{energy} gặp chất của bạn, dòng chảy êm.",
+    "fortune.flow.rest": "{energy} gặp chất của bạn, nên nghỉ một nhịp.",
+    "fortune.pillars.open": "Xem chi tiết tứ trụ của tôi"
   },
   "aliases": {}
 }

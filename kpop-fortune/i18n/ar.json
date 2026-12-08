@@ -72,12 +72,16 @@
       "fortune.birthCta",
       "fortune.caution",
       "fortune.energyLabel",
+      "fortune.flow.good",
+      "fortune.flow.ok",
+      "fortune.flow.rest",
       "fortune.good",
       "fortune.lucky",
       "fortune.luckyColor",
       "fortune.luckyNumber",
       "fortune.luckyTime",
       "fortune.needBirth",
+      "fortune.pillars.open",
       "fortune.section.three",
       "fortune.share",
       "fortune.subtitle",
@@ -416,7 +420,11 @@
     "footer.authNote": "يحفظ هذا الإصدار الحسابات في المتصفح (localStorage) دون خادم. الخدمة الحقيقية تحتاج تحققًا من الخادم.",
     "footer.idolsNote": "معلومات الآيدول من ملفات عامة، وتاريخ الميلاد يُستخدم لحساب الساجو فقط. هذا توافق خيالي لا علاقة له بالأشخاص الحقيقيين.",
     "footer.calendarNote": "أعياد الميلاد ومواعيد الظهور وفق الملفات العامة وقد تتغير.",
-    "footer.homeNote": "التوافق والأحكام هنا نتائج خيالية تعيد تفسير قواعد الساجو للتسلية، ولا علاقة لها بالأشخاص أو وكالاتهم. الحساب: 24 فترة شمسية، تحويل التقويم القمري، دورة 60 يومًا (Asia/Seoul). صور الآيدول: صور عامة من Wikipedia/Wikimedia."
+    "footer.homeNote": "التوافق والأحكام هنا نتائج خيالية تعيد تفسير قواعد الساجو للتسلية، ولا علاقة لها بالأشخاص أو وكالاتهم. الحساب: 24 فترة شمسية، تحويل التقويم القمري، دورة 60 يومًا (Asia/Seoul). صور الآيدول: صور عامة من Wikipedia/Wikimedia.",
+    "fortune.flow.good": "{energy} يلتقي بطبعك في مسار فيه دفع.",
+    "fortune.flow.ok": "{energy} يلتقي بطبعك في مسار معتدل.",
+    "fortune.flow.rest": "{energy} يلتقي بطبعك في مسار يناسب أخذ راحة.",
+    "fortune.pillars.open": "اعرض أعمقتي الأربع بالتفصيل"
   },
   "aliases": {}
 }

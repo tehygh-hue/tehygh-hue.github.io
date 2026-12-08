@@ -43,9 +43,11 @@ tools/            build_pages.py · build_defaults.py · patch_idols.py · fetch
 - 제목은 Hahmlet 세리프, 라벨·숫자는 모노 계열, 본문은 Pretendard/system-ui. 17개 페이지·모바일 360px·RTL(ar) 레이아웃 유지.
 
 ### 번역
-- `i18n/{lang}.json` 11개 언어 **201키 / 201키 100%** (`tools/check_i18n.py` 미번역 0건). 신규 45키(도감·미션·스트릭·신년·친구·테마·광고) + 푸터·법적 고지 11키 추가.
+- `i18n/{lang}.json` 11개 언어 **205키 / 205키 100%** (`tools/check_i18n.py` 미번역 0건). 신규 45키(도감·미션·스트릭·신년·친구·테마·광고) + 푸터·법적 고지 11키 + 운세 요약 문장 4키 추가.
 - 타로 번역 팩 `data/messages/{lang}/tarot.json` = 11개 언어 × (카드 22장 이름·정/역·조언 + 스프레드 12개 이름·설명·포지션·인트로·클로징 + UI 라벨 53개 + 키워드 사전 215개). `tools/build_tarot_i18n.py`로 빌드, `data/messages/index.json` 자동 갱신.
 - `message-engine.js`에 `spreadText() · ui() · kw() · elem()`를 추가해 타로 화면 전체가 언어팩을 사용합니다.
+- 운세 문장 영어 팩 `data/messages/en/fortune.json`(684문장) 신설 — `tools/build_fortune_i18n.py`가 ko CSV의 id 구조를 유지한 채 영어로 채웁니다(첫 절 60 + 둘째 절 48 조합으로 480문장 생성). 비한국어 사용자는 en → ko 순으로 폴백하므로 더 이상 한국어 운세 문장이 노출되지 않습니다.
+- 운세 화면의 날짜는 `Intl.DateTimeFormat`, 오행 이름은 `elem()` 사전으로 표시합니다.
 
 ### 타로 아트
 - 메이저 아르카나 22장 + 뒷면을 AI 아트워크로 제작(`images` CLI) → `tools/compose_tarot_art.py`가 600×1000 WebP(≤60KB)·하단 로마숫자/영문명 띠·썸네일(240×400 ≤14KB)로 합성.

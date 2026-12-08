@@ -72,12 +72,16 @@
       "fortune.birthCta",
       "fortune.caution",
       "fortune.energyLabel",
+      "fortune.flow.good",
+      "fortune.flow.ok",
+      "fortune.flow.rest",
       "fortune.good",
       "fortune.lucky",
       "fortune.luckyColor",
       "fortune.luckyNumber",
       "fortune.luckyTime",
       "fortune.needBirth",
+      "fortune.pillars.open",
       "fortune.section.three",
       "fortune.share",
       "fortune.subtitle",
@@ -416,7 +420,11 @@
     "footer.authNote": "此 MVP 不使用伺服器，賬戶儲存在瀏覽器（localStorage）中。正式服務應改為伺服器認證。",
     "footer.idolsNote": "偶像資訊基於公開資料，出生日期僅用於四柱計算。這是與真實人物無關的虛擬契合度。",
     "footer.calendarNote": "生日與出道日基於公開資料，可能會變更。",
-    "footer.homeNote": "本服務的契合度與運勢是把四柱命理規則娛樂化的虛擬結果，與真實人物及公司無關。四柱計算：基於太陽黃經的24節氣、朔望陰陽曆換算、60甲子（Asia/Seoul）。偶像照片：Wikipedia/Wikimedia 公開圖片。"
+    "footer.homeNote": "本服務的契合度與運勢是把四柱命理規則娛樂化的虛擬結果，與真實人物及公司無關。四柱計算：基於太陽黃經的24節氣、朔望陰陽曆換算、60甲子（Asia/Seoul）。偶像照片：Wikipedia/Wikimedia 公開圖片。",
+    "fortune.flow.good": "{energy} 與我的氣質相遇，是一股有力量推動的流向。",
+    "fortune.flow.ok": "{energy} 與我的氣質相遇，流向平穩。",
+    "fortune.flow.rest": "{energy} 與我的氣質相遇，建議中途休息一下。",
+    "fortune.pillars.open": "檢視我的四柱詳情"
   },
   "aliases": {}
 }
