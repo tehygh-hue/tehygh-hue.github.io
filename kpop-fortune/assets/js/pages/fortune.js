@@ -279,9 +279,11 @@
   }
 
   function boot() {
-    KPF.data.load().then(function () {
-      return M.load(I && I.current ? I.current() : 'ko');
-    }).then(render).catch(function (e) {
+    Promise.all([
+      KPF.data.load(),
+      M.load(I && I.current ? I.current() : 'ko'),
+      (I && I.ready ? I.ready() : Promise.resolve())
+    ]).then(render).catch(function (e) {
       console.error(e);
       render();
     });

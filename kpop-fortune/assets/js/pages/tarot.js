@@ -51,7 +51,9 @@
   }
   function cardImage(card, thumb) { return KPF.data.cardImagePath(card, 'neon-v1', thumb); }
 
-  KPF.data.load().then(function (data) {
+  /* i18n 사전이 도착한 뒤에 첫 화면을 그립니다(키 문자열 노출 방지). */
+  Promise.all([KPF.data.load(), (I && I.ready ? I.ready() : Promise.resolve())]).then(function (res) {
+    var data = res[0];
     D = data.tarot;
     members = data.members.filter(function (m) { return m.active !== false; });
     if (!state.idolId && members.length) state.idolId = S.favorites()[0] || members[0].id;
@@ -61,6 +63,7 @@
     render();
     registerSW();
   });
+  document.addEventListener('kpf:lang', function () { if (D && state.phase === 'setup') render(); });
 
   function spread() {
     return D.spreads.filter(function (s) { return s.id === state.spreadId; })[0] || D.spreads[0];
@@ -84,6 +87,7 @@
   }
 
   function render() {
+    if (!D) return;
     if (state.phase === 'setup') return renderSetup();
     if (state.phase === 'question') return renderQuestion();
     if (state.phase === 'shuffle') return renderShuffle();

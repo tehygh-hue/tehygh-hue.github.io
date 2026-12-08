@@ -249,5 +249,7 @@
     }).catch(function (e) { ui.toast(e.message); });
   }
 
-  KPF.data.load().then(render).catch(render);
+  Promise.all([KPF.data.load(), (KPF.i18n && KPF.i18n.ready ? KPF.i18n.ready() : Promise.resolve())])
+    .then(render).catch(render);
+  document.addEventListener('kpf:lang', render);
 })();
