@@ -62,7 +62,7 @@
       body = '<b>오늘 ' + ui.escapeHtml(name) + '와의 궁합은 ' + score + '점!</b> ' +
         '<a href="' + href + '" style="text-decoration:underline;text-underline-offset:2px">결과 보기</a>';
     } else if (saju) {
-      body = '⭐ 최애를 즐겨찾기에 추가하면 <b>매일 아침 궁합 점수</b>를 알려드려요. ' +
+      body = '최애를 즐겨찾기에 추가하면 <b>매일 아침 궁합 점수</b>를 알려드려요. ' +
         '<a href="idols.html" style="text-decoration:underline;text-underline-offset:2px">최애 찾기</a>';
     } else {
       body = '<b>오늘 영케이와의 궁합은 94점!</b> <span class="tiny muted">(예시)</span> ' +
