@@ -57,14 +57,22 @@
       });
       if (best) { name = best.m.name.replace(/\s*\(.*?\)\s*/, ''); score = best.total; href = 'match.html?id=' + best.m.id; }
     }
-    if (!name) { name = '영케이'; score = 94; }
+    var body;
+    if (name) {
+      body = '<b>오늘 ' + ui.escapeHtml(name) + '와의 궁합은 ' + score + '점!</b> ' +
+        '<a href="' + href + '" style="text-decoration:underline;text-underline-offset:2px">결과 보기</a>';
+    } else if (saju) {
+      body = '⭐ 최애를 즐겨찾기에 추가하면 <b>매일 아침 궁합 점수</b>를 알려드려요. ' +
+        '<a href="idols.html" style="text-decoration:underline;text-underline-offset:2px">최애 찾기</a>';
+    } else {
+      body = '<b>오늘 영케이와의 궁합은 94점!</b> <span class="tiny muted">(예시)</span> ' +
+        '<a href="match.html?id=day6-youngk" style="text-decoration:underline;text-underline-offset:2px">직접 확인</a>';
+    }
 
     host.innerHTML =
       '<div class="notice">' +
-      '<span>🔔</span>' +
-      '<div><b>오늘 ' + ui.escapeHtml(name) + '와의 궁합은 ' + score + '점!</b> ' +
-      (score ? '<a href="' + href + '" style="text-decoration:underline;text-underline-offset:2px">결과 보기</a>' : '') +
-      '</div>' +
+      '<span>' + (name ? '🔔' : '✨') + '</span>' +
+      '<div>' + body + '</div>' +
       '<button class="notice-close" aria-label="닫기">✕</button>' +
       '</div>';
     host.querySelector('.notice-close').addEventListener('click', function () {
