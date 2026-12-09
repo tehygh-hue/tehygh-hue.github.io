@@ -47,7 +47,7 @@
 - 이미 결제일 + 30일이 지난 키는 `이용권 기간이 만료되었습니다.` 오류로 거절되고, 화면에는 `premium.pass.errExpired`가 표시됩니다.
 
 ### 문구·캐시
-- `premium.pass.*` 21키 + `premium.betaDesc`·`premium.betaNote`·`premium.soonDesc`·`terms.p6`·`terms.s6`·`terms.a5l4` 수정 → 11개 언어 100% 채움(`tools/uitr/45_premium_pass.json` → `tools/build_ui_i18n.py`).
+- `premium.pass.*` 20키 + `premium.betaDesc`·`premium.betaNote`·`premium.soonDesc`·`terms.p6`·`terms.s6`·`terms.a5l4` 수정 → 11개 언어 100% 채움(`tools/uitr/45_premium_pass.json` → `tools/build_ui_i18n.py`).
 - `sw.js` VERSION `kpf-v12`, PRECACHE에 `assets/js/core/gumroad.js` 추가. `tools/bump_version.py`로 전 페이지 `?v=202612090845` 통일.
 
 ### 확인한 것 (2026-12-09, 로컬 390px·headless Chromium)
