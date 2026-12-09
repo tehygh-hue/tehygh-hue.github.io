@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Gumroad 30일 이용권 배선 검증 — 내장 http.server + headless chromium."""
+"""Gumroad 30일 이용권 배선 검증 — 내장 http.server + headless chromium(playwright).
+
+실행: python3 tools/test_premium_pass.py
+결과: tools/out/qa/pass/test-results.json (스크린샷 포함, 저장소에는 커밋하지 않음)
+"""
 import functools
 import json
 import os
@@ -10,14 +14,12 @@ import threading
 import traceback
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
-os.environ.setdefault("LD_LIBRARY_PATH", "/workspace/.libs/root/usr/lib/x86_64-linux-gnu")
-
 from playwright.sync_api import sync_playwright
 
 PORT = 8822
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "http://127.0.0.1:%d" % PORT
-EVID = os.path.join(os.path.dirname(ROOT), "evidence", "pass")
+EVID = os.path.join(ROOT, "tools", "out", "qa", "pass")
 HANGUL = re.compile(r"[가-힣]")
 results = []
 fails = []
