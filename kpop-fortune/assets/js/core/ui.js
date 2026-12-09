@@ -835,7 +835,9 @@
     if (!cfg.val('ads.enabled', false)) return '';
     var key = placement === 'reward' ? 'ads.rewardDraw.enabled' : 'ads.resultSlot.enabled';
     if (!cfg.val(key, true)) return '';
-    var slotId = cfg.val('ads.resultSlot.slotId', '');
+    var slotId = cfg.val('ads.resultSlot.slotId', '') || cfg.val('ads.slotId', '');
+    /* 광고 슬롯 ID가 아직 없으면 빈 상자를 만들지 않습니다(애드센스 심사 후 ID 입력 시 자동 표시). */
+    if (!slotId) return '';
     var url = cfg.val('ads.scriptUrl', '');
     if (url && !global.__kpfAdLoaded) {
       global.__kpfAdLoaded = 1;
