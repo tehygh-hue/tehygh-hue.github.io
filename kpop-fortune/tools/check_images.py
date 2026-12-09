@@ -10,15 +10,20 @@
 
 사용:
   python3 tools/check_images.py
-  python3 tools/check_images.py --limit 50 --workers 8 --timeout 10
+  python3 tools/check_images.py --limit 50 --workers 3 --timeout 12
   python3 tools/check_images.py --json tools/out/image-report.json
   python3 tools/check_images.py --offline         # 네트워크 없이 구조만 점검
   python3 tools/check_images.py --strict          # 오래된 사진도 실패로 처리
+
+429(요청 제한)·5xx는 깨진 링크가 아니므로 --retries 만큼 지수 백오프로 재시도하고,
+끝까지 막힌 항목은 status=429(일시 제한)로 따로 집계해 실패 판정에서 빼둡니다.
 """
 import argparse
 import json
 import os
 import sys
+import random
+import time
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -49,8 +54,28 @@ def images_of(m):
     return [i for i in out if i.get("active") is not False]
 
 
-def probe(url, timeout):
-    """HEAD → 실패 시 Range GET 으로 응답 확인."""
+RETRY_STATUS = (429, 500, 502, 503, 504)
+
+
+def probe(url, timeout, retries=3):
+    """HEAD → 실패 시 Range GET 으로 응답 확인.
+
+    위키미디어 썸네일은 동시 요청이 많으면 429(Too Many Requests)를 돌려줍니다.
+    일시적 차단은 깨진 링크가 아니므로, Retry-After·지수 백오프로 몇 번 다시 시도하고
+    끝까지 막히면 status=429로 남겨 '일시 제한'으로 따로 집계합니다.
+    """
+    res = _probe_once(url, timeout)
+    delay = 1.5
+    for _ in range(max(0, retries)):
+        if res.get("ok") or res.get("status") not in RETRY_STATUS:
+            return res
+        time.sleep(delay + random.uniform(0, 0.5))
+        delay = min(delay * 2, 8.0)
+        res = _probe_once(url, timeout)
+    return res
+
+
+def _probe_once(url, timeout):
     def one(method, headers):
         req = urllib.request.Request(url, method=method, headers=dict(headers, **{"User-Agent": UA}))
         with urllib.request.urlopen(req, timeout=timeout) as r:
@@ -79,7 +104,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--json", default=DEFAULT_OUT)
     ap.add_argument("--limit", type=int, default=None)
-    ap.add_argument("--workers", type=int, default=8)
+    ap.add_argument("--workers", type=int, default=3)
+    ap.add_argument("--retries", type=int, default=3, help="429·5xx 응답 시 재시도 횟수")
     ap.add_argument("--timeout", type=int, default=12)
     ap.add_argument("--offline", action="store_true")
     ap.add_argument("--strict", action="store_true")
@@ -112,13 +138,18 @@ def main():
         checked = [dict(t, ok=True, status=0, reason="offline") for t in targets]
     else:
         with ThreadPoolExecutor(max_workers=max(1, args.workers)) as ex:
-            results = list(ex.map(lambda t: probe(t["url"], args.timeout), targets))
+            results = list(ex.map(lambda t: probe(t["url"], args.timeout, args.retries), targets))
         for t, r in zip(targets, results):
             checked.append(dict(t, **r))
 
-    broken, ok = [], []
+    broken, ok, limited = [], [], []
     for c in checked:
-        (ok if c.get("ok") else broken).append(c)
+        if c.get("ok"):
+            ok.append(c)
+        elif c.get("status") == 429:
+            limited.append(c)      # 일시적 요청 제한 — 깨진 링크가 아님
+        else:
+            broken.append(c)
 
     by_member = {}
     for m in members:
@@ -133,7 +164,7 @@ def main():
         y = c.get("taken", "")[:4]
         if y.isdigit():
             b["oldest"] = min(b["oldest"] or 9999, int(y))
-        if not c.get("ok"):
+        if not c.get("ok") and c.get("status") != 429:
             b["broken"] += 1
 
     missing = [b for b in by_member.values() if b["photos"] == 0]
@@ -149,6 +180,7 @@ def main():
         "old": sorted(old, key=lambda b: b["oldest"]),
         "fullyBroken": fully_broken,
         "okCount": len(ok),
+        "limited": limited,
     }
     os.makedirs(os.path.dirname(args.json), exist_ok=True)
     with open(args.json, "w", encoding="utf-8") as f:
@@ -156,6 +188,8 @@ def main():
 
     print("이미지 점검: %d장 / %d명" % (len(checked), len(by_member)))
     print("  정상 %d · 깨짐 %d · 사진없음 %d · 오래됨(2년+) %d" % (len(ok), len(broken), len(missing), len(old)))
+    if limited:
+        print("  ※ 일시 제한(429) %d장 — 재시도 후에도 막혀 판정을 보류했습니다. 다음 주기에 다시 확인합니다." % len(limited))
     if broken:
         print("\n[깨진 링크]")
         for b in broken[:20]:
