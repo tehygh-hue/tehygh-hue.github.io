@@ -205,9 +205,13 @@
   }
 
   function interpolate(text, vars) {
+    if (text === undefined || text === null) return '';
     if (!vars) return text;
     return String(text).replace(/\{(\w+)\}/g, function (m, k) {
-      return vars[k] !== undefined ? String(vars[k]) : m;
+      var v = vars[k];
+      /* null/undefined 값이 'null'/'undefined' 로 화면에 새지 않게 빈 문자열로 */
+      if (v === undefined || v === null) return m;
+      return String(v);
     });
   }
 
@@ -261,9 +265,14 @@
   }
 
   function fillKo(text, vars) {
-    if (!vars) return text;
+    /* fallback 이 null/undefined 인 호출(예: Tr(key, vars, null))이 'null' 문자열을
+       화면에 찍던 문제 방지 — 빈 문자열로 돌려줍니다. */
+    if (text === undefined || text === null) return '';
+    if (!vars) return String(text);
     return String(text).replace(/\{(\w+)\}/g, function (m, k) {
-      return vars[k] !== undefined ? String(vars[k]) : m;
+      var v = vars[k];
+      if (v === undefined || v === null) return m;
+      return String(v);
     });
   }
 

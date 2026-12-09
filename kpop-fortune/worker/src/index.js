@@ -9,6 +9,8 @@
  *   GET  /ranking?date=YYYY-MM-DD                     → [{groupId, avg, count}]
  *   POST /redeem               {code}                 → {token, plan, exp}  (서포터 코드 → HMAC 서명 토큰)
  *   GET  /premium/report       (Bearer)                → {report}            (토큰 확인 후 고가치 콘텐츠)
+ *   POST /license/bind         {key, deviceId}         → {ok, bound}        (KV: lic:<sha256(key)> = deviceId — 키 1개 = 기기 1대)
+ *   GET  /license/check?key=…                          → {ok, bound, deviceId} (바인딩 상태 확인)
  *   POST /webhook/payment      (X-Signature)           → {ok}                (결제 알림 검증 → 코드 발급)
  *
  * 비밀값은 모두 환경변수(secret)로만 받습니다. 소스에는 어떤 키도 넣지 않습니다.
@@ -44,6 +46,8 @@ export default {
       if (path === '/score' && method === 'POST') return await postScore(request, env, ctx, cors);
       if (path === '/ranking' && method === 'GET') return await getRanking(request, env, cors);
       if (path === '/redeem' && method === 'POST') return await redeem(request, env, cors);
+      if (path === '/license/bind' && method === 'POST') return await bindLicense(request, env, cors);
+      if (path === '/license/check' && method === 'GET') return await checkLicense(request, env, cors);
       if (path === '/premium/report' && method === 'GET') return await premiumReport(request, env, cors);
       if (path === '/webhook/payment' && method === 'POST') return await paymentWebhook(request, env, cors);
       if (path === '/health') return json({ ok: true, ts: Date.now() }, 200, cors);
@@ -246,6 +250,33 @@ async function getRanking(request, env, cors) {
 }
 
 /* ---------------- 후원 코드 · 권한 토큰 ---------------- */
+/* ---------------- 라이선스 기기 바인딩 ----------------
+ * 검로드 키는 사람마다 다른 임의 문자열이지만, 한 키를 여러 기기에서 쓰는 것은 막아야 합니다.
+ * KV 에 lic:<sha256(key)> = deviceId 를 저장해 한 키를 한 기기에만 묶습니다.
+ * (KV 바인딩이 없으면 gumroad.js 가 검로드 uses 카운트 검사만으로 동작합니다.)
+ */
+async function bindLicense(request, env, cors) {
+  const body = await readJson(request);
+  const key = String((body && body.key) || '').trim().toUpperCase();
+  const device = String((body && body.deviceId) || '').trim();
+  if (key.length < 8 || device.length < 8) return json({ ok: false, error: 'bad_request' }, 400, cors);
+  if (!env.KV) return json({ ok: false, error: 'no_kv' }, 503, cors);
+  const kvKey = 'lic:' + await sha256Hex(key);
+  const cur = await env.KV.get(kvKey);
+  if (cur && cur !== device) return json({ ok: false, error: 'used' }, 409, cors);
+  if (!cur) await env.KV.put(kvKey, device);
+  return json({ ok: true, bound: true }, 200, cors);
+}
+
+async function checkLicense(request, env, cors) {
+  const url = new URL(request.url);
+  const key = String(url.searchParams.get('key') || '').trim().toUpperCase();
+  if (key.length < 8) return json({ ok: false, error: 'bad_request' }, 400, cors);
+  if (!env.KV) return json({ ok: false, error: 'no_kv' }, 503, cors);
+  const device = await env.KV.get('lic:' + await sha256Hex(key));
+  return json({ ok: true, bound: !!device, deviceId: device || null }, 200, cors);
+}
+
 async function redeem(request, env, cors) {
   const body = await readJson(request);
   const code = String((body && body.code) || '').trim().toUpperCase();

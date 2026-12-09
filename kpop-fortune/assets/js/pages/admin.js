@@ -12,6 +12,11 @@
 
   function render() {
     if (!S.isAdmin()) return gate();
+    /* 데이터가 아직 없으면 화면만 비워 둡니다(언어 전환 이벤트가 먼저 올 수 있음). */
+    if (!D) {
+      root.innerHTML = '<div class="card mt12"><p class="small muted" style="margin:0">불러오는 중…</p></div>';
+      return;
+    }
 
     root.innerHTML =
       '<div class="row between" style="margin:6px 0 10px">' +

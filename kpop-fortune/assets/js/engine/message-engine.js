@@ -395,6 +395,7 @@
     questionLabel: '질문 (선택)', holdLabel: '길게 눌러 섞기',
     holdHint: '1.2초 이상 누르면 카드가 섞여요.', shuffling: '섞는 중…',
     holdMore: '조금 더 길게(1.2초 이상) 눌러 주세요.', cardN: '카드 {n}',
+    slotEmpty: '카드를 놓아 주세요', slotReady: '카드가 자리에 놓였어요',
     copyOk: '결과를 복사했어요', copyFail: '복사를 지원하지 않는 브라우저입니다',
     shareReward: '공유 보상 · 별 +{n}', photoTitle: '포토카드',
     photoFail: '공유 카드 엔진을 불러오지 못했어요. 결과 복사를 이용해 주세요.',

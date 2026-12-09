@@ -27,7 +27,9 @@ var PRECACHE = [
   'assets/css/app.css',
   'assets/js/core/config.js',
   'assets/js/core/gumroad.js',
-  'assets/js/engine/tarot-compose.js'
+  'assets/js/core/ads.js',
+  'assets/js/engine/tarot-compose.js',
+  'data/tarot-frames.json'
 ];
 
 self.addEventListener('install', function (event) {

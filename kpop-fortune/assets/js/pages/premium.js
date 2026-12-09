@@ -138,16 +138,27 @@
       ui.refreshHeader('my');
     }).catch(function (e) {
       var m = (e && e.message) ? String(e.message) : '';
-      var hit = null;
-      [['환불', 'premium.pass.errRefund', '환불된 결제의 키입니다.'],
-        ['만료', 'premium.pass.errExpired', '이용 기간이 끝난 이용권이에요. 다시 구매해 주세요.'],
-        ['유효하지', 'premium.pass.errInvalid', '유효하지 않은 키입니다.'],
-        ['키를 정확히', 'premium.pass.errInvalid', '유효하지 않은 키입니다.'],
-        ['브라우저', 'premium.pass.errBrowser', '이 브라우저에서는 확인할 수 없습니다.']].some(function (row) {
-        if (m.indexOf(row[0]) >= 0) { hit = row; return true; }
-        return false;
-      });
-      passMsgSet(hit ? hit[1] : 'premium.pass.errNetwork', null, hit ? hit[2] : '키를 확인하지 못했어요. 잠시 후 다시 시도해 주세요.', true);
+      var code = e && e.code;
+      var byCode = {
+        used: ['premium.pass.errUsed', '이미 다른 기기에서 사용된 키입니다.'],
+        refunded: ['premium.pass.errRefund', '환불된 결제의 키입니다.'],
+        expired: ['premium.pass.errExpired', '이용 기간이 끝난 이용권이에요. 다시 구매해 주세요.'],
+        invalid: ['premium.pass.errInvalid', '유효하지 않은 키입니다.'],
+        browser: ['premium.pass.errBrowser', '이 브라우저에서는 확인할 수 없습니다.']
+      }[code] || null;
+      var hit = byCode;
+      if (!hit) {
+        [['다른 기기', 'premium.pass.errUsed', '이미 다른 기기에서 사용된 키입니다.'],
+          ['환불', 'premium.pass.errRefund', '환불된 결제의 키입니다.'],
+          ['만료', 'premium.pass.errExpired', '이용 기간이 끝난 이용권이에요. 다시 구매해 주세요.'],
+          ['유효하지', 'premium.pass.errInvalid', '유효하지 않은 키입니다.'],
+          ['키를 정확히', 'premium.pass.errInvalid', '유효하지 않은 키입니다.'],
+          ['브라우저', 'premium.pass.errBrowser', '이 브라우저에서는 확인할 수 없습니다.']].some(function (row) {
+          if (m.indexOf(row[0]) >= 0) { hit = [row[1], row[2]]; return true; }
+          return false;
+        });
+      }
+      passMsgSet(hit ? hit[0] : 'premium.pass.errNetwork', null, hit ? hit[1] : '키를 확인하지 못했어요. 잠시 후 다시 시도해 주세요.', true);
       btn.disabled = false;
       btn.textContent = T('premium.pass.register', null, '등록');
     });

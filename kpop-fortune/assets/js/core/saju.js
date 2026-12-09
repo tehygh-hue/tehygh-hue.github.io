@@ -659,6 +659,7 @@
     return {
       number: 1 + Math.floor(rnd() * 9),
       color: ELEMENTS[favorIdx],
+      colorName: ELEMENTS[favorIdx],
       colorHex: ELEM_HEX[favorIdx],
       element: ELEMENTS[favorIdx],
       timeRange: range,

@@ -51,7 +51,7 @@
     "checkout": false,
     "sfx": true,
     "serviceWorker": true,
-    "ads": false,
+    "ads": true,
     "newyear": true
   },
   "newyear": {
@@ -60,7 +60,7 @@
     "year": 2027
   },
   "ads": {
-    "enabled": false,
+    "enabled": true,
     "provider": "",
     "scriptUrl": "",
     "resultSlot": {
@@ -68,8 +68,11 @@
       "slotId": ""
     },
     "rewardDraw": {
-      "enabled": true
-    }
+      "enabled": false
+    },
+    "client": "ca-pub-4142537581424114",
+    "slotId": "",
+    "auto": true
   },
   "payments": {
     "enabled": false,

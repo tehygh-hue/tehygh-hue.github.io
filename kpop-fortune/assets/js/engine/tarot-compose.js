@@ -228,6 +228,13 @@
       var positions = positionsFor(theme, langCode, opts.positions, entries.length);
       var syn = P.syn;
       var lensPack = P.lens && P.lens[theme] ? P.lens[theme] : (P.lensGeneric || { up: '', rev: '' });
+      /* food(오늘 뭐 먹지): 카드 원소·수트에 맞는 실제 메뉴를 말합니다. */
+      var FOOD = theme === 'food' && P.food ? P.food : null;
+      function foodOf(card) {
+        var e = FOOD && FOOD.elem ? (FOOD.elem[elementOf(card)] || FOOD.elem['공기']) : null;
+        return e || { dish: '', alt: '', mood: '', reason: '' };
+      }
+      var domFood = FOOD ? foodOf({ element: f.domEl }) : null;
 
       /* ---------- 카드별 ---------- */
       var perCard = entries.map(function (e, i) {
@@ -244,6 +251,19 @@
         var revNote = (e.rev && e.card.arcana === 'minor') ? (P.ui.revNote || '') : '';
         var vars = { pos: pos, name: name, revMark: revMark, lens: lens, essence: essence, revNote: revNote, advice: advice, kw1: k1, kw2: k2 };
         var text = fill(P.cardText, vars);
+        if (FOOD) {
+          /* 음식 주제: 카드 일반 해석 대신, 이 카드의 원소·수트에 맞는 메뉴 한 접시를 제안합니다. */
+          var fe = foodOf(e.card);
+          var suitNote = FOOD.suit && FOOD.suit[e.card.suit || 'major'] ? FOOD.suit[e.card.suit || 'major'] : (FOOD.suit && FOOD.suit.major) || '';
+          var foodLens = fill((e.rev ? FOOD.lens.rev : FOOD.lens.up), {
+            dish: fe.dish, alt: fe.alt, mood: fe.mood, reason: fe.reason, kw1: k1, kw2: k2
+          });
+          var fvars = { pos: pos, name: name, revMark: revMark, lens: foodLens, suit: suitNote, kw1: k1, kw2: k2 };
+          return {
+            title: fill('{pos} · {name}{revMark}', fvars),
+            text: fill(FOOD.cardText || P.cardText, fvars)
+          };
+        }
         return {
           title: fill('{pos} · {name}{revMark}', vars),
           text: text
@@ -276,12 +296,21 @@
       }
 
       var closeKey = f.domSuit && f.suitCount[f.domSuit] > 0 ? f.domSuit : 'major';
-      parts.push(syn.close[closeKey] || syn.close.major);
+      if (!FOOD) parts.push(syn.close[closeKey] || syn.close.major);
       if (f.revs >= 2 && f.shape !== 'allRev' && syn.close.revHeavy) parts.push(syn.close.revHeavy);
-      if (syn.focus && syn.focus[theme]) parts.push(syn.focus[theme]);
+      if (FOOD) {
+        parts.push(fill(FOOD.syn, {
+          dish: domFood.dish, alt: domFood.alt, mood: domFood.mood, reason: domFood.reason,
+          el: P.elementName[f.domEl] || f.domEl
+        }));
+      } else if (syn.focus && syn.focus[theme]) parts.push(syn.focus[theme]);
 
       var actKey = f.domSuit && f.suitCount[f.domSuit] > 0 ? f.domSuit : 'major';
-      var action = (P.ui.actPrefix || '') + (syn.act[actKey] || syn.act.major);
+      var actionText;
+      if (FOOD) actionText = fill(FOOD.act, { dish: domFood.dish, alt: domFood.alt, mood: domFood.mood, reason: domFood.reason });
+      else if (P.themeAct && P.themeAct[theme]) actionText = P.themeAct[theme];
+      else actionText = syn.act[actKey] || syn.act.major;
+      var action = (P.ui.actPrefix || '') + actionText;
 
       return {
         perCard: perCard,

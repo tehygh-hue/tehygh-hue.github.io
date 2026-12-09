@@ -331,9 +331,12 @@
       '<span class="tiny muted">2 / 5</span>' +
       '</div>' +
       '<div class="card mt12 center shuffle-card">' +
-      '<div class="deck-stack" id="deckstack">' + Array.from({ length: 5 }).map(function (_, i) {
-        return '<span class="deck-back" style="--i:' + i + '"></span>';
-      }).join('') + '</div>' +
+      '<div class="shuffle-deck" id="deckstack" aria-hidden="true">' +
+      '<span class="sd-glow"></span>' +
+      '<div class="pile pile-a">' + Array.from({ length: 4 }).map(function () { return '<span class="deck-back"></span>'; }).join('') + '</div>' +
+      '<div class="pile pile-b">' + Array.from({ length: 4 }).map(function () { return '<span class="deck-back"></span>'; }).join('') + '</div>' +
+      '<span class="sd-ripple r1"></span><span class="sd-ripple r2"></span><span class="sd-ripple r3"></span>' +
+      '</div>' +
       '<h3 style="margin:16px 0 4px;font-size:16px">' + t('tarot.step.shuffle') + '</h3>' +
       '<p class="small muted" style="margin:0 0 14px">' + t('tarot.shuffleHint') + '</p>' +
       '<button class="btn primary block hold-btn" id="hold">' +
@@ -381,8 +384,11 @@
       active = false;
       clearInterval(holdTimer);
       fill.style.width = '100%';
+      /* 3D 교차 셔플 → 스택 합치기 → 3단 리플 → 금빛 글로우 */
+      stack.classList.remove('shuffling');
       stack.classList.add('done');
-      setTimeout(function () { startPick(); }, reduceMotion ? 120 : 520);
+      SFX.play('pick');
+      setTimeout(function () { startPick(); }, reduceMotion ? 120 : 900);
     }
 
     ['pointerdown', 'touchstart'].forEach(function (ev) { hold.addEventListener(ev, startHold, { passive: false }); });
@@ -432,10 +438,14 @@
       '<div class="slot-row" id="slots">' + Array.from({ length: need }).map(function (_, i) {
         var posT = spT.positions[i] || TU('cardN', { n: i + 1 });
         return '<button class="slot" data-slot="' + i + '" aria-label="' + esc(posT) + '">' +
-          '<span class="slot-pos">' + esc(posT) + '</span>' +
+          '<span class="slot-plate">' +
+          '<span class="slot-cap"><span class="slot-n">' + (i + 1) + '</span><span class="slot-pos">' + esc(posT) + '</span></span>' +
+          '<span class="slot-well">' +
           '<span class="slot-card"><span class="slot-inner">' +
           '<span class="slot-face slot-back" style="background-image:url(\'' + back + '\')">✦</span>' +
           '<span class="slot-face slot-front"></span>' +
+          '</span></span>' +
+          '<span class="slot-empty"><i>✦</i><em>' + TU('slotEmpty') + '</em></span>' +
           '</span></span></button>';
       }).join('') + '</div>' +
       '<p class="tiny muted center" id="stage-hint" style="margin:8px 0 0">' + t('tarot.pickHint') + '</p>' +
@@ -477,7 +487,7 @@
   function fanCard(id, i, back) {
     var fan = i < FAN_MAX;
     var a = fan ? (-55 + (110 / (FAN_MAX - 1)) * i) : (((i - FAN_MAX) % 9) - 4) * 0.5;
-    var style = '--a:' + a.toFixed(2) + 'deg;';
+    var style = '--a:' + a.toFixed(2) + 'deg;--i:' + i + ';';
     if (fan) {
       style += 'z-index:' + (10 + i) + ';';
     } else {

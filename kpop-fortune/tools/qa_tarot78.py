@@ -75,7 +75,7 @@ def draw(page, need=3):
     page.mouse.down()
     page.wait_for_timeout(1800)
     page.mouse.up()
-    page.wait_for_timeout(900)
+    page.wait_for_timeout(1900)
     fan = page.eval_on_selector_all(".fan-card", "els => els.length")
     # 부채꼴은 겹쳐 있어 DOM 클릭으로 3장을 고릅니다(실제 뽑기 로직은 그대로).
     for i in range(need):
