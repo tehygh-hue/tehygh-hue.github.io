@@ -4,7 +4,8 @@
 
 - 입력: data/i18n/keywords.json (한국어 낱말 80개 × 10개 언어)
 - 대상: tools/tarot_i18n/kw_order.json + tools/tarot_i18n/{lang}.json 의 "kw" 배열
-- 이미 있는 낱말은 건너뜁니다(기존 번역 유지). 없는 낱말만 같은 순서로 끝에 붙입니다.
+- 없는 낱말은 같은 순서로 끝에 붙이고, 이미 있는 낱말은 data/i18n/keywords.json 의 번역으로
+  맞춥니다(카드 키워드 칩과 엔진 문장이 같은 낱말을 다르게 쓰지 않도록).
 - 실행 뒤 python3 tools/build_tarot_i18n.py 로 data/messages/{lang}/tarot.json 을 다시 만드세요.
 
 사용: python3 tools/append_minor_keywords.py
@@ -37,8 +38,7 @@ def main():
     order = load(order_path)
     added = [w for w in words if w not in set(order)]
     if not added:
-        print("추가할 낱말 없음 (이미 %d개)" % len(order))
-        return 0
+        print("추가할 낱말 없음 (이미 %d개) — 기존 번역만 맞춥니다" % len(order))
 
     for lang in LANGS:
         path = os.path.join(SRC, lang + ".json")
@@ -47,8 +47,10 @@ def main():
         if len(kw) != len(order):
             print("!! %s kw %d개 / kw_order %d개 — 길이가 다릅니다. 먼저 맞추세요." % (lang, len(kw), len(order)))
             return 1
-        missing = [words[w].get(lang) or words[w].get("en") or w for w in added]
-        pack["kw"] = kw + missing
+        merged = dict(zip(order, kw))
+        for w in words:
+            merged[w] = words[w].get(lang) or words[w].get("en") or w
+        pack["kw"] = [merged[w] for w in order + added]
         dump(path, pack)
         print(lang, "kw", len(kw), "→", len(pack["kw"]))
 
