@@ -109,7 +109,7 @@
   function drawOf(key) {
     var saved = S.setting('newyearDraw');
     var seedStr = (saved && saved.date === todayKey && saved.seed) ? saved.seed : key + '|' + YEAR + 'kw';
-    var cards = (D && D.tarot ? D.tarot.cards : (KPF.data.get() ? KPF.data.get().tarot.cards : []));
+    var cards = (D && D.tarot ? D.tarot.cards : (KPF.data.get() ? KPF.data.get().tarot.cards : [])).filter(function (c) { return c.arcana !== 'minor'; });
     var pick = KPF.seed.pick(cards, seedStr, {});
     var rnd = KPF.seed.seeded(KPF.seed.hash(seedStr + 'hidden'));
     return { cardId: pick ? pick.id : 'major-00', hidden: rnd() < 0.07, seed: seedStr };

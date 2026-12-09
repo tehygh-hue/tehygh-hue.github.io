@@ -37,6 +37,41 @@
     } catch (e) { }
   })();
 
+  /* 78장 조합 엔진 (assets/js/engine/tarot-compose.js) — 카드별 해석 · 종합운세 · 오늘 할 일 */
+  var ENGINE = { promise: null, ready: false, minorNames: {}, error: null };
+  function getJSON(url) {
+    return fetch(url, { cache: 'no-cache' }).then(function (r) {
+      if (!r.ok) throw new Error(url + ' ' + r.status);
+      return r.json();
+    });
+  }
+  function loadEngine() {
+    if (ENGINE.promise) return ENGINE.promise;
+    if (!window.KStarTarot) {
+      ENGINE.error = 'no-engine';
+      ENGINE.promise = Promise.resolve(false);
+      return ENGINE.promise;
+    }
+    ENGINE.promise = Promise.all([
+      getJSON('data/major.json'), getJSON('data/minor.json'),
+      getJSON('data/i18n/keywords.json'), getJSON('data/tarot-frames.json')
+    ]).then(function (res) {
+      KStarTarot.init({
+        major: res[0].cards, minor: res[1].cards, keywords: res[2],
+        frames: res[3].langs || res[3]
+      });
+      (res[1].cards || []).forEach(function (c) { ENGINE.minorNames[c.id] = c.name || {}; });
+      ENGINE.ready = true;
+      return true;
+    }).catch(function (e) {
+      /* 엔진이 없거나 데이터를 못 받으면 기존 문장으로 폴백합니다. */
+      ENGINE.error = String((e && e.message) || e);
+      ENGINE.ready = false;
+      return false;
+    });
+    return ENGINE.promise;
+  }
+
   var el = {};           /* 단계별 DOM 참조 (한 번만 생성) */
   var fanOffset = 0;
   var drag = null;
@@ -76,6 +111,7 @@
     preloadBack();
     render();
     registerSW();
+    loadEngine();
   });
   document.addEventListener('kpf:lang', function () {
     if (KPF.messages && KPF.messages.loadTarot) KPF.messages.loadTarot(I ? I.current() : 'ko');
@@ -404,11 +440,7 @@
       }).join('') + '</div>' +
       '<p class="tiny muted center" id="stage-hint" style="margin:8px 0 0">' + t('tarot.pickHint') + '</p>' +
       '<div class="fan-wrap" id="fanwrap">' +
-      '<div class="fan-hub" id="fanhub">' + state.deck.map(function (id, i) {
-        var angle = -55 + (110 / Math.max(1, state.deck.length - 1)) * i;
-        return '<button class="fan-card" data-id="' + id + '" data-i="' + i + '" style="--a:' + angle.toFixed(2) + 'deg" aria-label="' + esc(TU('cardN', { n: i + 1 })) + '">' +
-          '<span class="fc-face" style="background-image:url(\'' + back + '\')"></span></button>';
-      }).join('') + '</div>' +
+      '<div class="fan-hub" id="fanhub">' + state.deck.map(function (id, i) { return fanCard(id, i, back); }).join('') + '</div>' +
       '<div class="fan-pivot"></div>' +
       '</div>' +
       '<div class="row mt12" style="gap:8px">' +
@@ -417,6 +449,7 @@
       '</div></div>';
 
     state.flipped = 0;
+    flippedCount = 0;
 
     el.stage = document.getElementById('stage');
     el.slots = document.getElementById('slots');
@@ -437,6 +470,22 @@
       el.stage.classList.add('flipping');
       ui.toast(t('tarot.flipHint'));
     });
+  }
+
+  /* 부채꼴에 펼쳐 보이는 카드 수. 나머지 카드는 아래 덱 더미로 쌓이며 같은 78장 덱에 속합니다. */
+  var FAN_MAX = 24;
+  function fanCard(id, i, back) {
+    var fan = i < FAN_MAX;
+    var a = fan ? (-55 + (110 / (FAN_MAX - 1)) * i) : (((i - FAN_MAX) % 9) - 4) * 0.5;
+    var style = '--a:' + a.toFixed(2) + 'deg;';
+    if (fan) {
+      style += 'z-index:' + (10 + i) + ';';
+    } else {
+      var k = i - FAN_MAX;
+      style += 'left:' + (-32 + k * 0.6).toFixed(1) + 'px;bottom:' + ((k % 3) * 0.4).toFixed(1) + 'px;z-index:' + (1 + Math.floor(k / 9)) + ';';
+    }
+    return '<button class="fan-card' + (fan ? '' : ' deck-pile') + '" data-id="' + id + '" data-i="' + i + '" style="' + style + '" aria-label="' + esc(TU('cardN', { n: i + 1 })) + '">' +
+      '<span class="fc-face" style="background-image:url(\'' + back + '\')"></span></button>';
   }
 
   function bindFan() {
@@ -604,8 +653,7 @@
     if (!stage || document.getElementById('tarot-summary')) return;
     var sp = spread();
     var spT = SP(sp);
-    var picked = state.picked.map(function (id) { return { card: cardById(id), reversed: state.reversed[id] }; });
-    var summary = buildSummary(picked, sp);
+    var picked = state.picked.map(function (id) { return { card: cardById(id), reversed: !!state.reversed[id] }; });
 
     /* 럭키 리딩 판정 (data/tarot-fx.json rareRate, 없으면 config) */
     var rareRate = FX && typeof FX.rareRate === 'number' ? FX.rareRate : KPF.config.val('tarot.rareRate', 0.03);
@@ -619,13 +667,41 @@
       ui.toast('✨ ' + t('tarot.lucky') + ' · ' + t('tarot.luckyBadge'), 3800);
     }
 
+    /* 78장 엔진 데이터가 아직이면 기다렸다가(보통 이미 도착) 결과를 그립니다. */
+    var waiter = ENGINE.promise || Promise.resolve(false);
+    waiter.then(function () { renderSummary(picked, sp, spT); });
+  }
+
+  /* 엔진 호출 — 실패하면 null(기존 문장 폴백) */
+  function composeOut(picked, sp) {
+    if (!ENGINE.ready || !window.KStarTarot) return null;
+    try {
+      var out = KStarTarot.compose({
+        cards: picked.map(function (p) { return { id: p.card.id, reversed: !!p.reversed }; }),
+        theme: sp.themeKey || sp.id,
+        lang: I ? I.current() : 'ko',
+        positions: SP(sp).positions.slice(0, picked.length)
+      });
+      if (!out || !out.synthesis || !out.perCard) return null;
+      return out;
+    } catch (e) { return null; }
+  }
+
+  function renderSummary(picked, sp, spT) {
+    var stage = el.stage;
+    if (!stage || document.getElementById('tarot-summary')) return;
+    var out = composeOut(picked, sp);
+    var summary = out ? out.synthesis.text : buildSummary(picked, sp);
+    var action = out ? out.action : '';
+
     var box = document.createElement('div');
     box.id = 'tarot-summary';
     box.className = 'card tight mt12 ' + (state.rare ? 'lucky-reading' : '');
     box.innerHTML =
       (state.rare ? '<div class="lucky-ribbon">✨ ' + t('tarot.lucky') + '</div>' : '') +
-      '<div class="tiny" style="color:var(--violet-2);font-weight:800;letter-spacing:.06em">' + t('tarot.summary') + '</div>' +
+      '<div class="tiny" style="color:var(--violet-2);font-weight:800;letter-spacing:.06em">' + esc(out ? out.synthesis.title : t('tarot.summary')) + '</div>' +
       '<p class="small" style="margin:6px 0 0;line-height:1.75">' + esc(summary) + '</p>' +
+      (action ? '<p class="small" style="margin:10px 0 0;font-weight:700;color:var(--gold)">' + esc(action) + '</p>' : '') +
       '<p class="tiny muted" style="margin:8px 0 0">' + esc(spT.closing) + '</p>' +
       '<div class="row mt12" style="gap:8px">' +
       '<button class="btn grow" id="again">🔄 ' + t('tarot.again') + '</button>' +
@@ -636,8 +712,9 @@
       '<button class="btn grow ghost" id="sharecard">' + t('tarot.shareCard') + '</button>' +
       '</div>';
 
+    /* 카드별 해석 → 종합운세 → 오늘 할 일 순서 */
+    stage.appendChild(interpretations(picked, sp, out));
     stage.appendChild(box);
-    stage.appendChild(interpretations(picked, sp));
     /* 도감 기록 + 오늘의 미션(타로 1장) — Phase 5-2 */
     try {
       picked.forEach(function (p) { S.recordDex(p.card.id, p.reversed); });
@@ -652,9 +729,9 @@
     box.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
 
     document.getElementById('again').addEventListener('click', function () { state.phase = 'setup'; render(); });
-    document.getElementById('copy').addEventListener('click', function () { copyResult(picked, sp, summary); });
-    document.getElementById('photocard').addEventListener('click', function () { shareCard(picked, sp, summary, false); });
-    document.getElementById('sharecard').addEventListener('click', function () { shareCard(picked, sp, summary, true); });
+    document.getElementById('copy').addEventListener('click', function () { copyResult(picked, sp, out); });
+    document.getElementById('photocard').addEventListener('click', function () { shareCard(picked, sp, out, false); });
+    document.getElementById('sharecard').addEventListener('click', function () { shareCard(picked, sp, out, true); });
 
     ui.track('tarot_complete', { spread: sp.id, cards: state.count, lucky: state.rare });
   }
@@ -662,7 +739,7 @@
   function todayParts() { return SJ.todayParts(); }
 
   /* 카드별 해석 (접지 않고 바로 보이되, 결과 아래에 둡니다) */
-  function interpretations(picked, sp) {
+  function interpretations(picked, sp, out) {
     var m = sp.id === 'idol' ? idol() : null;
     var spT = SP(sp);
     var wrap = document.createElement('section');
@@ -670,15 +747,18 @@
     wrap.innerHTML = picked.map(function (p, i) {
       var pos = spT.positions[i] || TU('cardN', { n: i + 1 });
       var c = p.card;
-      var ct = cardTextOf(c, sp.themeKey, p.reversed);
       var kw = (p.reversed ? c.keywords.rev : c.keywords.up) || [];
+      var engineText = out && out.perCard[i] ? out.perCard[i].text : '';
+      var ct = engineText ? null : cardTextOf(c, sp.themeKey, p.reversed);
+      var nm = cardName(c);
       return '<div class="tarot-block in">' +
         '<div class="pos">' + esc(pos) + '</div>' +
-        '<h4>' + esc(ct.name) + (ct.name !== c.en ? ' <span class="tiny muted">' + esc(c.en) + '</span>' : '') + '</h4>' +
+        '<h4>' + esc(nm) + (p.reversed ? ' <span class="tiny muted">' + esc(t('dex.reversed')) + '</span>' : '') +
+        (c.en && nm !== c.en ? ' <span class="tiny muted">' + esc(c.en) + '</span>' : '') + '</h4>' +
         '<div class="kw">' + kw.map(function (k) { return '<span>' + esc(KW(k)) + '</span>'; }).join('') + '</div>' +
-        '<p>' + esc(ct.text) + '</p>' +
+        '<p>' + esc(engineText || ct.text) + '</p>' +
         (m ? '<p class="tiny" style="margin-top:8px;color:var(--violet-2)">' + esc(m.name) + ' · ' + TU('biasBasis') + ': ' + esc(idolCardLine(m, c, p.reversed)) + '</p>' : '') +
-        '<p class="tiny muted" style="margin-top:8px">' + esc(ct.advice) + '</p>' +
+        (engineText ? '' : '<p class="tiny muted" style="margin-top:8px">' + esc(ct.advice) + '</p>') +
         '</div>';
     }).join('') +
       (m ? '<p class="tiny muted" style="margin:6px 0 0">' + esc(idolLine(m)) + '</p>' : '');
@@ -698,6 +778,9 @@
     };
   }
   function cardName(card) {
+    var lang = I ? I.current() : 'ko';
+    var mn = card && ENGINE.minorNames[card.id];
+    if (mn) return mn[lang] || mn.en || mn.ko || card.en || card.name;
     try { return cardTextOf(card, null, false).name || card.name; } catch (e) { return card.name; }
   }
 
@@ -713,18 +796,20 @@
       (reversed ? TU('toneIn') : TU('toneOut'));
   }
 
-  function copyResult(picked, sp, summary) {
+  function copyResult(picked, sp, out) {
     var spT = SP(sp);
+    var summary = out ? out.synthesis.text : buildSummary(picked, sp);
     var text = '[' + spT.name + '] ' + SJ.isoDate(SJ.todayParts()) + '\n' +
       (state.question ? 'Q. ' + state.question + '\n' : '') +
       picked.map(function (p, i) {
         return (spT.positions[i] || TU('cardN', { n: i + 1 })) + ': ' + cardName(p.card) + ' (' + (p.reversed ? t('dex.reversed') : t('dex.upright')) + ')';
-      }).join('\n') + '\n' + summary + '\n— K-STAR';
+      }).join('\n') + '\n' + summary + '\n' + (out ? out.action + '\n' : '') + '— K-STAR';
     ui.copyText(text).then(function (ok) { ui.toast(ok ? TU('copyOk') : TU('copyFail')); });
   }
 
-  function shareCard(picked, sp, summary, shareNow) {
+  function shareCard(picked, sp, out, shareNow) {
     var spT = SP(sp);
+    var summary = out ? out.synthesis.text : buildSummary(picked, sp);
     ui.track('share_click', { template: 'tarot', spread: sp.id });
     try { S.completeMission('share'); } catch (e) { }
     var data = {
@@ -737,7 +822,7 @@
         };
       }),
       title: spT.name,
-      message: summary,
+      message: summary + (out ? '\n' + out.action : ''),
       question: state.question || '',
       revTag: TU('revTag'),
       date: SJ.isoDate(SJ.todayParts()),

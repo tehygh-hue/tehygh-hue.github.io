@@ -26,6 +26,10 @@ def load(path):
 def ko_pack(tarot):
     cards = {}
     for c in tarot["cards"]:
+        # 마이너 56장은 번역 팩에 넣지 않습니다. ko 팩은 다른 언어의 마지막 폴백이라
+        # 여기에 한국어 마이너 문장이 들어가면 비한국어 화면에 한국어가 섞입니다.
+        if str(c["id"]).startswith("minor-"):
+            continue
         cards[c["id"]] = {
             "name": c["name"],
             "up": c.get("upright", ""),
@@ -72,6 +76,10 @@ def main():
             for cid in card_ids:
                 card = src.get("cards", {}).get(cid)
                 if not card:
+                    # 마이너 56장은 문장을 조합 엔진(assets/js/engine/tarot-compose.js)이 만들고,
+                    # 번역 팩에는 메이저 22장만 넣습니다(한국어 폴백 누수 방지).
+                    if cid.startswith("minor-"):
+                        continue
                     problems.append((lang, "card " + cid))
                     continue
                 pack["cards"][cid] = {
@@ -126,7 +134,7 @@ def main():
     idx = load(idx_path)
     tarot_langs = [l for l in LANGS if l in built]
     idx["tarot"] = tarot_langs
-    idx["fortune"] = ["ko"]
+    # fortune 목록은 build_fortune_* 스크립트가 관리합니다(여기서 건드리지 않음).
     with open(idx_path, "w", encoding="utf-8") as f:
         json.dump(idx, f, ensure_ascii=False, indent=2)
         f.write("\n")

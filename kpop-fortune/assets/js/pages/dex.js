@@ -30,7 +30,8 @@
   }
 
   function render() {
-    var cards = D.tarot.cards;
+    /* 도감은 메이저 22장 기준을 유지합니다(마이너 56장은 조합 엔진이 해석). */
+    var cards = D.tarot.cards.filter(function (c) { return c.arcana !== 'minor'; });
     var st = S.dexStats(cards.length);
     var badges = S.luckyBadges();
     var a = S.attendance();

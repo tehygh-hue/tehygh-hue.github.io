@@ -142,7 +142,7 @@ def main():
         summary = page.eval_on_selector("#tarot-summary", "el => el ? el.innerText.slice(0,120) : null")
         results.append({"check": "tarot", "fanCards": fan_cards, "slotFilled": slot_filled, "summary": summary,
                         "kpfErr": page.evaluate("window.__kpfErr||[]"), "errors": list(errors)})
-        if fan_cards != 22 or slot_filled < 1 or not summary:
+        if fan_cards != 78 or slot_filled < 1 or not summary:
             broken.append({"check": "tarot", "fanCards": fan_cards, "slotFilled": slot_filled, "summary": summary})
         ctx.close()
 
@@ -313,7 +313,8 @@ def main():
 
         # ---------- 11) 타로 이미지 23장 HTTP 200 + 실제 렌더 ----------
         tarot_assets = ["assets/tarot/neon-v1/back.webp"] + [
-            "assets/tarot/neon-v1/major-%02d.webp" % i for i in range(22)]
+            "assets/tarot/neon-v1/major-%02d.webp" % i for i in range(22)] + [
+            "assets/tarot/neon-v1/minor-%s-%02d.webp" % (s, n) for s in ("wands", "cups", "swords", "pentacles") for n in range(1, 15)]
         bad_http = []
         for a in tarot_assets:
             try:
@@ -327,7 +328,8 @@ def main():
         page.goto(args.base + "/dex.html?lang=ko", wait_until="networkidle")
         page.wait_for_timeout(500)
         rendered = page.evaluate("""() => {
-          const ids = Array.from({length: 22}, (_, i) => 'major-' + String(i).padStart(2, '0'));
+          const ids = Array.from({length: 22}, (_, i) => 'major-' + String(i).padStart(2, '0'))
+            .concat(['wands','cups','swords','pentacles'].flatMap(s => Array.from({length: 14}, (_, i) => 'minor-' + s + '-' + String(i + 1).padStart(2, '0'))));
           return Promise.all(ids.map(id => new Promise(res => {
             const im = new Image();
             im.onload = () => res([id, im.naturalWidth > 0]);

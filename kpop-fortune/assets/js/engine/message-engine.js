@@ -355,7 +355,10 @@
     var name = (tr && tr.name) || (langNow === 'ko' ? card.name : (card.en || card.name));
     var theme = card.themes && themeKey ? card.themes[themeKey] : null;
     var text = tr ? (reversed ? tr.rev : tr.up) : '';
-    if (!text) text = theme ? (reversed ? theme.reversed : theme.upright) : (reversed ? card.reversed : card.upright);
+    /* 마이너 카드는 조합 엔진이 문장을 만듭니다. 번역이 없을 때 한국어로 떨어지지 않게 막습니다. */
+    if (!text && !(langNow !== 'ko' && card.arcana === 'minor')) {
+      text = theme ? (reversed ? theme.reversed : theme.upright) : (reversed ? card.reversed : card.upright);
+    }
     var advice = (tr && tr.advice) || card.advice;
     return { name: name, text: text, advice: advice };
   }

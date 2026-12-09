@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """@leeyonggyun2 측 데이터(idols/tarot)를 이 앱 스키마로 병합한다.
 
+주의: 이 스크립트는 data/tarot.json 을 메이저 22장으로 다시 만듭니다.
+실행했다면 반드시 이어서 python3 tools/merge_minor_deck.py 를 돌려 78장 덱(마이너 56장)을 복원하세요.
+
 입력
   data/idols.json, data/tarot.json            (우리 기본 데이터: 그룹 메타·mbti·element·advice)
   ../../memory/clones/c8fb8ee7-leeyonggyun2/pickle/2026-12-08-1621/received/0-idols.json

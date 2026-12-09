@@ -1420,6 +1420,13 @@ h1 { font-size: var(--ts-1); line-height: 1.22; }
 }
 .fan-hub .fan-card:focus-visible { outline: none; }
 
+/* 78장 덱: 부채꼴 뒤쪽에 쌓인 나머지 카드(덱 더미) */
+.fan-hub .fan-card.deck-pile { transform: rotate(var(--a)); }
+.fan-hub .fan-card.deck-pile:hover,
+.fan-hub .fan-card.deck-pile:focus-visible { transform: rotate(var(--a)); filter: brightness(1.08); }
+.fan-hub .fan-card.deck-pile.picked,
+.fan-hub .fan-card.deck-pile.gone { transform: rotate(var(--a)) scale(0.86); }
+
 /* 슬롯(선택된 카드 자리)도 같은 규칙 */
 .slot { border-radius: var(--r-md); border: 1px solid var(--table-line); background: color-mix(in srgb, var(--table-1) 70%, transparent); }
 .slot-face.slot-back { box-shadow: inset 0 0 0 2px rgba(236, 214, 176, 0.22); }

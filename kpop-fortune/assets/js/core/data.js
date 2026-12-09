@@ -178,6 +178,8 @@
         id: id,
         aliasIds: aliases.filter(function (a, idx) { return a !== undefined && a !== null && aliases.indexOf(a) === idx; }),
         deck: c.deck || decks[0].id,
+        arcana: c.arcana || (id.indexOf('minor-') === 0 ? 'minor' : 'major'),
+        suit: c.suit || '',
         num: num,
         name: c.nameKo || c.name || ('카드 ' + i),
         en: c.nameEn || c.en || c.name || '',
