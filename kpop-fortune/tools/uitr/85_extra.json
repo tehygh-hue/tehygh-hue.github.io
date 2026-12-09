@@ -1,17 +1,17 @@
 {
  "keys": {
   "premium.betaNote": [
-   "베타 기간에는 결제를 받지 않습니다. 프리미엄 콘텐츠는 별(★)로 열람하고, 후원은 순수한 응원입니다.",
-   "No payments are taken during beta. Premium content opens with stars (★), and support is pure encouragement.",
-   "ベータ期間は決済を受け付けません。プレミアムコンテンツはスター（★）で閲覧し、後援は純粋な応援です。",
-   "测试期间不收款。高级内容用星星（★）开启，赞助纯粹是应援。",
-   "測試期間不收款。高級內容用星星（★）開啟，贊助純粹是應援。",
-   "Durante la beta no se cobra. El contenido premium se abre con estrellas (★) y el apoyo es puro ánimo.",
-   "Selama beta tidak ada pembayaran. Konten premium dibuka dengan bintang (★), dan dukungan murni semangat.",
-   "ช่วงเบต้าไม่รับชำระเงิน เนื้อหาพรีเมียมเปิดด้วยดาว (★) การสนับสนุนคือกำลังใจล้วน",
-   "Giai đoạn beta không thu tiền. Nội dung premium mở bằng sao (★), ủng hộ chỉ là lời cổ vũ.",
-   "Na beta não há cobrança. O conteúdo premium abre com estrelas (★) e o apoio é puro incentivo.",
-   "لا يُحصّل أي دفع في فترة التجربة. يُفتح المحتوى المميز بالنجوم (★)، والدعم تشجيع خالص."
+   "30일 이용권은 검로드에서 결제합니다. 그 밖의 프리미엄 콘텐츠는 별(★)로 열람하고, 후원은 순수한 응원입니다.",
+   "The 30-day pass is paid for on Gumroad. Other premium content opens with stars (★), and support is pure encouragement.",
+   "30日パスはGumroadで決済します。その他のプレミアムはスター（★）で閲覧し、後援は純粋な応援です。",
+   "30 天通行证在 Gumroad 付款。其余高级内容用星星（★）开启，赞助纯粹是应援。",
+   "30 天通行證在 Gumroad 付款。其餘進階內容用星星（★）開啟，贊助純粹是應援。",
+   "El pase de 30 días se paga en Gumroad. El resto del contenido premium se abre con estrellas (★) y el apoyo es puro ánimo.",
+   "Tiket 30 hari dibayar di Gumroad. Konten premium lainnya dibuka dengan bintang (★), dan dukungan murni semangat.",
+   "บัตรผ่าน 30 วันชำระเงินบน Gumroad เนื้อหาพรีเมียมอื่นเปิดด้วยดาว (★) และการสนับสนุนคือกำลังใจล้วน ๆ",
+   "Vé 30 ngày thanh toán trên Gumroad. Nội dung cao cấp khác mở bằng sao (★), còn ủng hộ là sự cổ vũ thuần túy.",
+   "O passe de 30 dias é pago no Gumroad. O resto do conteúdo premium abre com estrelas (★), e o apoio é puro incentivo.",
+   "يُدفع ثمن تصريح ٣٠ يوماً على Gumroad. أما بقية المحتوى المميز فيُفتح بالنجوم (★)، والدعم تشجيع خالص."
   ],
   "premium.pgNote": [
    "정식 오픈 시 PG 결제 → 서버 승인 검증 → 권한 부여 순서로 교체하며, 화면의 가격·환불 안내는 그때 활성화됩니다.",

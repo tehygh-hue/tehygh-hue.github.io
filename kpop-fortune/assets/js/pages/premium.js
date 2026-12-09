@@ -46,6 +46,113 @@
     return plan === 'monthly' ? S.isPremium() : S.hasEntitlement(plan, idolId);
   }
 
+  /* ---------- 검로드 30일 이용권 ---------- */
+  var PASS_MSG = null; /* { key, vars, ko, err } — 등록 실패 문구를 다시 그려도 유지 */
+
+  function passApi() { return KPF.gumroad || null; }
+
+  function passState() {
+    var g = passApi();
+    return (g && typeof g.status === 'function') ? g.status() : { active: false };
+  }
+
+  function fmtDay(iso) {
+    if (!iso) return '';
+    var d = new Date(iso);
+    if (!d || isNaN(d.getTime())) return '';
+    var p = function (n) { return (n < 10 ? '0' : '') + n; };
+    return d.getFullYear() + '.' + p(d.getMonth() + 1) + '.' + p(d.getDate());
+  }
+
+  function passMsgHtml() {
+    if (!PASS_MSG) return '';
+    return ui.escapeHtml(T(PASS_MSG.key, PASS_MSG.vars, PASS_MSG.ko));
+  }
+
+  function passMsgSet(key, vars, ko, isErr) {
+    PASS_MSG = key ? { key: key, vars: vars || null, ko: ko, err: !!isErr } : null;
+    var el = document.getElementById('pass-msg');
+    if (!el) return;
+    el.textContent = key ? T(key, vars, ko) : '';
+    el.style.color = isErr ? 'var(--rose)' : '';
+  }
+
+  function passCard() {
+    var g = passApi();
+    if (!g || typeof g.buyUrl !== 'function') return '';
+    var st = passState();
+    var shell = 'style="border-color:rgba(201,160,99,.42);background:linear-gradient(150deg,rgba(201,160,99,.13),rgba(175,103,115,.06))"';
+    var head = '<div class="section-head mt16"><h2>' + ui.escapeHtml(T('premium.pass.title', null, '30일 이용권')) + '</h2>' +
+      '<span class="tiny muted">' + ui.escapeHtml(T('premium.pass.price', null, '₩4,900 · 30일')) + '</span></div>';
+
+    if (st && st.active) {
+      var day = fmtDay(st.until);
+      return '<section class="section" id="pass">' + head +
+        '<div class="card" ' + shell + '>' +
+        '<div class="row between" style="gap:10px">' +
+        '<div class="grow">' +
+        '<div style="font-size:15.5px;font-weight:500;letter-spacing:-.01em">' + ui.escapeHtml(T('premium.pass.active', null, '30일 이용권 사용 중')) + '</div>' +
+        '<div class="tiny muted" style="margin-top:4px;line-height:1.6">' + ui.escapeHtml(T('premium.pass.activeUntil', { date: day }, day + '까지 · 모든 잠금 열람 가능')) + '</div>' +
+        '</div>' +
+        '<span class="tag" style="color:var(--gold);border-color:var(--gold-2)">' + ui.escapeHtml(T('premium.pass.badge', null, '이용권')) + '</span>' +
+        '</div>' +
+        '<p class="tiny muted" style="margin:10px 0 0;line-height:1.7">' + ui.escapeHtml(T('premium.pass.note', null, '키는 이 브라우저에만 저장됩니다. 결제·영수증은 검로드에서 처리되고, 같은 키는 다시 등록하지 않아도 됩니다.')) + '</p>' +
+        '</div></section>';
+    }
+
+    var expired = (st && st.until) ? fmtDay(st.until) : '';
+    return '<section class="section" id="pass">' + head +
+      '<div class="card" ' + shell + '>' +
+      '<p class="small muted" style="margin:0 0 10px;line-height:1.75">' + ui.escapeHtml(T('premium.pass.desc', null, '검로드에서 구매하면 라이선스 키가 발급됩니다. 키를 한 번 등록하면 30일 동안 모든 프리미엄 콘텐츠가 열립니다.')) + '</p>' +
+      (expired ? '<p class="tiny" style="margin:0 0 10px;color:var(--rose);line-height:1.6">' + ui.escapeHtml(T('premium.pass.expired', { date: expired }, expired + '에 만료된 이용권이에요. 다시 구매하면 바로 열립니다.')) + '</p>' : '') +
+      '<a class="btn primary block" id="pass-buy" href="' + ui.escapeHtml(g.buyUrl()) + '" target="_blank" rel="noopener">' + ui.escapeHtml(T('premium.pass.buy', null, '이용권 구매 · ₩4,900')) + '</a>' +
+      '<div class="tiny muted" style="margin:14px 0 6px">' + ui.escapeHtml(T('premium.pass.have', null, '이미 구매했다면')) + '</div>' +
+      '<div class="row" style="gap:8px">' +
+      '<input id="pass-key" class="input grow" type="text" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="' + ui.escapeHtml(T('premium.pass.keyPlaceholder', null, '라이선스 키 붙여넣기')) + '">' +
+      '<button class="btn sm primary" id="pass-go" type="button">' + ui.escapeHtml(T('premium.pass.register', null, '등록')) + '</button>' +
+      '</div>' +
+      '<p class="tiny" id="pass-msg" style="margin:8px 0 0;line-height:1.6;min-height:15px' + (PASS_MSG && PASS_MSG.err ? ';color:var(--rose)' : '') + '">' + passMsgHtml() + '</p>' +
+      '</div></section>';
+  }
+
+  function registerPass() {
+    var g = passApi();
+    var input = document.getElementById('pass-key');
+    var btn = document.getElementById('pass-go');
+    if (!g || !g.verify || !input || !btn) return;
+    var key = String(input.value || '').trim();
+    if (!key) {
+      passMsgSet('premium.pass.needKey', null, '라이선스 키를 입력해 주세요.', true);
+      input.focus();
+      return;
+    }
+    btn.disabled = true;
+    btn.textContent = T('premium.pass.checking', null, '확인 중…');
+    passMsgSet(null);
+    g.verify(key).then(function () {
+      var st = g.activate(S, key) || passState();
+      passMsgSet(null);
+      ui.track('premium_pass_activate', {});
+      ui.toast(T('premium.pass.done', { date: fmtDay(st && st.until) }, '이용권 등록 완료 · ' + fmtDay(st && st.until) + '까지'));
+      render();
+      ui.refreshHeader('my');
+    }).catch(function (e) {
+      var m = (e && e.message) ? String(e.message) : '';
+      var hit = null;
+      [['환불', 'premium.pass.errRefund', '환불된 결제의 키입니다.'],
+        ['만료', 'premium.pass.errExpired', '이용 기간이 끝난 이용권이에요. 다시 구매해 주세요.'],
+        ['유효하지', 'premium.pass.errInvalid', '유효하지 않은 키입니다.'],
+        ['키를 정확히', 'premium.pass.errInvalid', '유효하지 않은 키입니다.'],
+        ['브라우저', 'premium.pass.errBrowser', '이 브라우저에서는 확인할 수 없습니다.']].some(function (row) {
+        if (m.indexOf(row[0]) >= 0) { hit = row; return true; }
+        return false;
+      });
+      passMsgSet(hit ? hit[1] : 'premium.pass.errNetwork', null, hit ? hit[2] : '키를 확인하지 못했어요. 잠시 후 다시 시도해 주세요.', true);
+      btn.disabled = false;
+      btn.textContent = T('premium.pass.register', null, '등록');
+    });
+  }
+
   function render() {
     var stars = S.stars();
     var cfg = C.get();
@@ -62,13 +169,15 @@
 
       '<div class="card" style="border-color:rgba(251,191,36,.42);background:linear-gradient(150deg,rgba(251,191,36,.15),rgba(236,72,153,.08))">' +
       '<h2 style="margin:0 0 6px;font-size:17px;letter-spacing:-.02em">' + ui.escapeHtml(T('premium.betaTitle', null, '지금은 베타 · 별로 열어 보세요')) + '</h2>' +
-      '<p class="small" style="margin:0;line-height:1.75;color:#F4EDFF">' +
-      H('premium.betaDesc', null, '정식 결제 전까지 프리미엄 콘텐츠를 <b>별(★)</b>로 열 수 있어요. 별은 출석·공유·초대로 모으고, 결제는 하지 않습니다.') +
+      '<p class="small" style="margin:0;line-height:1.75">' +
+      H('premium.betaDesc', null, '프리미엄 콘텐츠를 별(★)로 열 수 있어요. 별은 출석·공유·초대로 모입니다. 30일 이용권을 사면 30일 동안 모두 열립니다.') +
       '</p>' +
       '<div class="row between mt12" style="gap:8px">' +
       '<div class="tiny muted">' + ui.escapeHtml(T('premium.myStars', null, '보유 별')) + '</div><b style="color:var(--gold);font-size:16px">★ ' + stars + '</b>' +
       '</div>' +
       '</div>' +
+
+      passCard() +
 
       '<div class="section-head mt16"><h2>' + ui.escapeHtml(T('premium.unlockWithStars', null, '별로 열람')) + '</h2><span class="tiny muted">' + (beta ? ui.escapeHtml(T('premium.betaLabel', null, '베타 기간')) : '') + '</span></div>' +
       '<div class="plans">' + ORDER.map(function (id) {
@@ -157,7 +266,7 @@
       '<details class="adv mt16">' +
       '<summary>' + ui.escapeHtml(T('premium.soonTitle', null, '정식 오픈 예정 · 가격과 환불 안내')) + '</summary>' +
       '<div class="card tight" style="margin-top:10px">' +
-      '<p class="small muted" style="margin:0 0 10px;line-height:1.75">' + ui.escapeHtml(T('premium.soonDesc', null, '정식 오픈 시 아래 상품으로 결제를 받을 예정입니다. 지금은 결제 기능이 꺼져 있고 카드 정보도 받지 않습니다.')) + '</p>' +
+      '<p class="small muted" style="margin:0 0 10px;line-height:1.75">' + ui.escapeHtml(T('premium.soonDesc', null, '정식 오픈 시 아래 상품으로 결제를 받을 예정입니다. 사이트는 카드 정보를 받지 않고, 30일 이용권 결제는 검로드에서 이뤄집니다.')) + '</p>' +
       '<table class="data"><thead><tr><th>' + ui.escapeHtml(T('premium.col.product', null, '상품')) + '</th><th>' + ui.escapeHtml(T('premium.col.price', null, '가격')) + '</th><th>' + ui.escapeHtml(T('premium.col.term', null, '기간')) + '</th></tr></thead><tbody>' +
       [['detail', T('premium.row.detail', null, '상세 궁합'), T('premium.row.detailTerm', null, '1회 · 당일')], ['anniv', T('premium.row.anniv', null, '기념일 리포트'), T('common.daysN', { n: 30 }, '30일')], ['saju', T('premium.row.saju', null, '정통 사주 리포트'), T('common.daysN', { n: 30 }, '30일')], ['monthly', T('premium.row.monthly', null, '프리미엄 구독'), T('premium.row.monthlyTerm', null, '월')]].map(function (r) {
         var pl = S.PLANS[r[0]] || {};
@@ -208,6 +317,14 @@
       });
     });
     renderStarLog();
+    var passBuy = document.getElementById('pass-buy');
+    if (passBuy) passBuy.addEventListener('click', function () { ui.track('premium_pass_buy', {}); });
+    var passGo = document.getElementById('pass-go');
+    if (passGo) passGo.addEventListener('click', registerPass);
+    var passKey = document.getElementById('pass-key');
+    if (passKey) passKey.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter') { ev.preventDefault(); registerPass(); }
+    });
     ui.track('premium_view', { stars: stars });
   }
 
@@ -310,7 +427,21 @@
     }).catch(function (e) { ui.toast(e.message); });
   }
 
+  /* 저장된 이용권은 네트워크 없이 먼저 반영하고, 만료된 키만 조용히 재검증합니다. */
+  var savedPass = passState();
+  if (savedPass && savedPass.active && passApi().activate) { try { passApi().activate(S, savedPass.key); } catch (e) { /* 저장값 무시 */ } }
+
+  function syncPass() {
+    var g = passApi();
+    if (!g || typeof g.refresh !== 'function') return;
+    var had = S.isPremium();
+    g.refresh(S).then(function (st) {
+      if (st && st.active && !had && S.isPremium()) { render(); ui.refreshHeader('my'); }
+    }).catch(function () { /* 오프라인이면 저장값 그대로 */ });
+  }
+
   Promise.all([KPF.data.load(), (KPF.i18n && KPF.i18n.ready ? KPF.i18n.ready() : Promise.resolve())])
-    .then(render).catch(render);
+    .then(function () { render(); syncPass(); })
+    .catch(function () { render(); syncPass(); });
   document.addEventListener('kpf:lang', render);
 })();

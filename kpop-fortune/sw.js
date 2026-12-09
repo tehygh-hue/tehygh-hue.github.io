@@ -9,7 +9,7 @@
  *
  * 이미지·자산이 바뀌면 VERSION을 올려 새 캐시를 만드세요.
  */
-var VERSION = 'kpf-v11';
+var VERSION = 'kpf-v12';
 var DECK_CACHE = 'kpf-tarot-v2';
 var SHELL_CACHE = 'kpf-shell-' + VERSION;
 var PREFIX = '/assets/tarot/';
@@ -25,7 +25,8 @@ var PRECACHE = [
   'i18n/ko.json',
   'i18n/en.json',
   'assets/css/app.css',
-  'assets/js/core/config.js'
+  'assets/js/core/config.js',
+  'assets/js/core/gumroad.js'
 ];
 
 self.addEventListener('install', function (event) {
