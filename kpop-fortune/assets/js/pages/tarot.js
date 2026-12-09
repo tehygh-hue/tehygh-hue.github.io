@@ -438,8 +438,8 @@
       '<div class="slot-row" id="slots">' + Array.from({ length: need }).map(function (_, i) {
         var posT = spT.positions[i] || TU('cardN', { n: i + 1 });
         return '<button class="slot" data-slot="' + i + '" aria-label="' + esc(posT) + '">' +
-          '<span class="slot-plate">' +
           '<span class="slot-cap"><span class="slot-n">' + (i + 1) + '</span><span class="slot-pos">' + esc(posT) + '</span></span>' +
+          '<span class="slot-plate">' +
           '<span class="slot-well">' +
           '<span class="slot-card"><span class="slot-inner">' +
           '<span class="slot-face slot-back" style="background-image:url(\'' + back + '\')">✦</span>' +

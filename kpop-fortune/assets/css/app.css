@@ -1122,14 +1122,14 @@ details.adv[open] summary { color: var(--gold); margin-bottom: 8px; }
 
 .tarot-stage { position: relative; }
 /* ---------- 슬롯 판: 금박 아치 + 점선 테두리 + 안쪽 엠보싱 + 자리 이름 ---------- */
-.slot-row { display: flex; gap: 12px; justify-content: center; align-items: flex-end; margin: 14px 0 4px; }
+.slot-row { display: flex; gap: 12px; justify-content: center; align-items: flex-end; margin: 12px 0 4px; }
 .slot {
   position: relative; background: none; border: 0; padding: 0; cursor: pointer;
   width: min(29vw, 112px); color: inherit; -webkit-tap-highlight-color: transparent;
   font: inherit;
 }
 .slot-plate {
-  position: relative; display: block; padding: 32px 8px 12px; text-align: center;
+  position: relative; display: block; padding: 14px 8px 12px; text-align: center;
   border-radius: 66px 66px 16px 16px;
   border: 1.5px dashed color-mix(in srgb, var(--gold) 62%, transparent);
   background:
@@ -1142,8 +1142,8 @@ details.adv[open] summary { color: var(--gold); margin-bottom: 8px; }
   transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
 }
 .slot-cap {
-  position: absolute; inset-inline: 4px; top: 7px;
   display: flex; align-items: center; justify-content: center; gap: 5px;
+  margin-bottom: 6px; min-height: 17px;
 }
 .slot-n {
   flex: none; width: 15px; height: 15px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
@@ -1152,9 +1152,10 @@ details.adv[open] summary { color: var(--gold); margin-bottom: 8px; }
   box-shadow: 0 1px 3px rgba(60, 40, 20, 0.3);
 }
 .slot-pos {
-  font-size: 10.5px; font-weight: 700; letter-spacing: 0.01em;
-  color: color-mix(in srgb, var(--gold) 72%, var(--ink) 28%);
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 84px;
+  font-size: 10.5px; font-weight: 700; letter-spacing: 0.01em; line-height: 1.2;
+  color: color-mix(in srgb, var(--gold) 70%, var(--ink) 30%);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 96px;
+  display: block;
 }
 .slot-well {
   position: relative; display: block; padding: 5px; border-radius: 50px 50px 11px 11px;
@@ -1243,7 +1244,7 @@ details.adv[open] summary { color: var(--gold); margin-bottom: 8px; }
   pointer-events: none;
 }
 .all-picked .fan-wrap { height: 120px; opacity: 0; pointer-events: none; transition: height 0.4s ease, opacity 0.3s ease; }
-.all-picked .slot-row { margin-top: 4px; }
+.all-picked .slot-row { margin-top: 10px; }
 .flipping .fan-wrap { display: none; }
 .all-picked .fan-wrap { height: 0; margin: 0; }
 
