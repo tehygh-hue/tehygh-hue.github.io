@@ -21,8 +21,8 @@ ALLOWED_ORIGINS = "https://tehygh-hue.github.io,http://127.0.0.1:8811,http://loc
 
 [[kv_namespaces]]
 binding = "KV"
-id = "REPLACE_WITH_KV_NAMESPACE_ID"
-preview_id = "REPLACE_WITH_KV_PREVIEW_ID"
+id = "1793fe7e86e447228f7830643ebf1cae"
+preview_id = "1793fe7e86e447228f7830643ebf1cae"
 
 # 라우트(커스텀 도메인 사용 시)
 # [[routes]]

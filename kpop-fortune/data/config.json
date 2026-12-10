@@ -2,11 +2,11 @@
   "version": 2,
   "updated": "2026-12-08",
   "siteUrl": "https://tehygh-hue.github.io/kpop-fortune/",
-  "adminPinHash": "",
+  "adminPinHash": "024e63e143c4b74cdac88952f787759c4430a26b008ed906cf25779619e481b7",
   "supportUrl": "",
   "analyticsUrl": "",
   "feedbackUrl": "",
-  "apiBase": "",
+  "apiBase": "https://kstar-saju-api.kstar-saju.workers.dev",
   "beta": {
     "freePremium": true,
     "label": "베타 기간"
@@ -71,7 +71,7 @@
       "enabled": false
     },
     "client": "ca-pub-4142537581424114",
-    "slotId": "",
+    "slotId": "1119049978",
     "auto": true
   },
   "payments": {
