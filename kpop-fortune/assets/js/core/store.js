@@ -261,6 +261,36 @@
     return s.attendance[k];
   }
 
+  /* 이 기기에만 있는(서버로 아직 옮기지 않은) 계정 — 서버 로그인 실패 시 1회 이전에 씁니다. */
+  function localAccount(email) {
+    var s = load();
+    var key = String(email || '').trim().toLowerCase();
+    var u = s.users[key];
+    if (!u || !u.pass || !u.salt) return null;
+    return Object.assign({ email: key }, u);
+  }
+
+  function checkLocalPassword(email, password) {
+    var u = localAccount(email);
+    if (!u) return Promise.resolve(false);
+    return hashPass(password, u.salt).then(function (h) { return h === u.pass; });
+  }
+
+  /* sync.js 가 서버 로그인 대신 쓸 수 있는 로컬 검증 로그인(위임 없음). */
+  function loginLocal(email, password) {
+    var s = load();
+    var key = String(email || '').trim().toLowerCase();
+    var u = s.users[key];
+    if (!u || !u.pass) return Promise.reject(new Error('가입된 이메일이 없습니다.'));
+    return hashPass(password, u.salt).then(function (h) {
+      if (h !== u.pass) throw new Error('비밀번호가 맞지 않습니다.');
+      s.session = key;
+      migrateGuest(key);
+      save();
+      return key;
+    });
+  }
+
   function currentUser() {
     var s = load();
     if (!s.session) return null;
@@ -989,6 +1019,7 @@
     load: load, save: save, reset: reset,
     signup: signup, login: login, logout: logout, logoutLocal: logoutLocal, currentUser: currentUser,
     setSession: setSession, adoptGuest: adoptGuest,
+    localAccount: localAccount, checkLocalPassword: checkLocalPassword, loginLocal: loginLocal,
     findUserByEmail: findUserByEmail, updateBirth: updateBirth, updateProfile: updateProfile,
     recordConsent: recordConsent, consentOf: consentOf, hasConsent: hasConsent,
     favorites: favorites, isFavorite: isFavorite, toggleFavorite: toggleFavorite,

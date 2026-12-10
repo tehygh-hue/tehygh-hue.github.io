@@ -178,6 +178,9 @@
       '<div class="card tight mt12">' +
       '<div class="row between tiny"><span class="muted">' + ui.escapeHtml(Tr('auth.syncLabel', '서버 동기화')) + '</span><b id="sync-state">' +
         (serverMode() ? ui.escapeHtml(KPF.sync.statusText() || '서버 계정 연결됨') : '이 브라우저에만 저장') + '</b></div>' +
+      (serverMode() && !KPF.sync.session()
+        ? '<p class="tiny muted" style="margin:8px 0 0">' + ui.escapeHtml(Tr('auth.serverUpgrade', '서버 계정으로 저장하려면 로그아웃한 뒤 같은 이메일·비밀번호로 다시 로그인해 주세요.')) + '</p>'
+        : '') +
       '<div class="row between tiny mt8"><span class="muted">별 잔액</span><b>★ ' + S.stars() + '</b></div>' +
       (serverMode() ? '<button class="btn ghost block mt12" id="sync-now">' + ui.escapeHtml(Tr('auth.syncNow', '지금 동기화')) + '</button>' : '') +
       '</div>' +

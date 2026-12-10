@@ -338,7 +338,26 @@
     return r.login(email, password).then(function (res) {
       return finishLogin(res, email);
     }).catch(function (e) {
+      /* 서버에 아직 없는 예전(브라우저 전용) 계정: 로컬 비밀번호가 맞으면 1회 서버 계정으로 옮깁니다. */
+      if (e && e.code === 'bad_credentials') return upgradeLocal(r, email, password);
       throw new Error(friendly(e));
+    });
+  }
+
+  function upgradeLocal(r, email, password) {
+    return S().checkLocalPassword(email, password).then(function (ok) {
+      if (!ok) throw new Error(MESSAGES.bad_credentials);
+      var u = S().localAccount(email) || {};
+      var c = S().consentOf(String(email || '').trim().toLowerCase()) || {};
+      return r.register({
+        email: email, password: password, name: u.name || '이용자', birth: u.birth || null,
+        consent: { terms: true, privacy: true, age14: true, marketing: !!c.marketing }
+      }).then(function (res) {
+        return finishLogin(res, email);
+      }).catch(function (e2) {
+        if (e2 && e2.code === 'already_registered') throw new Error(MESSAGES.bad_credentials);
+        throw new Error(friendly(e2));
+      });
     });
   }
 
