@@ -94,7 +94,7 @@
       '<div class="card mt12">' +
       (c.special.is ? '<div class="badge-special">⚡ ' + ui.escapeHtml(T('match.badgeDestiny', null, '운명의 날!')) + '</div>' : isWeekBest ? '<div class="badge-week">🔥 ' + ui.escapeHtml(T('match.badgeWeek', null, '이번 주 최고의 날!')) + '</div>' : '') +
       scoreRing(c.total) +
-      '<p class="center small" style="margin:12px 0 0;color:#E9E3FF">' + ui.escapeHtml(c.message) + '</p>' +
+      '<p class="center small" style="margin:12px 0 0;color:var(--ink-2)">' + ui.escapeHtml(c.message) + '</p>' +
       (c.special.is && c.special.reasons.length ? '<p class="tiny center muted" style="margin:6px 0 0">' + ui.escapeHtml(c.special.reasons.join(' · ')) + '</p>' : '') +
       '<div class="subs">' + subs.map(function (s) {
         return '<div class="sub-item"><span>' + s.label + '</span><b>' + s.value + '</b></div>';

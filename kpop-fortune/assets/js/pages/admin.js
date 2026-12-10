@@ -172,7 +172,7 @@
             '<td class="muted">' + m.birth + '</td>' +
             '<td><button class="btn sm ' + (active ? '' : 'ghost') + '" data-active="' + m.id + '" data-on="' + (active ? '1' : '0') + '">' + (active ? 'ON' : 'OFF') + '</button></td>' +
             '<td style="white-space:nowrap"><button class="btn sm ghost" data-edit="' + m.id + '">수정</button>' +
-            '<button class="btn sm ghost" data-del="' + m.id + '" style="color:#FCA5A5">삭제</button></td></tr>';
+            '<button class="btn sm ghost" data-del="' + m.id + '" style="color:var(--rose)">삭제</button></td></tr>';
         }).join('') + '</tbody></table></div>';
 
       document.getElementById('aq').addEventListener('input', function () {
@@ -201,7 +201,7 @@
           ui.modal({
             title: '멤버 삭제',
             body: '<p class="small muted">' + ui.escapeHtml(m.name || id) + '을(를) 목록에서 삭제합니다. 되돌리려면 데이터 탭에서 초기화하세요.</p>' +
-              '<button class="btn block" id="ok" style="color:#FCA5A5">삭제</button>',
+              '<button class="btn block" id="ok" style="color:var(--rose)">삭제</button>',
             onMount: function (w) {
               w.querySelector('#ok').addEventListener('click', function () {
                 S.setOverrides(function (ov) { ov.removed.push(id); });
@@ -412,7 +412,7 @@
           '<p class="tiny muted" style="margin:6px 0 0">' + ui.escapeHtml(ov.body ? String(ov.body).slice(0, 90) + '…' : '기본 자동 생성 문구 사용 중') + '</p></div>';
       }).join('') +
       '<div class="card tight mt12"><p class="tiny muted" style="margin:0 0 8px">기본값으로 되돌리려면 문구를 비우고 저장하세요.</p>' +
-      '<button class="btn block ghost" id="reset-texts" style="color:#FCA5A5">사주 문구 초기화</button></div>';
+      '<button class="btn block ghost" id="reset-texts" style="color:var(--rose)">사주 문구 초기화</button></div>';
 
     panel.querySelectorAll('[data-text]').forEach(function (b) {
       b.addEventListener('click', function () {
@@ -535,7 +535,7 @@
       '<div class="card mt12">' +
       '<div class="section-head" style="margin-bottom:8px"><h2 style="font-size:14.5px">편집 초기화</h2></div>' +
       '<p class="small muted" style="margin:0 0 10px">수정·추가·삭제·숨김을 모두 되돌리고 원본 JSON 상태로 돌립니다.</p>' +
-      '<button class="btn block ghost" id="reset-ov" style="color:#FCA5A5">편집 내용 초기화 (' +
+      '<button class="btn block ghost" id="reset-ov" style="color:var(--rose)">편집 내용 초기화 (' +
       (ov.members.length + (ov.removed || []).length + Object.keys(ov.membersEdited || {}).length + (ov.groups || []).length + (ov.inactive || []).length) + '건)</button>' +
       '</div>';
 
@@ -618,7 +618,7 @@
     document.getElementById('reset-ov').addEventListener('click', function () {
       ui.modal({
         title: '편집 초기화',
-        body: '<p class="small muted">관리자 편집 내용을 모두 지웁니다. 계속할까요?</p><button class="btn block" id="ok" style="color:#FCA5A5">초기화</button>',
+        body: '<p class="small muted">관리자 편집 내용을 모두 지웁니다. 계속할까요?</p><button class="btn block" id="ok" style="color:var(--rose)">초기화</button>',
         onMount: function (w) {
           w.querySelector('#ok').addEventListener('click', function () {
             S.setOverrides(function (o) {
@@ -689,7 +689,7 @@
           var imgs = poolOf(m);
           var st = statusOf(m);
           var badge = st === 'missing' ? '<span class="tag" style="border-color:rgba(251,191,36,.5)">사진 없음</span>' :
-            st === 'broken' ? '<span class="tag" style="border-color:rgba(239,68,68,.6);color:#FCA5A5">깨짐</span>' :
+            st === 'broken' ? '<span class="tag" style="border-color:rgba(239,68,68,.6);color:var(--rose)">깨짐</span>' :
               st === 'old' ? '<span class="tag">오래됨</span>' : '';
           return '<div class="list-row">' +
             '<span style="width:44px;flex:none">' + ui.avatar({ name: m.name, group: m.group, imageUrl: (imgs[0] || {}).url || '' }, 44) + '</span>' +
@@ -782,7 +782,7 @@
             '<button class="btn sm ghost" data-tog="' + i + '">' + (it.active === false ? '켜기' : '끄기') + '</button>' +
             '<button class="btn sm ghost" data-rep="' + i + '">대표</button>' +
             '<button class="btn sm ghost" data-pin="' + i + '" style="color:var(--gold)">핀</button>' +
-            '<button class="btn sm ghost" data-rm="' + i + '" style="color:#FCA5A5">삭제</button>' +
+            '<button class="btn sm ghost" data-rm="' + i + '" style="color:var(--rose)">삭제</button>' +
             '</div></div>';
         }).join('') + '</div>' +
         (imgs().length ? '' : '<p class="small muted">등록된 사진이 없습니다. 그룹 컬러 그라데이션 + 이니셜 아바타로 표시됩니다.</p>') +

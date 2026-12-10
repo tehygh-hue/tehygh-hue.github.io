@@ -160,9 +160,9 @@
       '<div class="card mt12">' +
       '<div class="section-head" style="margin-bottom:10px"><h2 style="font-size:14.5px">' + t('fortune.lucky') + '</h2></div>' +
       '<div class="row wrap" style="gap:8px">' +
-      '<span class="tag" style="padding:6px 12px;font-size:11.5px">' + t('fortune.luckyNumber') + ' <b style="color:#fff">' + f.luck.number + '</b></span>' +
+      '<span class="tag" style="padding:6px 12px;font-size:11.5px">' + t('fortune.luckyNumber') + ' <b style="color:var(--ink)">' + f.luck.number + '</b></span>' +
       '<span class="tag" style="padding:6px 12px;font-size:11.5px">' + t('fortune.luckyColor') + ' <b style="color:' + f.luck.colorHex + '">' + esc(EL(f.luck.color)) + ' ■</b></span>' +
-      '<span class="tag" style="padding:6px 12px;font-size:11.5px">' + t('fortune.luckyTime') + ' <b style="color:#fff">' + esc(f.luck.timeRange) + '</b></span>' +
+      '<span class="tag" style="padding:6px 12px;font-size:11.5px">' + t('fortune.luckyTime') + ' <b style="color:var(--ink)">' + esc(f.luck.timeRange) + '</b></span>' +
       '</div></div>' +
 
       /* ③ 왜 그럴까? */
@@ -259,7 +259,7 @@
       '<div class="row between"><b style="font-size:14px">' + esc(T('dyn.yearTheme', { god: T('dyn.god.' + yf.tenGod + '.name', null, yf.tenGod) }, '올해의 결 · ' + yf.tenGod)) + '</b>' +
       '<span style="font-size:20px;font-weight:800;color:var(--pink-2)">' + yf.score + '</span></div>' +
       (unlocked
-        ? '<p class="small mt8" style="margin:8px 0 0;line-height:1.75;color:#E9E3FF">' + esc(yf.summary) + '</p>' +
+        ? '<p class="small mt8" style="margin:8px 0 0;line-height:1.75;color:var(--ink-2)">' + esc(yf.summary) + '</p>' +
         '<p class="small mt8" style="margin:8px 0 0;line-height:1.75">' + esc(mf.summary) + '</p>'
         : '<p class="small muted mt8" style="margin:8px 0 12px">' + esc(T('dyn.yearLockedNote', null, '올해와 이번 달의 큰 흐름은 사주 리포트에서 이어서 볼 수 있어요.')) + '</p>' +
         ui.lockBox(T('dyn.lockYearTitle', null, '올해·이번 달 흐름'), T('dyn.lockYearBody', null, '나에게 필요한 기운과 10년 단위 큰 흐름까지 함께 봅니다.'), 'saju', T('dyn.lockYearCta', null, '리포트 열기'))) +

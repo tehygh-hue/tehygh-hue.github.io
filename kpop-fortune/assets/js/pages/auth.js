@@ -167,7 +167,7 @@
       '<button class="btn grow ghost" id="export">데이터 내보내기</button>' +
       '<button class="btn grow ghost" id="logout">로그아웃</button>' +
       '</div>' +
-      '<button class="btn block ghost mt12" id="reset" style="color:#FCA5A5;border-color:rgba(248,113,113,.3)">이 브라우저 데이터 전체 삭제</button>';
+      '<button class="btn block ghost mt12" id="reset" style="color:var(--rose);border-color:rgba(248,113,113,.3)">이 브라우저 데이터 전체 삭제</button>';
 
     root.querySelector('#logout').addEventListener('click', function () {
       S.logout(); ui.refreshHeader('my'); ui.toast('로그아웃했어요'); render();
@@ -201,7 +201,7 @@
       ui.modal({
         title: '전체 데이터 삭제',
         body: '<p class="small muted">계정·즐겨찾기·결제 기록이 모두 사라집니다. 되돌릴 수 없습니다.</p>' +
-          '<button class="btn block" id="del" style="color:#FCA5A5;border-color:rgba(248,113,113,.4)">삭제</button>',
+          '<button class="btn block" id="del" style="color:var(--rose);border-color:rgba(248,113,113,.4)">삭제</button>',
         onMount: function (w) {
           w.querySelector('#del').addEventListener('click', function () {
             S.reset(); ui.closeModal(); ui.toast('삭제했어요'); render();
