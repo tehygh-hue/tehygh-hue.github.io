@@ -94,7 +94,7 @@
       /* ---------- 출석 스트릭 · 보호권 ---------- */
       '<div class="card mt12 shield-card">' +
       '<div style="font-size:22px">🛡️</div>' +
-      '<div class="grow"><div class="tiny muted">' + (I ? I.josa(String(a.streak), '은/는') : '') + '</div>' +
+      '<div class="grow"><div class="tiny muted">' + esc(t('home.streak.title')) + '</div>' +
       '<b style="font-size:16px">' + a.streak + ' ' + t('common.days') + '</b> <span class="tiny muted">· ' + t('streak.shieldOwned', { n: shields }) + '</span>' +
       '<div class="tiny muted" style="margin-top:2px">' + t('streak.reward30') + ' · ' + t('streak.reward100') + '</div></div>' +
       '<button class="btn sm" id="shield">' + t('streak.shieldBuy', { n: shieldCost }) + '</button></div>' +
