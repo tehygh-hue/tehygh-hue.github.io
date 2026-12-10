@@ -17,7 +17,8 @@ main = "src/index.js"
 compatibility_date = "2026-12-01"
 
 [vars]
-ALLOWED_ORIGINS = "https://tehygh-hue.github.io,http://127.0.0.1:8811,http://localhost:8811"
+# 배포 도메인(kstar-saju.dynv6.net) + GitHub Pages 미리보기 + 로컬 개발
+ALLOWED_ORIGINS = "https://tehygh-hue.github.io,http://127.0.0.1:8811,http://localhost:8811,https://kstar-saju.dynv6.net"
 
 [[kv_namespaces]]
 binding = "KV"

@@ -98,7 +98,48 @@ curl -X POST "https://api.cloudflare.com/client/v4/accounts/$A/workers/scripts/$
 ### CORS
 
 `wrangler.toml` 의 `ALLOWED_ORIGINS` 에 배포 도메인을 넣습니다.
-(기본값: github.io 미리보기 + 로컬 8811)
+현재 값: `https://tehygh-hue.github.io,http://127.0.0.1:8811,http://localhost:8811,https://kstar-saju.dynv6.net`
+(GitHub Pages 미리보기 + 로컬 개발 + 커스텀 무료 도메인)
+
+목록에 없는 Origin 으로 온 요청에는 첫 번째 허용 Origin(`https://tehygh-hue.github.io`)이 돌아가므로
+브라우저가 응답을 막습니다. 도메인을 추가·삭제하면 위 값과 `deploy-metadata.json` 을 함께 고칩니다.
+
+#### CORS만 바꿀 때 (스크립트 재업로드 없이, secret 보존)
+
+`PATCH /workers/scripts/<이름>/settings` 는 **bindings 목록을 통째로 교체**합니다.
+`secret_text` 바인딩은 값(`text`)을 빼고 이름·타입만 보내면 기존 값이 그대로 유지됩니다
+(wrangler 의 `secret:bulk` 도 같은 방식). KV 바인딩은 id까지 그대로 적습니다.
+
+```bash
+A=<account_id>; S=kstar-saju-api
+cat > /tmp/settings.json <<'JSON'
+{
+  "bindings": [
+    { "type": "secret_text", "name": "ADMIN_PIN_HASH" },
+    { "type": "plain_text", "name": "ALLOWED_ORIGINS", "text": "https://tehygh-hue.github.io,http://127.0.0.1:8811,http://localhost:8811,https://kstar-saju.dynv6.net" },
+    { "type": "secret_text", "name": "AUTH_SECRET" },
+    { "type": "kv_namespace", "name": "KV", "namespace_id": "1793fe7e86e447228f7830643ebf1cae" },
+    { "type": "secret_text", "name": "PAYMENT_WEBHOOK_SECRET" },
+    { "type": "secret_text", "name": "TOKEN_SECRET" }
+  ],
+  "compatibility_date": "2026-12-01"
+}
+JSON
+curl -X PATCH "https://api.cloudflare.com/client/v4/accounts/$A/workers/scripts/$S/settings" \
+  -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+  -F 'settings=@/tmp/settings.json;type=application/json'
+```
+
+검증:
+
+```bash
+curl -s -o /dev/null -D - https://kstar-saju-api.kstar-saju.workers.dev/health -H 'Origin: https://kstar-saju.dynv6.net' | grep -i access-control-allow-origin
+# → access-control-allow-origin: https://kstar-saju.dynv6.net
+```
+
+`ADMIN_PIN_HASH` 값은 vault 에 없으므로, CORS 변경 뒤 `/admin/login` 에 아무 PIN 이나 보내
+`401 mismatch`(정상) 인지 `503 not_configured`(값 소실) 인지로 확인합니다.
+`AUTH_SECRET`·`TOKEN_SECRET`·`PAYMENT_WEBHOOK_SECRET` 값은 vault 에 있으니 문제가 생기면 그 값으로 다시 넣습니다.
 
 ## 5. 사이트를 remote 어댑터로 전환
 
