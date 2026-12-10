@@ -3,7 +3,9 @@
 ## 상품
 - URL: https://tehygh.gumroad.com/l/kstar-premium-30d
 - 가격: ₩4,900 / 30일
-- 상품 ID(라이선스 검증용): `PIFnsN7FPu8Hzyx4-2gy1qw==`
+- 상품 ID(라이선스 검증용): `PIFnsN7FPu8Hzyx4-2gy1w==`
+  - 2026-12-10 검로드 편집 화면의 "API로 라이선스 검증" 값과 공개 상품 JSON(`product.id`)에서 재확인했습니다.
+  - 이전 문서·`gumroad.js`에 적힌 `PIFnsN7FPu8Hzyx4-2gy1qw==`(q 하나 더, 25자)는 잘못된 값이라 실제 키가 모두 "유효하지 않은 키"로 거절됐습니다. 같은 날 수정했습니다.
 - 결제 시 검로드가 라이선스 키를 자동 발급한다(상품 Content에 License key 블록 있음).
 
 ## 이미 만든 것

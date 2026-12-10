@@ -13,7 +13,8 @@
   'use strict';
   var KPF = global.KPF = global.KPF || {};
 
-  var PRODUCT_ID = 'PIFnsN7FPu8Hzyx4-2gy1qw==';
+  /* 검로드 상품 편집 화면의 'API로 라이선스 검증' 값과 공개 상품 JSON의 product.id에서 확인한 값 (2026-12-10). */
+  var PRODUCT_ID = 'PIFnsN7FPu8Hzyx4-2gy1w==';
   var API = 'https://api.gumroad.com/v2/licenses/verify';
   var STORE_KEY = 'kpf_gumroad_license';
   var DEVICE_KEY = 'kpf_device_id';
