@@ -105,7 +105,7 @@
       '</div>' +
 
       '<div class="card mt12">' +
-      '<div class="tiny" style="color:var(--violet-2);font-weight:800;letter-spacing:.06em">' + ui.escapeHtml(T('match.myType', null, ui.term('일간', '나의 기본 타입') + ' · 무료')) + '</div>' +
+      '<div class="tiny" style="color:var(--violet-2);font-weight:800;letter-spacing:.06em">' + ui.term('일간', T('fortune.typeLabel', null, '나의 기본 타입')) + ' · ' + ui.escapeHtml(T('common.free', null, '무료')) + '</div>' +
       '<p class="small" style="margin:6px 0 0;line-height:1.7">' + ui.escapeHtml(c.relationText) + '</p>' +
       '<div class="divider"></div>' +
       '<div class="row wrap" style="gap:8px">' +
