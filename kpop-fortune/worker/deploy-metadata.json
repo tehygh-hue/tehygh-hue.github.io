@@ -1,0 +1,8 @@
+{
+  "main_module": "index.js",
+  "compatibility_date": "2026-12-01",
+  "bindings": [
+    { "type": "kv_namespace", "name": "KV", "namespace_id": "1793fe7e86e447228f7830643ebf1cae" },
+    { "type": "plain_text", "name": "ALLOWED_ORIGINS", "text": "https://tehygh-hue.github.io,http://127.0.0.1:8811,http://localhost:8811" }
+  ]
+}

@@ -61,6 +61,40 @@ npx wrangler deploy
 
 배포되면 `https://kstar-saju-api.<account>.workers.dev` 주소가 나옵니다.
 
+### wrangler 없이 API로 배포 (Node 없는 환경)
+
+Wrangler 는 Node 가 필요합니다. Node 가 없을 때는 대시보드에서 만든 API 토큰
+(`Workers Scripts:Edit` + `Workers KV Storage:Edit`)으로 REST API 를 직접 호출합니다.
+계정 ID 는 대시보드 URL `dash.cloudflare.com/<account_id>/...` 에서 확인합니다.
+
+```bash
+A=<account_id>; S=kstar-saju-api
+# 1) KV 네임스페이스 → 돌아온 id 를 wrangler.toml 과 deploy-metadata.json 에 넣습니다
+curl -X POST "https://api.cloudflare.com/client/v4/accounts/$A/storage/kv/namespaces" \
+  -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H 'Content-Type: application/json' \
+  --data '{"title":"KPF_KV"}'
+# 2) workers.dev 서브도메인(최초 1회)
+curl -X PUT "https://api.cloudflare.com/client/v4/accounts/$A/workers/subdomain" \
+  -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H 'Content-Type: application/json' \
+  --data '{"subdomain":"kstar-saju"}'
+# 3) 스크립트 업로드 (worker/ 에서)
+curl -X PUT "https://api.cloudflare.com/client/v4/accounts/$A/workers/scripts/$S" \
+  -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+  -F 'metadata=@deploy-metadata.json;type=application/json' \
+  -F 'index.js=@src/index.js;type=application/javascript+module'
+# 4) 시크릿 (값은 파이프로만 — 화면에 출력하지 않음)
+curl -X PUT "https://api.cloudflare.com/client/v4/accounts/$A/workers/scripts/$S/secrets" \
+  -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H 'Content-Type: application/json' \
+  --data "{\"name\":\"AUTH_SECRET\",\"text\":\"$AUTH_SECRET\",\"type\":\"secret_text\"}"
+# 5) workers.dev 라우트 켜기 (API 업로드는 기본 false)
+curl -X POST "https://api.cloudflare.com/client/v4/accounts/$A/workers/scripts/$S/subdomain" \
+  -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H 'Content-Type: application/json' \
+  --data '{"enabled":true,"previews_enabled":false}'
+```
+
+`deploy-metadata.json` 은 스크립트와 함께 올라가는 바인딩 정의(KV id, `ALLOWED_ORIGINS`)입니다.
+**wrangler.toml 을 고치면 이 파일도 같이 고쳐야 합니다.**
+
 ### CORS
 
 `wrangler.toml` 의 `ALLOWED_ORIGINS` 에 배포 도메인을 넣습니다.
