@@ -71,7 +71,7 @@
   wait('#begin', function(b){ b.click(); wait('#next', function(nx){
      nx.click(); wait('#hold', function(h){
         h.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,cancelable:true,pointerType:'touch',isPrimary:true}));
-        setTimeout(function(){ h.dispatchEvent(new PointerEvent('pointerup',{bubbles:true,cancelable:true,pointerType:'touch',isPrimary:true})); }, 9000);
+        /* pointerup 없이 유지 → 셔플 애니메이션 계속 */
      });
   })});
 })();
