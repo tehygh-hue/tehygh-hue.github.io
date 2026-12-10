@@ -17,9 +17,10 @@ if (p.get('pause')) {
   setTimeout(function(){
     document.querySelectorAll('.sh-card').forEach(function(c){
       var cs = getComputedStyle(c);
+      var tf = cs.transform, op = cs.opacity, sh = cs.boxShadow;
       c.style.animation = 'none';
-      c.style.transform = cs.transform;
-      c.style.opacity = cs.opacity;
+      c.style.transform = tf; c.style.opacity = op; c.style.boxShadow = sh;
+      c.querySelector || 0;
     });
   }, +p.get('pause'));
 }
