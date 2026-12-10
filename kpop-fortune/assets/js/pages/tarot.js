@@ -265,7 +265,7 @@
   function beginDraw() { state.phase = 'question'; render(); }
 
   function playRewardAd(done) {
-    var wrap = ui.modal({
+    ui.modal({
       title: TU('adTitle'),
       body: '<div class="ad-box" id="ad-box"><div class="ad-ico">🎬</div><p class="small muted">' + TU('adWatching') + ' <b id="ad-t">3</b></p></div>',
       onMount: function (w) {
@@ -280,7 +280,7 @@
             else { ui.closeModal(); ui.toast(TU('adLimit')); }
           }
         }, 1000);
-        wrap._timer = timer;
+        if (!w || !w.isConnected) clearInterval(timer);
       }
     });
   }
