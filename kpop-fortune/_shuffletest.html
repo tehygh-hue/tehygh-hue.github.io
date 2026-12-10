@@ -60,16 +60,20 @@
 
 <script>
 (function(){
-  var n=0;
-  var t=setInterval(function(){
-    var b=document.getElementById('hold');
-    if(b){
-      clearInterval(t);
-      b.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,cancelable:true,pointerType:'touch',isPrimary:true}));
-      setTimeout(function(){ b.dispatchEvent(new PointerEvent('pointerup',{bubbles:true,cancelable:true,pointerType:'touch',isPrimary:true})); }, 5200);
-    }
-    if(++n>150) clearInterval(t);
-  },150);
+  function wait(sel, cb, ms){
+    ms = ms || 20000; var t0 = Date.now();
+    var t = setInterval(function(){
+      var el = document.querySelector(sel);
+      if (el) { clearInterval(t); cb(el); }
+      else if (Date.now() - t0 > ms) clearInterval(t);
+    }, 120);
+  }
+  wait('#begin', function(b){ b.click(); wait('#next', function(nx){
+     nx.click(); wait('#hold', function(h){
+        h.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,cancelable:true,pointerType:'touch',isPrimary:true}));
+        setTimeout(function(){ h.dispatchEvent(new PointerEvent('pointerup',{bubbles:true,cancelable:true,pointerType:'touch',isPrimary:true})); }, 5200);
+     });
+  })});
 })();
 </script>
 </body>
