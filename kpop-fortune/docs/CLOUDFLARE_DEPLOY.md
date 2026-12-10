@@ -133,3 +133,24 @@ curl -X POST "https://api.cloudflare.com/client/v4/accounts/$A/workers/scripts/$
 - [ ] 서비스 워커 등록됨(Application → Service Workers), 비행기 모드에서 홈이 뜨고 오늘 카드 표시
 - [ ] `?v=` 가 배포마다 갱신됨(`python3 tools/bump_version.py`)
 - [ ] 공개 소스에 PIN 평문 0건
+
+## 8. 유저 계정 · 상태 동기화 (Phase 7)
+
+정적 MVP의 localStorage 계정을 서버 계정으로 옮긴 구현입니다. 로그인 없이 쓰는 방문자는
+지금처럼 localStorage만 사용하고 **서버로 아무것도 보내지 않습니다**.
+
+| 엔드포인트 | 설명 |
+| --- | --- |
+| `POST /auth/register` | `{email, password, name, birth, consent}` → `{token, user}` (PBKDF2-SHA256 20,000회, 랜덤 salt) |
+| `POST /auth/login` | `{email, password}` → `{token, user, state, rev}` (실패 10회/15분 잠금) |
+| `GET /auth/me` | Bearer → `{user, state, rev}` — 새 기기에서 로그인할 때 복원용 |
+| `POST /auth/logout` | Bearer → `{ok}` (클라이언트 토큰 폐기, `allDevices:true`면 기존 토큰 일괄 무효) |
+| `DELETE /auth/account` | Bearer → 계정·저장 상태 삭제 (앱의 "전체 데이터 삭제") |
+| `GET /user/state` | Bearer → `{state, rev}` |
+| `PUT /user/state` | Bearer `{state, baseRev, profile}` → `{rev}` / `409 {state, rev}` (다른 기기가 먼저 저장) |
+
+- KV 키: `acct:<email>`(계정, 비밀번호 해시만) · `state:<uid>`(uid = sha256('kpf|'+email)[0:32], 별·출석·도감·권한·기록 스냅샷 256KB 이하)
+- 토큰: `AUTH_SECRET` HMAC-SHA256 서명 `{role:'user', sub, email, tv, exp}` 30일. 관리자 토큰은 `role:'admin'`으로 구분합니다.
+- 프론트: `assets/js/core/sync.js` 가 로그인 직후 **게스트 진행분 → 계정** 이전, 서버 상태와 **병합**(별·스트릭·도감은 큰 값/합집합, 기기 설정은 로컬 우선), 이후 `store.save()` 마다 2.5초 디바운스로 자동 저장합니다. 충돌(409)이면 서버 상태를 병합해 한 번 더 올립니다.
+- 병합 규칙 회귀 테스트: `python3 tools/test_sync.py`
+- `worker/src/index.js` 를 고치면 위 "wrangler 없이 API로 배포" 절차로 재배포하고, `curl https://<worker>/health` 가 `userAuth:1, stateSync:1` 을 돌려주는지 확인하세요.

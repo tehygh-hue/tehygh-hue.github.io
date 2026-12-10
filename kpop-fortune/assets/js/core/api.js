@@ -90,7 +90,13 @@
         cache: 'no-cache'
       }).then(function (r) {
         return r.json().catch(function () { return {}; }).then(function (j) {
-          if (!r.ok) throw new Error((j && (j.error || j.message)) || ('HTTP ' + r.status));
+          if (!r.ok) {
+            var err = new Error((j && (j.error || j.message)) || ('HTTP ' + r.status));
+            err.code = (j && j.error) || ('http_' + r.status);
+            err.status = r.status;
+            err.data = j || {};
+            throw err;
+          }
           return j;
         });
       });
@@ -110,6 +116,16 @@
           .catch(function () { return staticAdapter.ranking(d); });
       },
       redeem: function (code) { return call('/redeem', { method: 'POST', body: { code: code } }); },
+      /* 유저 계정 · 상태 동기화 (core/sync.js 가 사용) */
+      register: function (p) { return call('/auth/register', { method: 'POST', body: p }); },
+      login: function (email, pw) { return call('/auth/login', { method: 'POST', body: { email: email, password: pw } }); },
+      me: function (token) { return call('/auth/me', { token: token }); },
+      logoutUser: function (token, allDevices) { return call('/auth/logout', { method: 'POST', token: token, body: { allDevices: !!allDevices } }); },
+      deleteAccount: function (token) { return call('/auth/account', { method: 'DELETE', token: token }); },
+      getState: function (token) { return call('/user/state', { token: token }); },
+      putState: function (token, state, baseRev, profile) {
+        return call('/user/state', { method: 'PUT', token: token, body: { state: state, baseRev: baseRev, profile: profile || null } });
+      },
       premiumReport: function (token) { return call('/premium/report', { token: token }); },
       paymentProducts: function () {
         return (global.KPF.config ? global.KPF.config.val('payments.products', []) : []);

@@ -13,6 +13,21 @@
  *   GET  /license/check?key=…                          → {ok, bound, deviceId} (바인딩 상태 확인)
  *   POST /webhook/payment      (X-Signature)           → {ok}                (결제 알림 검증 → 코드 발급)
  *
+ *   [유저 계정 · 상태 동기화]
+ *   POST /auth/register        {email, password, name, birth, consent} → {token, user}
+ *   POST /auth/login           {email, password}       → {token, user, state, rev}
+ *   GET  /auth/me              (Bearer)                → {user, state, rev}  (다른 기기에서 로그인 시 복원)
+ *   POST /auth/logout          (Bearer)                → {ok}               (allDevices면 기존 토큰 일괄 폐기)
+ *   DELETE /auth/account       (Bearer)                → {ok}               (계정·저장 상태 삭제)
+ *   GET  /user/state           (Bearer)                → {state, rev}
+ *   PUT  /user/state           (Bearer) {state, baseRev} → {rev} | 409 {state, rev}
+ *
+ * 유저 데이터는 KV에 둡니다.
+ *   acct:<email>  = {email, name, pass, birth, consent, createdAt, updatedAt, tv}
+ *   state:<uid>   = {rev, updatedAt, state}   (uid = sha256(email)[0:32])
+ * 비밀번호는 PBKDF2-SHA256(랜덤 salt, 20,000회)로만 저장하고 평문은 어디에도 남기지 않습니다.
+ * 유저 토큰은 AUTH_SECRET HMAC-SHA256 서명(30일)이며 payload.role='user'만 인정합니다.
+ *
  * 비밀값은 모두 환경변수(secret)로만 받습니다. 소스에는 어떤 키도 넣지 않습니다.
  *   ADMIN_PIN_HASH          PIN의 SHA-256 hex (64자)
  *   AUTH_SECRET             관리자 토큰 HMAC 키
@@ -26,6 +41,13 @@
 
 const JSON_HEADERS = { 'Content-Type': 'application/json; charset=utf-8' };
 const TOKEN_TTL = 2 * 3600;            // 관리자 토큰 2시간
+const USER_TOKEN_TTL = 30 * 86400;     // 유저 로그인 토큰 30일
+const PBKDF2_ITER = 20000;             // 비밀번호 해시 반복
+const STATE_MAX = 256 * 1024;          // 유저 상태 1건 최대 크기(바이트)
+const ULOGIN_MAX = 10;                 // 같은 이메일+IP 로그인 실패 허용
+const ULOGIN_LOCK = 15 * 60;
+const REG_MAX = 20;                    // IP당 1시간 가입 허용
+const REG_WINDOW = 3600;
 const PREMIUM_TTL = 30 * 86400;        // 권한 토큰 30일
 const LOGIN_MAX = 5;
 const LOGIN_LOCK = 15 * 60;            // 15분 잠금
@@ -50,7 +72,14 @@ export default {
       if (path === '/license/check' && method === 'GET') return await checkLicense(request, env, cors);
       if (path === '/premium/report' && method === 'GET') return await premiumReport(request, env, cors);
       if (path === '/webhook/payment' && method === 'POST') return await paymentWebhook(request, env, cors);
-      if (path === '/health') return json({ ok: true, ts: Date.now() }, 200, cors);
+      if (path === '/auth/register' && method === 'POST') return await authRegister(request, env, cors);
+      if (path === '/auth/login' && method === 'POST') return await authLogin(request, env, cors);
+      if (path === '/auth/me' && method === 'GET') return await authMe(request, env, cors);
+      if (path === '/auth/logout' && method === 'POST') return await authLogout(request, env, cors);
+      if (path === '/auth/account' && method === 'DELETE') return await authDeleteAccount(request, env, cors);
+      if (path === '/user/state' && method === 'GET') return await getUserState(request, env, cors);
+      if (path === '/user/state' && method === 'PUT') return await putUserState(request, env, cors);
+      if (path === '/health') return json({ ok: true, ts: Date.now(), userAuth: 1, stateSync: 1 }, 200, cors);
       return json({ ok: false, error: 'not_found' }, 404, cors);
     } catch (e) {
       return json({ ok: false, error: String(e && e.message ? e.message : e) }, 500, cors);
@@ -66,7 +95,7 @@ function corsHeaders(request, env) {
   const ok = allowed.indexOf(origin) >= 0 || allowed.indexOf('*') >= 0;
   return {
     'Access-Control-Allow-Origin': ok ? origin : allowed[0],
-    'Access-Control-Allow-Methods': 'GET,POST,PUT,OPTIONS',
+    'Access-Control-Allow-Methods': 'GET,POST,PUT,DELETE,OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type,Authorization,X-Signature',
     'Access-Control-Max-Age': '86400',
     'Vary': 'Origin'
@@ -327,4 +356,260 @@ async function paymentWebhook(request, env, cors) {
   await env.KV.put('code:' + code, JSON.stringify({ plan, uses: 1, used: 0, orderId, amount, at: Date.now() }));
   await env.KV.put('order:' + orderId, code, { expirationTtl: 400 * 86400 });
   return json({ ok: true, code, plan }, 200, cors);
+}
+
+/* ================= 유저 계정 · 상태 동기화 =================
+ * 정적 MVP의 localStorage 계정을 서버 계정으로 옮기기 위한 최소 구현입니다.
+ *  - 계정: acct:<email>   (이메일 하나 = 계정 하나, 비밀번호는 PBKDF2 해시만)
+ *  - 상태: state:<uid>    (별·출석·도감·권한 등 localStorage 스냅샷, rev로 충돌 감지)
+ *  - 토큰: AUTH_SECRET HMAC 서명 {role:'user', sub, email, tv, exp}. 관리자 토큰과 role로 구분합니다.
+ */
+function normEmail(v) {
+  const e = String(v || '').trim().toLowerCase();
+  if (e.length < 3 || e.length > 190) return '';
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) return '';
+  return e;
+}
+function cleanName(v) {
+  const n = String(v || '').replace(/[<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 40);
+  return n || '이용자';
+}
+function cleanBirth(b) {
+  if (!b || typeof b !== 'object') return null;
+  const y = Number(b.y), m = Number(b.m), d = Number(b.d);
+  if (!(y >= 1900 && y <= 2100) || !(m >= 1 && m <= 12) || !(d >= 1 && d <= 31)) return null;
+  const rawHour = b.hour;
+  const hour = (rawHour === '' || rawHour === null || rawHour === undefined) ? null : Number(rawHour);
+  if (hour !== null && !(hour >= 0 && hour <= 23)) return null;
+  const minute = Number(b.minute || 0);
+  return {
+    y: y, m: m, d: d,
+    lunar: !!b.lunar, leap: !!b.leap,
+    hour: hour, minute: (minute >= 0 && minute <= 59) ? minute : 0,
+    gender: (b.gender === 'M' || b.gender === 'F') ? b.gender : '',
+    trueSolar: !!b.trueSolar, jasi: b.jasi === 'jo' ? 'jo' : 'ya'
+  };
+}
+function cleanConsent(c) {
+  if (!c || typeof c !== 'object') return null;
+  const now = new Date().toISOString();
+  return {
+    terms: c.terms ? now : null,
+    privacy: c.privacy ? now : null,
+    age14: !!c.age14,
+    marketing: !!c.marketing
+  };
+}
+
+async function pbkdf2Hex(password, saltB64, iter) {
+  const key = await crypto.subtle.importKey('raw', te().encode(String(password)), 'PBKDF2', false, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits(
+    { name: 'PBKDF2', salt: b64urlDecode(saltB64), iterations: iter, hash: 'SHA-256' }, key, 256
+  );
+  return [...new Uint8Array(bits)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+async function makePass(password) {
+  const salt = b64url(crypto.getRandomValues(new Uint8Array(16)));
+  const h = await pbkdf2Hex(password, salt, PBKDF2_ITER);
+  return 'pbkdf2$' + PBKDF2_ITER + '$' + salt + '$' + h;
+}
+async function checkPass(password, stored) {
+  const p = String(stored || '').split('$');
+  if (p.length !== 4 || p[0] !== 'pbkdf2') return false;
+  const iter = Number(p[1]) || PBKDF2_ITER;
+  const h = await pbkdf2Hex(password, p[2], iter);
+  return safeEqual(h, p[3]);
+}
+
+async function uidOf(email) {
+  return (await sha256Hex('kpf|' + email)).slice(0, 32);
+}
+function acctKey(email) { return 'acct:' + email; }
+function publicUser(rec) {
+  if (!rec) return null;
+  return {
+    email: rec.email, name: rec.name || '이용자', birth: rec.birth || null,
+    createdAt: rec.createdAt || null, consent: rec.consent || null
+  };
+}
+async function signUserToken(env, rec) {
+  const exp = Math.floor(Date.now() / 1000) + USER_TOKEN_TTL;
+  const token = await signToken(env.AUTH_SECRET || 'dev-auth-secret', {
+    role: 'user', sub: await uidOf(rec.email), email: rec.email, tv: rec.tv || 1, exp: exp
+  });
+  return { token: token, exp: exp };
+}
+/* Bearer 토큰 → {payload, rec} 또는 null. 계정이 지워졌거나 tv가 바뀐 토큰은 거부합니다. */
+async function authUser(request, env) {
+  if (!env.KV) return null;
+  const payload = await verifyToken(env.AUTH_SECRET || 'dev-auth-secret', bearer(request));
+  if (!payload || payload.role !== 'user' || !payload.email) return null;
+  const raw = await env.KV.get(acctKey(payload.email));
+  if (!raw) return null;
+  let rec;
+  try { rec = JSON.parse(raw); } catch (e) { return null; }
+  if ((rec.tv || 1) !== (payload.tv || 1)) return null;
+  return { payload: payload, rec: rec };
+}
+
+/* 상태 스냅샷에서 계정·세션·관리자 값은 서버로 올리지 않습니다(비밀번호가 서버에 중복 저장되지 않도록). */
+function cleanState(s) {
+  const out = (s && typeof s === 'object') ? Object.assign({}, s) : {};
+  delete out.users; delete out.session; delete out.admin;
+  return out;
+}
+
+async function readStateRec(env, uid) {
+  const raw = await env.KV.get('state:' + uid);
+  if (!raw) return null;
+  try {
+    const rec = JSON.parse(raw);
+    if (!rec || typeof rec !== 'object') return null;
+    return { rev: Number(rec.rev) || 0, updatedAt: rec.updatedAt || null, state: rec.state || null };
+  } catch (e) { return null; }
+}
+
+async function authRegister(request, env, cors) {
+  if (!env.KV) return json({ ok: false, error: 'no_kv' }, 503, cors);
+  const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+  const regKey = 'reg:' + await sha256Hex(ip);
+  const regCount = Number((await env.KV.get(regKey)) || 0);
+  if (regCount >= REG_MAX) return json({ ok: false, error: 'rate_limited' }, 429, cors);
+
+  const body = await readJson(request);
+  if (!body || typeof body !== 'object') return json({ ok: false, error: 'invalid_body' }, 400, cors);
+  const email = normEmail(body.email);
+  if (!email) return json({ ok: false, error: 'bad_email' }, 400, cors);
+  const password = String(body.password || '');
+  if (password.length < 6 || password.length > 128) return json({ ok: false, error: 'weak_password' }, 400, cors);
+  const consent = cleanConsent(body.consent);
+  if (!consent || !consent.terms || !consent.privacy) return json({ ok: false, error: 'consent_required' }, 400, cors);
+
+  if (await env.KV.get(acctKey(email))) return json({ ok: false, error: 'already_registered' }, 409, cors);
+  await env.KV.put(regKey, String(regCount + 1), { expirationTtl: REG_WINDOW });
+
+  const now = new Date().toISOString();
+  const rec = {
+    email: email, name: cleanName(body.name), pass: await makePass(password),
+    birth: cleanBirth(body.birth), consent: consent,
+    createdAt: now, updatedAt: now, tv: 1
+  };
+  await env.KV.put(acctKey(email), JSON.stringify(rec));
+  const t = await signUserToken(env, rec);
+  return json({
+    ok: true, token: t.token, exp: t.exp, ttl: USER_TOKEN_TTL,
+    user: publicUser(rec), state: null, rev: 0, updatedAt: null
+  }, 201, cors);
+}
+
+async function authLogin(request, env, cors) {
+  if (!env.KV) return json({ ok: false, error: 'no_kv' }, 503, cors);
+  const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+  const body = await readJson(request);
+  const email = normEmail(body && body.email);
+  const password = String((body && body.password) || '');
+  if (!email || !password) return json({ ok: false, error: 'bad_credentials' }, 400, cors);
+
+  const failKey = 'ufail:' + await sha256Hex(ip + '|' + email);
+  const fails = Number((await env.KV.get(failKey)) || 0);
+  if (fails >= ULOGIN_MAX) return json({ ok: false, error: 'locked', retryAfter: ULOGIN_LOCK }, 429, cors);
+
+  const raw = await env.KV.get(acctKey(email));
+  let rec = null;
+  try { rec = raw ? JSON.parse(raw) : null; } catch (e) { rec = null; }
+  const good = rec ? await checkPass(password, rec.pass) : false;
+  if (!good) {
+    await env.KV.put(failKey, String(fails + 1), { expirationTtl: ULOGIN_LOCK });
+    return json({ ok: false, error: 'bad_credentials', attemptsLeft: Math.max(0, ULOGIN_MAX - fails - 1) }, 401, cors);
+  }
+  await env.KV.delete(failKey);
+
+  const uid = await uidOf(email);
+  const st = await readStateRec(env, uid);
+  const t = await signUserToken(env, rec);
+  return json({
+    ok: true, token: t.token, exp: t.exp, ttl: USER_TOKEN_TTL,
+    user: publicUser(rec), state: st ? st.state : null, rev: st ? st.rev : 0,
+    updatedAt: st ? st.updatedAt : null
+  }, 200, cors);
+}
+
+async function authMe(request, env, cors) {
+  const a = await authUser(request, env);
+  if (!a) return json({ ok: false, error: 'unauthorized' }, 401, cors);
+  const uid = await uidOf(a.rec.email);
+  const st = await readStateRec(env, uid);
+  return json({
+    ok: true, user: publicUser(a.rec), state: st ? st.state : null,
+    rev: st ? st.rev : 0, updatedAt: st ? st.updatedAt : null
+  }, 200, cors);
+}
+
+async function authLogout(request, env, cors) {
+  const a = await authUser(request, env);
+  if (!a) return json({ ok: true, logout: true }, 200, cors); /* 이미 만료된 토큰도 로그아웃은 성공으로 */
+  const body = await readJson(request);
+  if (body && body.allDevices) {
+    const rec = a.rec;
+    rec.tv = (rec.tv || 1) + 1;
+    rec.updatedAt = new Date().toISOString();
+    await env.KV.put(acctKey(rec.email), JSON.stringify(rec));
+  }
+  return json({ ok: true, logout: true, allDevices: !!(body && body.allDevices) }, 200, cors);
+}
+
+async function authDeleteAccount(request, env, cors) {
+  if (!env.KV) return json({ ok: false, error: 'no_kv' }, 503, cors);
+  const a = await authUser(request, env);
+  if (!a) return json({ ok: false, error: 'unauthorized' }, 401, cors);
+  const uid = await uidOf(a.rec.email);
+  await env.KV.delete(acctKey(a.rec.email));
+  await env.KV.delete('state:' + uid);
+  return json({ ok: true, deleted: true }, 200, cors);
+}
+
+async function getUserState(request, env, cors) {
+  if (!env.KV) return json({ ok: false, error: 'no_kv' }, 503, cors);
+  const a = await authUser(request, env);
+  if (!a) return json({ ok: false, error: 'unauthorized' }, 401, cors);
+  const st = await readStateRec(env, await uidOf(a.rec.email));
+  return json({
+    ok: true, state: st ? st.state : null, rev: st ? st.rev : 0,
+    updatedAt: st ? st.updatedAt : null
+  }, 200, cors);
+}
+
+async function putUserState(request, env, cors) {
+  if (!env.KV) return json({ ok: false, error: 'no_kv' }, 503, cors);
+  const a = await authUser(request, env);
+  if (!a) return json({ ok: false, error: 'unauthorized' }, 401, cors);
+  const body = await readJson(request);
+  if (!body || typeof body.state !== 'object' || body.state === null) {
+    return json({ ok: false, error: 'invalid_state' }, 400, cors);
+  }
+  const uid = await uidOf(a.rec.email);
+  const cur = await readStateRec(env, uid);
+  const baseRev = Number(body.baseRev);
+  /* 다른 기기가 먼저 저장했으면 현재 서버 상태를 돌려주고, 클라이언트가 병합해 다시 올립니다. */
+  if (cur && isFinite(baseRev) && baseRev < cur.rev) {
+    return json({ ok: false, error: 'conflict', state: cur.state, rev: cur.rev, updatedAt: cur.updatedAt }, 409, cors);
+  }
+  const payload = JSON.stringify(cleanState(body.state));
+  if (payload.length > STATE_MAX) return json({ ok: false, error: 'state_too_large' }, 413, cors);
+  const rev = (cur ? cur.rev : 0) + 1;
+  const updatedAt = new Date().toISOString();
+  await env.KV.put('state:' + uid, JSON.stringify({ rev: rev, updatedAt: updatedAt, state: JSON.parse(payload) }));
+
+  /* 이름·생년월일은 계정 레코드에도 반영해, 다른 기기 로그인 시 프로필이 함께 복원되게 합니다. */
+  let user = null;
+  if (body.profile && typeof body.profile === 'object') {
+    const rec = a.rec;
+    if (typeof body.profile.name === 'string' && body.profile.name.trim()) rec.name = cleanName(body.profile.name);
+    const b = cleanBirth(body.profile.birth);
+    if (b) rec.birth = b;
+    rec.updatedAt = updatedAt;
+    await env.KV.put(acctKey(rec.email), JSON.stringify(rec));
+    user = publicUser(rec);
+  }
+  return json({ ok: true, rev: rev, updatedAt: updatedAt, user: user }, 200, cors);
 }

@@ -68,6 +68,10 @@
     } catch (e) {
       console.warn('저장 실패', e);
     }
+    /* 서버 계정으로 로그인한 경우 변경분을 자동 저장합니다(core/sync.js, 디바운스). */
+    try {
+      if (global.KPF && global.KPF.sync && global.KPF.sync.onLocalChange) global.KPF.sync.onLocalChange();
+    } catch (e) { }
   }
 
   function reset() {
@@ -119,6 +123,8 @@
   }
 
   function signup(payload) {
+    var sy = global.KPF && global.KPF.sync;
+    if (sy && sy.enabled && sy.enabled()) return sy.register(payload);
     var s = load();
     var email = String(payload.email || '').trim().toLowerCase();
     if (!payload.consent || !payload.consent.terms || !payload.consent.privacy) {
@@ -150,6 +156,8 @@
   }
 
   function login(email, password) {
+    var sy = global.KPF && global.KPF.sync;
+    if (sy && sy.enabled && sy.enabled()) return sy.login(email, password);
     var s = load();
     var key = String(email || '').trim().toLowerCase();
     var u = s.users[key];
@@ -164,9 +172,93 @@
   }
 
   function logout() {
+    var sy = global.KPF && global.KPF.sync;
+    if (sy && sy.enabled && sy.enabled() && sy.session && sy.session()) return sy.logout();
+    logoutLocal();
+  }
+
+  /* 서버 세션 정리 후 로컬 세션만 닫습니다(sync.js용 — 다시 위임하지 않음). */
+  function logoutLocal() {
     var s = load();
     s.session = null;
     save();
+  }
+
+  /* 서버에서 인증된 계정을 로컬 세션으로 엽니다. 비밀번호는 서버에만 있습니다. */
+  function setSession(email, profile) {
+    var s = load();
+    var key = String(email || '').trim().toLowerCase();
+    if (!key) return null;
+    if (!s.users[key]) s.users[key] = { server: true, name: '이용자' };
+    var u = s.users[key];
+    u.server = true;
+    u.email = key;
+    if (profile) {
+      if (profile.name) u.name = String(profile.name).slice(0, 40);
+      if (profile.birth) u.birth = profile.birth;
+      if (profile.createdAt && !u.createdAt) u.createdAt = profile.createdAt;
+    }
+    if (!u.birth && s.users[key].birth === undefined) u.birth = null;
+    s.session = key;
+    migrateGuest(key);
+    save();
+    return currentUser();
+  }
+
+  /* 게스트(비로그인)로 쌓은 별·출석·권한을 로그인한 계정으로 옮깁니다(1회). */
+  function adoptGuest() {
+    var s = load();
+    var g = '_guest';
+    var key = s.session;
+    if (!key || key === g) return false;
+    var moved = false;
+
+    if (s.stars[g] !== undefined) {
+      s.stars[key] = (s.stars[key] || 0) + Number(s.stars[g] || 0);
+      delete s.stars[g]; moved = true;
+    }
+    if (s.coupons[g]) {
+      s.coupons[key] = s.coupons[key] || {};
+      Object.keys(s.coupons[g]).forEach(function (k) {
+        s.coupons[key][k] = (s.coupons[key][k] || 0) + Number(s.coupons[g][k] || 0);
+      });
+      delete s.coupons[g]; moved = true;
+    }
+    if (s.attendance[g]) {
+      var ag = s.attendance[g];
+      var ak = attendanceFor(key);
+      ak.days = ak.days.concat((ag.days || []).filter(function (d) { return ak.days.indexOf(d) < 0; })).sort().slice(-120);
+      ak.streak = Math.max(ak.streak || 0, ag.streak || 0);
+      ak.total = Math.max(ak.total || 0, ag.total || 0);
+      if (!ak.last || (ag.last && ag.last > ak.last)) ak.last = ag.last;
+      delete s.attendance[g]; moved = true;
+    }
+    ['entitlements', 'payments'].forEach(function (k) {
+      if (Array.isArray(s[k][g])) {
+        s[k][key] = (s[k][key] || []).concat(s[k][g]);
+        delete s[k][g]; moved = true;
+      }
+    });
+    if (s.orders[g]) {
+      s.orders[key] = Object.assign({}, s.orders[g], s.orders[key] || {});
+      delete s.orders[g]; moved = true;
+    }
+    if (s.subscriptions[g]) {
+      if (!s.subscriptions[key]) s.subscriptions[key] = s.subscriptions[g];
+      delete s.subscriptions[g]; moved = true;
+    }
+    if (s.consents[g]) {
+      if (!s.consents[key]) s.consents[key] = s.consents[g];
+      delete s.consents[g]; moved = true;
+    }
+    if (moved) save();
+    return moved;
+  }
+
+  function attendanceFor(k) {
+    var s = load();
+    if (!s.attendance[k]) s.attendance[k] = { days: [], streak: 0, last: null, total: 0 };
+    return s.attendance[k];
   }
 
   function currentUser() {
@@ -895,7 +987,8 @@
   global.KPF.store = {
     PLANS: PLANS, TAROT_EXTRA_COST: TAROT_EXTRA_COST,
     load: load, save: save, reset: reset,
-    signup: signup, login: login, logout: logout, currentUser: currentUser,
+    signup: signup, login: login, logout: logout, logoutLocal: logoutLocal, currentUser: currentUser,
+    setSession: setSession, adoptGuest: adoptGuest,
     findUserByEmail: findUserByEmail, updateBirth: updateBirth, updateProfile: updateProfile,
     recordConsent: recordConsent, consentOf: consentOf, hasConsent: hasConsent,
     favorites: favorites, isFavorite: isFavorite, toggleFavorite: toggleFavorite,

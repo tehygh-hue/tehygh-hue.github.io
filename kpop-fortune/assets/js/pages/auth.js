@@ -4,7 +4,28 @@
   var S = KPF.store, ui = KPF.ui, U = KPF.user;
   document.addEventListener('kpf:lang', function () { if (typeof render === 'function') render(); });
   document.addEventListener('kpf:rerender', function () { if (typeof render === 'function') render(); });
+  document.addEventListener('kpf:sync', function () { paintSync(); });
   ui.boot('my');
+
+  function serverMode() { return !!(KPF.sync && KPF.sync.enabled()); }
+
+  /* 새 문구는 i18n 사전을 우선 사용하고, 사전이 없으면 한국어 원문을 씁니다. */
+  function Tr(key, ko) {
+    var I = KPF.i18n;
+    if (!I || !I.tr) return ko;
+    try { return I.tr(key, null, ko); } catch (e) { return ko; }
+  }
+
+  /* 동기화 상태 줄 — 저장할 때마다 전체를 다시 그리지 않고 이 줄만 갱신합니다. */
+  function paintSync() {
+    var el = document.getElementById('sync-line');
+    if (!el) return;
+    var on = KPF.sync && KPF.sync.session();
+    el.textContent = on ? ('☁ ' + KPF.sync.statusText()) : '';
+    el.style.opacity = on ? '1' : '0';
+    var st = document.getElementById('sync-state');
+    if (st && on) st.textContent = KPF.sync.statusText();
+  }
 
   var root = document.getElementById('auth-root');
   var next = new URLSearchParams(location.search).get('next') || '';
@@ -21,7 +42,11 @@
 
     root.innerHTML =
       '<h1 style="margin:6px 0 4px;font-size:22px;letter-spacing:-.03em">로그인</h1>' +
-      '<p class="small muted" style="margin:0 0 16px">계정을 만들면 즐겨찾기·점수 기록·결제 권한이 이어집니다.</p>' +
+      '<p class="small muted" style="margin:0 0 16px">' +
+        (serverMode()
+          ? Tr('auth.desc', '계정을 만들면 별·출석·타로 도감·권한이 서버에 저장되어 다른 기기에서도 이어집니다.')
+          : '계정을 만들면 즐겨찾기·점수 기록·결제 권한이 이어집니다.') + '</p>' +
+      '<div id="sync-line" class="tiny muted" style="opacity:0;margin:-8px 0 10px"></div>' +
       '<div class="seg" style="margin-bottom:16px">' +
       '<button data-tab="login" class="' + (tab === 'login' ? 'on' : '') + '">로그인</button>' +
       '<button data-tab="signup" class="' + (tab === 'signup' ? 'on' : '') + '">회원가입</button>' +
@@ -109,13 +134,14 @@
       '<div class="field"><label>비밀번호</label><input id="pw" type="password" autocomplete="current-password" placeholder="••••"></div>' +
       '<div class="form-err"></div>' +
       '<button class="btn primary block" id="do-login">로그인</button>' +
-      '<p class="tiny muted center" style="margin:10px 0 0">계정은 이 브라우저에만 저장됩니다.</p>';
+      '<p class="tiny muted center" style="margin:10px 0 0">' +
+        (serverMode() ? Tr('auth.localOnly', '로그인하면 서버에 저장된 별·기록을 이 기기로 가져옵니다.') : Tr('auth.localOnly', '계정은 이 브라우저에만 저장됩니다.')) + '</p>';
   }
 
   function signupForm() {
     return '<div class="field"><label>이름 (닉네임)</label><input id="name" placeholder="예: 이용균" autocomplete="nickname"></div>' +
       '<div class="field"><label>이메일</label><input id="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com"></div>' +
-      '<div class="field"><label>비밀번호 (4자 이상)</label><input id="pw" type="password" autocomplete="new-password" placeholder="••••"></div>' +
+      '<div class="field"><label>비밀번호 (6자 이상)</label><input id="pw" type="password" autocomplete="new-password" placeholder="••••"></div>' +
       '<div id="signup-birth"></div>' +
       '<div class="consent-box">' +
       '<label class="checkline"><input type="checkbox" id="c-terms"> <span>[필수] <a href="terms.html" target="_blank">이용약관</a>에 동의합니다.</span></label>' +
@@ -149,6 +175,13 @@
       (sub ? '<div class="divider"></div><div class="row between tiny"><span class="muted">구독</span><b>' + (sub.status === 'active' ? '이용 중 · ' + new Date(sub.until).toLocaleDateString('ko-KR') + '까지' : '해지됨') + '</b></div>' : '') +
       '</div>' +
 
+      '<div class="card tight mt12">' +
+      '<div class="row between tiny"><span class="muted">' + ui.escapeHtml(Tr('auth.syncLabel', '서버 동기화')) + '</span><b id="sync-state">' +
+        (serverMode() ? ui.escapeHtml(KPF.sync.statusText() || '서버 계정 연결됨') : '이 브라우저에만 저장') + '</b></div>' +
+      '<div class="row between tiny mt8"><span class="muted">별 잔액</span><b>★ ' + S.stars() + '</b></div>' +
+      (serverMode() ? '<button class="btn ghost block mt12" id="sync-now">' + ui.escapeHtml(Tr('auth.syncNow', '지금 동기화')) + '</button>' : '') +
+      '</div>' +
+
       '<div class="list mt16">' +
       '<button class="list-row" id="edit-name"><div class="grow" style="text-align:left"><div class="t">이름 바꾸기</div><div class="d">' + ui.escapeHtml(u.name || '') + '</div></div><span>→</span></button>' +
       '<button class="list-row" id="edit-birth"><div class="grow" style="text-align:left"><div class="t">생년월일 수정</div><div class="d">사주 계산에 사용됩니다</div></div><span>→</span></button>' +
@@ -169,8 +202,21 @@
       '</div>' +
       '<button class="btn block ghost mt12" id="reset" style="color:var(--rose);border-color:rgba(248,113,113,.3)">이 브라우저 데이터 전체 삭제</button>';
 
+    var syncBtn = root.querySelector('#sync-now');
+    if (syncBtn) syncBtn.addEventListener('click', function () {
+      syncBtn.disabled = true;
+      KPF.sync.push().then(function (ok) {
+        syncBtn.disabled = false;
+        var st = root.querySelector('#sync-state');
+        if (st) st.textContent = KPF.sync.statusText();
+        ui.toast(ok ? Tr('auth.syncDone', '서버에 저장했어요') : '서버에 연결하지 못했습니다. 연결되면 자동으로 다시 저장합니다.');
+      });
+    });
+
     root.querySelector('#logout').addEventListener('click', function () {
-      S.logout(); ui.refreshHeader('my'); ui.toast('로그아웃했어요'); render();
+      Promise.resolve(S.logout()).then(function () {
+        ui.refreshHeader('my'); ui.toast('로그아웃했어요'); render();
+      });
     });
     root.querySelector('#edit-name').addEventListener('click', function () {
       ui.modal({
@@ -198,13 +244,18 @@
       ui.toast('데이터를 내려받았어요');
     });
     root.querySelector('#reset').addEventListener('click', function () {
+      var server = serverMode() && KPF.sync.session();
       ui.modal({
         title: '전체 데이터 삭제',
-        body: '<p class="small muted">계정·즐겨찾기·결제 기록이 모두 사라집니다. 되돌릴 수 없습니다.</p>' +
+        body: '<p class="small muted">' + (server ? ui.escapeHtml(Tr('auth.resetDesc', '계정·즐겨찾기·결제 기록이 모두 사라집니다. 서버에 저장된 계정도 함께 삭제됩니다. 되돌릴 수 없습니다.')) : '계정·즐겨찾기·결제 기록이 모두 사라집니다. 되돌릴 수 없습니다.') +
+          '</p>' +
           '<button class="btn block" id="del" style="color:var(--rose);border-color:rgba(248,113,113,.4)">삭제</button>',
         onMount: function (w) {
           w.querySelector('#del').addEventListener('click', function () {
-            S.reset(); ui.closeModal(); ui.toast('삭제했어요'); render();
+            var done = server ? KPF.sync.deleteAccount() : Promise.resolve();
+            done.then(function () {
+              S.reset(); ui.closeModal(); ui.toast('삭제했어요'); render();
+            });
           });
         }
       });
