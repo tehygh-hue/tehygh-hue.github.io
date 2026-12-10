@@ -1015,7 +1015,7 @@
       relation: rel,
       branch: br,
       score: score,
-      summary: Tr('dyn.yearSummary', { y: dateParts.y, ganji: ym.year.hanja || ym.year.name, name: (global.KPF.i18n && global.KPF.i18n.current && global.KPF.i18n.current() !== 'ko') ? saju.dayMaster.hanja : saju.dayMaster.name, god: godName(god) },
+      summary: Tr('dyn.yearSummary', { y: dateParts.y, ganji: ym.year.hanja || ym.year.name, name: (global.KPF.i18n && global.KPF.i18n.current && global.KPF.i18n.current() !== 'ko') ? saju.dayMaster.hanja : saju.dayMaster.name, god: godName(god), desc: godDesc(god) },
         dateParts.y + '년 ' + ym.year.name + '년은 ' + saju.dayMaster.name + ' 일간에게 ' +
         god + '의 기운이 들어오는 해입니다. ' + godDesc(god))
     };
