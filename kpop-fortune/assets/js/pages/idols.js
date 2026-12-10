@@ -12,7 +12,8 @@
   var today = SJ.todayParts();
   var D = null;
 
-  KPF.data.load().then(function (data) {
+  Promise.all([KPF.data.load(), (I18N && I18N.ready ? I18N.ready() : Promise.resolve())]).then(function (res) {
+    var data = res[0];
     D = data;
     var st = KPF.data.stats();
     setText('idol-count', st.active);

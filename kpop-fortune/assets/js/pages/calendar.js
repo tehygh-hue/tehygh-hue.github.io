@@ -9,7 +9,7 @@
   var today = SJ.todayParts();
   var state = { group: 'all', favOnly: true, days: 60 };
 
-  KPF.data.load().then(render);
+  Promise.all([KPF.data.load(), (I18N && I18N.ready ? I18N.ready() : Promise.resolve())]).then(render);
   /* 언어 전환 이벤트는 데이터 로드보다 먼저 올 수 있어, 데이터가 없으면 건너뜁니다. */
   document.addEventListener('kpf:lang', function () { if (KPF.data.get()) render(); });
   document.addEventListener('kpf:rerender', function () { if (KPF.data.get()) render(); });

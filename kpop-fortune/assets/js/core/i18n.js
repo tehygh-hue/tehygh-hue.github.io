@@ -260,7 +260,12 @@
   function html(key, vars, koHtml) {
     if (lang === 'ko') return fillKo(koHtml === undefined ? key : koHtml, vars);
     var s = t(key, vars);
-    if (s === key || s === undefined || s === null || s === '') s = fillKo(koHtml === undefined ? key : koHtml, vars);
+    if (s === key || s === undefined || s === null || s === '') {
+      /* 사전이 아직 도착하지 않았거나 없을 때: 한국어 fallback 은 <b> 같은 태그를 포함하므로
+         태그를 벗겨 텍스트로만 보여줍니다(태그가 글자로 노출되는 문제 방지). */
+      s = fillKo(koHtml === undefined ? key : koHtml, vars);
+      s = String(s).replace(/<[^>]*>/g, '');
+    }
     return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
 

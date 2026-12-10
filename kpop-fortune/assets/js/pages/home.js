@@ -373,8 +373,10 @@
   }
 
   /* ---------- 실행 ---------- */
-  KPF.data.load().then(function () {
+  Promise.all([KPF.data.load(), (I18N && I18N.ready ? I18N.ready() : Promise.resolve())]).then(function () {
     fillCounts();
+    renderStrip();
+    renderStreak();
     renderRecommend();
     renderNotice();
     renderTeaser();
