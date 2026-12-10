@@ -197,6 +197,16 @@
       if (profile.name) u.name = String(profile.name).slice(0, 40);
       if (profile.birth) u.birth = profile.birth;
       if (profile.createdAt && !u.createdAt) u.createdAt = profile.createdAt;
+      /* 서버에 남은 동의 이력을 이 기기에도 옮겨 '동의 이력' 화면이 비지 않게 합니다. */
+      if (profile.consent && (profile.consent.terms || profile.consent.privacy)) {
+        var c = s.consents[key] || {};
+        s.consents[key] = {
+          terms: c.terms || profile.consent.terms || null,
+          privacy: c.privacy || profile.consent.privacy || null,
+          age14: !!(c.age14 || profile.consent.age14),
+          marketing: !!(c.marketing || profile.consent.marketing)
+        };
+      }
     }
     if (!u.birth && s.users[key].birth === undefined) u.birth = null;
     s.session = key;

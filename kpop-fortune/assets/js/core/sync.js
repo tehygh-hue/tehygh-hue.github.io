@@ -259,11 +259,22 @@
     return JSON.stringify(v === undefined ? null : v);
   }
 
-  function cleanForServer(s) {
+  /* 계정별 버킷(별·즐겨찾기·기록·권한 …)은 지금 로그인한 계정 것만 서버로 보냅니다.
+   * 한 브라우저에서 여러 계정을 쓰면 다른 계정의 기록이 이 계정 서버 저장분에 섞이지 않게 합니다. */
+  var PER_ACCOUNT = ['stars', 'favorites', 'history', 'payments', 'orders', 'entitlements', 'coupons', 'attendance', 'subscriptions', 'consents'];
+
+  function cleanForServer(s, email) {
     var out = {};
     Object.keys(s || {}).forEach(function (k) {
       if (k === 'users' || k === 'session' || k === 'admin') return;
-      out[k] = s[k];
+      var v = s[k];
+      if (PER_ACCOUNT.indexOf(k) >= 0 && isObj(v)) {
+        var one = {};
+        if (email && v[email] !== undefined) one[email] = v[email];
+        out[k] = one;
+      } else {
+        out[k] = v;
+      }
     });
     return out;
   }
@@ -399,7 +410,7 @@
         S().setSession(res.user.email, res.user);
         local = S().load();
         merged = mergeState(res.state, local);
-        differs = stable(cleanForServer(merged)) !== stable(cleanForServer(res.state || {}));
+        differs = stable(cleanForServer(merged, res.user.email)) !== stable(res.state || {});
         applyMerged(merged);
       } finally {
         applying = false;
@@ -445,7 +456,7 @@
 
     function attempt(depth) {
       var local = S().load();
-      var payload = cleanForServer(local);
+      var payload = cleanForServer(local, a.email);
       var baseRev = num((syncMeta().rev));
       status.state = 'saving';
       return r.putState(a.token, payload, baseRev, profileOf(local)).then(function (res) {
@@ -501,6 +512,7 @@
     status: function () { return Object.assign({}, status); },
     statusText: statusText,
     merge: mergeState,               /* 검증·디버그용 */
+    clean: function (state, email) { return cleanForServer(state, email); },
     MESSAGES: MESSAGES
   };
 

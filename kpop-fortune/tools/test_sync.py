@@ -95,6 +95,19 @@ out.userName = mm.users['u@x'].name;
 /* 8) 게스트 키는 계정으로 옮긴 뒤에는 남지 않아야 함(입력에 없으면 출력에도 없음) */
 out.noGuest = merge({ stars: { 'u@x': 3 } }, { stars: { 'u@x': 4 } }).stars['_guest'] === undefined;
 
+/* 9) 서버 업로드분에는 로그인한 계정 버킷만 들어가야 함(다른 계정·게스트 기록 미전송) */
+var up = KPF.sync.clean({
+  session: 'u@x',
+  users: { 'u@x': { name: 'x' }, 'other@x': { name: 'y' } },
+  stars: { 'u@x': 5, 'other@x': 9, '_guest': 2 },
+  favorites: { 'u@x': ['a'], 'other@x': ['b'] },
+  settings: { lang: 'ko' }
+}, 'u@x');
+out.upStars = Object.keys(up.stars).join(',');
+out.upFavs = Object.keys(up.favorites).join(',');
+out.upNoUsers = up.users === undefined && up.session === undefined;
+out.upHasSettings = !!up.settings;
+
 JSON.stringify(out);
 """
 
@@ -122,6 +135,10 @@ def main():
         ('세션 유지', got['session'], 'u@x'),
         ('계정 정보 유지', got['userName'], '테스트'),
         ('게스트 키 미생성', got['noGuest'], True),
+        ('업로드: 계정 버킷만', got['upStars'], 'u@x'),
+        ('업로드: 즐겨찾기 버킷만', got['upFavs'], 'u@x'),
+        ('업로드: 계정·세션 미포함', got['upNoUsers'], True),
+        ('업로드: 설정 포함', got['upHasSettings'], True),
     ]
     failed = 0
     for name, actual, expected in cases:
