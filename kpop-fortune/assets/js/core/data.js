@@ -131,7 +131,7 @@
   var DEFAULT_DECKS = [{
     id: 'neon-v1', name: '네온 기본 덱', back: 'assets/tarot/neon-v1/back.webp',
     path: 'assets/tarot/neon-v1/{id}.webp', thumbPath: 'assets/tarot/neon-v1/thumb/{id}.webp',
-    credit: 'K-STAR 자체 제작', unlock: 'free', default: true, status: 'live', ratio: '3:5'
+    credit: 'Rider-Waite-Smith (1909, 퍼블릭 도메인) / Wikimedia Commons', unlock: 'free', default: true, status: 'live', ratio: '3:5'
   }];
 
   function normalizeDecks(raw) {

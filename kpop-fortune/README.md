@@ -25,14 +25,14 @@ terms.html        이용약관 (청약철회·환불 규정)
 privacy.html      개인정보처리방침
 
 data/idols.json   아이돌 데이터 (그룹 67 · 멤버 357 · imageUrl · mbti/mbtiSource)
-data/tarot.json   타로 데이터 (카드 22 · 스프레드 12)
+data/tarot.json   타로 데이터 (카드 78 · 스프레드 12 · 덱 크레딧)
 data/messages/    언어별 메시지 팩 — {lang}/tarot.json (카드·스프레드·UI·키워드 번역)
 assets/css/app.css 디자인 시스템 ("다시, 우리" 톤: 종이/미드나잇·골드·Hahmlet 세리프, 라이트/다크 자동)
-assets/tarot/neon-v1  메이저 아르카나 22장 + back.webp (600×1000 WebP ≤60KB)
+assets/tarot/neon-v1  타로 78장(RWS 1909 원본) + back.webp (600×1000 WebP · 썸네일 240×400 · CREDITS.json)
 assets/js/core/   astro.js · saju.js(엔진 v2) · store.js · data.js · ui.js · user.js · i18n.js · api.js
 assets/js/pages/  화면별 스크립트
 tools/            build_pages.py · build_defaults.py · patch_idols.py · fetch_images.py · fix_images.py · run_tests.py
-                  compose_tarot_art.py(AI 아트 합성) · build_tarot_i18n.py(번역 팩 빌드) · patch_mbti.py · qa_smoke.py
+                  fetch_major_rws.py(RWS 원본 수집) · build_tarot_i18n.py(번역 팩 빌드) · patch_mbti.py · qa_smoke.py
 ```
 
 ## Phase 7 디자인·번역·타로 아트·MBTI (2026-12-09)
@@ -50,8 +50,8 @@ tools/            build_pages.py · build_defaults.py · patch_idols.py · fetch
 - 운세 화면의 날짜는 `Intl.DateTimeFormat`, 오행 이름은 `elem()` 사전으로 표시합니다.
 
 ### 타로 아트
-- 메이저 아르카나 22장 + 뒷면을 AI 아트워크로 제작(`images` CLI) → `tools/compose_tarot_art.py`가 600×1000 WebP(≤60KB)·하단 로마숫자/영문명 띠·썸네일(240×400 ≤14KB)로 합성.
-- `sw.js` 캐시 버전 `kpf-v3` / `kpf-tarot-v2`로 갱신.
+- 타로 78장 전부를 **Rider-Waite-Smith(1909) 퍼블릭 도메인 원본**(Wikimedia Commons)으로 통일했습니다. 마이너 56장은 `Cups01.jpg` 계열, 메이저 22장은 `RWS_Tarot_00_Fool.jpg`~`RWS_Tarot_21_World.jpg`를 `tools/fetch_major_rws.py`로 받아 600×1000 WebP + 240×400 썸네일(마이너와 같은 10px/4px 검정 인셋)로 변환합니다. 출처·라이선스는 `assets/tarot/neon-v1/CREDITS.json`, 화면 크레딧은 `data/tarot.json`의 `decks[].credit`.
+- `sw.js` 캐시 버전 `kpf-v18` / `kpf-tarot-v4`로 갱신.
 
 ### 아이돌 MBTI
 - 공개 프로필(Kprofiles·kpopping·tanjoubi.today·공식 인터뷰) 교차 확인값만 반영: MBTI 보유 **74 → 186명 (52%)**, `mbtiSource` 함께 저장. 미확인 인원은 추측하지 않고 비워 둠.

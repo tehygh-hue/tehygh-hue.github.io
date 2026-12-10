@@ -2,7 +2,7 @@
  "version": 4,
  "updated": "2026-12-10",
  "source": "자체 기본 + @leeyonggyun2 제공 (테마별 정·역방향 해석 포함)",
- "note": "78장 덱: 메이저 22장(themes[themeKey] 우선, 없으면 upright/reversed) + 마이너 56장(완드·컵·소드·펜타클 × 14). 마이너 해석 문장은 조합 엔진(assets/js/engine/tarot-compose.js)이 만듭니다. tools/merge_minor_deck.py 로 재생성. | 2026-12-10: 마이너 아르카나 56장 이미지를 실제 라이더-웨이트-스미스 원본(퍼블릭 도메인)으로 교체",
+ "note": "78장 덱: 메이저 22장(themes[themeKey] 우선, 없으면 upright/reversed) + 마이너 56장(완드·컵·소드·펜타클 × 14). 마이너 해석 문장은 조합 엔진(assets/js/engine/tarot-compose.js)이 만듭니다. tools/merge_minor_deck.py 로 재생성. | 2026-12-10: 마이너 56장에 이어 메이저 22장도 라이더-웨이트-스미스 1909 원본(퍼블릭 도메인)으로 교체 (tools/fetch_major_rws.py), 78장 전체 화풍 통일",
  "decks": [
   {
    "id": "neon-v1",
@@ -10,12 +10,12 @@
    "back": "assets/tarot/neon-v1/back.webp",
    "path": "assets/tarot/neon-v1/{id}.webp",
    "thumbPath": "assets/tarot/neon-v1/thumb/{id}.webp",
-   "credit": "메이저 22장: K-STAR 아트워크 · 마이너 56장: Rider-Waite-Smith (1909, 퍼블릭 도메인) / Wikimedia Commons",
+   "credit": "Rider-Waite-Smith (1909, 퍼블릭 도메인) / Wikimedia Commons",
    "default": true,
    "unlock": "free",
    "ratio": "3:5",
    "size": "600x1000",
-   "creditEn": "Major: K-STAR artwork · Minor: Rider-Waite-Smith (1909, public domain) via Wikimedia Commons"
+   "creditEn": "Rider-Waite-Smith Tarot (1909, public domain) via Wikimedia Commons"
   },
   {
    "id": "classic",

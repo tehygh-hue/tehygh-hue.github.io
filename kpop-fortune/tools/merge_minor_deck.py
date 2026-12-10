@@ -60,10 +60,12 @@ def main():
     minors.sort(key=lambda c: (SUIT_ORDER.index(c["suit"]) if c["suit"] in SUIT_ORDER else 9, c["num"].zfill(2)))
 
     tarot["version"] = 4
-    tarot["updated"] = "2026-12-09"
+    tarot["updated"] = "2026-12-10"
     tarot["note"] = ("78장 덱: 메이저 22장(themes[themeKey] 우선, 없으면 upright/reversed) + "
                      "마이너 56장(완드·컵·소드·펜타클 × 14). 마이너 해석 문장은 조합 엔진"
-                     "(assets/js/engine/tarot-compose.js)이 만듭니다. tools/merge_minor_deck.py 로 재생성.")
+                     "(assets/js/engine/tarot-compose.js)이 만듭니다. tools/merge_minor_deck.py 로 재생성. "
+                     "| 2026-12-10: 78장 전체 이미지를 라이더-웨이트-스미스 1909 원본(퍼블릭 도메인)으로 통일 "
+                     "(메이저 tools/fetch_major_rws.py)")
     tarot["cards"] = majors + minors
 
     with io.open(TAROT, "w", encoding="utf-8") as f:

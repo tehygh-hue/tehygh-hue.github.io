@@ -1,0 +1,205 @@
+{
+  "deck": "neon-v1",
+  "major": "Rider-Waite-Smith Tarot (1909), Pamela Colman Smith, 퍼블릭 도메인",
+  "source": "Wikimedia Commons",
+  "files": [
+    {
+      "id": "major-00",
+      "num": 0,
+      "en": "The Fool",
+      "source": "RWS_Tarot_00_Fool.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/90/RWS_Tarot_00_Fool.jpg",
+      "license": "Public domain",
+      "bytes": 224280
+    },
+    {
+      "id": "major-01",
+      "num": 1,
+      "en": "The Magician",
+      "source": "RWS_Tarot_01_Magician.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/de/RWS_Tarot_01_Magician.jpg",
+      "license": "Public domain",
+      "bytes": 216300
+    },
+    {
+      "id": "major-02",
+      "num": 2,
+      "en": "The High Priestess",
+      "source": "RWS_Tarot_02_High_Priestess.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/88/RWS_Tarot_02_High_Priestess.jpg",
+      "license": "Public domain",
+      "bytes": 255254
+    },
+    {
+      "id": "major-03",
+      "num": 3,
+      "en": "The Empress",
+      "source": "RWS_Tarot_03_Empress.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d2/RWS_Tarot_03_Empress.jpg",
+      "license": "Public domain",
+      "bytes": 270612
+    },
+    {
+      "id": "major-04",
+      "num": 4,
+      "en": "The Emperor",
+      "source": "RWS_Tarot_04_Emperor.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/c3/RWS_Tarot_04_Emperor.jpg",
+      "license": "Public domain",
+      "bytes": 269110
+    },
+    {
+      "id": "major-05",
+      "num": 5,
+      "en": "The Hierophant",
+      "source": "RWS_Tarot_05_Hierophant.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/8d/RWS_Tarot_05_Hierophant.jpg",
+      "license": "Public domain",
+      "bytes": 262208
+    },
+    {
+      "id": "major-06",
+      "num": 6,
+      "en": "The Lovers",
+      "source": "RWS_Tarot_06_Lovers.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/db/RWS_Tarot_06_Lovers.jpg",
+      "license": "Public domain",
+      "bytes": 283068
+    },
+    {
+      "id": "major-07",
+      "num": 7,
+      "en": "The Chariot",
+      "source": "RWS_Tarot_07_Chariot.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/9b/RWS_Tarot_07_Chariot.jpg",
+      "license": "Public domain",
+      "bytes": 246520
+    },
+    {
+      "id": "major-08",
+      "num": 8,
+      "en": "Strength",
+      "source": "RWS_Tarot_08_Strength.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/f5/RWS_Tarot_08_Strength.jpg",
+      "license": "Public domain",
+      "bytes": 218596
+    },
+    {
+      "id": "major-09",
+      "num": 9,
+      "en": "The Hermit",
+      "source": "RWS_Tarot_09_Hermit.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/RWS_Tarot_09_Hermit.jpg",
+      "license": "Public domain",
+      "bytes": 195106
+    },
+    {
+      "id": "major-10",
+      "num": 10,
+      "en": "Wheel of Fortune",
+      "source": "RWS_Tarot_10_Wheel_of_Fortune.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/3c/RWS_Tarot_10_Wheel_of_Fortune.jpg",
+      "license": "Public domain",
+      "bytes": 261526
+    },
+    {
+      "id": "major-11",
+      "num": 11,
+      "en": "Justice",
+      "source": "RWS_Tarot_11_Justice.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e0/RWS_Tarot_11_Justice.jpg",
+      "license": "Public domain",
+      "bytes": 263214
+    },
+    {
+      "id": "major-12",
+      "num": 12,
+      "en": "The Hanged Man",
+      "source": "RWS_Tarot_12_Hanged_Man.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/RWS_Tarot_12_Hanged_Man.jpg",
+      "license": "Public domain",
+      "bytes": 261886
+    },
+    {
+      "id": "major-13",
+      "num": 13,
+      "en": "Death",
+      "source": "RWS_Tarot_13_Death.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/RWS_Tarot_13_Death.jpg",
+      "license": "Public domain",
+      "bytes": 265948
+    },
+    {
+      "id": "major-14",
+      "num": 14,
+      "en": "Temperance",
+      "source": "RWS_Tarot_14_Temperance.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/f8/RWS_Tarot_14_Temperance.jpg",
+      "license": "Public domain",
+      "bytes": 282754
+    },
+    {
+      "id": "major-15",
+      "num": 15,
+      "en": "The Devil",
+      "source": "RWS_Tarot_15_Devil.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/55/RWS_Tarot_15_Devil.jpg",
+      "license": "Public domain",
+      "bytes": 224282
+    },
+    {
+      "id": "major-16",
+      "num": 16,
+      "en": "The Tower",
+      "source": "RWS_Tarot_16_Tower.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/53/RWS_Tarot_16_Tower.jpg",
+      "license": "Public domain",
+      "bytes": 212258
+    },
+    {
+      "id": "major-17",
+      "num": 17,
+      "en": "The Star",
+      "source": "RWS_Tarot_17_Star.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/db/RWS_Tarot_17_Star.jpg",
+      "license": "Public domain",
+      "bytes": 237650
+    },
+    {
+      "id": "major-18",
+      "num": 18,
+      "en": "The Moon",
+      "source": "RWS_Tarot_18_Moon.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/RWS_Tarot_18_Moon.jpg",
+      "license": "Public domain",
+      "bytes": 238442
+    },
+    {
+      "id": "major-19",
+      "num": 19,
+      "en": "The Sun",
+      "source": "RWS_Tarot_19_Sun.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/17/RWS_Tarot_19_Sun.jpg",
+      "license": "Public domain",
+      "bytes": 265444
+    },
+    {
+      "id": "major-20",
+      "num": 20,
+      "en": "Judgement",
+      "source": "RWS_Tarot_20_Judgement.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/RWS_Tarot_20_Judgement.jpg",
+      "license": "Public domain",
+      "bytes": 265546
+    },
+    {
+      "id": "major-21",
+      "num": 21,
+      "en": "The World",
+      "source": "RWS_Tarot_21_World.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/ff/RWS_Tarot_21_World.jpg",
+      "license": "Public domain",
+      "bytes": 266872
+    }
+  ]
+}
