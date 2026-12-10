@@ -464,7 +464,11 @@
           });
         });
         w.querySelector('#sc-copy').addEventListener('click', function () {
-          ui.copyText(textOf(data)).then(function (ok) { ui.toast(ok ? (T('common.copy')) : 'Copy not supported'); });
+          ui.copyText(textOf(data)).then(function (ok) {
+            var no = T('match.copyUnsupported');
+            if (no === 'match.copyUnsupported') no = '복사를 지원하지 않는 브라우저입니다';
+            ui.toast(ok ? T('common.copy') : no);
+          });
         });
 
         if (opts.autoShare) {

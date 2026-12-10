@@ -144,6 +144,7 @@
         refunded: ['premium.pass.errRefund', '환불된 결제의 키입니다.'],
         expired: ['premium.pass.errExpired', '이용 기간이 끝난 이용권이에요. 다시 구매해 주세요.'],
         invalid: ['premium.pass.errInvalid', '유효하지 않은 키입니다.'],
+        network: ['premium.pass.errNetwork', '키를 확인하지 못했어요. 잠시 후 다시 시도해 주세요.'],
         browser: ['premium.pass.errBrowser', '이 브라우저에서는 확인할 수 없습니다.']
       }[code] || null;
       var hit = byCode;

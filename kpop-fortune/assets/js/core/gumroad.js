@@ -118,6 +118,9 @@
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
       body: body.toString()
+    }).catch(function () {
+      /* 네트워크 단절·차단 → 사용자 문구로 바꿉니다(원문 오류 노출 금지). */
+      throw err('network', '키를 확인하지 못했어요. 잠시 후 다시 시도해 주세요.');
     }).then(function (res) {
       return res.json().catch(function () { return { success: false }; }).then(function (json) {
         if (!res.ok || !json || !json.success) throw err('invalid', '유효하지 않은 키입니다.');

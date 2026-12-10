@@ -29,8 +29,8 @@
     var cnt = document.getElementById('idol-count-line');
     if (cnt) cnt.textContent = T('idols.count', { n: st.active, g: st.groups }, st.active + '명의 아이돌 · 그룹 ' + st.groups + '개');
   }
-  document.addEventListener('kpf:lang', function () { refreshHeaderLine(); renderGroupChips(); render(); });
-  document.addEventListener('kpf:rerender', function () { refreshHeaderLine(); renderGroupChips(); render(); });
+  document.addEventListener('kpf:lang', function () { if (!D) return; refreshHeaderLine(); renderGroupChips(); render(); });
+  document.addEventListener('kpf:rerender', function () { if (!D) return; refreshHeaderLine(); renderGroupChips(); render(); });
 
   function groupsWithCount() {
     return KPF.data.groupsWithCounts();
