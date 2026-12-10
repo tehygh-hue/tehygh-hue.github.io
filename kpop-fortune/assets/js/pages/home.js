@@ -11,6 +11,14 @@
   var dg = SJ.dayGanji(today);
   var ym = SJ.yearMonthGanji(today);
   var weekday = ['일', '월', '화', '수', '목', '금', '토'][today.date.getDay()];
+  /* 요일 이름은 화면 언어로 — 한국어가 아니면 Intl 약어(Thu 등) */
+  function weekdayLabel() {
+    if (I18N.current() === 'ko') return weekday;
+    try {
+      var d = new Date(Date.UTC(2024, 0, 7 + today.date.getDay())); /* 2024-01-07 = 일요일 */
+      return new Intl.DateTimeFormat(I18N.locale(), { weekday: 'short', timeZone: 'UTC' }).format(d);
+    } catch (e) { return weekday; }
+  }
 
   /* ---------- 오늘의 일진 ---------- */
   function renderStrip() {
@@ -31,7 +39,7 @@
       '<div class="iljin">' +
       '<div class="iljin-ganji">' + ui.escapeHtml(ganji) + '</div>' +
       '<div class="iljin-body">' +
-      '<b>' + ui.escapeHtml(T('home.iljin.today', { m: today.m, d: today.d }, today.m + '월 ' + today.d + '일 (' + weekday + ') 오늘의 기운')) + '</b>' +
+      '<b>' + ui.escapeHtml(T('home.iljin.today', { m: today.m, d: today.d, w: weekdayLabel() }, today.m + '월 ' + today.d + '일 (' + weekday + ') 오늘의 기운')) + '</b>' +
       '<span>' + ui.escapeHtml(extra) + '</span>' +
       '</div>' +
       '<a class="iljin-go" href="fortune.html">' + ui.escapeHtml(T('home.iljin.go', null, '운세 →')) + '</a>' +

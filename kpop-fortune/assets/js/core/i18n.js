@@ -438,6 +438,16 @@
     { id: 'nMonthLabel', re: /^(\d+)월$/ },
     { id: 'nMonthLine', re: /^(\d+)월은 (.+)$/ }
   ];
+  var KO_WEEKDAY = { '일': 0, '월': 1, '화': 2, '수': 3, '목': 4, '금': 5, '토': 6 };
+  /* 패턴이 잡아낸 한국어 요일 문자를 현재 언어의 요일 표기로 바꿉니다. */
+  function localizeWeekday(v) {
+    if (typeof v !== 'string' || v.length !== 1 || KO_WEEKDAY[v] === undefined) return v;
+    if (lang === 'ko') return v;
+    try {
+      var d = new Date(Date.UTC(2024, 0, 7 + KO_WEEKDAY[v])); /* 2024-01-07 = 일요일 */
+      return new Intl.DateTimeFormat(locale(), { weekday: 'short', timeZone: 'UTC' }).format(d);
+    } catch (e) { return v; }
+  }
   function patternText(key) {
     if (lang === 'ko') return undefined;
     for (var i = 0; i < PATTERNS.length; i++) {
@@ -446,7 +456,10 @@
       if (!m) continue;
       var tpl = t('pat.' + p.id);
       if (tpl === 'pat.' + p.id) continue;
-      return String(tpl).replace(/\{(\d+)\}/g, function (_, n) { return m[Number(n)] !== undefined ? m[Number(n)] : ''; });
+      return String(tpl).replace(/\{(\d+)\}/g, function (_, n) {
+        var v = m[Number(n)];
+        return v !== undefined ? localizeWeekday(v) : '';
+      });
     }
     return undefined;
   }
