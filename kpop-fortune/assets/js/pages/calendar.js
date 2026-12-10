@@ -10,7 +10,8 @@
   var state = { group: 'all', favOnly: true, days: 60 };
 
   KPF.data.load().then(render);
-  document.addEventListener('kpf:lang', render);
+  /* 언어 전환 이벤트는 데이터 로드보다 먼저 올 수 있어, 데이터가 없으면 건너뜁니다. */
+  document.addEventListener('kpf:lang', function () { if (KPF.data.get()) render(); });
   document.addEventListener('kpf:rerender', function () { if (KPF.data.get()) render(); });
 
   function events() {
@@ -25,7 +26,7 @@
       var d = nextOccurrence(p.m, p.d);
       if (d.days <= state.days) list.push({ type: 'birth', m: m, label: '생일', month: p.m, day: p.d, d: d });
     });
-    var groups = KPF.data.get().groups;
+    var groups = (KPF.data.get() || {}).groups || [];
     groups.forEach(function (g) {
       if (state.group !== 'all' && g.id !== state.group) return;
       if (state.favOnly && !S.favorites().some(function (id) { var m = KPF.data.member(id); return m && m.group === g.id; })) return;
@@ -52,6 +53,7 @@
   }
 
   function render() {
+    if (!KPF.data.get()) return;
     var list = events();
     var groups = KPF.data.groupsWithCounts();
     var favs = S.favorites();
