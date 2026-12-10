@@ -80,9 +80,9 @@
 
   function bg(ctx, w, h) {
     var g = ctx.createLinearGradient(0, 0, w, h);
-    g.addColorStop(0, '#140B26');
-    g.addColorStop(0.55, '#0B0816');
-    g.addColorStop(1, '#240D2B');
+    g.addColorStop(0, '#0B111A');
+    g.addColorStop(0.55, '#070A10');
+    g.addColorStop(1, '#141C29');
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, w, h);
     for (var i = 0; i < 170; i++) {
@@ -94,9 +94,9 @@
     }
     ctx.globalAlpha = 1;
     var aura = ctx.createRadialGradient(w / 2, h * 0.36, 60, w / 2, h * 0.36, w * 0.85);
-    aura.addColorStop(0, 'rgba(124,58,237,0.42)');
-    aura.addColorStop(0.6, 'rgba(236,72,153,0.12)');
-    aura.addColorStop(1, 'rgba(11,8,22,0)');
+    aura.addColorStop(0, 'rgba(201,162,74,0.38)');
+    aura.addColorStop(0.6, 'rgba(185,132,104,0.14)');
+    aura.addColorStop(1, 'rgba(5,8,13,0)');
     ctx.fillStyle = aura;
     ctx.fillRect(0, 0, w, h);
   }
@@ -128,7 +128,7 @@
 
   function frame(ctx, w, h, lucky) {
     if (!lucky) return;
-    ctx.strokeStyle = '#FBBF24';
+    ctx.strokeStyle = '#EBD3A6';
     ctx.lineWidth = 8;
     roundRect(ctx, 20, 20, w - 40, h - 40, 36);
     ctx.stroke();
@@ -153,7 +153,7 @@
     ctx.font = '700 42px ' + FONT;
     ctx.fillText(String(d.title || '오늘의 타로'), w / 2, 236);
     if (d.question) {
-      ctx.fillStyle = 'rgba(233,227,255,0.7)';
+      ctx.fillStyle = 'rgba(240,228,206,0.7)';
       ctx.font = '500 26px ' + FONT;
       ctx.fillText('Q. ' + String(d.question).slice(0, 34), w / 2, 278);
     }
@@ -175,8 +175,8 @@
         ctx.drawImage(img, x + (cw - img.width * s) / 2, y0 + (ch - img.height * s) / 2, img.width * s, img.height * s);
       } else {
         var g = ctx.createLinearGradient(x, y0, x + cw, y0 + ch);
-        g.addColorStop(0, '#241338');
-        g.addColorStop(1, '#3A1240');
+        g.addColorStop(0, '#121A26');
+        g.addColorStop(1, '#16202E');
         ctx.fillStyle = g;
         ctx.fillRect(x, y0, cw, ch);
         ctx.fillStyle = 'rgba(255,255,255,0.9)';
@@ -188,9 +188,9 @@
         ctx.fillText(String(c.num || ''), x + cw / 2, y0 + ch / 2 + 40);
       }
       if (c.reversed) {
-        ctx.fillStyle = 'rgba(11,8,22,0.55)';
+        ctx.fillStyle = 'rgba(5,8,13,0.55)';
         ctx.fillRect(x, y0 + ch - 46, cw, 46);
-        ctx.fillStyle = '#FCA5A5';
+        ctx.fillStyle = '#D9B4A8';
         ctx.font = '700 20px ' + FONT;
         ctx.textAlign = 'center';
         ctx.fillText('역방향', x + cw / 2, y0 + ch - 15);
@@ -213,7 +213,7 @@
     var ty = y0 + ch + (n > 1 ? 74 : 92);
     if (d.question) {
       ctx.textAlign = 'center';
-      ctx.fillStyle = 'rgba(233,227,255,0.86)';
+      ctx.fillStyle = 'rgba(240,228,206,0.86)';
       ctx.font = '600 28px ' + FONT;
       ctx.fillText('Q. ' + String(d.question).slice(0, 30), w / 2, ty - 30);
     }
@@ -234,8 +234,8 @@
     ctx.strokeStyle = 'rgba(255,255,255,0.1)';
     ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
     var grad = ctx.createLinearGradient(cx - R, cy - R, cx + R, cy + R);
-    grad.addColorStop(0, '#7C3AED');
-    grad.addColorStop(1, '#EC4899');
+    grad.addColorStop(0, '#C9A24A');
+    grad.addColorStop(1, '#C98F6E');
     ctx.strokeStyle = grad;
     ctx.lineCap = 'round';
     ctx.beginPath();
@@ -275,8 +275,8 @@
     ctx.strokeStyle = 'rgba(255,255,255,0.1)';
     ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
     var grad = ctx.createLinearGradient(cx - R, cy - R, cx + R, cy + R);
-    grad.addColorStop(0, '#A78BFA');
-    grad.addColorStop(1, '#EC4899');
+    grad.addColorStop(0, '#D9C08A');
+    grad.addColorStop(1, '#C98F6E');
     ctx.strokeStyle = grad;
     ctx.lineCap = 'round';
     ctx.beginPath();
@@ -308,7 +308,7 @@
       ctx.fillStyle = 'rgba(255,255,255,0.6)';
       ctx.font = '600 24px ' + FONT;
       ctx.fillText(s.label, x + bw / 2, 1004);
-      ctx.fillStyle = '#F9A8D4';
+      ctx.fillStyle = '#EBD3A6';
       ctx.font = '800 46px ' + FONT;
       ctx.fillText(String(s.value), x + bw / 2, 1066);
     });

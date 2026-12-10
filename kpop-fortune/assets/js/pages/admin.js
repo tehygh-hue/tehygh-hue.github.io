@@ -308,7 +308,7 @@
         '<div class="field"><label>한글명</label><input id="g-nameKo" value="' + ui.escapeHtml(g ? g.nameKo : '') + '"></div>' +
         '<div class="field-row">' +
         '<div class="field"><label>데뷔일</label><input id="g-debut" type="date" value="' + (g ? g.debut : '') + '"></div>' +
-        '<div class="field"><label>색상</label><input id="g-color" type="color" value="' + (g ? g.color : '#7C3AED') + '" style="height:44px"></div>' +
+        '<div class="field"><label>색상</label><input id="g-color" type="color" value="' + (g ? g.color : '#C9A24A') + '" style="height:44px"></div>' +
         '</div>' +
         '<div class="field"><label>소속사</label><input id="g-agency" value="' + ui.escapeHtml(g ? g.agency : '') + '"></div>' +
         '<div class="field"><label>팬덤</label><input id="g-fandom" value="' + ui.escapeHtml(g ? g.fandom : '') + '"></div>' +

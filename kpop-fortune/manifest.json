@@ -8,9 +8,12 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0B0816",
-  "theme_color": "#0B0816",
-  "categories": ["entertainment", "lifestyle"],
+  "background_color": "#080B12",
+  "theme_color": "#080B12",
+  "categories": [
+    "entertainment",
+    "lifestyle"
+  ],
   "icons": [
     {
       "src": "assets/img/favicon.svg",
@@ -26,8 +29,20 @@
     }
   ],
   "shortcuts": [
-    { "name": "오늘의 운세", "url": "./fortune.html", "description": "오늘의 기운과 8개 카테고리" },
-    { "name": "무료 타로", "url": "./tarot.html", "description": "하루 1장 무료 타로" },
-    { "name": "타로 도감", "url": "./dex.html", "description": "모은 카드와 완성률" }
+    {
+      "name": "오늘의 운세",
+      "url": "./fortune.html",
+      "description": "오늘의 기운과 8개 카테고리"
+    },
+    {
+      "name": "무료 타로",
+      "url": "./tarot.html",
+      "description": "하루 1장 무료 타로"
+    },
+    {
+      "name": "타로 도감",
+      "url": "./dex.html",
+      "description": "모은 카드와 완성률"
+    }
   ]
 }

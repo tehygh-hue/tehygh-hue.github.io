@@ -333,8 +333,7 @@
       '<div class="card mt12 center shuffle-card">' +
       '<div class="shuffle-deck" id="deckstack" aria-hidden="true">' +
       '<span class="sd-glow"></span>' +
-      '<div class="pile pile-a">' + Array.from({ length: 4 }).map(function () { return '<span class="deck-back"></span>'; }).join('') + '</div>' +
-      '<div class="pile pile-b">' + Array.from({ length: 4 }).map(function () { return '<span class="deck-back"></span>'; }).join('') + '</div>' +
+      '<div class="sh-fan" id="shfan">' + shuffleStackHtml() + '</div>' +
       '<span class="sd-ripple r1"></span><span class="sd-ripple r2"></span><span class="sd-ripple r3"></span>' +
       '</div>' +
       '<h3 style="margin:16px 0 4px;font-size:16px">' + t('tarot.step.shuffle') + '</h3>' +
@@ -356,7 +355,7 @@
       active = true;
       e.preventDefault && e.preventDefault();
       holdStart = Date.now();
-      stack.classList.add('shuffling');
+      stack.classList.add('run');
       SFX.play('shuffle');
       hint.textContent = TU('shuffling');
       holdTimer = setInterval(function () {
@@ -371,7 +370,7 @@
       var held = Date.now() - holdStart;
       if (held < 1200) {
         clearInterval(holdTimer);
-        stack.classList.remove('shuffling');
+        stack.classList.remove('run');
         fill.style.width = '0%';
         hint.textContent = TU('holdMore');
         return;
@@ -385,16 +384,38 @@
       clearInterval(holdTimer);
       fill.style.width = '100%';
       /* 3D 교차 셔플 → 스택 합치기 → 3단 리플 → 금빛 글로우 */
-      stack.classList.remove('shuffling');
+      stack.classList.remove('run');
       stack.classList.add('done');
       SFX.play('pick');
-      setTimeout(function () { startPick(); }, reduceMotion ? 120 : 900);
+      setTimeout(function () { startPick(); }, reduceMotion ? 120 : 1060);
     }
 
     ['pointerdown', 'touchstart'].forEach(function (ev) { hold.addEventListener(ev, startHold, { passive: false }); });
     ['pointerup', 'pointerleave', 'pointercancel', 'touchend'].forEach(function (ev) { hold.addEventListener(ev, endHold); });
     hold.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') startHold(e); });
     hold.addEventListener('keyup', function (e) { if (e.key === 'Enter' || e.key === ' ') endHold(); });
+  }
+
+  /* 셔플 스택: 카드 16장. 반으로 갈라 리플 → 교차 → 컷 → 부채꼴로 펼침 */
+  var SH_COUNT = 16;
+  function shuffleStackHtml() {
+    var out = '';
+    for (var i = 0; i < SH_COUNT; i++) {
+      var mid = (SH_COUNT - 1) / 2;
+      var t = (i - mid) / mid;                 /* -1 ~ 1 */
+      var sx = (i % 2 === 0 ? -1 : 1) * (22 + (i % 4) * 5);   /* 리플용 좌우 시작점 */
+      var sr = (i % 2 === 0 ? -1 : 1) * (8 + (i % 3) * 1.6);  /* 리플 기울기 */
+      var mx = (i % 2 === 0 ? 1 : -1) * (10 + (i % 3) * 4);   /* 교차 이동 */
+      var fa = t * 34;                                        /* 부채꼴 각도 */
+      var fx = Math.sin(fa * Math.PI / 180) * 150;            /* 호(arc) x */
+      var fy = (1 - Math.cos(fa * Math.PI / 180)) * 150 * 0.62 - 6;
+      var dz = i * 0.5;
+      out += '<span class="sh-card" style="' +
+        '--i:' + i + ';--sx:' + sx.toFixed(1) + 'px;--sr:' + sr.toFixed(1) + 'deg;--mx:' + mx.toFixed(1) + 'px;' +
+        '--fa:' + fa.toFixed(1) + 'deg;--fx:' + fx.toFixed(1) + 'px;--fy:' + fy.toFixed(1) + 'px;--dz:' + dz.toFixed(1) + 'px;' +
+        '--d:' + (i * 34) + 'ms;--fd:' + (Math.abs(t) * 90).toFixed(0) + 'ms"></span>';
+    }
+    return out;
   }
 
   function startPick() {

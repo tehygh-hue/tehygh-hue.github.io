@@ -115,7 +115,7 @@
       '</div>' +
       '</div>' +
 
-      '<div class="card mt12" style="background:linear-gradient(150deg,rgba(236,72,153,.14),rgba(124,58,237,.10));border-color:rgba(236,72,153,.32)">' +
+      '<div class="card mt12" style="background:linear-gradient(150deg,rgba(185,132,104,.16),rgba(201,162,74,.10));border-color:rgba(185,132,104,.30)">' +
       '<div class="row" style="align-items:flex-start;gap:10px">' +
       '<div style="font-size:18px">💬</div>' +
       '<div class="grow"><div class="tiny muted">' + ui.escapeHtml(T('match.idolMsgNote', null, 'AI가 상상한 응원 메시지 · 본인과 무관')) + '</div>' +
@@ -247,7 +247,7 @@
     return '<div class="score-wrap"><div class="score-ring">' +
       '<svg width="190" height="190" viewBox="0 0 190 190">' +
       '<defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">' +
-      '<stop offset="0%" stop-color="#A78BFA"/><stop offset="55%" stop-color="#7C3AED"/><stop offset="100%" stop-color="#EC4899"/>' +
+      '<stop offset="0%" stop-color="#D9C08A"/><stop offset="55%" stop-color="#C9A24A"/><stop offset="100%" stop-color="#C98F6E"/>' +
       '</linearGradient></defs>' +
       '<circle cx="95" cy="95" r="' + R + '" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="13"/>' +
       '<circle cx="95" cy="95" r="' + R + '" fill="none" stroke="url(#ringGrad)" stroke-width="13" stroke-linecap="round" ' +
@@ -304,11 +304,11 @@
     var last = vals[vals.length - 1], prev = vals[vals.length - 2];
     var diff = last - prev;
     host.innerHTML = '<div class="section-head"><h2>' + ui.escapeHtml(T('match.historyTitle', null, '궁합 점수 변화')) + '</h2>' +
-      '<span class="tiny" style="color:' + (diff >= 0 ? '#6EE7B7' : '#FCA5A5') + '">' +
+      '<span class="tiny" style="color:' + (diff >= 0 ? '#9FBFAE' : '#D9B4A8') + '">' +
       (diff >= 0 ? '▲ +' : '▼ ') + ui.escapeHtml(T('common.score', { n: diff }, diff + '점')) + '</span></div>' +
       '<div class="card tight">' +
       '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" height="80" preserveAspectRatio="none">' +
-      '<polyline points="' + pts + '" fill="none" stroke="#EC4899" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>' +
+      '<polyline points="' + pts + '" fill="none" stroke="#C98F6E" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>' +
       '</svg>' +
       '<div class="row between tiny muted mt8"><span>' + series[0].date.slice(5) + ' ' + ui.escapeHtml(T('common.score', { n: series[0].score }, series[0].score + '점')) + '</span>' +
       '<span>' + series[series.length - 1].date.slice(5) + ' ' + ui.escapeHtml(T('common.score', { n: last }, last + '점')) + '</span></div>' +

@@ -45,7 +45,7 @@
           '<div class="rank-no">' + (i + 1) + '</div>' +
           '<div class="grow"><div class="row between"><b style="font-size:13.5px">' + ui.escapeHtml(r.g.name) + '</b>' +
           '<span class="tiny muted">' + ui.escapeHtml(r.g.fandom || '') + '</span></div>' +
-          '<div class="rank-bar mt8"><i style="width:' + (r.avg || 0) + '%;background:linear-gradient(90deg,' + (r.g.color || '#7C3AED') + ', #EC4899)"></i></div></div>' +
+          '<div class="rank-bar mt8"><i style="width:' + (r.avg || 0) + '%;background:linear-gradient(90deg,' + (r.g.color || '#C9A24A') + ', #C98F6E)"></i></div></div>' +
           '<div class="rank-score"><b>' + (r.avg || '-') + '</b><span class="tiny muted">' + ui.escapeHtml(T('common.peopleN', { n: r.fans }, r.fans + '명')) + '</span></div>' +
           '</div>';
       }).join('') +

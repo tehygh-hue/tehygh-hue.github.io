@@ -68,8 +68,8 @@
 
   var ELEMENTS = ['목', '화', '토', '금', '수'];
   var ELEMENTS_HANJA = ['木', '火', '土', '金', '水'];
-  var ELEM_COLOR = { 목: '#34D399', 화: '#F87171', 토: '#FBBF24', 금: '#E5E7EB', 수: '#60A5FA' };
-  var ELEM_HEX = ['#34D399', '#F87171', '#FBBF24', '#E5E7EB', '#60A5FA'];
+  var ELEM_COLOR = { 목: '#9FB39B', 화: '#B98074', 토: '#EBD3A6', 금: '#DCD6CA', 수: '#8FA6C0' };
+  var ELEM_HEX = ['#9FB39B', '#B98074', '#EBD3A6', '#DCD6CA', '#8FA6C0'];
   var STEM_ELEM = [0, 0, 1, 1, 2, 2, 3, 3, 4, 4];
   var BRANCH_ELEM = [4, 2, 0, 0, 2, 1, 1, 2, 3, 3, 2, 4];
 

@@ -53,13 +53,13 @@
   function normalizeIdols(raw) {
     var list = Array.isArray(raw) ? raw : (raw && raw.members) || [];
     var groupsRaw = (!Array.isArray(raw) && raw && raw.groups) || [];
-    var palette = ['#7C3AED', '#EC4899', '#F59E0B', '#38BDF8', '#EF4444', '#A78BFA', '#F472B6', '#34D399', '#FBBF24', '#14B8A6', '#818CF8', '#F97316', '#0EA5E9', '#D946EF', '#84CC16', '#FB7185'];
+    var palette = ['#C9A24A', '#C98F6E', '#8FA3B8', '#5F7FA8', '#B4796C', '#E0C089', '#7E8FA6', '#9FB39B', '#D8B36A', '#6E8C93', '#A8B6C8', '#CBB07C', '#4E6A93', '#D2A98F', '#8E9E7A', '#DBA99B'];
 
     var groups = groupsRaw.map(function (g) {
       return {
         id: g.id || slug(g.name),
         name: g.name || g.id, nameKo: g.nameKo || g.name || g.id,
-        debut: g.debut || '', agency: g.agency || '', color: g.color || '#7C3AED',
+        debut: g.debut || '', agency: g.agency || '', color: g.color || '#C9A24A',
         fandom: g.fandom || '', tags: g.tags || [],
         generation: g.generation || '', active: g.active !== false
       };

@@ -142,7 +142,7 @@
     return '<section class="section"><div class="section-head"><h2>' + ui.escapeHtml(T('favorites.historyTitle', null, '점수 변화 기록')) + '</h2>' +
       '<span class="tiny muted">' + ui.escapeHtml(r.m.name) + '</span></div>' +
       '<div class="card tight"><svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" height="90" preserveAspectRatio="none">' +
-      '<polyline points="' + pts + '" fill="none" stroke="#EC4899" stroke-width="2.5" stroke-linejoin="round"/></svg>' +
+      '<polyline points="' + pts + '" fill="none" stroke="#C98F6E" stroke-width="2.5" stroke-linejoin="round"/></svg>' +
       '<div class="row between tiny muted mt8"><span>' + series[0].date.slice(5) + ' · ' + ui.escapeHtml(T('common.score', { n: series[0].score }, series[0].score + '점')) + '</span>' +
       '<span>' + series[series.length - 1].date.slice(5) + ' · ' + ui.escapeHtml(T('common.score', { n: series[vals.length - 1] }, series[vals.length - 1] + '점')) + '</span></div>' +
       '</div></section>';

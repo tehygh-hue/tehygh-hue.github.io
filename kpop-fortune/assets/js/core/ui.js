@@ -102,7 +102,7 @@
       var root = document.documentElement.style;
       root.setProperty('--violet', g.color);
       root.setProperty('--violet-2', mix(g.color, '#ffffff', 0.38));
-      root.setProperty('--pink', mix(g.color, '#EC4899', 0.4));
+      root.setProperty('--pink', mix(g.color, '#C98F6E', 0.4));
       root.setProperty('--pink-2', mix(g.color, '#ffffff', 0.62));
       root.setProperty('--accent', g.color);
       root.setProperty('--accent-rgb', hexToRgb(g.color).join(', '));
@@ -194,8 +194,8 @@
       '<defs>' +
       '<linearGradient id="g' + id + '" x1="0" y1="0" x2="1" y2="1">' +
       '<stop offset="0%" stop-color="' + color + '" stop-opacity="0.95"/>' +
-      '<stop offset="55%" stop-color="#EC4899" stop-opacity="0.55"/>' +
-      '<stop offset="100%" stop-color="#0B0816" stop-opacity="0.95"/>' +
+      '<stop offset="55%" stop-color="#C98F6E" stop-opacity="0.55"/>' +
+      '<stop offset="100%" stop-color="#070A10" stop-opacity="0.95"/>' +
       '</linearGradient>' +
       '<radialGradient id="r' + id + '" cx="50%" cy="18%" r="72%">' +
       '<stop offset="0%" stop-color="#ffffff" stop-opacity="0.35"/>' +
@@ -217,7 +217,7 @@
     var full = size === 'full';
     size = full ? 100 : (size || 72);
     var m = member || {};
-    var color = groupColor || '#7C3AED';
+    var color = groupColor || '#C9A24A';
     /* 그룹 강조색(응원봉 테마·이니셜 아바타) — Phase 3-1 / 5-4 */
     if (!groupColor && m.group && global.KPF.data && global.KPF.data.group) {
       try {
@@ -490,9 +490,9 @@
     var ctx = c.getContext('2d');
 
     var bg = ctx.createLinearGradient(0, 0, W, H);
-    bg.addColorStop(0, '#140B26');
-    bg.addColorStop(0.55, '#0B0816');
-    bg.addColorStop(1, '#240D2B');
+    bg.addColorStop(0, '#0B111A');
+    bg.addColorStop(0.55, '#070A10');
+    bg.addColorStop(1, '#141C29');
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, W, H);
 
@@ -508,9 +508,9 @@
 
     var cy = story ? 640 : 470;
     var aura = ctx.createRadialGradient(W / 2, cy, 60, W / 2, cy, 560);
-    aura.addColorStop(0, 'rgba(124,58,237,0.55)');
-    aura.addColorStop(0.55, 'rgba(236,72,153,0.16)');
-    aura.addColorStop(1, 'rgba(11,8,22,0)');
+    aura.addColorStop(0, 'rgba(201,162,74,0.5)');
+    aura.addColorStop(0.55, 'rgba(185,132,104,0.16)');
+    aura.addColorStop(1, 'rgba(5,8,13,0)');
     ctx.fillStyle = aura;
     ctx.fillRect(0, 0, W, H);
 
@@ -524,7 +524,7 @@
     ctx.fillText(data.date + ' 기준', W / 2, story ? 214 : 180);
 
     if (data.badge) {
-      ctx.fillStyle = 'rgba(236,72,153,0.9)';
+      ctx.fillStyle = 'rgba(185,132,104,0.9)';
       ctx.font = '800 34px ' + FONT;
       ctx.fillText(data.badge, W / 2, story ? 274 : 236);
     }
@@ -535,8 +535,8 @@
     ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
 
     var grad = ctx.createLinearGradient(cx - R, cy - R, cx + R, cy + R);
-    grad.addColorStop(0, '#7C3AED');
-    grad.addColorStop(1, '#EC4899');
+    grad.addColorStop(0, '#C9A24A');
+    grad.addColorStop(1, '#C98F6E');
     ctx.strokeStyle = grad;
     ctx.lineCap = 'round';
     ctx.beginPath();
@@ -568,7 +568,7 @@
       ctx.fillStyle = 'rgba(255,255,255,0.6)';
       ctx.font = '600 26px ' + FONT;
       ctx.fillText(s.label, x + bw / 2, sy + 46);
-      ctx.fillStyle = '#F9A8D4';
+      ctx.fillStyle = '#EBD3A6';
       ctx.font = '800 52px ' + FONT;
       ctx.fillText(String(s.value), x + bw / 2, sy + 112);
     });

@@ -179,7 +179,7 @@
       '<span class="tag" style="color:var(--gold)">' + ui.escapeHtml(T('premium.betaLabel', null, C.val('beta.label', '베타 기간'))) + '</span>' +
       '</div>' +
 
-      '<div class="card" style="border-color:rgba(251,191,36,.42);background:linear-gradient(150deg,rgba(251,191,36,.15),rgba(236,72,153,.08))">' +
+      '<div class="card" style="border-color:rgba(251,191,36,.42);background:linear-gradient(150deg,rgba(251,191,36,.15),rgba(185,132,104,.10))">' +
       '<h2 style="margin:0 0 6px;font-size:17px;letter-spacing:-.02em">' + ui.escapeHtml(T('premium.betaTitle', null, '지금은 베타 · 별로 열어 보세요')) + '</h2>' +
       '<p class="small" style="margin:0;line-height:1.75">' +
       H('premium.betaDesc', null, '프리미엄 콘텐츠를 별(★)로 열 수 있어요. 별은 출석·공유·초대로 모입니다. 30일 이용권을 사면 30일 동안 모두 열립니다.') +
