@@ -1,47 +1,101 @@
 <!doctype html>
 <html lang="ko">
+<!-- ============================================================
+  K-STAR 사주 — index.html <head> 교체용 스니펫 (v20)
+  사용법: index.html의 <head>...</head> 전체를 이 블록으로 교체.
+  기존 내용(제목·설명·AdSense ID·17개 defer 스크립트)은 그대로 유지하고,
+  아래 4가지만 바꿨다:
+  1) @import 폰트 → <link> preload + preconnect
+  2) app-overrides.css 추가
+  3) OG/트위터 설명·hreflang·JSON-LD 추가
+  4) AdSense 스크립트를 head 끝으로 이동 (LCP 보호)
+  버전 쿼리: ?v=20261210-20 으로 통일. sw.js를 v20으로 올린 뒤 배포할 것.
+  ============================================================ -->
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>K-STAR 사주 — K-POP 아이돌 궁합 & AI 운세</title>
+  <title>K-STAR 사주 — K-POP 아이돌 궁합 &amp; AI 운세</title>
   <meta name="description" content="사주·명리학으로 계산하는 K-POP 아이돌 궁합과 오늘의 운세, 무료 타로, 정통 사주 리포트. 실제 만세력 엔진으로 오늘의 궁합 점수를 확인하세요.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://tehygh-hue.github.io/kpop-fortune/">
+  <link rel="alternate" hreflang="ko" href="https://tehygh-hue.github.io/kpop-fortune/">
+  <link rel="alternate" hreflang="en" href="https://tehygh-hue.github.io/kpop-fortune/?lang=en">
+  <link rel="alternate" hreflang="ja" href="https://tehygh-hue.github.io/kpop-fortune/?lang=ja">
+  <link rel="alternate" hreflang="id" href="https://tehygh-hue.github.io/kpop-fortune/?lang=id">
+  <link rel="alternate" hreflang="th" href="https://tehygh-hue.github.io/kpop-fortune/?lang=th">
+  <link rel="alternate" hreflang="es" href="https://tehygh-hue.github.io/kpop-fortune/?lang=es">
+  <link rel="alternate" hreflang="pt" href="https://tehygh-hue.github.io/kpop-fortune/?lang=pt">
+  <link rel="alternate" hreflang="zh-Hant" href="https://tehygh-hue.github.io/kpop-fortune/?lang=zh-Hant">
+  <link rel="alternate" hreflang="x-default" href="https://tehygh-hue.github.io/kpop-fortune/">
   <meta name="theme-color" content="#F2E9E2" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#080B12" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="K-STAR 사주 — K-POP 아이돌 궁합 & AI 운세">
+  <meta property="og:site_name" content="K-STAR 사주">
+  <meta property="og:title" content="K-STAR 사주 — K-POP 아이돌 궁합 &amp; AI 운세">
+  <meta property="og:description" content="생년월일만 입력하면 최애 아이돌과의 오늘 궁합 점수를 바로 확인. 무료 타로 1일 1장, 프리미엄 사주 베타 무료.">
   <meta property="og:url" content="https://tehygh-hue.github.io/kpop-fortune/">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="ja_JP">
   <meta property="og:image" content="https://tehygh-hue.github.io/kpop-fortune/assets/img/og.png?v=20261210">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:alt" content="K-STAR 사주 — K-POP 아이돌 궁합 &amp; AI 운세">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="K-STAR 사주 — K-POP 아이돌 궁합 &amp; AI 운세">
+  <meta name="twitter:description" content="생년월일만 입력하면 최애 아이돌과의 오늘 궁합 점수를 바로 확인. 무료 타로 1일 1장.">
   <meta name="twitter:image" content="https://tehygh-hue.github.io/kpop-fortune/assets/img/og.png?v=20261210">
-  <link rel="icon" href="assets/img/favicon.svg?v=202612101318" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=20261210-20" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/icon-192.png">
   <link rel="manifest" href="manifest.json">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="K-STAR 사주">
-    <meta name="google-adsense-account" content="ca-pub-4142537581424114">
+  <meta name="google-adsense-account" content="ca-pub-4142537581424114">
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
+  <link rel="preconnect" href="https://upload.wikimedia.org" crossorigin>
+  <link rel="preconnect" href="https://kstar-saju-api.kstar-saju.workers.dev" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@300;400;500&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@300;400;500&amp;display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@300;400;500&amp;display=swap"></noscript>
+  <link rel="preload" as="style" href="assets/css/app.css?v=20261210-20">
+  <link rel="stylesheet" href="assets/css/app.css?v=20261210-20">
+  <link rel="stylesheet" href="assets/css/app-overrides.css?v=20261210-20">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "K-STAR 사주",
+    "alternateName": "K-STAR Saju",
+    "url": "https://tehygh-hue.github.io/kpop-fortune/",
+    "applicationCategory": "EntertainmentApplication",
+    "operatingSystem": "Web",
+    "inLanguage": ["ko", "en", "ja", "id", "th", "es", "pt", "zh-Hant"],
+    "description": "사주·명리학으로 계산하는 K-POP 아이돌 궁합과 오늘의 운세, 무료 타로, 정통 사주 리포트.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "isAccessibleForFree": true
+  }
+  </script>
+  <script defer src="assets/js/core/guard.js?v=20261210-20"></script>
+  <script defer src="assets/js/core/config.js?v=20261210-20"></script>
+  <script defer src="assets/js/data/idols-default.js?v=20261210-20"></script>
+  <script defer src="assets/js/data/tarot-default.js?v=20261210-20"></script>
+  <script defer src="assets/js/core/astro.js?v=20261210-20"></script>
+  <script defer src="assets/js/engine/seed.js?v=20261210-20"></script>
+  <script defer src="assets/js/core/saju.js?v=20261210-20"></script>
+  <script defer src="assets/js/core/store.js?v=20261210-20"></script>
+  <script defer src="assets/js/engine/image-rotation.js?v=20261210-20"></script>
+  <script defer src="assets/js/core/data.js?v=20261210-20"></script>
+  <script defer src="assets/js/core/i18n.js?v=20261210-20"></script>
+  <script defer src="assets/js/core/api.js?v=20261210-20"></script>
+  <script defer src="assets/js/core/sync.js?v=20261210-20"></script>
+  <script defer src="assets/js/core/ui.js?v=20261210-20"></script>
+  <script defer src="assets/js/core/ads.js?v=20261210-20"></script>
+  <script defer src="assets/js/core/user.js?v=20261210-20"></script>
+  <script defer src="assets/js/pages/home.js?v=20261210-20"></script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4142537581424114" crossorigin="anonymous"></script>
-<link rel="stylesheet" href="assets/css/app.css?v=202612101318">
-  <script defer src="assets/js/core/guard.js?v=202612101318"></script>
-  <script defer src="assets/js/core/config.js?v=202612101318"></script>
-  <script defer src="assets/js/data/idols-default.js?v=202612101318"></script>
-  <script defer src="assets/js/data/tarot-default.js?v=202612101318"></script>
-  <script defer src="assets/js/core/astro.js?v=202612101318"></script>
-  <script defer src="assets/js/engine/seed.js?v=202612101318"></script>
-  <script defer src="assets/js/core/saju.js?v=202612101318"></script>
-  <script defer src="assets/js/core/store.js?v=202612101318"></script>
-  <script defer src="assets/js/engine/image-rotation.js?v=202612101318"></script>
-  <script defer src="assets/js/core/data.js?v=202612101318"></script>
-  <script defer src="assets/js/core/i18n.js?v=202612101318"></script>
-  <script defer src="assets/js/core/api.js?v=202612101318"></script>
-  <script defer src="assets/js/core/sync.js?v=202612101318"></script>
-  <script defer src="assets/js/core/ui.js?v=202612101318"></script>
-  <script defer src="assets/js/core/ads.js?v=202612101318"></script>
-  <script defer src="assets/js/core/user.js?v=202612101318"></script>
-  <script defer src="assets/js/pages/home.js?v=202612101318"></script>
 </head>
 <body>
 <div id="kpf-stars"></div>
