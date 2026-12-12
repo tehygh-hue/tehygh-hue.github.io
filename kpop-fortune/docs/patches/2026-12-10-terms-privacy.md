@@ -113,3 +113,27 @@ PY
 curl -s https://tehygh-hue.github.io/kpop-fortune/terms.html | grep -o "시행일: [^<]*"
 curl -s -o /dev/null -w "%{http_code}\n" https://tehygh-hue.github.io/kpop-fortune/credits.html
 ```
+
+## 9. 적용 완료 (2026-12-12)
+
+커밋 `e6c6f10`(1차) 으로 아래를 라이브에 반영했다.
+
+- `terms.html`·`privacy.html` 본문 교체 완료(v1.1, 시행일 2026-12-11) + `i18n/ko.json`·`en.json` 키 반영(다른 9개 언어는 en 폴백)
+- `credits.html` 배포(307장) + 15개 페이지 푸터에 `사진 출처` 링크·운영자 고지 줄(`footer.biz`)
+- `premium.js` 구매 버튼 아래 결제 전 고지(가격·1회 결제·청약철회 제한·미성년자 취소·문의·확인 문구)
+- `data/idols.json` `imageCredit` 307건을 실제 저작자·라이선스로 교체("Wikimedia Commons / Public" 0건, 사진 없는 50명은 빈 값)
+- `sitemap.xml`에 `credits.html`, `sw.js` 버전 `kpf-v21`(i18n 사전은 네트워크 우선으로 변경)
+
+### 사업자 정보는 어떻게 채웠나
+이용균님은 사업자등록·통신판매업 신고 번호를 준 적이 없어 **없는 번호를 만들어 넣지 않았다.**
+대신 지금 사실인 값만 넣었다 — 운영자 `이용균`, 서비스명(상호) `K-STAR 사주`, 문의·소비자 불만 처리 `tehygh@gmail.com`(영업일 3일),
+호스팅 GitHub Pages·Cloudflare, **유료 상품의 판매자·결제·영수증·세금은 Gumroad, Inc.**
+(약관 §9·푸터 `footer.biz`).
+**남은 것**: 사업자등록(간이과세 등)과 통신판매업 신고를 하면 상호·등록번호·신고번호·사업장 주소를 받아
+`terms.a9b`·`footer.biz`에 추가해야 한다(신고 면제면 신고번호만 빼고 나머지 표시).
+
+### 아직 안 한 것(대표 결정 필요)
+1. 구글 인증 CMP(동의 관리 플랫폼) — EU/UK/스위스 광고 노출 전 필요
+2. 1인칭 응원 메시지 252건 2인칭 치환
+3. 미성년 4명(치키타·에이나·이안·연) 연애 섹션 제외·아바타 전환
+4. 검로드 상품 설명에 가격·1회 결제·환불 3줄 추가(상품 페이지 쪽)

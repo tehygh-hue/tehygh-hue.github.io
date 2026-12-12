@@ -50,7 +50,9 @@
     "premium.pass.legalRefund": "결제·영수증·세금은 검로드(Gumroad)가 판매자로서 처리합니다. 콘텐츠를 열람하면 청약철회가 제한됩니다(전자상거래법 제17조 제2항). 열람 전 7일 이내에는 전액 환불됩니다.",
     "premium.pass.legalMinor": "미성년자가 법정대리인의 동의 없이 결제한 경우, 미성년자 본인 또는 법정대리인이 결제를 취소할 수 있습니다.",
     "premium.pass.legalContact": "환불·문의: tehygh@gmail.com (영업일 3일 이내 처리)",
-    "footer.biz": "상호 K-STAR 사주 · 운영 이용균 · 문의 tehygh@gmail.com · 유료 상품 판매자 Gumroad, Inc. · 호스팅 GitHub Pages / Cloudflare"
+    "footer.biz": "상호 K-STAR 사주 · 운영 이용균 · 문의 tehygh@gmail.com · 유료 상품 판매자 Gumroad, Inc. · 호스팅 GitHub Pages / Cloudflare",
+    "terms.a7t": "제7조 (지식재산권 및 사진 출처)",
+    "terms.a9t": "제9조 (사업자 정보 및 문의)"
   },
   "en": {
     "footer.credits": "Photo credits",
@@ -103,6 +105,8 @@
     "premium.pass.legalRefund": "Gumroad acts as merchant of record for payment, receipts, and taxes. Once you view the content, withdrawal is restricted (Korean e-commerce act, Art. 17(2)); within 7 days before viewing it is fully refundable.",
     "premium.pass.legalMinor": "If a minor pays without a legal guardian's consent, the minor or the guardian may cancel the payment.",
     "premium.pass.legalContact": "Refunds and questions: tehygh@gmail.com (handled within 3 business days)",
-    "footer.biz": "K-STAR Saju · Run by Lee Yong-gyun · tehygh@gmail.com · Paid pass seller: Gumroad, Inc. · Hosting GitHub Pages / Cloudflare"
+    "footer.biz": "K-STAR Saju · Run by Lee Yong-gyun · tehygh@gmail.com · Paid pass seller: Gumroad, Inc. · Hosting GitHub Pages / Cloudflare",
+    "terms.a7t": "Article 7 (Intellectual property and photo credits)",
+    "terms.a9t": "Article 9 (Operator information and contact)"
   }
 }

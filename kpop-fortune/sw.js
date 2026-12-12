@@ -9,7 +9,7 @@
  *
  * 이미지·자산이 바뀌면 VERSION을 올려 새 캐시를 만드세요.
  */
-var VERSION = 'kpf-v20';
+var VERSION = 'kpf-v21';
 var DECK_CACHE = 'kpf-tarot-v4';
 var SHELL_CACHE = 'kpf-shell-' + VERSION;
 var PREFIX = '/assets/tarot/';
@@ -113,6 +113,13 @@ self.addEventListener('fetch', function (event) {
   }
 
   if (req.mode === 'navigate' || (req.headers.get('accept') || '').indexOf('text/html') >= 0) {
+    event.respondWith(networkFirst(req));
+    return;
+  }
+
+  /* 약관·개인정보처리방침 문구는 i18n 사전이 우선하므로 사전은 항상 네트워크에서 먼저 받는다.
+     (캐시 우선이면 배포 직후 한 번은 옛 문구가 보인다.) */
+  if (url.pathname.indexOf('/i18n/') >= 0) {
     event.respondWith(networkFirst(req));
     return;
   }
