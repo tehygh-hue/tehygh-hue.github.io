@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-10",
+ "updated": "2026-12-12",
  "source": "Wikimedia Commons API (extmetadata)",
  "note": "idols.json imageUrl 의 실제 저작자·라이선스. CC BY 계열은 저작자 표시 + 라이선스 링크가 조건입니다.",
  "members": {
@@ -2751,12 +2751,12 @@
   },
   "solo-bibi": {
    "name": "비비",
-   "file": "Southern_dome_of_Bibi-Khanym_Mosque,_Samarkand,_Uzbekistan_(2025).jpg",
-   "author": "Petar Milošević",
-   "license": "CC BY-SA 4.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Southern_dome_of_Bibi-Khanym_Mosque,_Samarkand,_Uzbekistan_(2025).jpg",
-   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Southern_dome_of_Bibi-Khanym_Mosque%2C_Samarkand%2C_Uzbekistan_%282025%29.jpg/960px-Southern_dome_of_Bibi-Khanym_Mosque%2C_Samarkand%2C_Uzbekistan_%282025%29.jpg"
+   "file": "BIBI_in_June_2025_(cropped).jpg",
+   "author": "David Lee",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:BIBI_in_June_2025_(cropped).jpg",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/BIBI_in_June_2025_%28cropped%29.jpg/960px-BIBI_in_June_2025_%28cropped%29.jpg"
   },
   "newjeans-danielle": {
    "name": "다니엘",

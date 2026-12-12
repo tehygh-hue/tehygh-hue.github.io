@@ -1,6 +1,6 @@
 {
   "version": 4,
-  "updated": "2026-12-10",
+  "updated": "2026-12-12",
   "source": "자체 기본 데이터 + @leeyonggyun2 제공 데이터(2026-12-08) 병합",
   "note": "groups[].id 를 members[].group 이 참조합니다. name=활동명, nameKo=본명, nameEn=영문 활동명, id=그룹-영문. messages 는 AI가 상상한 팬 응원 문구이며 아이돌 본인의 발언이 아닙니다. | 2026-12-10: 나무위키 프로필 기준으로 MBTI 297명 재검증(mbtiSource=namu.wiki), 나머지는 mbtiEstimated=true(추정) 표기.",
   "schema": {
@@ -9736,9 +9736,9 @@
       "position": "솔로 아티스트",
       "mbti": "ENFP",
       "popularity": 87,
-      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Southern_dome_of_Bibi-Khanym_Mosque%2C_Samarkand%2C_Uzbekistan_%282025%29.jpg/960px-Southern_dome_of_Bibi-Khanym_Mosque%2C_Samarkand%2C_Uzbekistan_%282025%29.jpg",
-      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Southern_dome_of_Bibi-Khanym_Mosque%2C_Samarkand%2C_Uzbekistan_%282025%29.jpg/960px-Southern_dome_of_Bibi-Khanym_Mosque%2C_Samarkand%2C_Uzbekistan_%282025%29.jpg",
-      "imageCredit": "Petar Milošević · CC BY-SA 4.0 · Wikimedia Commons",
+      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/BIBI_in_June_2025_%28cropped%29.jpg/960px-BIBI_in_June_2025_%28cropped%29.jpg",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/BIBI_in_June_2025_%28cropped%29.jpg/960px-BIBI_in_June_2025_%28cropped%29.jpg",
+      "imageCredit": "David Lee · CC BY 4.0 · Wikimedia Commons",
       "tags": [],
       "messages": [
         "기분이 가라앉는 날엔 좋아하는 노래를 크게 틀어봐요. 제가 박자 맞출게요.",
