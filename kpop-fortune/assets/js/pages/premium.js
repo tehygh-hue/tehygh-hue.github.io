@@ -106,6 +106,14 @@
       '<p class="small muted" style="margin:0 0 10px;line-height:1.75">' + ui.escapeHtml(T('premium.pass.desc', null, '검로드에서 구매하면 라이선스 키가 발급됩니다. 키를 한 번 등록하면 30일 동안 모든 프리미엄 콘텐츠가 열립니다.')) + '</p>' +
       (expired ? '<p class="tiny" style="margin:0 0 10px;color:var(--rose);line-height:1.6">' + ui.escapeHtml(T('premium.pass.expired', { date: expired }, expired + '에 만료된 이용권이에요. 다시 구매하면 바로 열립니다.')) + '</p>' : '') +
       '<a class="btn primary block" id="pass-buy" href="' + ui.escapeHtml(g.buyUrl()) + '" target="_blank" rel="noopener">' + ui.escapeHtml(T('premium.pass.buy', null, '이용권 구매 · ₩4,900')) + '</a>' +
+      '<div class="tiny" style="margin:10px 0 0;line-height:1.8;color:var(--muted,#8b8b8b)">' +
+      ui.escapeHtml(T('premium.pass.legalPrice', null, '₩4,900 · 30일 · 1회 결제(자동 갱신 없음)')) + '<br>' +
+      ui.escapeHtml(T('premium.pass.legalRefund', null, '결제·영수증·세금은 검로드(Gumroad)가 판매자로서 처리합니다. 콘텐츠를 열람하면 청약철회가 제한됩니다(전자상거래법 제17조 제2항). 열람 전 7일 이내에는 전액 환불됩니다.')) + '<br>' +
+      ui.escapeHtml(T('premium.pass.legalMinor', null, '미성년자가 법정대리인의 동의 없이 결제한 경우, 미성년자 본인 또는 법정대리인이 결제를 취소할 수 있습니다.')) + '<br>' +
+      '<a href="terms.html#refund">' + ui.escapeHtml(T('footer.refund', null, '결제·환불')) + '</a> · ' +
+      ui.escapeHtml(T('premium.pass.legalContact', null, '환불·문의: tehygh@gmail.com (영업일 3일 이내 처리)')) + '<br>' +
+      ui.escapeHtml(T('premium.pass.legalConsent', null, '구매 버튼을 누르면 위 내용을 확인하고 동의한 것으로 봅니다.')) +
+      '</div>' +
       '<div class="tiny muted" style="margin:14px 0 6px">' + ui.escapeHtml(T('premium.pass.have', null, '이미 구매했다면')) + '</div>' +
       '<div class="row" style="gap:8px">' +
       '<input id="pass-key" class="input grow" type="text" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="' + ui.escapeHtml(T('premium.pass.keyPlaceholder', null, '라이선스 키 붙여넣기')) + '">' +
@@ -284,7 +292,7 @@
         var pl = S.PLANS[r[0]] || {};
         return '<tr><td>' + ui.escapeHtml(r[1]) + '</td><td class="num">' + ui.fmtWon(pl.price || 0) + '</td><td class="muted">' + r[2] + '</td></tr>';
       }).join('') + '</tbody></table>' +
-      '<p class="tiny muted" style="margin:10px 0;line-height:1.7">' + ui.escapeHtml(T('premium.refundNote', null, '결제 후 7일 이내·미열람 시 전액 환불, 구독은 1클릭 해지.')) + '<br>' + ui.escapeHtml(T('premium.contactLabel', null, '정식 오픈 전 문의:')) + ' ' +
+      '<p class="tiny muted" style="margin:10px 0;line-height:1.7">' + ui.escapeHtml(T('premium.refundNote', null, '결제 후 7일 이내·미열람 시 전액 환불, 이용권은 1회 결제(자동 갱신 없음).')) + '<br>' + ui.escapeHtml(T('premium.contactLabel', null, '정식 오픈 전 문의:')) + ' ' +
       (C.val('feedbackUrl', '') ? '<a href="' + ui.escapeHtml(C.val('feedbackUrl', '')) + '">' + ui.escapeHtml(T('premium.contactLink', null, '문의하기')) + '</a>' : ui.escapeHtml(T('premium.contactChannel', null, '사이트 문의 채널'))) + '</p>' +
       '<button class="btn block" id="checkout-soon" disabled>' + ui.escapeHtml(T('premium.checkoutSoon', null, '정식 오픈 시 결제 활성화')) + '</button>' +
       '</div></details>' +
