@@ -382,6 +382,10 @@
       if (!key) return;
       var html = el.getAttribute('data-i18n-html') === 'true';
       var text = t(key);
+      /* 사전에 없는 키를 그대로 쓰면 화면에 'footer.biz' 같은 키 이름이 노출된다.
+         (배포 직후 캐시된 옛 사전을 쓰는 동안 자주 발생)
+         이때는 HTML에 적힌 기본 문장을 그대로 둔다. */
+      if (text === key) return;
       if (html) el.innerHTML = text; else el.textContent = text;
     });
     Array.prototype.forEach.call(doc.querySelectorAll('[data-i18n-placeholder]'), function (el) {
