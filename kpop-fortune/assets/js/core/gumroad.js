@@ -1,5 +1,5 @@
 /* K-STAR × Gumroad — 프리미엄 30일 이용권 라이선스 검증
- * 상품: https://tehygh.gumroad.com/l/kstar-premium-30d (₩4,900 / 30일)
+ * 상품: https://tehygh2.gumroad.com/l/kstar-premium-30d (₩4,900 / 30일)
  * 검증 API는 인증 토큰 없이 product_id + license_key로 호출한다(CORS 허용 확인됨).
  *
  * v2 (중복 사용 방지)
@@ -14,11 +14,11 @@
   var KPF = global.KPF = global.KPF || {};
 
   /* 검로드 상품 편집 화면의 'API로 라이선스 검증' 값과 공개 상품 JSON의 product.id에서 확인한 값 (2026-12-10). */
-  var PRODUCT_ID = 'PIFnsN7FPu8Hzyx4-2gy1w==';
+  var PRODUCT_ID = 'dToZietWphiapwW1N_dlkQ==';
   var API = 'https://api.gumroad.com/v2/licenses/verify';
   var STORE_KEY = 'kpf_gumroad_license';
   var DEVICE_KEY = 'kpf_device_id';
-  var BUY_URL = 'https://tehygh.gumroad.com/l/kstar-premium-30d';
+  var BUY_URL = 'https://tehygh2.gumroad.com/l/kstar-premium-30d';
   var PASS_DAYS = 30;
 
   function err(code, msg) {
