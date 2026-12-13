@@ -8,8 +8,8 @@
 (function (global) {
   'use strict';
 
-  var PUB = 'ca-pub-4142537581424114';
-  var CLIENT = 'ca-pub-4142537581424114';
+  var PUB = 'ca-pub-3477111414429095';
+  var CLIENT = 'ca-pub-3477111414429095';
 
   function cfgVal(key, def) {
     try {
