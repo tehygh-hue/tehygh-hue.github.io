@@ -1,7 +1,7 @@
 # 프리미엄 이용권(검로드) 연동 메모
 
 ## 상품
-- URL: https://tehygh.gumroad.com/l/kstar-premium-30d
+- URL: https://tehygh2.gumroad.com/l/kstar-premium-30d
 - 가격: ₩4,900 / 30일
 - 상품 ID(라이선스 검증용): `PIFnsN7FPu8Hzyx4-2gy1w==`
   - 2026-12-10 검로드 편집 화면의 "API로 라이선스 검증" 값과 공개 상품 JSON(`product.id`)에서 재확인했습니다.
