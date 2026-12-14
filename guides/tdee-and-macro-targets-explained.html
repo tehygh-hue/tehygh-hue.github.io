@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TDEE and macro targets explained honestly — Mifflin-St Jeor, activity factors, protein per kg</title>
+<meta name="description" content="What TDEE actually estimates, how the Mifflin-St Jeor and Katch-McArdle equations differ, what each activity multiplier claims, and how to turn a calorie figure into grams of protein, fat and carbohydrate — with a full worked example.">
+<link rel="canonical" href="https://tehygh-hue.github.io/guides/tdee-and-macro-targets-explained.html">
+<meta name="theme-color" content="#0f172a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3477111414429095" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article",
+ "headline":"TDEE and macro targets explained honestly",
+ "datePublished":"2026-12-14","dateModified":"2026-12-14",
+ "author":{"@type":"Person","name":"tehygh"},"publisher":{"@type":"Organization","name":"Free calculators and tools"},
+ "mainEntityOfPage":"https://tehygh-hue.github.io/guides/tdee-and-macro-targets-explained.html"}
+</script>
+<style>
+  :root{--bg:#f6f7f9;--card:#fff;--ink:#101828;--muted:#5b6478;--line:#e4e7ec;--accent:#1e4ed8}
+  @media (prefers-color-scheme:dark){:root{--bg:#0c0f16;--card:#141924;--ink:#e9edf5;--muted:#9aa4b8;--line:#232a38;--accent:#8aa4ff}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:44rem;margin:0 auto;padding:3rem 1.25rem 4rem}
+  .site-nav{display:flex;flex-wrap:wrap;gap:.35rem 1.1rem;align-items:center;margin:0 0 2rem;padding-bottom:1.1rem;border-bottom:1px solid var(--line);font-size:.9rem}
+  .site-nav a{color:var(--accent);text-decoration:none}
+  .site-nav a:hover{text-decoration:underline}
+  h1{font-size:clamp(1.65rem,3.5vw,2.25rem);line-height:1.22;letter-spacing:-.025em;margin:0 0 .5rem}
+  p.lead{color:var(--muted);margin:0 0 1.2rem;font-size:1.05rem}
+  .byline{color:var(--muted);font-size:.85rem;margin:0 0 1.8rem;padding-bottom:1.2rem;border-bottom:1px solid var(--line)}
+  h2{font-size:1.22rem;letter-spacing:-.015em;margin:2.4rem 0 .6rem}
+  p,li{margin:0 0 1rem}
+  ul,ol{padding-left:1.35rem}
+  a{color:var(--accent)}
+  .example{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86rem;line-height:1.6;
+           background:var(--card);border:1px solid var(--line);border-radius:10px;
+           padding:1rem 1.1rem;overflow-x:auto;white-space:pre;margin:0 0 1.2rem}
+  .callout{background:var(--card);border-left:3px solid var(--accent);border-radius:0 10px 10px 0;
+           padding:1rem 1.2rem;margin:1.3rem 0;font-size:.97rem}
+  .callout p:last-child{margin-bottom:0}
+  table{border-collapse:collapse;width:100%;font-size:.93rem;margin:0 0 1.2rem}
+  th,td{text-align:left;padding:.55rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase}
+  footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem;line-height:1.9}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="site-nav" aria-label="Site">
+    <a href="/">Home</a>
+    <a href="/guides/">Guides</a>
+    <a href="/about.html">About &amp; method</a>
+    <a href="/privacy.html">Privacy</a>
+    <a href="/terms.html">Terms</a>
+    <a href="mailto:tehygh@gmail.com">Contact</a>
+  </nav>
+
+  <h1>TDEE and macro targets, explained honestly</h1>
+  <p class="lead">Every calorie calculator produces a number with a confidence interval around it
+    that most of them never show. This is what the equations actually estimate, which inputs matter,
+    and how to convert the result into grams without pretending the figure is exact.</p>
+  <p class="byline">Updated 14 December 2026 · 8 minute read</p>
+
+  <h2>Two numbers, not one</h2>
+  <p>Total daily energy expenditure (TDEE) is everything you burn in a day: the cost of staying
+    alive, digesting food, moving around and training. It is estimated in two steps.</p>
+  <p><strong>Step one — resting energy expenditure.</strong> The largest part, usually 60–70% of the
+    total, is what the body spends at rest. It is estimated from a prediction equation, because
+    measuring it directly needs a metabolic cart.</p>
+  <p><strong>Step two — an activity multiplier.</strong> The rest is physical activity, eating and
+    the small inefficiencies around them, folded into one factor between roughly 1.2 and 1.9.</p>
+  <p>Both steps are approximations. Together they carry a typical error of a few hundred
+    kilocalories a day for a real person, which is why any plan built on them has to be checked
+    against the scale and the tape measure rather than trusted as arithmetic.</p>
+
+  <h2>The resting equations</h2>
+  <h3>Mifflin-St Jeor</h3>
+  <p>The equation most dietetic guidance recommends for adults without a measured body composition:</p>
+  <ul>
+    <li>Men: <em>10 × kg + 6.25 × cm − 5 × age + 5</em></li>
+    <li>Women: <em>10 × kg + 6.25 × cm − 5 × age − 161</em></li>
+  </ul>
+  <p>It replaced the older Harris-Benedict equation in practice because it is closer to measured
+    values in modern populations and behaves better at higher body weights. Its weakness is the
+    same as every weight-based equation: it assumes a body composition for a given weight, so a very
+    muscular person is underestimated and a person carrying a lot of fat is usually overestimated.</p>
+  <h3>Katch-McArdle</h3>
+  <p>When lean mass is known — from a DEXA scan, a good bioimpedance reading or a careful
+    circumference estimate — the equation collapses to a single line:</p>
+  <ul>
+    <li><em>370 + 21.6 × lean body mass in kg</em></li>
+  </ul>
+  <p>This is more accurate for athletes, for people well above or below typical body composition,
+    and for anyone whose weight has changed a lot recently. The catch is that it is only as good as
+    the body-fat figure it is fed. A bathroom scale's body-fat estimate can be off by five
+    percentage points, which is worse than using Mifflin-St Jeor with honest inputs.</p>
+
+  <h2>What an activity multiplier really claims</h2>
+  <table>
+    <thead><tr><th>Factor</th><th>Assumes</th></tr></thead>
+    <tbody>
+      <tr><td>1.2</td><td>Desk job, almost no deliberate exercise, little walking</td></tr>
+      <tr><td>1.375</td><td>Light exercise 1–3 days a week, or a moderately active job</td></tr>
+      <tr><td>1.55</td><td>Moderate exercise 3–5 days a week</td></tr>
+      <tr><td>1.725</td><td>Hard exercise 6–7 days a week</td></tr>
+      <tr><td>1.9</td><td>Physical labour plus daily training, twice-a-day sessions</td></tr>
+    </tbody>
+  </table>
+  <p>Most people choose one level too high, because "moderate" sounds modest. An hour of brisk
+    walking is roughly 300 kilocalories; if the rest of the day is sitting, the honest multiplier is
+    closer to 1.4 than to 1.7. The cost of the mistake is small on paper — a couple of hundred
+    kilocalories — and considerable over a year.</p>
+  <div class="callout">
+    <p><strong>Sanity check:</strong> multiply your chosen factor by your resting figure, then
+      divide your weekly training calories by seven and see whether the two stories agree. A person
+      training four hours a week and sitting otherwise is not at 1.7.</p>
+  </div>
+
+  <h2>From TDEE to a target</h2>
+  <p>Fat loss and weight gain are governed by energy balance over weeks, not by any single day. A
+    deficit of about 250–500 kilocalories a day corresponds to roughly 0.25–0.5 kg of fat loss per
+    week in most people; a surplus of 150–300 kilocalories a day supports slow lean gain with less
+    fat accumulation than an aggressive bulk. Larger deficits lose weight faster and cost muscle,
+    energy and adherence.</p>
+  <p>There is also a floor worth respecting: sustained intake far below resting expenditure tends to
+    cost lean mass and make the plan impossible to keep, and it is a situation to discuss with a
+    clinician rather than tune in a calculator.</p>
+
+  <h2>Turning calories into grams</h2>
+  <p>Macronutrients carry fixed energy densities: <strong>4 kcal per gram of protein</strong>,
+    <strong>4 kcal per gram of carbohydrate</strong> and <strong>9 kcal per gram of fat</strong>.
+    Alcohol adds 7 kcal per gram. A macro plan is just a division of the calorie target using those
+    numbers, plus two evidence-based constraints:</p>
+  <ul>
+    <li><strong>Protein</strong> is set from body weight, not from a percentage of calories.
+      Roughly 1.6–2.2 g per kg of body weight covers the range where the training literature
+      shows benefit for people doing resistance training; higher intakes are not harmful for healthy
+      kidneys but add little.</li>
+    <li><strong>Fat</strong> has a practical floor, around 0.5–0.8 g per kg of body weight, below
+      which hormonal and dietary quality suffer for most people.</li>
+    <li><strong>Carbohydrate</strong> takes the remainder. It is the flexible variable, and the one
+      that changes most between a low-carb and a high-carb plan with identical calories.</li>
+  </ul>
+
+  <h2>A complete worked example</h2>
+  <p>A man, 80 kg, 178 cm, 30 years old, training four times a week with an otherwise desk-based day.
+    Activity factor 1.55:</p>
+<pre class="example">BMR  = 10(80) + 6.25(178) - 5(30) + 5
+     = 800 + 1112.5 - 150 + 5 = 1767.5 kcal
+
+TDEE = 1767.5 x 1.55 = 2740 kcal
+
+target (slow cut)           2,440 kcal   (-300)
+protein  2.0 g/kg x 80 kg  = 160 g  -> 640 kcal
+fat      0.8 g/kg x 80 kg  =  64 g  -> 576 kcal
+carbs    remainder         = 1,224 kcal / 4 = 306 g
+
+check: 640 + 576 + 1,224 = 2,440 kcal</pre>
+  <p>On a rest day the same person might take the lower end of the protein range and more
+    carbohydrate; on a heavy training day, the reverse. Weekly averages matter more than any single
+    day, which is why a plan that survives a weekend is worth more than one that is perfect on
+    Wednesday.</p>
+
+  <h2>Why the scale disagrees with the maths</h2>
+  <ul>
+    <li><strong>Water and glycogen.</strong> A new training block, more salt or more carbohydrate
+      changes scale weight by a kilogram or two within days, without any change in fat.</li>
+    <li><strong>Adaptation.</strong> A deficit reduces spontaneous movement — fidgeting, walking
+      speed, standing — so expenditure falls as intake falls. The equation does not know that.</li>
+    <li><strong>Logging error.</strong> Studies of self-reported intake consistently find
+      under-reporting, often by 20% or more, partly from portion estimation and partly from oils,
+      dressings and drinks that never reach the app.</li>
+    <li><strong>Equation error.</strong> Two people with the same height, weight, age and sex can
+      differ by several hundred kilocalories a day in measured expenditure.</li>
+  </ul>
+  <p>The practical answer is to treat a calculated TDEE as a starting hypothesis: hold intake steady
+    for two to three weeks, compare the weekly average weight trend against the intended rate, and
+    adjust by 100–200 kilocalories rather than recalculating from scratch.</p>
+
+  <h2>When a calculator is the wrong tool</h2>
+  <p>Pregnancy and breastfeeding, thyroid and other endocrine conditions, medication that affects
+    appetite or metabolism, a history of disordered eating, and clinical weight management all need
+    a person who can see the whole picture. A web calculator cannot, and an estimate presented as a
+    prescription is worse than no estimate at all.</p>
+
+  <p>The calculator that applies these equations with switchable methodology is
+    <a href="https://fitmacro-calc.dynv6.net/">FitMacro</a>; the site's
+    <a href="/about.html">method page</a> lists the equations and their sources.</p>
+
+  <footer>
+    <p><a href="/">Home</a> ·
+       <a href="/guides/">Guides</a> ·
+       <a href="/about.html">About &amp; method</a> ·
+       <a href="/privacy.html">Privacy</a> ·
+       <a href="/terms.html">Terms</a> ·
+       <a href="mailto:tehygh@gmail.com">Contact</a></p>
+    <p>Last updated 14 December 2026. Estimates only — not medical or dietary advice.</p>
+  </footer>
+</div>
+</body>
+</html>

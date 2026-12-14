@@ -3,16 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Free calculators and tools — take-home pay, macros, image utilities, kids' worksheets</title>
-<meta name="description" content="Small independent web tools: US paycheck and tax calculators, fitness and macro calculators, browser-only image and developer utilities, and free kids' quizzes and printable worksheets.">
+<title>Free calculators and tools — take-home pay, macros, federal budget, image utilities, kids' worksheets</title>
+<meta name="description" content="An independent collection of free, no-sign-up web tools: 2026 US paycheck and tax calculators, macro and TDEE calculators, federal budget data, browser-only image and developer utilities, and free kids' quizzes and worksheets. Every calculation is explained, sourced and runs in your browser.">
 <link rel="canonical" href="https://tehygh-hue.github.io/">
 <meta name="theme-color" content="#0f172a">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Free calculators and tools">
-<meta property="og:description" content="Take-home pay, macros, image utilities and kids' worksheets — free, no sign-up, mostly running entirely in your browser.">
+<meta property="og:description" content="Take-home pay, macros, federal budget data, image utilities and kids' worksheets — free, no sign-up, mostly running entirely in your browser.">
 <meta property="og:url" content="https://tehygh-hue.github.io/">
-<link rel="icon" href="/paycheck-lab/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3477111414429095" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Free calculators and tools",
+  "url": "https://tehygh-hue.github.io/",
+  "description": "An independent collection of free, no-sign-up web tools: paycheck and tax calculators, fitness calculators, federal budget data, image utilities and kids' worksheets.",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Free calculators and tools",
+    "url": "https://tehygh-hue.github.io/about.html",
+    "email": "tehygh@gmail.com"
+  }
+}
+</script>
 <style>
   :root{
     --bg:#f6f7f9; --card:#ffffff; --ink:#101828; --muted:#5b6478;
@@ -28,9 +43,15 @@
        -webkit-font-smoothing:antialiased}
   .wrap{max-width:64rem;margin:0 auto;padding:3rem 1.25rem 4rem}
   header h1{font-size:clamp(1.9rem,4vw,2.6rem);line-height:1.15;letter-spacing:-.03em;margin:0 0 .6rem}
-  header p.lead{margin:0;color:var(--muted);max-width:44rem;font-size:1.05rem}
+  header p.lead{margin:0;color:var(--muted);max-width:46rem;font-size:1.05rem}
+  .site-nav{display:flex;flex-wrap:wrap;gap:.35rem 1.1rem;align-items:center;
+            margin:1.4rem 0 0;padding-bottom:1.1rem;border-bottom:1px solid var(--line);font-size:.92rem}
+  .site-nav a{color:var(--accent);text-decoration:none}
+  .site-nav a:hover{text-decoration:underline}
+  .site-nav a.here{color:var(--muted);font-weight:600}
   h2{font-size:.82rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);
      margin:2.8rem 0 .9rem;font-weight:700}
+  h3{font-size:1.12rem;letter-spacing:-.01em;margin:2rem 0 .5rem}
   .grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
   a.card{display:block;text-decoration:none;color:inherit;background:var(--card);
          border:1px solid var(--line);border-radius:14px;padding:1.15rem 1.2rem;
@@ -40,8 +61,24 @@
          text-transform:uppercase;color:var(--accent);margin-bottom:.25rem}
   a.card strong{display:block;font-size:1.05rem;margin-bottom:.3rem;letter-spacing:-.01em}
   a.card span.desc{color:var(--muted);font-size:.93rem}
+  .prose{background:var(--card);border:1px solid var(--line);border-radius:14px;
+         padding:1.6rem 1.7rem;margin-top:1.2rem}
+  .prose p{margin:0 0 1rem}
+  .prose p:last-child{margin-bottom:0}
+  .prose ul,.prose ol{margin:0 0 1rem;padding-left:1.3rem}
+  .prose li{margin:.3rem 0}
+  .prose h4{font-size:1rem;margin:1.4rem 0 .4rem}
+  .prose h4:first-child{margin-top:0}
+  code{background:rgba(127,127,127,.14);border-radius:5px;padding:.08em .35em;font-size:.92em}
+  .example{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9rem;
+           background:var(--bg);border:1px solid var(--line);border-radius:10px;
+           padding:.9rem 1.1rem;overflow-x:auto;white-space:pre;margin:0 0 1rem}
+  details{background:var(--card);border:1px solid var(--line);border-radius:12px;
+          padding:.85rem 1.1rem;margin-bottom:.6rem}
+  details summary{cursor:pointer;font-weight:600;letter-spacing:-.01em}
+  details p{margin:.7rem 0 0;color:var(--muted);font-size:.95rem}
   footer{margin-top:3rem;padding-top:1.25rem;border-top:1px solid var(--line);
-         color:var(--muted);font-size:.88rem}
+         color:var(--muted);font-size:.88rem;line-height:1.9}
   footer a{color:var(--accent)}
   .note{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.9rem 1.1rem;
         color:var(--muted);font-size:.9rem;margin-top:1.6rem}
@@ -51,105 +88,268 @@
 <div class="wrap">
   <header>
     <h1>Free calculators and tools</h1>
-    <p class="lead">Independent, no-sign-up tools that run in the browser. Money and tax maths for US salaries,
-      fitness calculations built on published formulas, image and developer utilities that never upload your
-      files, and free quizzes and worksheets for children.</p>
+    <p class="lead">A small, independent collection of web tools for money, tax, fitness, public
+      spending, image files and children's worksheets. No sign-up, no downloads, and — for anything
+      that touches your own data — no upload: the maths runs in your browser.</p>
+    <nav class="site-nav" aria-label="Site">
+      <a class="here" href="/">Home</a>
+      <a href="/guides/">Guides</a>
+      <a href="/about.html">About &amp; method</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/terms.html">Terms</a>
+      <a href="mailto:tehygh@gmail.com">Contact</a>
+    </nav>
   </header>
 
   <h2>Money &amp; tax</h2>
   <div class="grid">
-    <a class="card" href="/paycheck-lab/">
+    <a class="card" href="https://paycheck-lab.dynv6.net/">
       <span class="kicker">Paycheck Lab</span>
       <strong>Take-home pay, debt and mortgage</strong>
-      <span class="desc">2026 federal and state tax on any salary, credit-card payoff scenarios and a full
-        mortgage payment calculator — plus state-by-state and salary-by-salary pages.</span>
+      <span class="desc">2026 federal and state income tax on any salary, using the percentage
+        method from IRS Publication 15-T, plus FICA, credit-card payoff scenarios and a full
+        mortgage payment calculator. State-by-state and salary-by-salary pages explain each result.</span>
     </a>
-    <a class="card" href="/us-tax-calc/">
+    <a class="card" href="https://us-tax-calc.dynv6.net/">
       <span class="kicker">US Tax Calc</span>
       <strong>Take-home &amp; tax savings calculator</strong>
-      <span class="desc">A single-page calculator for federal tax, FICA and 401(k) savings.</span>
+      <span class="desc">One page that shows federal income tax, FICA and the effect of 401(k)
+        contributions side by side, so you can see what each extra percent of retirement saving
+        does to the number that reaches your bank account.</span>
     </a>
-    <a class="card" href="/smartspark-tools/">
+    <a class="card" href="https://smartspark-tools.dynv6.net/">
       <span class="kicker">SmartSpark Tools</span>
       <strong>Personal-finance calculators</strong>
-      <span class="desc">Subscription leak audit, compound interest and the 50/30/20 paycheck split.</span>
+      <span class="desc">A subscription-leak audit that adds up what recurring charges really cost
+        per year, a compound-interest calculator, and the 50/30/20 split applied to an actual
+        take-home figure rather than to gross pay.</span>
     </a>
   </div>
 
-  <h2>Politics &amp; fiscal data</h2>
+  <h2>Public money &amp; policy data</h2>
   <div class="grid">
-    <a class="card" href="/us-policy-ledger/">
+    <a class="card" href="https://us-policy-ledger.dynv6.net/">
       <span class="kicker">US Policy Ledger</span>
       <strong>2026 federal budget &amp; debt tracker</strong>
-      <span class="desc">Where $7.45T of federal outlays goes and $5.60T of revenue comes from — outlays,
-        revenue, net interest and a free 2026 tax calculator, all sourced to CBO, the IRS and the SSA.</span>
+      <span class="desc">Where federal outlays go and where revenue comes from — by agency,
+        category and source — with net interest shown separately, all built from Congressional
+        Budget Office baselines, IRS collections data and Social Security Administration tables.</span>
     </a>
-    <a class="card" href="/kr-fiscal-check/">
+    <a class="card" href="https://kr-fiscal-check.dynv6.net/">
       <span class="kicker">재정 확인소</span>
       <strong>2026 국가재정·채무 대시보드</strong>
-      <span class="desc">2026년 확정예산의 세출·세입·국가채무와 국고채 이자상환을 기획재정부·국회예산정책처
-        자료로 정리했습니다. 12대 분야, 세목별 국세, 가구당 환산 계산기.</span>
+      <span class="desc">2026년 확정예산의 세출·세입·국가채무와 국고채 이자상환을 기획재정부와
+        국회예산정책처 자료로 정리했습니다. 12대 분야, 세목별 국세, 가구당 환산 계산기.</span>
+    </a>
+    <a class="card" href="/guides/">
+      <span class="kicker">Guides</span>
+      <strong>How the numbers are worked out</strong>
+      <span class="desc">Plain-language explanations of the formulas behind the calculators:
+        how US withholding is actually computed, what TDEE and macro targets mean, and where
+        each published figure comes from.</span>
     </a>
   </div>
 
   <h2>Health &amp; fitness</h2>
   <div class="grid">
-    <a class="card" href="/fitmacro-calc/">
+    <a class="card" href="https://fitmacro-calc.dynv6.net/">
       <span class="kicker">FitMacro</span>
       <strong>Calories, macros and fasting</strong>
-      <span class="desc">TDEE and BMR from Mifflin-St Jeor, macro splits, protein targets, a fasting timer,
-        body fat, BMI, water intake and 1RM chart.</span>
+      <span class="desc">BMR and TDEE from the Mifflin-St Jeor equation, Katch-McArdle for people
+        who know their body-fat percentage, macro splits, protein targets, a fasting timer, body
+        fat, BMI, water intake and a 1RM chart.</span>
     </a>
   </div>
 
   <h2>Utilities</h2>
   <div class="grid">
-    <a class="card" href="/tiny-web-tools/">
+    <a class="card" href="https://tiny-web-tools.dynv6.net/">
       <span class="kicker">Tiny Web Tools</span>
       <strong>Image, text and developer tools</strong>
-      <span class="desc">Compress, resize and convert images without uploading them; QR codes, JSON formatting,
-        word counting and a YouTube revenue calculator.</span>
+      <span class="desc">Compress, resize and convert images without uploading them anywhere —
+        the file is decoded, redrawn and re-encoded locally. Also QR codes, JSON formatting,
+        case conversion, word counting and a YouTube revenue calculator.</span>
     </a>
-    <a class="card" href="/pawcalorie/">
+    <a class="card" href="https://pawcalorie.dynv6.net/">
       <span class="kicker">PawCalorie</span>
       <strong>Dog and cat calculators</strong>
-      <span class="desc">Calorie, feeding-portion, chocolate-toxicity and age calculators plus a breed
-        directory.</span>
+      <span class="desc">Resting energy requirement from body weight, feeding portions for the
+        food you actually buy, chocolate and xylitol toxicity thresholds, and age conversion,
+        with a breed directory for typical adult weights.</span>
     </a>
   </div>
 
   <h2>For kids</h2>
   <div class="grid">
-    <a class="card" href="/sprout-printables/">
+    <a class="card" href="https://sprout-printables.dynv6.net/">
       <span class="kicker">Sprout Printables</span>
       <strong>Quizzes and printable worksheets</strong>
-      <span class="desc">Space, dinosaur, times-table and sight-word quizzes, a printable worksheet maker and
-        illustrated activity packs.</span>
+      <span class="desc">Space, dinosaur, times-table and sight-word quizzes, a worksheet maker
+        that prints clean black-and-white pages for a home printer, and illustrated activity packs.</span>
     </a>
-    <a class="card" href="/wondersprout-quiz/">
+    <a class="card" href="https://wondersprout-quiz.dynv6.net/">
       <span class="kicker">WonderSprout Kids</span>
       <strong>The T-Rex secret mission</strong>
-      <span class="desc">A picture quiz for young children built around the WonderSprout Kids episodes.</span>
+      <span class="desc">A short picture quiz for young children, built around the WonderSprout
+        Kids episodes — tapping answers, no reading required for the youngest players.</span>
     </a>
   </div>
 
   <h2>In Portuguese</h2>
   <div class="grid">
-    <a class="card" href="/coreia-achados/">
+    <a class="card" href="https://coreia-achados.dynv6.net/">
       <span class="kicker">coreia achados</span>
       <strong>K-beauty, K-food and home finds</strong>
-      <span class="desc">Korean products for Brazil, with an import-tax calculator.</span>
+      <span class="desc">Korean products for readers in Brazil, with an import-tax calculator that
+        shows what a purchase actually costs once remessa internacional rules and ICMS are applied.</span>
     </a>
   </div>
 
-  <p class="note">Everything here is informational. The financial, tax and fitness pages give estimates from
-  published formulas and 2026 tax tables — they are not professional, medical or veterinary advice.
-  Questions or corrections: <a href="mailto:tehygh@gmail.com">tehygh@gmail.com</a>.</p>
+  <h2>For fun</h2>
+  <div class="grid">
+    <a class="card" href="https://kstar-saju.dynv6.net/">
+      <span class="kicker">K-STAR 사주</span>
+      <strong>K-POP 궁합·사주·타로</strong>
+      <span class="desc">아이돌 궁합, 생년월일 사주 풀이, 타로 리딩을 한 화면에 담은 한국어
+        엔터테인먼트 도구입니다. 결과는 오락용이며 미래를 예측하지 않습니다.</span>
+    </a>
+  </div>
+
+  <h2>How the numbers are worked out</h2>
+  <div class="prose">
+    <p>Every calculator on these sites follows a published formula or an official table, and the
+      page that shows a result names the source it used. Nothing is fitted to make a result look
+      nicer.</p>
+    <h4>US pay and tax</h4>
+    <p>Federal income tax withholding uses the percentage method described in
+      <em>IRS Publication 15-T</em>: annualise the wage base, subtract the standard deduction or
+      the value of the W-4 steps the employee filed, apply the bracket table for the filing
+      status, then divide back to the pay period. FICA is charged on gross wages, not on the
+      amount left after a traditional 401(k) contribution — a detail that surprises a lot of
+      people, so the calculators show the two lines separately. State income tax uses each
+      state's own brackets, and the nine states with no wage tax are shown as zero rather than
+      hidden. Marginal rates and effective rates are both displayed, because the bracket a
+      person is "in" is rarely the rate they actually pay.</p>
+    <h4>Fitness</h4>
+    <p>Resting energy expenditure comes from the <em>Mifflin-St Jeor</em> equation, the formula
+      the equation most dietetic guidance recommends for adults, or from <em>Katch-McArdle</em>
+      when a body-fat percentage is known, since that equation works from lean mass alone. Total
+      daily energy expenditure multiplies resting expenditure by an activity factor from 1.2
+      (desk work, little exercise) to 1.9 (physical job plus daily training). Macro targets then
+      split the calorie figure using the energy densities of the macronutrients — 4 kcal per gram
+      of protein and of carbohydrate, 9 kcal per gram of fat — with protein set from body weight
+      rather than from a percentage, which is what the training literature supports.</p>
+    <h4>Public money</h4>
+    <p>The budget pages are transcriptions, not models: outlay and revenue totals follow the
+      Congressional Budget Office baseline and the Treasury's monthly statements, while Korean
+      figures come from the Ministry of Economy and Finance budget summary and the National
+      Assembly Budget Office analysis. Where two official sources disagree, both figures are
+      shown with their dates instead of being averaged.</p>
+    <h4>Images and files</h4>
+    <p>The image tools use the browser's own decoding and <code>&lt;canvas&gt;</code> encoder.
+      Your file is never sent to a server, so the result is limited by what your browser can
+      decode — which today covers JPEG, PNG, WebP, GIF and, in most browsers, AVIF.</p>
+  </div>
+
+  <h2>A worked example</h2>
+  <div class="prose">
+    <p>Here is the arithmetic a paycheck calculator performs, with round numbers. Take someone
+      paid $5,000 a month, contributing 5% to a traditional 401(k), filing single:</p>
+<pre class="example">gross pay                    5,000.00
+401(k) contribution  5%       -250.00   (reduces income tax, not FICA)
+Social Security 6.2%           310.00
+Medicare 1.45%                  72.50
+federal income tax         from Pub. 15-T tables
+state income tax           from state brackets
+--------------------------------------------
+net pay = gross - 401(k) - FICA - federal - state - local</pre>
+    <p>Two things are worth noticing. FICA is computed on the full $5,000, because elective
+      deferrals to a traditional 401(k) are exempt from income tax but not from payroll tax. And
+      the federal line depends on what the W-4 says, not only on the salary, which is why two
+      people on the same wage can see different withholding. The calculators accept the W-4
+      inputs for exactly that reason.</p>
+  </div>
+
+  <h2>Your data stays in your browser</h2>
+  <div class="prose">
+    <p>There are no accounts here, no sign-up walls and no email capture. A salary, an image or a
+      body measurement that you type into a calculator is processed by JavaScript on your own
+      device and is not transmitted. There is no first-party analytics script and no tracking
+      pixel of ours on these pages.</p>
+    <p>The pages do carry Google AdSense, which is how the hosting and the domain names are paid
+      for. Google may set its own cookies and use them to choose ads, including interest-based
+      ads, under its own policies. The <a href="/privacy.html">privacy policy</a> sets out what
+      that means and how to opt out of personalised advertising. If you block ad scripts
+      entirely, every calculator still works — the tools do not depend on them.</p>
+  </div>
+
+  <h2>Questions people ask</h2>
+  <details>
+    <summary>Are the tools really free?</summary>
+    <p>Yes. Every calculator, every generated worksheet and every download is free and needs no
+      account. The sites are supported by advertising and by an optional paid add-on on the
+      tarot and fortune-telling site; nothing else is charged for.</p>
+  </details>
+  <details>
+    <summary>Where do the 2026 tax figures come from?</summary>
+    <p>From the IRS: the 2026 inflation-adjusted brackets and standard deduction, the percentage
+      method tables in Publication 15-T, and the Social Security wage base published by the
+      Social Security Administration. Each tax page links the release it was built from and shows
+      the date it was last checked.</p>
+  </details>
+  <details>
+    <summary>Why is my real paycheck different from the calculator?</summary>
+    <p>Usually one of four reasons: the W-4 on file with your employer differs from what you
+      entered; your employer uses a different pay-period rounding; there are pre-tax deductions
+      (health insurance, HSA, commuter benefit) that reduce taxable wages; or state and local
+      tax rules that apply to your city. The calculator's result is a close estimate of the tax
+      on a wage, not a copy of your employer's payroll system.</p>
+  </details>
+  <details>
+    <summary>Are the fitness results medical advice?</summary>
+    <p>No. They are estimates from published equations, with the usual error of a few percent
+      against measured energy expenditure. Pregnancy, illness, medication, eating-disorder
+      history and clinical weight management all need a doctor or a registered dietitian rather
+      than a web calculator.</p>
+  </details>
+  <details>
+    <summary>Do you upload my images?</summary>
+    <p>No. The compressor, resizer and converter read the file in the browser, draw it to a
+      canvas and encode the output there. Nothing is posted to a server, which you can confirm
+      in your browser's network panel.</p>
+  </details>
+  <details>
+    <summary>What do the ads pay for?</summary>
+    <p>Domain names, the certificate renewals and the time to keep the tax tables current each
+      year. The sites are run by one person, not by a company with a content team.</p>
+  </details>
+  <details>
+    <summary>I found a wrong number. How do I report it?</summary>
+    <p>Email <a href="mailto:tehygh@gmail.com">tehygh@gmail.com</a> with the page and the figure
+      you expected. Corrections that turn out to be real are fixed and noted on the page; anything
+      that changes a tax result is re-checked against the IRS release before it is published.</p>
+  </details>
+  <details>
+    <summary>How often is the site updated?</summary>
+    <p>Tax pages are reviewed when the IRS publishes its annual inflation adjustments and again
+      when Publication 15-T is revised. Data pages are refreshed when a new CBO baseline or
+      Korean budget document is released. Small fixes and new explainers are added as they come
+      up; the date at the bottom of each page is the last real change to it.</p>
+  </details>
+
+  <p class="note">Everything here is informational. The financial, tax and fitness pages give
+  estimates from published formulas and official tables — they are not professional, medical or
+  veterinary advice, and no result is a quote. Questions or corrections:
+  <a href="mailto:tehygh@gmail.com">tehygh@gmail.com</a>.</p>
 
   <footer>
-    <p><a href="/paycheck-lab/privacy.html">Privacy</a> ·
-       <a href="/paycheck-lab/about.html">About</a> ·
-       <a href="/paycheck-lab/terms.html">Terms</a></p>
+    <p><a href="/about.html">About &amp; method</a> ·
+       <a href="/guides/">Guides</a> ·
+       <a href="/privacy.html">Privacy</a> ·
+       <a href="/terms.html">Terms</a> ·
+       <a href="mailto:tehygh@gmail.com">Contact</a></p>
+    <p>Last updated 14 December 2026. Every page here is a static page with no account behind it,
+       and the date above is the last real change to this one.</p>
   </footer>
 </div>
 </body>

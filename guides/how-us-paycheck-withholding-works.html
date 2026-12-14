@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How a US paycheck is actually calculated — gross, FICA, withholding, state tax</title>
+<meta name="description" content="A step-by-step walk through US paycheck math: pre-tax deductions, FICA, the percentage method from IRS Publication 15-T, state and local tax, and the reasons a real payslip differs from a calculator.">
+<link rel="canonical" href="https://tehygh-hue.github.io/guides/how-us-paycheck-withholding-works.html">
+<meta name="theme-color" content="#0f172a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3477111414429095" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article",
+ "headline":"How a US paycheck is actually calculated",
+ "datePublished":"2026-12-14","dateModified":"2026-12-14",
+ "author":{"@type":"Person","name":"tehygh"},"publisher":{"@type":"Organization","name":"Free calculators and tools"},
+ "mainEntityOfPage":"https://tehygh-hue.github.io/guides/how-us-paycheck-withholding-works.html"}
+</script>
+<style>
+  :root{--bg:#f6f7f9;--card:#fff;--ink:#101828;--muted:#5b6478;--line:#e4e7ec;--accent:#1e4ed8}
+  @media (prefers-color-scheme:dark){:root{--bg:#0c0f16;--card:#141924;--ink:#e9edf5;--muted:#9aa4b8;--line:#232a38;--accent:#8aa4ff}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:44rem;margin:0 auto;padding:3rem 1.25rem 4rem}
+  .site-nav{display:flex;flex-wrap:wrap;gap:.35rem 1.1rem;align-items:center;margin:0 0 2rem;padding-bottom:1.1rem;border-bottom:1px solid var(--line);font-size:.9rem}
+  .site-nav a{color:var(--accent);text-decoration:none}
+  .site-nav a:hover{text-decoration:underline}
+  h1{font-size:clamp(1.65rem,3.5vw,2.25rem);line-height:1.22;letter-spacing:-.025em;margin:0 0 .5rem}
+  p.lead{color:var(--muted);margin:0 0 1.2rem;font-size:1.05rem}
+  .byline{color:var(--muted);font-size:.85rem;margin:0 0 1.8rem;padding-bottom:1.2rem;border-bottom:1px solid var(--line)}
+  h2{font-size:1.22rem;letter-spacing:-.015em;margin:2.4rem 0 .6rem}
+  h3{font-size:1rem;margin:1.6rem 0 .3rem}
+  p,li{margin:0 0 1rem}
+  ul,ol{padding-left:1.35rem}
+  a{color:var(--accent)}
+  .example{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86rem;line-height:1.55;
+           background:var(--card);border:1px solid var(--line);border-radius:10px;
+           padding:1rem 1.1rem;overflow-x:auto;white-space:pre;margin:0 0 1.2rem}
+  .callout{background:var(--card);border-left:3px solid var(--accent);border-radius:0 10px 10px 0;
+           padding:1rem 1.2rem;margin:1.3rem 0;font-size:.97rem}
+  .callout p:last-child{margin-bottom:0}
+  table{border-collapse:collapse;width:100%;font-size:.93rem;margin:0 0 1.2rem}
+  th,td{text-align:left;padding:.55rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase}
+  footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem;line-height:1.9}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="site-nav" aria-label="Site">
+    <a href="/">Home</a>
+    <a href="/guides/">Guides</a>
+    <a href="/about.html">About &amp; method</a>
+    <a href="/privacy.html">Privacy</a>
+    <a href="/terms.html">Terms</a>
+    <a href="mailto:tehygh@gmail.com">Contact</a>
+  </nav>
+
+  <h1>How a US paycheck is actually calculated</h1>
+  <p class="lead">Divide a salary by 26 and you get a number that never appears on a payslip. Here
+    is the order in which the money actually leaves, so that an estimate from a calculator and the
+    stub in your hand can be compared line by line.</p>
+  <p class="byline">Updated 14 December 2026 · 9 minute read</p>
+
+  <p>A paycheck is not one tax calculation. It is five or six small ones stacked in a fixed order,
+    and each uses a different base. Get the order wrong and the estimate drifts; get it right and a
+    calculator will usually land within a few dollars of the real stub.</p>
+
+  <h2>Step 1 — Gross wages</h2>
+  <p>Gross wages are what the employer owes for the period: hours times rate, plus overtime, plus
+    the cash value of certain benefits. Bonuses and commissions are usually added to the period in
+    which they are paid, which is why a bonus check is withheld at a higher rate than a normal one —
+    the same annualised method is applied to a bigger wage base.</p>
+  <p>Then come pre-tax deductions. These are amounts taken out before income tax is computed:</p>
+  <ul>
+    <li><strong>Traditional 401(k) or 403(b) contributions</strong> — reduce federal and usually
+      state income tax.</li>
+    <li><strong>Health, dental and vision premiums</strong> paid through a cafeteria plan (Section 125).</li>
+    <li><strong>HSA and FSA contributions</strong> — an HSA through payroll also escapes FICA;
+      a general-purpose FSA does not.</li>
+    <li><strong>Commuter benefits</strong> within the monthly limit, and certain dependent-care
+      accounts.</li>
+  </ul>
+  <p>Roth contributions are the exception: a Roth 401(k) or Roth 403(b) contribution comes out after
+    tax, so it does not reduce the income tax base at all. That single difference is the most common
+    reason two colleagues on the same salary see different federal withholding.</p>
+
+  <h2>Step 2 — FICA payroll tax</h2>
+  <p>Social Security and Medicare are charged on gross wages — before the 401(k) deduction. The
+    employee shares are fixed by statute:</p>
+  <table>
+    <thead><tr><th>Tax</th><th>Employee rate</th><th>Base</th></tr></thead>
+    <tbody>
+      <tr><td>Social Security (OASDI)</td><td>6.2%</td><td>Gross wages up to the annual wage base published by the Social Security Administration</td></tr>
+      <tr><td>Medicare (HI)</td><td>1.45%</td><td>All gross wages, no cap</td></tr>
+      <tr><td>Additional Medicare</td><td>0.9%</td><td>Wages above the statutory threshold for the filing status, collected by the employer</td></tr>
+    </tbody>
+  </table>
+  <p>The Social Security wage base is adjusted each year, so the exact cap changes; once earnings
+    pass it, that line stops for the rest of the year and net pay rises noticeably in the autumn.
+    That jump is not a raise.</p>
+  <div class="callout">
+    <p><strong>Frequently missed:</strong> a traditional 401(k) contribution lowers income tax but
+      not FICA. On $5,000 of monthly wages, FICA is $382.50 whether or not $250 goes into the
+      plan.</p>
+  </div>
+
+  <h2>Step 3 — Federal income tax withholding</h2>
+  <p>Most employers compute this with the <strong>percentage method</strong> set out in IRS
+    Publication 15-T. It runs in four moves:</p>
+  <ol>
+    <li><strong>Annualise.</strong> Multiply the taxable wage for the period by the number of pay
+      periods in the year (26 for biweekly, 24 for semimonthly, 12 for monthly, 52 for weekly).</li>
+    <li><strong>Subtract the standard deduction</strong> for the filing status on the W-4, or the
+      equivalent amount the W-4 steps produce. Step 2 of the W-4 (multiple jobs) changes the
+      amount; Steps 3 and 4 adjust it further for dependents and other income or deductions.</li>
+    <li><strong>Apply the bracket schedule</strong> for that filing status to the remaining amount.
+      The schedule is progressive: each slice of income is taxed at its own rate, so the sum is
+      always less than the top rate times the whole.</li>
+    <li><strong>Divide back</strong> by the number of pay periods to get the amount withheld this
+      period.</li>
+  </ol>
+  <p>Because the method is annualised, a single large check — a bonus, a payout of unused vacation,
+    a severance — is withheld as if that amount were paid all year. That is why supplemental wages
+    can look heavily taxed in the period and then partly come back as a refund at filing time.
+    Employers may instead use the flat supplemental rate the IRS allows, which is another reason
+    stub figures vary between companies.</p>
+
+  <h2>Step 4 — State and local income tax</h2>
+  <p>Each state applies its own rules to the same wage base. Three patterns cover most of them:</p>
+  <ul>
+    <li><strong>Graduated brackets</strong> — most states, with their own standard deduction and
+      exemption amounts.</li>
+    <li><strong>Flat rate</strong> — a single percentage on wages above a threshold.</li>
+    <li><strong>No wage income tax</strong> — nine states, which show as zero on the state line.
+      Some of them still tax investment income, so "no income tax" is not the same as "no tax".</li>
+  </ul>
+  <p>On top of that sit local taxes — New York City and Yonkers, Philadelphia, several Ohio and
+    Michigan cities, county taxes in Maryland and Indiana — and state disability or paid-family-leave
+    contributions, which are employee deductions in states such as California, New York, New Jersey,
+    Massachusetts and Washington. Payroll systems show these as separate lines; a calculator that
+    omits them will overstate take-home pay in those states.</p>
+
+  <h2>Step 5 — After-tax deductions and garnishments</h2>
+  <p>Union dues, Roth contributions, life insurance above the employer-provided threshold, loan
+    repayments against a 401(k), charitable gifts through payroll and court-ordered garnishments all
+    come out here. They do not change any tax figure; they simply reduce what is deposited.</p>
+
+  <h2>A worked example</h2>
+  <p>Monthly pay of $5,000, single, a 5% traditional 401(k) contribution, no other deductions.
+    Federal and state amounts below are illustrative rather than a quote, since brackets change
+    annually and depend on the W-4:</p>
+<pre class="example">gross wages                          5,000.00
+traditional 401(k)   5%               -250.00
+---------------------------------------------
+income-tax wage base                 4,750.00
+
+Social Security 6.2% of 5,000          310.00
+Medicare 1.45% of 5,000                 72.50
+FICA total                             382.50
+
+federal withholding (Pub. 15-T)       ~ price from the table
+state withholding (state schedule)    ~ price from the table
+---------------------------------------------
+net deposit = 5,000 - 250 - 382.50 - federal - state</pre>
+  <p>The two lines marked "price from the table" are what the percentage method produces for that
+    wage base, filing status and pay frequency. A calculator's job is to reproduce those tables
+    faithfully and to make the assumptions visible — which is what
+    <a href="https://paycheck-lab.dynv6.net/">Paycheck Lab</a> does, state by state.</p>
+
+  <h2>Why withholding is not the same as tax owed</h2>
+  <p>Withholding is a prepayment. At filing time the actual liability is computed from annual
+    income, credits and adjustments, and the difference is refunded or billed. A large refund means
+    the prepayments were too high, not that the tax system was generous; the same money could have
+    been in the account all year. Small, deliberate adjustments on the W-4 (Step 3 for credits,
+    Step 4(b) for deductions) are the usual way to bring the two closer.</p>
+
+  <h2>The four usual reasons a payslip differs from a calculator</h2>
+  <ol>
+    <li><strong>W-4 mismatch.</strong> Multiple jobs, dependents, extra withholding — the W-4 on
+      file drives the federal line more than the salary does.</li>
+    <li><strong>Rounding and period conventions.</strong> Some payroll systems round to the cent at
+      every step, others only at the end; a 27-period year (biweekly) shifts one check's worth.</li>
+    <li><strong>Deductions the calculator did not know about.</strong> Premiums, HSA, garnishments,
+      imputed income from group life insurance.</li>
+    <li><strong>Local tax or state leave contributions</strong> left out of the estimate.</li>
+  </ol>
+
+  <h2>Checking the figures yourself</h2>
+  <p>Federal brackets, the standard deduction and the percentage-method tables are all published
+    by the IRS each year in Publication 15-T and the annual inflation-adjustment release; the
+    Social Security wage base comes from the Social Security Administration; state brackets come
+    from each state's revenue department and are usually one PDF. Anyone can reproduce a payslip
+    from those four documents plus the W-4 — and reproducing it once is the fastest way to see
+    where an estimate is going wrong.</p>
+
+  <p>For the calculator that applies all of this to your own numbers, start at
+    <a href="https://paycheck-lab.dynv6.net/">Paycheck Lab</a>. For how the site keeps its tables
+    current, see <a href="/about.html">About &amp; method</a>.</p>
+
+  <footer>
+    <p><a href="/">Home</a> ·
+       <a href="/guides/">Guides</a> ·
+       <a href="/about.html">About &amp; method</a> ·
+       <a href="/privacy.html">Privacy</a> ·
+       <a href="/terms.html">Terms</a> ·
+       <a href="mailto:tehygh@gmail.com">Contact</a></p>
+    <p>Last updated 14 December 2026. Estimates only — not tax advice.</p>
+  </footer>
+</div>
+</body>
+</html>

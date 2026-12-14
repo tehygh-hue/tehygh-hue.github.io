@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>About this site and how the numbers are worked out</title>
+<meta name="description" content="Who runs these free calculators, which sources each calculation is built from, how tax tables are updated each year, and how to report a correction.">
+<link rel="canonical" href="https://tehygh-hue.github.io/about.html">
+<meta name="theme-color" content="#0f172a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3477111414429095" crossorigin="anonymous"></script>
+<style>
+  :root{--bg:#f6f7f9;--card:#fff;--ink:#101828;--muted:#5b6478;--line:#e4e7ec;--accent:#1e4ed8}
+  @media (prefers-color-scheme:dark){:root{--bg:#0c0f16;--card:#141924;--ink:#e9edf5;--muted:#9aa4b8;--line:#232a38;--accent:#8aa4ff}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:46rem;margin:0 auto;padding:3rem 1.25rem 4rem}
+  .site-nav{display:flex;flex-wrap:wrap;gap:.35rem 1.1rem;align-items:center;margin:0 0 2rem;padding-bottom:1.1rem;border-bottom:1px solid var(--line);font-size:.92rem}
+  .site-nav a{color:var(--accent);text-decoration:none}
+  .site-nav a:hover{text-decoration:underline}
+  .site-nav a.here{color:var(--muted);font-weight:600}
+  h1{font-size:clamp(1.7rem,3.6vw,2.3rem);line-height:1.2;letter-spacing:-.025em;margin:0 0 .5rem}
+  p.lead{color:var(--muted);margin:0 0 1.5rem}
+  h2{font-size:1.15rem;letter-spacing:-.01em;margin:2.2rem 0 .6rem}
+  h3{font-size:1rem;margin:1.5rem 0 .3rem}
+  p,li{margin:0 0 .9rem}
+  ul,ol{padding-left:1.3rem}
+  a{color:var(--accent)}
+  code{background:rgba(127,127,127,.14);border-radius:5px;padding:.08em .35em;font-size:.92em}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.3rem 1.4rem;margin:1.2rem 0}
+  .box p:last-child,.box ul:last-child{margin-bottom:0}
+  table{border-collapse:collapse;width:100%;font-size:.93rem;margin:0 0 1rem}
+  th,td{text-align:left;padding:.55rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase}
+  footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem;line-height:1.9}
+  footer a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="site-nav" aria-label="Site">
+    <a href="/">Home</a>
+    <a href="/guides/">Guides</a>
+    <a class="here" href="/about.html">About &amp; method</a>
+    <a href="/privacy.html">Privacy</a>
+    <a href="/terms.html">Terms</a>
+    <a href="mailto:tehygh@gmail.com">Contact</a>
+  </nav>
+
+  <h1>About this site — and how the numbers are worked out</h1>
+  <p class="lead">These calculators are written and maintained by one person, published as static
+    pages, and built on formulas and official tables you can check yourself. This page explains who
+    runs the site, what each calculation rests on, how it is kept current, and what to do when a
+    number looks wrong.</p>
+
+  <h2>Who runs it</h2>
+  <p>This is an independent project, not a company with a content team. It started as a handful of
+    small calculators written to answer questions about paycheques, taxes and training that were
+    hard to answer with the free tools already online — most of which either demanded a sign-up,
+    emailed a "report", or hid the formula. The rule from the beginning has been that a result is
+    only useful if the reader can see how it was produced and check it against the official source.</p>
+  <p>There are no accounts, no newsletters, no dashboards and no sales team. Each site in the
+    collection is a set of static HTML pages served over HTTPS, which also means a calculator keeps
+    working offline once the page has loaded.</p>
+
+  <h2>What is in the collection</h2>
+  <table>
+    <thead><tr><th>Site</th><th>What it does</th><th>Built from</th></tr></thead>
+    <tbody>
+      <tr><td>Paycheck Lab</td><td>US take-home pay, debt payoff, mortgage payments, state-by-state pages</td><td>IRS Publication 15-T, IRS 2026 brackets and standard deduction, state revenue department tables</td></tr>
+      <tr><td>US Tax Calc</td><td>Federal tax, FICA and 401(k) effect on one screen</td><td>Same IRS releases, plus SSA wage base and contribution limits</td></tr>
+      <tr><td>SmartSpark Tools</td><td>Subscription audit, compound interest, 50/30/20 split</td><td>Standard annuity and amortisation formulas</td></tr>
+      <tr><td>US Policy Ledger</td><td>Federal outlays, revenue and net interest</td><td>Congressional Budget Office baseline, Treasury monthly statements, IRS collections, SSA tables</td></tr>
+      <tr><td>재정 확인소</td><td>2026 Korean budget, debt and interest</td><td>기획재정부 확정예산 개요, 국회예산정책처 분석보고서</td></tr>
+      <tr><td>FitMacro</td><td>BMR, TDEE, macros, body fat, 1RM, fasting timer</td><td>Mifflin-St Jeor, Katch-McArdle, US Navy circumference method, Epley</td></tr>
+      <tr><td>Tiny Web Tools</td><td>Image compression, resizing, conversion, QR, JSON, text tools</td><td>Browser APIs only — no server computation</td></tr>
+      <tr><td>PawCalorie</td><td>Pet energy needs, portions, toxicity thresholds</td><td>Veterinary resting-energy formula, published toxicity dose thresholds</td></tr>
+      <tr><td>Sprout Printables / WonderSprout</td><td>Kids' quizzes, worksheet maker, printables</td><td>School curriculum word and multiplication lists</td></tr>
+      <tr><td>K-STAR 사주</td><td>Korean entertainment fortune tools</td><td>Traditional Four Pillars conventions; explicitly for entertainment only</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Method: rules the calculators follow</h2>
+  <div class="box">
+    <ul>
+      <li><strong>One named source per figure.</strong> If a number comes from an official table,
+        the page links that table. If it comes from a formula, the page names the paper.</li>
+      <li><strong>No black boxes.</strong> Where a result depends on a choice — filing status,
+        pay frequency, activity level — the page shows the intermediate figures, not only the
+        final one, so the effect of each choice is visible.</li>
+      <li><strong>Estimates are labelled estimates.</strong> A withholding estimate is not a
+        payroll system, and an energy-expenditure estimate is not a metabolic measurement. Both
+        are presented with the assumptions that produced them.</li>
+      <li><strong>Disagreement is shown, not averaged.</strong> When two official sources differ,
+        both are displayed with their publication dates.</li>
+      <li><strong>Rounding is stated.</strong> Where a figure is rounded for readability, the
+        unrounded value is kept in the calculation.</li>
+    </ul>
+  </div>
+
+  <h2>How the tax figures stay current</h2>
+  <p>US federal brackets and the standard deduction change every year through the IRS inflation
+    adjustment release, and the withholding tables in Publication 15-T change with them. Each
+    January the tax pages are rebuilt against the new release, the previous year's tables are kept
+    on a separate page for anyone reconciling an old payslip, and the "last checked" date at the
+    foot of each page is updated. When the IRS issues a mid-year correction, the affected page is
+    re-checked the same week and the change is noted in the page's update line.</p>
+  <p>State rules move on their own schedules, so each state page records the legislative session it
+    was last reconciled with. The nine states with no wage income tax are shown as zero rather than
+    omitted, and states with local taxes — city or county — say so on the page instead of silently
+    leaving that money out.</p>
+
+  <h2>Advertising and independence</h2>
+  <p>The sites are funded by advertising served by Google AdSense. Advertisers never see what you
+    type into a calculator — the calculations happen in your browser and no input is sent to us —
+    and no advertiser has any say in what a page says or how a figure is computed. There is no
+    affiliate or sponsored content on the calculator pages, and no article here is written for a
+    payment. The single paid feature in the collection is an optional premium reading on the
+    tarot site, which is clearly marked as such.</p>
+
+  <h2>Corrections</h2>
+  <p>If a figure is wrong, write to <a href="mailto:tehygh@gmail.com">tehygh@gmail.com</a> with the
+    page address and the number you expected. Anything that changes a tax or budget result is
+    re-checked against the primary source before it is published, and the fix is recorded on the
+    page. Reports that a formula does not match the paper it cites are the most useful kind and
+    get looked at first.</p>
+
+  <h2>What this site is not</h2>
+  <p>It is not a tax adviser, a payroll provider, a financial adviser, a dietitian or a
+    veterinarian. The pages give estimates and explanations. Decisions about a tax return, a
+    retirement contribution, a medical condition or a pet's health belong with a qualified
+    professional who can see the whole situation — the calculators are there to make that
+    conversation shorter, not to replace it.</p>
+
+  <h2>Contact</h2>
+  <p>Email: <a href="mailto:tehygh@gmail.com">tehygh@gmail.com</a>. Bug reports, source
+    corrections and suggestions for a calculator are all welcome; replies are usually within a few
+    days.</p>
+
+  <footer>
+    <p><a href="/">Home</a> ·
+       <a href="/guides/">Guides</a> ·
+       <a href="/privacy.html">Privacy</a> ·
+       <a href="/terms.html">Terms</a> ·
+       <a href="mailto:tehygh@gmail.com">Contact</a></p>
+    <p>Last updated 14 December 2026.</p>
+  </footer>
+</div>
+</body>
+</html>
