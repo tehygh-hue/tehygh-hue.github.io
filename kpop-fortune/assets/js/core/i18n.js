@@ -122,7 +122,7 @@
     'fortune.html': 'title.fortune', 'saju.html': 'title.saju', 'match.html': 'title.match',
     'idols.html': 'title.idols', 'friends.html': 'title.friends', 'premium.html': 'title.premium',
     'calendar.html': 'title.calendar', 'favorites.html': 'title.favorites', 'ranking.html': 'title.ranking',
-    'auth.html': 'title.auth', 'admin.html': 'title.admin', 'tarot.html': 'title.tarot',
+    'auth.html': 'title.auth', 'tarot.html': 'title.tarot',
     'newyear.html': 'title.newyear', 'dex.html': 'title.dex', 'terms.html': 'title.terms',
     'privacy.html': 'title.privacy'
   };

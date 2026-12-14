@@ -146,7 +146,6 @@
       langPicker() +
       '<a class="chip-stars" href="premium.html#earn" aria-label="star points">★ ' + stars + '</a>' +
       '<a class="chip-auth' + (u ? ' on' : '') + '" href="auth.html">' + authLabel + '</a>' +
-      (S.isAdmin() ? '<a class="chip-admin" href="admin.html">' + t('nav.admin') + '</a>' : '') +
       '</div></div>' + kstNote;
     var sel = document.getElementById('kpf-lang-sel');
     if (sel) sel.addEventListener('change', function () {

@@ -17,7 +17,6 @@ tarot.html        타로 (7 테마, 1일 1장 무료, 추가는 별/리워드 �
 favorites.html    MY (즐겨찾기·출석·별·권한·성장 기능 진입)
 premium.html      상품·30일 이용권(검로드)·별로 열람·후원·별 포인트
 auth.html         가입/로그인 (약관·개인정보 동의) · 내 정보 · 동의 이력
-admin.html        관리자 (비활성화 토글·사진 편집·사주 문구·회원/결제/환불·계수 설정)
 friends.html      친구 초대 3인 궁합
 ranking.html      팬덤 랭킹 대항전
 calendar.html     최애 기념일 D-Day
@@ -31,7 +30,16 @@ assets/css/app.css 디자인 시스템 ("다시, 우리" 톤: 종이/미드나�
 assets/tarot/neon-v1  타로 78장(RWS 1909 원본) + back.webp (600×1000 WebP · 썸네일 240×400 · CREDITS.json)
 assets/js/core/   astro.js · saju.js(엔진 v2) · store.js · data.js · ui.js · user.js · i18n.js · api.js
 assets/js/pages/  화면별 스크립트
-tools/            build_pages.py · build_defaults.py · patch_idols.py · fetch_images.py · fix_images.py · run_tests.py
+```
+
+> **개발용 파일은 배포하지 않습니다 (2026-12-14).**
+> 애드센스 심사에서 "준비 중/콘텐츠 없는 화면"으로 잡히던 개발·관리용 페이지를 정리했습니다.
+> `admin.html`(관리자 편집 화면)과 `tools/*.html`(엔진·시드 테스트, 메시지 커버리지 리포트)은 저장소에서 제거했고,
+> 빌드 스크립트 `tools/`와 내부 문서 `docs/`는 `.gitignore`로 저장소 추적에서 빼서 GitHub Pages·dynv6 배포본에 포함되지 않습니다(로컬 작업용으로만 유지).
+> 관리자 화면을 되살리려면 이 정리 직전 커밋에서 꺼내면 됩니다: `git show 975a6c2:kpop-fortune/admin.html`.
+
+```
+tools/            (로컬 전용, 배포 제외) build_pages.py · build_defaults.py · patch_idols.py · fetch_images.py · fix_images.py · run_tests.py
                   fetch_major_rws.py(RWS 원본 수집) · build_tarot_i18n.py(번역 팩 빌드) · patch_mbti.py · qa_smoke.py
 ```
 

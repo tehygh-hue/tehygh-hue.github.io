@@ -97,7 +97,6 @@
       '<a class="list-row" href="saju.html"><div class="grow"><div class="t">' + ui.escapeHtml(T('premium.plan.saju', null, '정통 사주 리포트')) + '</div><div class="d">' + ui.escapeHtml(T('favorites.q2', null, '사주팔자·용신·신살·대운')) + '</div></div><span>→</span></a>' +
       '<a class="list-row" href="premium.html"><div class="grow"><div class="t">' + ui.escapeHtml(T('favorites.q3', null, '프리미엄 · 결제 내역')) + '</div><div class="d">' + ui.escapeHtml(T('favorites.q4', null, '권한·영수증·해지/환불')) + '</div></div><span>→</span></a>' +
       '<a class="list-row" href="auth.html"><div class="grow"><div class="t">' + ui.escapeHtml(T('favorites.q5', null, '계정 · 동의 이력')) + '</div><div class="d">' + ui.escapeHtml(T('favorites.q6', null, '약관·개인정보 처리 동의 확인')) + '</div></div><span>→</span></a>' +
-      '<a class="list-row" href="admin.html"><div class="grow"><div class="t">' + ui.escapeHtml(T('nav.admin', null, '관리자')) + '</div><div class="d">' + ui.escapeHtml(T('favorites.q7', null, '아이돌·타로·문구·결제 관리')) + '</div></div><span>→</span></a>' +
       '</div></section>';
 
     var eb = document.getElementById('edit-birth');

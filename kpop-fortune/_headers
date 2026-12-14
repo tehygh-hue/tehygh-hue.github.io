@@ -22,6 +22,3 @@
 
 /manifest.json
   Cache-Control: public, max-age=3600
-
-/admin.html
-  X-Robots-Tag: noindex, nofollow
