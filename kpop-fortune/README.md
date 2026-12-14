@@ -194,7 +194,7 @@ python3 tools/run_tests.py
 - 주문 흐름: `prepareOrder` → 금액 검증 → `confirmOrder` (같은 주문 재확인 시 권한 1건, 멱등)
 - 단건 결제는 영구 무제한을 주지 않으며, 전체 무제한은 월 구독과 30일 이용권
 - 구독은 1클릭 해지 + 7일 이내 환불 신청, 관리자 승인 처리
-- **30일 이용권(검로드, 2026-12-09 배선)**: `tehygh.gumroad.com/l/kstar-premium-30d`에서 결제하면 라이선스 키가 발급되고, `premium.html`의 "30일 이용권" 카드에 키를 한 번 등록하면 `monthly` 권한이 부여됩니다(같은 키 중복 지급 없음). 검증은 `assets/js/core/gumroad.js`, 만료일은 결제 시각 + 30일로 고정되어 재검증해도 기간이 늘지 않습니다. 상세는 `docs/PREMIUM_GUMROAD.md`.
+- **30일 이용권(검로드, 2026-12-09 배선)**: `tehygh2.gumroad.com/l/kstar-premium-30d`에서 결제하면 라이선스 키가 발급되고, `premium.html`의 "30일 이용권" 카드에 키를 한 번 등록하면 `monthly` 권한이 부여됩니다(같은 키 중복 지급 없음). 검증은 `assets/js/core/gumroad.js`, 만료일은 결제 시각 + 30일로 고정되어 재검증해도 기간이 늘지 않습니다. 상세는 `docs/PREMIUM_GUMROAD.md`.
 
 ## 데이터·사진
 
