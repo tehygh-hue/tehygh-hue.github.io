@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>대출 중도상환수수료 계산기 — 지금 갚으면 이득인지 계산</title>
+<meta name="description" content="대출 잔액·금리·남은 기간·중도상환수수료율을 넣으면 중도상환수수료와 이자 절감액을 함께 계산합니다. 기간 단축과 월 상환액 감소를 나눠 보여주고, 수수료 면제 기간까지 반영합니다.">
+<link rel="canonical" href="https://tehygh-hue.github.io/kr-fiscal-check/loan-prepay-calculator.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#131C2B">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="재정 확인소">
+<meta property="og:title" content="대출 중도상환수수료 계산기 — 지금 갚으면 이득인지">
+<meta property="og:description" content="수수료와 이자 절감액을 같은 화면에서 비교합니다. 기간 단축·월 상환액 감소 두 경우 모두 계산합니다.">
+<meta property="og:url" content="https://tehygh-hue.github.io/kr-fiscal-check/loan-prepay-calculator.html">
+<link rel="icon" href="/kr-fiscal-check/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="/kr-fiscal-check/style.css?v=2">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3477111414429095" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"대출 중도상환수수료·이자 절감 계산기",
+ "url":"https://tehygh-hue.github.io/kr-fiscal-check/loan-prepay-calculator.html",
+ "applicationCategory":"FinanceApplication","operatingSystem":"Any",
+ "offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},
+ "description":"대출 잔액·금리·남은 기간·수수료율을 입력받아 중도상환수수료와 이자 절감액을 계산하고, 기간 단축과 월 상환액 감소 두 경우의 순이익을 비교한다.","inLanguage":"ko"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+ {"@type":"ListItem","position":1,"name":"재정 확인소","item":"https://tehygh-hue.github.io/kr-fiscal-check/"},
+ {"@type":"ListItem","position":2,"name":"대출 중도상환수수료 계산기","item":"https://tehygh-hue.github.io/kr-fiscal-check/loan-prepay-calculator.html"}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+ {"@type":"Question","name":"중도상환수수료는 어떻게 계산하나요?",
+  "acceptedAnswer":{"@type":"Answer","text":"은행권 표준은 중도상환금액 × 수수료율 × (대출잔여일수 ÷ 대출기간일수)입니다. 남은 기간이 길수록, 상환금액이 클수록 수수료가 커지고, 만기까지 얼마 남지 않았으면 거의 0에 가까워집니다."}},
+ {"@type":"Question","name":"왜 기간 단축과 월 상환액 감소를 따로 보여주나요?",
+  "acceptedAnswer":{"@type":"Answer","text":"같은 금액을 갚아도 어떻게 처리하느냐에 따라 절감액이 다릅니다. 기간을 줄이면 이자가 붙는 기간 자체가 짧아져 절감액이 커지고, 월 상환액을 낮추면 기간이 그대로라 절감액이 작습니다. 은행에 요청하지 않으면 기간 단축이 기본인 경우가 많습니다."}},
+ {"@type":"Question","name":"수수료 면제 기간은 얼마인가요?",
+  "acceptedAnswer":{"@type":"Answer","text":"상품과 시점에 따라 다릅니다. 은행권 주택담보대출은 통상 3년이 지나면 중도상환수수료를 면제하는 약정이 많지만, 최근 취급 상품은 면제 기간이 없거나 짧은 경우도 있습니다. 본인 약정서의 '중도상환수수료율 및 면제기간'을 확인해야 정확합니다."}},
+ {"@type":"Question","name":"일부만 갚아도 계산되나요?",
+  "acceptedAnswer":{"@type":"Answer","text":"됩니다. '지금 갚을 금액'에 실제 상환하려는 금액을 넣으면 그 금액에 대한 수수료와 절감액만 계산합니다. 잔액보다 크게 넣으면 잔액까지만 반영합니다."}},
+ {"@type":"Question","name":"이 계산 결과를 금융사에 그대로 제시할 수 있나요?",
+  "acceptedAnswer":{"@type":"Answer","text":"참고용 산출입니다. 실제 수수료는 금융사의 약정 규정, 우대조건(비대면 채널 감면, 상환 시점), 잔여일수 계산 기준에 따라 달라질 수 있습니다. 상환 전에 취급 은행에 상환예정일 기준 수수료를 조회하세요."}}]}
+</script>
+<style>
+  .result td.num, .result th.num { white-space: nowrap; }
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 10px 0; }
+  .table-wrap > table { margin: 0; }
+  .calc button { width: 100%; padding: 12px 16px; border: 0; background: var(--accent); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+  .calc button:hover { background: var(--accent-dark); }
+  @media (max-width: 560px) { .calc .row { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/kr-fiscal-check/">재정 <span>확인소</span></a>
+  <nav class="site">
+    <a href="/kr-fiscal-check/">대시보드</a>
+    <a href="/kr-fiscal-check/budget.html">세출·세입</a>
+    <a href="/kr-fiscal-check/debt.html">채무·이자</a>
+    <a href="/kr-fiscal-check/calculator.html">환산 계산기</a>
+    <a href="/kr-fiscal-check/loan-prepay-calculator.html" aria-current="page">생활 계산기</a>
+    <a href="/kr-fiscal-check/sources.html">출처</a>
+  </nav>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <div class="eyebrow">생활 계산기 ① · 중도상환</div>
+  <h1>갚는 게 이득인지, 수수료까지 넣어서</h1>
+  <p class="lead">중도상환수수료는 이자 절감액에서 빼야 하는 비용입니다. 잔액·금리·남은 기간·수수료율을 넣으면, 지금 갚았을 때 남는 금액을 기간 단축과 월 상환액 감소 두 경우로 나눠 보여줍니다. 계산은 브라우저 안에서만 이뤄지고 아무것도 전송되지 않습니다.</p>
+</div></div>
+
+<main class="wrap">
+
+<section>
+  <div class="grid2">
+    <form class="calc" id="form" onsubmit="return false">
+      <div class="kicker">입력</div>
+      <div class="row">
+        <div><label for="balance">대출 잔액 (원)</label><input id="balance" type="number" value="200000000" step="10000" inputmode="numeric"></div>
+        <div><label for="rate">연 금리 (%)</label><input id="rate" type="number" value="4.2" step="0.01" inputmode="decimal"></div>
+      </div>
+      <div class="row">
+        <div><label for="months">남은 기간 (개월)</label><input id="months" type="number" value="240" step="1" inputmode="numeric"></div>
+        <div><label for="method">상환 방식</label>
+          <select id="method"><option value="equal">원리금균등</option><option value="principal">원금균등</option></select></div>
+      </div>
+      <div class="row">
+        <div><label for="prepay">지금 갚을 금액 (원)</label><input id="prepay" type="number" value="20000000" step="10000" inputmode="numeric"></div>
+        <div><label for="feeRate">중도상환수수료율 (%)</label><input id="feeRate" type="number" value="1.2" step="0.01" inputmode="decimal"></div>
+      </div>
+      <div class="row">
+        <div><label for="start">대출 실행일 (선택)</label><input id="start" type="date"></div>
+        <div><label for="free">수수료 면제까지 (년)</label><input id="free" type="number" value="3" step="0.5" inputmode="decimal"></div>
+      </div>
+      <div class="row">
+        <div style="grid-column:1 / -1"><label for="term">총 대출 기간 (개월) — 실행일부터 만기까지</label><input id="term" type="number" value="360" step="1" inputmode="numeric"></div>
+      </div>
+      <button type="button" id="go" style="width:100%;margin-top:18px">계산하기</button>
+    </form>
+
+    <div>
+      <div class="calc" id="out" style="border-color:var(--ink)">
+        <div class="kicker">결과</div>
+        <div class="result" id="result" style="border-top:0;padding-top:0;margin-top:10px">
+          <p class="small">계산 중…</p>
+        </div>
+      </div>
+      <div class="note" id="verdict">값을 바꾸면 결과가 바로 갱신됩니다.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="kicker">순서</div>
+  <h2>결론은 한 줄, 근거는 네 줄</h2>
+  <p>중도상환을 판단할 때 순서를 바꾸면 답이 바뀝니다. ① 수수료를 먼저 구하고 ② 지금 갚았을 때 줄어드는 이자를 구한 뒤 ③ 둘을 빼서 순이익을 봅니다. 여기에 ④ 남은 현금이 급한 돈인지 아닌지를 마지막으로 봅니다.</p>
+  <div class="aud">
+    <article>
+      <div class="tag">수수료</div>
+      <h3>상환금액 × 수수료율 × 잔여일수 ÷ 기간일수</h3>
+      <p>은행권 표준 산식입니다. 중요한 건 잔여일수 비율이라, 만기가 가까운 대출은 수수료율이 높아도 실제 부담은 작습니다. 반대로 실행 직후라면 수수료율이 그대로 적용됩니다.</p>
+    </article>
+    <article>
+      <div class="tag">이자 절감</div>
+      <h3>기간을 줄이면 더 많이 줄어든다</h3>
+      <p>같은 2,000만원을 갚아도 월 상환액을 낮추면 기간이 그대로여서 이자가 붙는 기간이 줄지 않습니다. 기간 단축으로 처리하면 원금이 빨리 줄어 절감액이 커집니다. 은행 창구에서 어느 쪽으로 처리할지 반드시 말해야 합니다.</p>
+    </article>
+  </div>
+</section>
+
+<section>
+  <div class="kicker">비교</div>
+  <h2>수수료가 아깝지 않은 경우와 아까운 경우</h2>
+  <table>
+    <thead><tr><th>상황</th><th>수수료 부담</th><th>이자 절감</th><th>판단</th></tr></thead>
+    <tbody>
+      <tr><td>실행 3년 경과 · 잔여 2년</td><td>면제이거나 거의 0</td><td>남은 기간 이자 전액</td><td>갚는 쪽이 유리</td></tr>
+      <tr><td>실행 1년 · 잔여 29년 · 금리 4%대</td><td>상환금액의 1% 안팎</td><td>잔여 기간이 길어 큼</td><td>기간 단축이면 대체로 유리</td></tr>
+      <tr><td>금리 3% 미만 · 잔여 5년</td><td>상환금액의 1% 안팎</td><td>작음</td><td>수수료가 절감액을 넘을 수 있음</td></tr>
+      <tr><td>비상금이 없는 상태</td><td>—</td><td>—</td><td>현금을 남기는 쪽이 먼저</td></tr>
+    </tbody>
+  </table>
+  <p class="small">표는 방향을 보여주는 예시입니다. 실제 금액은 위 계산기에 본인 조건을 넣어 확인하세요.</p>
+</section>
+
+<section>
+  <div class="kicker">주의</div>
+  <h2>계산기가 반영하지 못하는 것</h2>
+  <div class="grid3">
+    <div class="card"><div class="l">우대·감면</div><p>비대면 채널 이용, 특정 상품 가입 등으로 수수료율이 깎이는 조건이 있습니다. 약정서의 기본 수수료율과 실제 적용률이 다를 수 있습니다.</p></div>
+    <div class="card"><div class="l">변동금리</div><p>금리가 오르면 이자 절감액은 커지고, 내리면 작아집니다. 계산은 현재 금리가 만기까지 유지된다고 가정합니다.</p></div>
+    <div class="card"><div class="l">중도상환 뒤의 현금</div><p>갚고 나서 생활비가 부족해 다시 대출하면, 그때는 더 높은 금리와 새 수수료가 붙습니다. 절감액은 그 비용을 모릅니다.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="kicker">자주 묻는 질문</div>
+  <h2>확인해 두면 좋은 것</h2>
+  <p><strong>수수료율은 어디서 확인하나요?</strong> 대출 약정서의 '중도상환수수료율 및 면제기간' 항목과 은행 앱의 대출 상세 화면에 있습니다. 영업점에 상환예정일을 말하고 조회하면 원 단위까지 나옵니다.</p>
+  <p><strong>일부 상환과 전액 상환의 차이는?</strong> 산식은 같습니다. 다만 일부 상환은 남은 기간과 월 상환액을 어떻게 조정할지 선택해야 하고, 전액 상환은 근저당 말소 등 별도 절차와 비용이 붙습니다.</p>
+  <p><strong>중도상환수수료에 부가세가 붙나요?</strong> 금융사의 수수료는 부가가치세 과세 대상이 아닌 경우가 일반적입니다. 다만 인지세·근저당 설정·말소 비용처럼 별도로 드는 비용이 있으니 상환 전에 함께 확인하세요.</p>
+  <p><strong>이 계산 결과를 그대로 상담에 써도 되나요?</strong> 참고용입니다. 실제 수수료는 약정 규정과 상환 시점의 잔여일수로 다시 계산되므로, 은행 조회값과 다르면 은행 값이 기준입니다.</p>
+</section>
+
+<section>
+  <div class="kicker">함께 보기</div>
+  <h2>이 사이트의 다른 계산기</h2>
+  <div class="grid3">
+    <div class="card"><div class="l">부가세</div><p><a href="/kr-fiscal-check/vat-calculator.html">부가세 계산기</a> — 공급가액·부가세·합계를 세 방향으로 계산합니다.</p></div>
+    <div class="card"><div class="l">국가재정</div><p><a href="/kr-fiscal-check/calculator.html">재정 환산 계산기</a> — 727.9조원을 가구 살림 크기로 바꿔 봅니다.</p></div>
+    <div class="card"><div class="l">이자와 채무</div><p><a href="/kr-fiscal-check/debt.html">채무·이자</a> — 국고채 이자 29.2조원이 어디서 나오는지 정리했습니다.</p></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="cols">
+    <div><a class="brand" href="/kr-fiscal-check/">재정 <span>확인소</span></a>
+      <p>국가재정·세수·국가채무를 공식 자료로만 정리한 독립 참고 사이트.</p>
+      <p class="small">문의·정정: <a href="mailto:tehygh@gmail.com">tehygh@gmail.com</a></p></div>
+    <div><strong>자료</strong><br><a href="/kr-fiscal-check/budget.html">세출·세입</a><br><a href="/kr-fiscal-check/debt.html">채무·이자</a><br><a href="/kr-fiscal-check/calculator.html">환산 계산기</a><br><a href="/kr-fiscal-check/sources.html">출처·계산법</a></div>
+    <div><strong>생활 계산기</strong><br><a href="/kr-fiscal-check/loan-prepay-calculator.html">대출 중도상환수수료</a><br><a href="/kr-fiscal-check/vat-calculator.html">부가세 계산기</a><br><a href="/kr-fiscal-check/about.html">소개</a><br><a href="/kr-fiscal-check/privacy.html">개인정보</a></div>
+  </div>
+  <p class="small" style="margin-top:22px">정보 제공 목적이며 금융·세무·법률 조언이 아니다. 계산 결과는 참고용이며 실제 수수료는 금융사 약정이 기준이다. © 2026 재정 확인소.</p>
+</div></footer>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  var won=function(n){return Math.round(n).toLocaleString('ko-KR')+'원';};
+  var pct=function(n){return (Math.round(n*100)/100).toFixed(2)+'%';};
+  var num=function(id){var v=parseFloat($(id).value);return isFinite(v)?v:0;};
+
+  // 월별 스케줄. method: equal(원리금균등) | principal(원금균등)
+  function schedule(balance, annualRate, months, method){
+    var r=annualRate/100/12, rows=[], left=balance;
+    if(months<=0) return rows;
+    if(r===0){
+      var pay=balance/months;
+      for(var i=1;i<=months;i++){ rows.push({interest:0,principal:pay,left:Math.max(0,left-pay)}); left=Math.max(0,left-pay); }
+      return rows;
+    }
+    if(method==='equal'){
+      var p=balance*r/(1-Math.pow(1+r,-months));
+      for(var j=1;j<=months;j++){
+        var interest=left*r, principal=Math.min(p-interest,left);
+        left=Math.max(0,left-principal);
+        rows.push({interest:interest,principal:principal,left:left});
+      }
+    } else {
+      var pr=balance/months;
+      for(var k=1;k<=months;k++){
+        var it=left*r, pp=Math.min(pr,left);
+        left=Math.max(0,left-pp);
+        rows.push({interest:it,principal:pp,left:left});
+      }
+    }
+    return rows;
+  }
+  function sumInterest(rows){return rows.reduce(function(s,x){return s+x.interest;},0);}
+
+  // 기간 단축: 상환 후 잔액을 기존 월 상환액으로 갚을 때 걸리는 개월 수
+  function payoffMonths(balance, annualRate, payment){
+    var r=annualRate/100/12, left=balance, m=0, total=0;
+    if(payment<=0) return {months:0,total:0};
+    while(left>0.5 && m<1200){
+      var interest=left*r;
+      if(payment<=interest+0.005) return {months:1200,total:Infinity};
+      left=left+interest-payment; total+=interest; m++;
+    }
+    return {months:m,total:total};
+  }
+
+  function calc(){
+    var bal=Math.max(0,num('balance'));
+    var rate=num('rate');
+    var months=Math.max(1,Math.round(num('months')));
+    var prepay=Math.min(Math.max(0,num('prepay')),bal);
+    var feeRate=num('feeRate');
+    var term=Math.max(1,Math.round(num('term')));
+    var free=num('free');
+    var method=$('method').value;
+    var start=$('start').value?new Date($('start').value):null;
+
+    var daysLeft=Math.round(months*30.44);
+    var daysTotal=Math.round(term*30.44);
+    var elapsed=start?((Date.now()-start.getTime())/(365.25*864e5)):null;
+    var fee=0, feeNote='';
+    if(elapsed!==null && free>0 && elapsed>=free){
+      fee=0; feeNote='대출 실행 후 '+elapsed.toFixed(1)+'년이 지나 약정상 수수료 면제 기간('+free+'년)을 넘겼습니다.';
+    } else {
+      fee=prepay*(feeRate/100)*(daysLeft/daysTotal);
+      feeNote='잔여 '+daysLeft.toLocaleString('ko-KR')+'일 ÷ 전체 '+daysTotal.toLocaleString('ko-KR')+'일 기준.';
+      if(elapsed!==null) feeNote+=' 실행 후 '+elapsed.toFixed(1)+'년 경과.';
+    }
+
+    var base=schedule(bal,rate,months,method);
+    var baseInterest=sumInterest(base);
+    var payment=base.length?base[0].principal+base[0].interest:0;
+
+    // ① 기간 단축
+    var afterBal=Math.max(0,bal-prepay);
+    var shorten=payoffMonths(afterBal,rate,payment);
+    var savedShorten=baseInterest-shorten.total;
+
+    // ② 월 상환액 감소 (같은 기간)
+    var after=schedule(afterBal,rate,months,method);
+    var savedSame=baseInterest-sumInterest(after);
+    var newPayment=after.length?after[0].principal+after[0].interest:0;
+
+    var netShorten=savedShorten-fee, netSame=savedSame-fee;
+    var best=netShorten>=netSame?{name:'기간 단축',net:netShorten,saved:savedShorten,months:shorten.months,pay:payment}
+                               :{name:'월 상환액 감소',net:netSame,saved:savedSame,months:months,pay:newPayment};
+
+    $('result').innerHTML=
+      '<div class="big">'+won(best.net)+'</div>'+
+      '<div class="small" style="margin-bottom:10px">'+(best.net>=0?'지금 갚으면 남는 금액':'지금 갚으면 손해인 금액')+' · '+best.name+' 기준</div>'+
+      '<table>'+
+      '<tr><td>중도상환수수료</td><td class="num">'+won(fee)+'</td></tr>'+
+      '<tr><td>이자 절감 · 기간 단축</td><td class="num">'+won(savedShorten)+'</td></tr>'+
+      '<tr><td>이자 절감 · 상환액 감소</td><td class="num">'+won(savedSame)+'</td></tr>'+
+      '<tr><td>순이익 · 기간 단축</td><td class="num">'+won(netShorten)+'</td></tr>'+
+      '<tr class="total"><td>순이익 · 상환액 감소</td><td class="num">'+won(netSame)+'</td></tr>'+
+      '<tr><td>현재 월 상환액</td><td class="num">'+won(payment)+'</td></tr>'+
+      '<tr><td>단축 시 남은 기간</td><td class="num">'+(shorten.months>=1200?'100년 이상':shorten.months+'개월')+'</td></tr>'+
+      '<tr><td>감소 시 새 상환액</td><td class="num">'+won(newPayment)+'</td></tr>'+
+      '<tr><td>상환 후 잔액</td><td class="num">'+won(afterBal)+'</td></tr>'+
+      '<tr><td>남은 기간 총이자 (유지)</td><td class="num">'+won(baseInterest)+'</td></tr>'+
+      '</table>'+
+      '<p class="disclaim">'+feeNote+' 금리 '+pct(rate)+' · 남은 기간 '+months+'개월 · '+(method==='equal'?'원리금균등':'원금균등')+' 기준.</p>';
+
+    var verdict;
+    if(prepay<=0){
+      verdict='갚을 금액을 0보다 크게 넣으면 수수료와 절감액을 비교합니다.';
+    } else if(best.net>=0){
+      verdict='수수료 '+won(fee)+'을 빼고도 '+won(best.net)+'이 남습니다. '+best.name+(best.name.slice(-1)==='소'?'로':'으로')+' 처리할 때 기준입니다.';
+    } else {
+      verdict='수수료 '+won(fee)+'이 이자 절감액보다 큽니다. 금액을 줄이거나, 수수료 면제 시점까지 기다리는 편이 낫습니다.';
+    }
+    if(elapsed===null) verdict+=' 대출 실행일을 넣으면 면제 기간 반영 여부까지 확인합니다.';
+    $('verdict').textContent=verdict;
+  }
+
+  $('go').onclick=calc;
+  ['balance','rate','months','prepay','feeRate','term','free','start','method'].forEach(function(id){
+    var el=$(id); if(!el) return;
+    el.addEventListener('input',calc); el.addEventListener('change',calc);
+  });
+  calc();
+})();
+</script>
+</body>
+</html>
