@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Overtime Pay Calculator: Time and a Half on Your Hourly Rate</title>
+<meta name="description" content="Free overtime pay calculator: hourly rate, hours over 40 and the multiplier into regular pay, overtime pay, weekly and annual totals — and the regular rate a bonus changes.">
+<link rel="canonical" href="https://tehygh-hue.github.io/paycheck-lab/overtime-pay-calculator.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#1e4ed8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Paycheck Lab">
+<meta property="og:title" content="Overtime pay calculator — time and a half, week by week">
+<meta property="og:description" content="Free overtime pay calculator: hourly rate, hours over 40 and the multiplier into regular pay, overtime pay, weekly and annual totals — and the regular rate a bonus changes.">
+<meta property="og:url" content="https://tehygh-hue.github.io/paycheck-lab/overtime-pay-calculator.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Overtime pay calculator — time and a half, week by week">
+<meta name="twitter:description" content="Free overtime pay calculator: hourly rate, hours over 40 and the multiplier into regular pay, overtime pay, weekly and annual totals — and the regular rate a bonus changes.">
+<link rel="icon" href="/paycheck-lab/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3477111414429095" crossorigin="anonymous"></script>
+<style>
+:root{
+  --bg:#f7f8fb; --card:#ffffff; --ink:#0f1424; --muted:#596180;
+  --line:#e3e6ef; --accent:#1e4ed8; --accent-soft:#e8edff;
+  --accent-ink:#fff; --radius:16px;
+  --shadow:0 1px 2px rgba(16,20,36,.04), 0 8px 24px -12px rgba(16,20,36,.12);
+  --maxw:1120px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0a0d17; --card:#121728; --ink:#e8ebf5; --muted:#9aa3bd;
+    --line:#242b42; --accent:#7d9bff; --accent-soft:#1a2244;
+    --accent-ink:#0a0a12;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 30px -14px rgba(0,0,0,.7);
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.65 "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{line-height:1.18;letter-spacing:-.02em;margin:0 0 .6rem}
+h1{font-size:clamp(1.85rem,4.2vw,2.9rem);font-weight:800}
+h2{font-size:clamp(1.3rem,2.4vw,1.7rem);font-weight:700;letter-spacing:-.015em}
+h3{font-size:1.08rem;font-weight:700;letter-spacing:-.01em}
+p{margin:0 0 1rem}
+a{color:var(--accent);text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+small{font-size:.86rem;color:var(--muted)}
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+
+/* ---------- header ---------- */
+.site-head{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid var(--line)}
+.site-head .bar{max-width:var(--maxw);margin:0 auto;padding:.7rem 1.15rem;display:flex;align-items:center;gap:1rem}
+.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--ink);font-weight:800;letter-spacing:-.02em}
+.brand .mark{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;
+  background:var(--accent);color:var(--accent-ink);font-size:.8rem;font-weight:800;letter-spacing:0}
+.brand-name{font-size:1.02rem}
+.nav{margin-left:auto;display:flex;gap:.15rem;flex-wrap:wrap;justify-content:flex-end}
+.nav a{color:var(--muted);text-decoration:none;font-size:.9rem;font-weight:600;padding:.4rem .55rem;border-radius:8px}
+.nav a:hover{color:var(--ink);background:var(--accent-soft)}
+.nav a[aria-current="page"]{color:var(--accent);background:var(--accent-soft)}
+@media (max-width:820px){
+  .site-head .bar{flex-wrap:wrap;gap:.4rem;padding:.6rem .9rem}
+  .nav{margin-left:0;width:100%;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{white-space:nowrap}
+}
+
+/* ---------- layout ---------- */
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 1.15rem}
+main{display:block}
+.hero{padding:3.2rem 0 1.6rem;max-width:60rem}
+.hero .eyebrow{display:inline-block;font-size:.76rem;font-weight:700;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--accent);background:var(--accent-soft);
+  padding:.28rem .6rem;border-radius:999px;margin-bottom:.9rem}
+.hero p.lead{font-size:1.08rem;color:var(--muted);max-width:44rem;margin-bottom:1.3rem}
+.hero-actions{display:flex;gap:.6rem;flex-wrap:wrap}
+.section{padding:1.6rem 0}
+.section > h2{margin-top:0}
+.grid{display:grid;gap:1rem}
+.g2{grid-template-columns:repeat(auto-fit,minmax(19rem,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(11.5rem,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.15rem 1.2rem;box-shadow:var(--shadow)}
+.card h3{margin-top:0}
+a.card{display:block;text-decoration:none;color:inherit;transition:border-color .15s ease,transform .15s ease}
+a.card:hover{border-color:var(--accent);transform:translateY(-2px)}
+a.card .kicker{font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+a.card p{margin:.35rem 0 0;color:var(--muted);font-size:.94rem}
+.btn{display:inline-flex;align-items:center;gap:.45rem;background:var(--accent);color:var(--accent-ink);
+  text-decoration:none;font-weight:700;font-size:.95rem;padding:.62rem 1rem;border:1px solid transparent;
+  border-radius:10px;cursor:pointer;font-family:inherit;transition:filter .15s ease}
+.btn:hover{filter:brightness(1.08)}
+.btn.secondary{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.secondary:hover{border-color:var(--accent);filter:none}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+a.card.product{display:flex;flex-direction:column;gap:.2rem}
+a.card.product .price{margin-top:.7rem;font-weight:800;color:var(--accent)}
+a.card.product h3{margin-bottom:.15rem}
+.btn-row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.pill{display:inline-block;font-size:.78rem;font-weight:700;padding:.2rem .55rem;border-radius:999px;
+  background:var(--accent-soft);color:var(--accent)}
+.note{font-size:.86rem;color:var(--muted);background:var(--accent-soft);border-radius:10px;padding:.7rem .85rem}
+.callout{border-left:3px solid var(--accent);padding:.2rem 0 .2rem .9rem;color:var(--muted);margin:1.2rem 0}
+
+/* ---------- forms / tools ---------- */
+.tool{display:grid;gap:1.4rem;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:start}
+@media (max-width:900px){.tool{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.2rem;box-shadow:var(--shadow)}
+.panel h2{font-size:1.05rem;margin-bottom:1rem}
+.field{margin-bottom:.9rem}
+.field:last-child{margin-bottom:0}
+label,.label{display:block;font-size:.86rem;font-weight:700;margin-bottom:.3rem}
+.hint{font-size:.78rem;color:var(--muted);margin-top:.25rem;display:block}
+input[type=number],input[type=text],input[type=search],select,textarea{
+  width:100%;padding:.58rem .7rem;border:1px solid var(--line);border-radius:9px;
+  background:var(--bg);color:var(--ink);font:inherit;font-size:.95rem;font-variant-numeric:tabular-nums}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem}
+@media (max-width:560px){.row,.row3{grid-template-columns:1fr}}
+.seg{display:inline-flex;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{font:inherit;font-size:.86rem;font-weight:600;border:0;background:transparent;color:var(--muted);
+  padding:.4rem .7rem;border-radius:7px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.result{font-variant-numeric:tabular-nums}
+.big-number{font-size:clamp(2rem,5vw,2.8rem);font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:.2rem 0 .1rem}
+.result-line{display:flex;justify-content:space-between;gap:1rem;padding:.5rem 0;border-bottom:1px solid var(--line);font-size:.94rem}
+.result-line:last-child{border-bottom:0}
+.result-line .k{color:var(--muted)}
+.result-line .v{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.result-line.total{font-weight:800}
+.result-line.total .v{font-size:1.05rem}
+.kv-grid{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.kv{background:var(--bg);border-radius:10px;padding:.6rem .7rem}
+.kv .k{display:block;font-size:.76rem;color:var(--muted);font-weight:600}
+.kv .v{font-size:1.05rem;font-weight:800;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--line)}
+th{font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.nums td:not(:first-child),.nums th:not(:first-child){text-align:right}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.85rem 1rem;margin-bottom:.6rem}
+details summary{font-weight:700;cursor:pointer;font-size:.97rem}
+details p{margin:.6rem 0 0;color:var(--muted);font-size:.94rem}
+details[open] summary{margin-bottom:.1rem}
+.breadcrumbs{font-size:.84rem;color:var(--muted);padding-top:1rem}
+.breadcrumbs a{color:var(--muted)}
+hr{border:0;border-top:1px solid var(--line);margin:2rem 0}
+
+/* ---------- footer ---------- */
+footer.site-foot{margin-top:3.5rem;border-top:1px solid var(--line);background:var(--card)}
+footer.site-foot .cols{max-width:var(--maxw);margin:0 auto;padding:2rem 1.15rem 1.2rem;
+  display:grid;gap:1.6rem;grid-template-columns:1.4fr 1fr 1fr 1fr}
+@media (max-width:760px){footer.site-foot .cols{grid-template-columns:1fr 1fr}}
+footer.site-foot h4{font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:.5rem}
+footer.site-foot a{display:block;color:var(--ink);text-decoration:none;font-size:.9rem;padding:.15rem 0}
+footer.site-foot a:hover{color:var(--accent)}
+.legal{max-width:var(--maxw);margin:0 auto;padding:0 1.15rem 2rem;color:var(--muted);font-size:.82rem}
+.prose{max-width:46rem}
+.prose h2{margin-top:2.2rem}
+.prose h3{margin-top:1.6rem}
+.prose ul,.prose ol{padding-left:1.2rem;margin:0 0 1rem}
+.prose li{margin-bottom:.35rem}
+.prose table{margin:1rem 0}
+.prose code{background:var(--accent-soft);padding:.1rem .3rem;border-radius:5px;font-size:.88em}
+</style>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Overtime Pay Calculator", "url": "https://tehygh-hue.github.io/paycheck-lab/overtime-pay-calculator.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Computes regular and overtime pay from an hourly rate, regular hours, overtime hours and a multiplier, including a nondiscretionary bonus in the regular rate."}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is overtime calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Regular hours times the regular rate, plus hours over 40 times the regular rate times 1.5. At $22 an hour with 47 hours: 40 x $22 = $880, plus 7 x $33 = $231, for $1,111."}}, {"@type": "Question", "name": "Is overtime always time and a half?", "acceptedAnswer": {"@type": "Answer", "text": "In most cases, yes - 1.5 times the regular rate for hours over 40 in a workweek. Some states require double time in specific situations, such as California after 12 hours in a day. The calculator takes any multiplier."}}, {"@type": "Question", "name": "Does a bonus change my overtime rate?", "acceptedAnswer": {"@type": "Answer", "text": "If the bonus is nondiscretionary - promised, production-based, or tied to hours or attendance - it is generally included in the regular rate, which raises the overtime rate for the weeks it covers. Discretionary bonuses are usually excluded."}}, {"@type": "Question", "name": "Can my employer give time off instead of overtime pay?", "acceptedAnswer": {"@type": "Answer", "text": "For private employers, generally not in place of the federal overtime requirement for the same workweek. Compensatory time in lieu of overtime is a public-sector arrangement under specific rules, and some states allow it only with an agreement and within limits."}}, {"@type": "Question", "name": "Do salaried workers get overtime?", "acceptedAnswer": {"@type": "Answer", "text": "Some do. Exemption depends on the duties test and the salary level, not on the word salary. A salaried employee who does not meet the test is entitled to overtime for hours over 40, and the regular rate is then the salary divided by the hours it is intended to cover."}}]}]</script>
+</head>
+<body>
+<header class="site-head"><div class="bar"><a class="brand" href="/paycheck-lab/"><span class="mark">PL</span><span class="brand-name">Paycheck Lab</span></a><nav class="nav" aria-label="Main"><a href="/paycheck-lab/paycheck-calculator.html">Take-home</a><a href="/paycheck-lab/paycheck-by-state.html">By state</a><a href="/paycheck-lab/overtime-pay-calculator.html" aria-current="page">Overtime</a><a href="/paycheck-lab/pay-raise-calculator.html">Raise</a><a href="/paycheck-lab/debt-payoff-calculator.html">Debt payoff</a><a href="/paycheck-lab/mortgage-calculator.html">Mortgage</a><a href="/paycheck-lab/guides/federal-tax-brackets-2026.html">Guides</a></nav></div></header>
+
+<main class="wrap">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/paycheck-lab/">Paycheck Lab</a> / Overtime pay</nav>
+<section class="hero" style="padding-bottom:.6rem">
+  <h1>Overtime pay calculator</h1>
+  <p class="lead">Forty hours at your normal rate, and the hours above 40 at one and a half times the regular rate — that is the federal rule for most hourly workers. This one multiplies your hours, your rate and your bonus, and shows the week, the month and the year.</p>
+</section>
+
+<div class="tool">
+  <section class="panel"><h2>Your hours and rate</h2>
+    <div class="field"><label for="rate">Hourly rate</label><input id="rate" type="number" inputmode="decimal" value="22" min="0" step="0.25"><span class="hint">your normal hourly wage</span></div>
+    <div class="field"><label for="regular">Regular hours this week</label><input id="regular" type="number" inputmode="decimal" value="40" min="0" step="0.5"><span class="hint">hours at the normal rate</span></div>
+    <div class="field"><label for="overtime">Overtime hours this week</label><input id="overtime" type="number" inputmode="decimal" value="7" min="0" step="0.5"><span class="hint">hours past 40</span></div>
+    <div class="field"><label for="mult">Overtime multiplier</label><input id="mult" type="number" inputmode="decimal" value="1.5" min="0" step="0.05"><span class="hint">1.5 is time and a half</span></div>
+    <div class="field"><label for="bonus">Nondiscretionary bonus this week</label><input id="bonus" type="number" inputmode="decimal" value="0" min="0" step="5"><span class="hint">production or attendance, if any</span></div>
+    <div class="field"><label for="weeks">Paid weeks per year</label><input id="weeks" type="number" inputmode="decimal" value="52" min="0" step="1"><span class="hint">52, or fewer with unpaid time off</span></div>
+    <p class="note" style="margin-top:.9rem">Overtime is counted per <b>workweek</b> — a fixed and regularly recurring 168-hour period — not per pay period. Two weeks of 45 hours is 10 overtime hours; one week of 50 and one of 40 is also 10, but so is 60 and 30, which is why the weekly count matters.</p>
+  </section>
+  <section class="panel result" aria-live="polite"><h2>The week</h2>
+    <div class="big-number" id="ot-week">—</div>
+    <p style="margin:0 0 .9rem;color:var(--muted)">total pay for the week, before tax</p>
+    <div class="result-line"><span class="k">Regular rate used</span><span class="v" id="ot-rate">—</span></div>
+    <div class="result-line"><span class="k">Straight time</span><span class="v" id="ot-straight">—</span></div>
+    <div class="result-line"><span class="k">Overtime rate</span><span class="v" id="ot-rate2">—</span></div>
+    <div class="result-line"><span class="k">Overtime pay</span><span class="v" id="ot-pay">—</span></div>
+    <div class="result-line"><span class="k">Premium over straight time</span><span class="v" id="ot-extra">—</span></div>
+    <div class="result-line"><span class="k">A month at this pace</span><span class="v" id="ot-month">—</span></div>
+    <div class="result-line total"><span class="k">A year at this pace</span><span class="v" id="ot-year">—</span></div>
+    <div class="callout" id="ot-note">Enter your rate and hours on the left.</div>
+  </section>
+</div>
+
+<section class="section prose">
+  <h2>What counts as the regular rate</h2>
+  <p>Overtime is paid at one and a half times the <b>regular rate</b>, and the regular rate is not simply the hourly wage printed on the offer. It is total straight-time pay for the week divided by the hours worked — so a production bonus, a shift differential or a nondiscretionary commission raises it, and the overtime rate rises with it. Discretionary bonuses, expense reimbursements and genuine gifts do not.</p>
+  <p>For an hourly worker with no bonus, the arithmetic is the one above: 40 × rate, plus every hour past 40 at 1.5 × rate. A $22 rate with 47 hours is $880 of straight time plus 7 × $33 = $231, for $1,111 in the week — an effective $23.64 an hour across all 47 hours, not $33.</p>
+
+  <h2>Who is entitled to it</h2>
+  <p>The federal rule (the Fair Labor Standards Act) covers employees who are not exempt. Exemption is decided by duties and by salary level, not by the job title: being paid a salary, being called a manager or being paid "on a salary basis" does not by itself remove the right to overtime, and the tests are specific. Some states add their own rules — California, for example, requires daily overtime after eight hours, double time after twelve, and premium pay for the seventh consecutive day — and where state and federal rules differ, the worker generally gets the more protective one.</p>
+
+  <h2>Where overtime goes wrong</h2>
+  <ul>
+    <li><b>Averaging two weeks.</b> A 50-hour week and a 30-hour week are not 40 and 40. The 10 hours over 40 in the first week are overtime even if the second week is short.</li>
+    <li><b>Unrecorded hours.</b> Time worked before clocking in, after clocking out, or answering messages at home is generally compensable if the employer knew or should have known about it. The record is what wins or loses the claim.</li>
+    <li><b>The bonus left out.</b> A monthly production bonus paid at the end of the period usually has to be folded back into the regular rate for the weeks it covers, which produces a small additional overtime liability.</li>
+    <li><b>Off-the-clock "voluntary" work.</b> Voluntary only if it is truly optional and not suffered or permitted. A supervisor who expects it makes it work time.</li>
+  </ul>
+
+  <h2>Questions people ask</h2>
+  <details open><summary>How is overtime calculated?</summary><p>Regular hours times the regular rate, plus hours over 40 times the regular rate times 1.5. At $22 an hour with 47 hours: 40 × $22 = $880, plus 7 × $33 = $231, for $1,111.</p></details>
+  <details><summary>Is overtime always time and a half?</summary><p>In most cases, yes — 1.5 times the regular rate for hours over 40 in a workweek. Some states require double time in specific situations (California after 12 hours in a day, for example), and a few employers offer more. The calculator takes any multiplier.</p></details>
+  <details><summary>Does a bonus change my overtime rate?</summary><p>If the bonus is nondiscretionary — promised, production-based, or tied to hours or attendance — it is generally included in the regular rate, which raises the overtime rate for the weeks it covers. Discretionary bonuses are usually excluded.</p></details>
+  <details><summary>Can my employer give time off instead of overtime pay?</summary><p>For private employers, generally not in place of the federal overtime requirement for the same workweek; compensatory time in lieu of overtime is a public-sector arrangement under specific rules. Some states allow it only with an agreement and within limits.</p></details>
+  <details><summary>Do salaried workers get overtime?</summary><p>Some do. Exemption depends on the duties test and the salary level, not on the word "salary". A salaried employee who does not meet the test is entitled to overtime for hours over 40, and the regular rate is then the salary divided by the hours it is intended to cover.</p></details>
+  <details><summary>Is this tax or legal advice?</summary><p>No. It is arithmetic on the numbers you enter. Whether you are exempt, what your state requires, and how your employer records hours are questions for your state labor office or an employment lawyer.</p></details>
+</section>
+
+<section class="section">
+  <h2>Keep the record, not just the number</h2>
+  <div class="grid g3">
+    <a class="card product" href="https://tehygh2.gumroad.com/l/money-traps-playbook" target="_blank" rel="noopener sponsored"><span class="kicker">Gumroad</span><h3>5 Money Traps Playbook</h3><p>The fees and dead charges that eat an overtime week, and the ten-minute fix for each.</p><span class="price">US$6.99 →</span></a>
+    <a class="card product" href="https://www.amazon.com/s?k=weekly+timesheet+notebook&tag=smartspark20-20" target="_blank" rel="noopener sponsored"><span class="kicker">Amazon</span><h3>Weekly timesheet pad</h3><p>A paper record of hours per day is the evidence that wins an unpaid-overtime question, and the arithmetic above becomes a two-minute check.</p><span class="price">Prices vary →</span></a>
+    <a class="card product" href="https://www.amazon.com/s?k=budget+planner+notebook&tag=smartspark20-20" target="_blank" rel="noopener sponsored"><span class="kicker">Amazon</span><h3>Budget planner notebook</h3><p>Overtime makes a month irregular. A planner with a page per month makes the average visible instead of the best week.</p><span class="price">Prices vary →</span></a>
+  </div>
+  <p class="note" style="margin-top:1rem">Affiliate disclosure: the Amazon and Gumroad links above are affiliate or own-product links. A purchase may earn a commission at no extra cost to you, and the price you pay is unchanged. None of it is needed for the calculator above.</p>
+</section>
+
+<section class="section">
+  <h2>More from Paycheck Lab</h2>
+  <div class="grid g3">
+    <a class="card" href="/paycheck-lab/paycheck-calculator.html"><span class="pill">Paycheck</span><h3>Take-home pay calculator</h3><p>Gross to net with federal tax, FICA, state tax and 401(k) — 2026 rules.</p></a>
+    <a class="card" href="/paycheck-lab/pay-raise-calculator.html"><span class="pill">Raise</span><h3>Pay raise calculator</h3><p>What a percentage raise is per paycheck, after tax, and per hour.</p></a>
+    <a class="card" href="/paycheck-lab/salary-to-hourly.html"><span class="pill">Convert</span><h3>Salary to hourly</h3><p>The 2,080-hour convention, and what overtime does to it.</p></a>
+  </div>
+</section>
+</main>
+<footer class="site-foot">
+  <div class="cols">
+    <div>
+      <a class="brand" href="/paycheck-lab/" style="margin-bottom:.6rem"><span class="mark">PL</span><span class="brand-name">Paycheck Lab</span></a>
+      <p style="color:var(--muted);font-size:.9rem;margin:.4rem 0 0">Take-home pay, debt and mortgage maths for US workers — 2026 tax rules.</p>
+      <p style="font-size:.9rem;margin:.7rem 0 0"><a href="mailto:tehygh@gmail.com" style="display:inline">tehygh@gmail.com</a></p>
+    </div>
+    <div><h4>Tools</h4><a href="/paycheck-lab/paycheck-calculator.html">Paycheck calculator</a><a href="/paycheck-lab/paycheck-by-state.html">Pay by state</a><a href="/paycheck-lab/salary-to-hourly.html">Salary to hourly</a><a href="/paycheck-lab/debt-payoff-calculator.html">Debt payoff</a><a href="/paycheck-lab/mortgage-calculator.html">Mortgage</a><a href="/paycheck-lab/overtime-pay-calculator.html">Overtime pay</a><a href="/paycheck-lab/pay-raise-calculator.html">Pay raise</a></div>
+    <div><h4>More</h4><a href="/paycheck-lab/paycheck-calculator.html">Take-home</a><a href="/paycheck-lab/paycheck-by-state.html">By state</a><a href="/paycheck-lab/debt-payoff-calculator.html">Debt payoff</a><a href="/paycheck-lab/mortgage-calculator.html">Mortgage</a><a href="/paycheck-lab/guides/federal-tax-brackets-2026.html">Guides</a><a href="/paycheck-lab/guides/federal-tax-brackets-2026.html">2026 tax brackets</a><a href="/paycheck-lab/guides/fica-explained.html">FICA explained</a></div>
+    <div><h4>Site</h4>
+      <a href="/paycheck-lab/about.html">About</a>
+      <a href="/paycheck-lab/privacy.html">Privacy policy</a>
+      <a href="/paycheck-lab/terms.html">Terms &amp; disclaimer</a>
+      <a href="/">All sites</a>
+      <a href="/fitmacro-calc/">FitMacro</a><a href="/tiny-web-tools/">Tiny Web Tools</a><a href="/sprout-printables/">Sprout Printables</a>
+    </div>
+  </div>
+  <div class="legal">
+    <p>&copy; 2026 Paycheck Lab. Paycheck Lab provides estimated calculations for planning. It is not tax, legal or financial advice.</p>
+  </div>
+</footer>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  function num(id) { var v = parseFloat($(id).value); return isFinite(v) && v > 0 ? v : 0; }
+  function money(n) { return '$' + (Math.round(n * 100) / 100).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}); }
+  function whole(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+  function calc() {
+    var rate = num('rate'), reg = num('regular'), ot = num('overtime');
+    var mult = num('mult') || 1.5, bonus = num('bonus'), weeks = num('weeks') || 52;
+    var hours = reg + ot;
+    var regularRate = hours > 0 ? (rate * reg + bonus) / Math.max(reg, 1) : rate;
+    if (bonus > 0) { regularRate = (rate * reg + bonus) / Math.max(reg, 1); }
+    var straight = rate * reg + bonus;
+    var otRate = regularRate * mult;
+    var otPay = ot * otRate;
+    var week = straight + otPay;
+    $('ot-week').textContent = money(week);
+    $('ot-rate').textContent = money(regularRate);
+    $('ot-straight').textContent = money(straight) + ' (' + reg + ' h)';
+    $('ot-rate2').textContent = money(otRate);
+    $('ot-pay').textContent = money(otPay) + ' (' + ot + ' h)';
+    $('ot-extra').textContent = money(ot * (otRate - regularRate));
+    $('ot-month').textContent = money(week * weeks / 12);
+    $('ot-year').textContent = whole(week * weeks);
+    $('ot-effective').textContent = hours > 0 ? money(week / hours) + '/h' : '—';
+
+    var c = $('ot-note');
+    if (rate <= 0 || hours <= 0) {
+      c.innerHTML = 'Put your hourly rate and your hours in on the left. The overtime rate is the regular rate times the multiplier — usually 1.5.';
+      return;
+    }
+    if (ot <= 0) {
+      c.innerHTML = 'No hours over 40 this week, so there is no overtime: <b>' + money(week) + '</b> of straight time for ' + reg + ' hours. A 45-hour week at this rate would add ' + money(5 * otRate) + '.';
+      return;
+    }
+    c.innerHTML = '<b>' + money(week) + ' for ' + hours + ' hours.</b> The ' + ot + ' overtime hours add ' + money(otPay) +
+      ', of which ' + money(ot * (otRate - regularRate)) + ' is the premium above straight time — the part that only exists because the hours went past 40.';
+  }
+  ['rate', 'regular', 'overtime', 'mult', 'bonus', 'weeks'].forEach(function (id) {
+    var el = $(id); if (!el) return;
+    el.addEventListener('input', calc); el.addEventListener('change', calc);
+  });
+  calc();
+})();
+</script>
+</body>
+</html>
