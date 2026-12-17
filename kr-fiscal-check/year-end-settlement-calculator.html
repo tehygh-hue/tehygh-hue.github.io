@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>연말정산 환급금 계산기 — 13월의 월급 간이 계산 (2026년 귀속)</title>
+<meta name="description" content="총급여와 부양가족 수, 카드 사용액, 연금계좌 납입액만 넣으면 2026년 귀속 연말정산 결정세액과 예상 환급액이 나옵니다. 근로소득공제·근로소득세액공제·연금계좌 세액공제, 12월 31일 전에 결정되는 항목까지 함께 정리했습니다.">
+<link rel="canonical" href="https://tehygh-hue.github.io/kr-fiscal-check/year-end-settlement-calculator.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#131C2B">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="재정 확인소">
+<meta property="og:title" content="연말정산 환급금 계산기 — 13월의 월급 간이 계산">
+<meta property="og:description" content="총급여 4,000만원·부양가족 1명·카드 1,500만원이면 예상 환급액은 약 78만원입니다. 공제 항목을 바꿔가며 확인하세요.">
+<meta property="og:url" content="https://tehygh-hue.github.io/kr-fiscal-check/year-end-settlement-calculator.html">
+<link rel="icon" href="/kr-fiscal-check/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="/kr-fiscal-check/style.css?v=3">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3477111414429095" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"연말정산 환급금 계산기",
+ "url":"https://tehygh-hue.github.io/kr-fiscal-check/year-end-settlement-calculator.html",
+ "applicationCategory":"FinanceApplication","operatingSystem":"Any",
+ "offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},
+ "description":"총급여액에서 근로소득공제·인적공제·4대보험료·신용카드 소득공제를 빼 과세표준을 만들고, 산출세액에서 근로소득세액공제·연금계좌 세액공제·표준세액공제를 빼 2026년 귀속 결정세액과 예상 환급액을 계산한다.","inLanguage":"ko"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+ {"@type":"ListItem","position":1,"name":"재정 확인소","item":"https://tehygh-hue.github.io/kr-fiscal-check/"},
+ {"@type":"ListItem","position":2,"name":"연말정산 환급금 계산기","item":"https://tehygh-hue.github.io/kr-fiscal-check/year-end-settlement-calculator.html"}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+ {"@type":"Question","name":"연말정산 환급금은 언제 들어오나요?",
+  "acceptedAnswer":{"@type":"Answer","text":"회사가 2월분 급여를 지급할 때 환급액을 같이 주는 경우가 가장 많고, 정산이 늦으면 3월 초가 됩니다. 회사는 다음 연도 3월 10일까지 근로소득 지급명세서를 홈택스에 제출해야 하므로, 그 전에는 급여명세서의 '소득세 정산'이나 '환급' 항목으로 확인하는 것이 빠릅니다."}},
+ {"@type":"Question","name":"13월의 월급이 오히려 추납이 되는 이유는 무엇인가요?",
+  "acceptedAnswer":{"@type":"Answer","text":"원천징수는 매달 급여와 부양가족 수만 보고 떼지만, 연말정산은 한 해 전체 소득과 공제를 다시 계산합니다. 부양가족이 줄었거나(취업·사망·분가), 이직으로 급여가 합산됐거나, 성과급·상여로 총급여 구간이 올라갔거나, 전 직장에서 이미 공제를 받은 항목을 다시 신청하면 세금이 더 나옵니다."}},
+ {"@type":"Question","name":"연금계좌 납입은 12월 31일까지 넣어야 하나요?",
+  "acceptedAnswer":{"@type":"Answer","text":"그 해 연말정산에 반영되는 것은 12월 31일까지 납입한 금액입니다. 연금저축은 연 600만원, 연금저축과 IRP(퇴직연금)를 합쳐 연 900만원까지 세액공제 대상이고, 총급여 5,500만원 이하면 15%, 넘으면 12%를 돌려받습니다. 중도에 해지하면 공제받은 금액에 기타소득세 16.5%가 붙으니 그 돈이 묶여도 되는지 먼저 확인해야 합니다."}},
+ {"@type":"Question","name":"신용카드는 12월에 몰아쓰는 게 유리한가요?",
+  "acceptedAnswer":{"@type":"Answer","text":"신용카드 소득공제는 연간 사용액 합계로 계산하고, 총급여의 25%를 넘는 금액부터 공제됩니다. 12월에 몰아써서 25% 문턱을 넘기면 공제가 생기지만, 이미 넘긴 상태라면 12월 사용분은 다음 해로 넘기는 편이 낫습니다. 현금영수증·직불카드는 30%, 전통시장·대중교통은 40%로 공제율이 더 높습니다."}},
+ {"@type":"Question","name":"계산기 결과와 회사 정산이 다른 이유는 무엇인가요?",
+  "acceptedAnswer":{"@type":"Answer","text":"이 계산기는 총급여·부양가족 수·4대보험료·신용카드 사용액·연금계좌 납입액만 반영합니다. 의료비·교육비·기부금·월세 세액공제, 경로우대·장애인 추가공제, 주택청약저축, 보험료 특별세액공제는 들어 있지 않습니다. 실제 정산은 이 항목들이 더해지고 회사의 원천징수 내역이 기준이 되므로, 원천징수영수증의 기납부세액을 넣어 비교하는 것이 가장 정확합니다."}}]}
+</script>
+<style>
+  .result td.num, .result th.num { white-space: nowrap; }
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 10px 0; }
+  .table-wrap > table { margin: 0; }
+  .calc button { width: 100%; padding: 12px 16px; border: 0; background: var(--accent); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+  .calc button:hover { background: var(--accent-dark); }
+  .calc select { width: 100%; font: inherit; padding: 10px 12px; border: 1px solid var(--rule2); background: var(--paper); color: var(--ink); }
+  .calc .check { display: flex; align-items: center; gap: 8px; font-size: .92rem; margin: 4px 0 10px; }
+  .calc .check input { width: auto; }
+  .big.neg { color: #b3402f; }
+  @media (max-width: 560px) { .calc .row { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/kr-fiscal-check/">재정 <span>확인소</span></a>
+  <nav class="site">
+    <a href="/kr-fiscal-check/">대시보드</a>
+    <a href="/kr-fiscal-check/budget.html">세출·세입</a>
+    <a href="/kr-fiscal-check/debt.html">채무·이자</a>
+    <a href="/kr-fiscal-check/calculator.html">환산 계산기</a>
+    <a href="/kr-fiscal-check/loan-prepay-calculator.html">생활 계산기</a>
+    <a href="/kr-fiscal-check/year-end-settlement-calculator.html" aria-current="page">연말정산</a>
+    <a href="/kr-fiscal-check/sources.html">출처</a>
+  </nav>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <div class="eyebrow">생활 계산기 ③ · 연말정산 (2026년 귀속)</div>
+  <h1>13월의 월급은 협상이 아니라 계산이다</h1>
+  <p class="lead">회사는 매달 급여와 부양가족 수만 보고 세금을 뗍니다. 연말정산은 한 해 전체 소득에 카드·연금·의료비를 다시 얹어 계산하고, 그 차액을 2월에 돌려주거나 더 받습니다. 아래 계산기는 총급여에서 시작해 2026년 귀속 근로소득공제·인적공제·4대보험·카드 소득공제·세액공제를 차례로 적용해 결정세액과 예상 환급액을 보여줍니다. 실제 기납부세액을 알면 그 칸에 넣으세요 — 그때부터는 추정이 아니라 비교가 됩니다.</p>
+</div></div>
+
+<main class="wrap">
+
+<section>
+  <div class="grid2">
+    <form class="calc" id="form" onsubmit="return false">
+      <div class="kicker">계산</div>
+      <label for="gross">연간 총급여액 (원)</label>
+      <input id="gross" type="number" value="40000000" step="1000000" inputmode="numeric">
+      <label for="people">부양가족 수 (본인 포함)</label>
+      <select id="people">
+        <option value="1">1명 (본인만)</option>
+        <option value="2">2명</option>
+        <option value="3">3명</option>
+        <option value="4">4명</option>
+        <option value="5">5명</option>
+        <option value="6">6명 이상</option>
+      </select>
+      <label for="ins">국민연금·건강보험 등 4대보험 (연간, 근로자 부담)</label>
+      <input id="ins" type="number" value="3760000" step="10000" inputmode="numeric">
+      <label for="card">신용카드·현금영수증 등 사용액 (연간)</label>
+      <input id="card" type="number" value="15000000" step="500000" inputmode="numeric">
+      <label for="pension">연금계좌 납입액 (연간)</label>
+      <input id="pension" type="number" value="4000000" step="500000" inputmode="numeric">
+      <label class="check"><input id="irp" type="checkbox"> IRP·퇴직연금 포함 (합산 900만원 한도)</label>
+      <label for="paid">실제 기납부세액 (모르면 비워두세요)</label>
+      <input id="paid" type="number" value="" step="10000" inputmode="numeric" placeholder="원천징수영수증의 소득세 + 지방소득세">
+
+      <div class="result">
+        <div class="small" style="text-transform:uppercase;letter-spacing:.08em">예상 환급액</div>
+        <div class="big" id="refund">—</div>
+        <table>
+          <tr><td>근로소득공제</td><td class="num" id="r-labor">—</td></tr>
+          <tr><td>근로소득금액</td><td class="num" id="r-income">—</td></tr>
+          <tr><td>기본공제 + 본인 추가공제</td><td class="num" id="r-basic">—</td></tr>
+          <tr><td>4대보험 소득공제</td><td class="num" id="r-ins">—</td></tr>
+          <tr><td>신용카드 등 소득공제</td><td class="num" id="r-card">—</td></tr>
+          <tr class="total"><td>과세표준</td><td class="num" id="r-base">—</td></tr>
+          <tr><td>산출세액</td><td class="num" id="r-calc">—</td></tr>
+          <tr><td>근로소득세액공제</td><td class="num" id="r-lc">—</td></tr>
+          <tr><td>연금계좌 세액공제</td><td class="num" id="r-pc">—</td></tr>
+          <tr><td>표준세액공제</td><td class="num" id="r-std">—</td></tr>
+          <tr class="total"><td>결정세액 (소득세)</td><td class="num" id="r-dec">—</td></tr>
+          <tr><td>지방소득세 (10%)</td><td class="num" id="r-local">—</td></tr>
+          <tr><td>회사가 뗀 세금 (추정)</td><td class="num" id="r-paid">—</td></tr>
+        </table>
+        <p class="disclaim" id="note">2026년 귀속 기준 간이 계산입니다. 의료비·교육비·기부금·월세 세액공제는 반영하지 않았습니다.</p>
+      </div>
+    </form>
+
+    <div>
+      <div class="calc">
+        <div class="kicker">예시</div>
+        <h2 style="font-size:1.3rem;margin:6px 0 10px">총급여 4,000만원, 부양가족 1명</h2>
+        <p>카드 1,500만원, 연금계좌 400만원을 넣으면 <strong>결정세액 약 59만원, 예상 환급액 약 78만원</strong>입니다. 같은 사람이 카드를 한 장도 쓰지 않고 연금계좌도 비워두면 환급은 0원, 즉 회사가 뗀 만큼 그대로 냅니다.</p>
+        <p>환급의 정체는 두 덩어리입니다. 카드 사용액이 총급여의 25%(1,000만원)를 넘은 500만원의 15%인 <strong>75만원이 소득공제</strong>로 빠지고, 연금계좌 400만원의 15%인 <strong>60만원이 세액공제</strong>로 산출세액에서 직접 빠집니다. 소득공제는 세율만큼(여기서는 15%) 세금을 줄이고, 세액공제는 넣은 금액의 15%를 그대로 줄입니다.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>바꾼 항목</th><th class="num">결정세액</th><th class="num">환급액</th></tr></thead>
+          <tbody>
+            <tr><td>카드 0원 · 연금 0원</td><td class="num">1,299,500원</td><td class="num">0원</td></tr>
+            <tr><td>카드 1,000만원 (25% 문턱)</td><td class="num">1,299,500원</td><td class="num">0원</td></tr>
+            <tr><td>카드 1,500만원</td><td class="num">1,187,000원</td><td class="num">123,750원</td></tr>
+            <tr><td>카드 1,500만원 + 연금 300만원</td><td class="num">737,000원</td><td class="num">618,750원</td></tr>
+            <tr><td>카드 1,500만원 + 연금 600만원</td><td class="num">287,000원</td><td class="num">1,113,750원</td></tr>
+          </tbody>
+        </table></div>
+        <p class="small">위 표는 카드 공제 문턱이 어디에 있는지 보여줍니다. 총급여 25%까지는 써도 공제가 0원이고, 그 위부터 15%가 붙습니다.</p>
+      </div>
+      <div class="note">환급액이 크다고 세금을 적게 낸 것이 아닙니다. 회사가 한 해 동안 더 뗐을 뿐이고, 총부담은 결정세액으로 정해집니다.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="kicker">구조</div>
+  <h2>총급여에서 결정세액까지, 다섯 단계</h2>
+  <div class="grid3">
+    <div class="card"><div class="l">1 · 근로소득공제</div><p>총급여에서 자동으로 빠집니다. 500만원 이하 70%, 500~1,500만원 350만원+40%, 1,500~4,500만원 750만원+15%, 4,500만~1억 1,200만원+5%, 1억 초과 1,475만원+2%. 한도 2,000만원.</p></div>
+    <div class="card"><div class="l">2 · 소득공제</div><p>기본공제 1명당 150만원, 총급여 5,000만원 이하면 본인 100만원 추가. 국민연금·건강보험 근로자 부담분은 전액, 신용카드는 총급여 25% 초과분의 15%(현금영수증 30%, 전통시장·대중교통 40%)가 한도 안에서 빠집니다.</p></div>
+    <div class="card"><div class="l">3 · 과세표준과 산출세액</div><p>과세표준에 6~45%의 8단계 세율을 적용합니다. 1,400만원까지 6%, 5,000만원까지 15%, 8,800만원까지 24%, 1억5천만원까지 35%, 그 위로 38·40·42·45%입니다.</p></div>
+    <div class="card"><div class="l">4 · 세액공제</div><p>산출세액에서 직접 뺍니다. 근로소득세액공제(산출세액 130만원 이하 55%, 초과분 30%, 총급여별 한도 74만~20만원), 연금계좌 15%·12%, 표준세액공제 13만원이 대표적입니다.</p></div>
+    <div class="card"><div class="l">5 · 결정세액과 지방소득세</div><p>남은 금액이 결정세액이고, 그 10%가 개인지방소득세로 함께 붙습니다. 회사가 뗀 세금보다 결정세액이 적으면 환급, 많으면 추납입니다.</p></div>
+    <div class="card"><div class="l">주의</div><p>소득공제는 세율만큼(6~45%) 줄이고, 세액공제는 공제율만큼(대개 15%) 그대로 줄입니다. 같은 100만원이라도 어느 칸에 들어가느냐에 따라 돌아오는 돈이 다릅니다.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="kicker">총급여별</div>
+  <h2>같은 공제를 넣었을 때 얼마가 돌아오나</h2>
+  <p>아래는 부양가족 수와 카드·연금 납입액을 일반적인 수준으로 잡고 이 계산기와 같은 식으로 계산한 값입니다. 총급여가 올라갈수록 환급액이 커지지만, 결정세액도 함께 커집니다.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>총급여</th><th class="num">근로소득공제</th><th class="num">과세표준</th><th class="num">결정세액</th><th class="num">회사가 뗀 세금(추정)</th><th class="num">예상 환급액</th></tr></thead>
+    <tbody>
+      <tr><td>3,000만원 <span class="small">(1명·카드 1,200만·연금 300만)</span></td><td class="num">9,750,000</td><td class="num">14,255,000</td><td class="num">0</td><td class="num">341,852</td><td class="num">341,852</td></tr>
+      <tr><td>4,000만원 <span class="small">(1명·카드 1,500만·연금 400만)</span></td><td class="num">11,250,000</td><td class="num">21,740,000</td><td class="num">587,000</td><td class="num">1,429,450</td><td class="num">783,750</td></tr>
+      <tr><td>5,000만원 <span class="small">(2명·카드 2,000만·연금 600만)</span></td><td class="num">12,250,000</td><td class="num">27,925,000</td><td class="num">1,238,750</td><td class="num">2,538,250</td><td class="num">1,175,625</td></tr>
+      <tr><td>6,000만원 <span class="small">(2명·카드 2,400만·연금 900만)</span></td><td class="num">12,750,000</td><td class="num">37,260,000</td><td class="num">2,459,000</td><td class="num">4,115,650</td><td class="num">1,410,750</td></tr>
+      <tr><td>8,000만원 <span class="small">(3명·카드 3,000만·연금 900만)</span></td><td class="num">13,750,000</td><td class="num">52,730,000</td><td class="num">5,185,200</td><td class="num">7,287,720</td><td class="num">1,584,000</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">회사가 뗀 세금은 기본공제와 4대보험만 반영한 값으로 추정했습니다. 실제 원천징수는 간이세액표에 따라 달라지므로, 정확한 비교는 원천징수영수증의 기납부세액을 계산기 위쪽 칸에 넣어 보세요.</p>
+</section>
+
+<section>
+  <div class="kicker">12월 31일</div>
+  <h2>올해 것이 올해 끝난다 — 남은 열흘에 결정되는 항목</h2>
+  <p>연말정산은 다음 해 2월에 하지만, 재료는 12월 31일에 끊깁니다. 총급여 4,000만원(과세표준 15% 구간) 기준으로 100만원을 움직였을 때의 차이입니다.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>항목</th><th>12월 31일 전에 할 일</th><th class="num">100만원당 효과</th></tr></thead>
+    <tbody>
+      <tr><td>연금계좌 (연금저축·IRP)</td><td>12월 31일까지 입금. 연금저축 600만원, IRP 합산 900만원까지</td><td class="num">15만원 (지방세 포함 16.5만)</td></tr>
+      <tr><td>신용카드·현금영수증</td><td>총급여 25%를 이미 넘겼다면 추가 사용은 다음 해로 미루기</td><td class="num">소득공제 15만원 → 세금 2.25만원</td></tr>
+      <tr><td>의료비</td><td>총급여 3% 초과분. 연말에 몰린 병원비는 카드 결제 시점 기준</td><td class="num">세액공제 15만원</td></tr>
+      <tr><td>기부금</td><td>연말 기부는 12월 31일 입금 기준. 1,000만원 초과분은 30%</td><td class="num">15만원</td></tr>
+      <tr><td>월세</td><td>총급여 7,000만원 이하, 전입신고·계약서 요건 확인</td><td class="num">15~17% 세액공제</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">연금계좌는 15%가 세액공제라 효과가 가장 확실하지만, 만 55세까지 묶이고 중도 해지하면 그동안 받은 공제에 16.5%가 붙습니다. 카드 소득공제는 한도(총급여 7,000만원 이하 300만원, 1억2천만원 이하 250만원, 그 위 200만원)가 있어 총급여 25%를 이미 넘긴 사람에게는 12월 추가 사용이 의미가 없습니다.</p>
+</section>
+
+<section>
+  <div class="kicker">자주 묻는 질문</div>
+  <h2>실제로 걸리는 것들</h2>
+  <p><strong>환급금은 언제 들어오나요?</strong> 회사가 2월분 급여를 지급할 때 같이 주는 경우가 가장 많고, 늦으면 3월 초입니다. 회사는 3월 10일까지 지급명세서를 제출하므로 그 전에 급여명세서의 정산 항목으로 확인하는 것이 빠릅니다.</p>
+  <p><strong>추납이 되는 경우는요?</strong> 부양가족이 줄었거나(취업·분가·사망), 이직으로 두 회사 급여가 합산됐거나, 성과급으로 총급여 구간이 올라갔거나, 전 직장에서 공제받은 항목을 다시 신청한 경우입니다. 원천징수는 매달 급여만 보고 떼기 때문에, 중간에 조건이 바뀐 해에 추납이 몰립니다.</p>
+  <p><strong>연금저축과 IRP 중 뭘 넣어야 하나요?</strong> 연금저축만 있으면 600만원, IRP를 더하면 900만원까지 세액공제 대상입니다. 같은 900만원이라도 연금저축에만 넣으면 600만원만 인정되어 300만원이 공제에서 빠집니다.</p>
+  <p><strong>계산기와 회사 정산이 다른 이유는요?</strong> 이 계산기는 다섯 가지 입력만 반영합니다. 의료비·교육비·기부금·월세 세액공제, 경로우대·장애인 추가공제, 주택청약저축, 보험료 특별세액공제는 들어 있지 않습니다. 원천징수영수증의 기납부세액을 넣고 항목별로 대조하는 것이 가장 정확합니다.</p>
+</section>
+
+<section>
+  <div class="kicker">한계</div>
+  <h2>이 계산기가 하지 않는 것</h2>
+  <div class="grid3">
+    <div class="card"><div class="l">빠진 세액공제</div><p>의료비·교육비·기부금·월세·자녀·보험료 특별세액공제는 계산에 없습니다. 이 항목이 있으면 실제 결정세액은 계산기보다 낮아집니다.</p></div>
+    <div class="card"><div class="l">빠진 소득공제</div><p>주택청약저축, 주택임차차입금, 개인연금저축(구), 소기업·소상공인 공제는 반영하지 않았습니다.</p></div>
+    <div class="card"><div class="l">4대보험은 추정</div><p>국민연금·건강보험·장기요양·고용보험 근로자 부담을 총급여의 9.4%로 어림했습니다. 상한(국민연금 기준소득월액)과 정산에 따라 달라지니 원천징수영수증 값을 넣으세요.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="kicker">함께 보기</div>
+  <h2>이 사이트의 다른 계산기</h2>
+  <div class="grid3">
+    <div class="card"><div class="l">부가세</div><p><a href="/kr-fiscal-check/vat-calculator.html">부가세 계산기</a> — 공급가액·부가세·합계를 세 방향으로 계산합니다.</p></div>
+    <div class="card"><div class="l">대출</div><p><a href="/kr-fiscal-check/loan-prepay-calculator.html">중도상환수수료 계산기</a> — 지금 갚는 것이 이득인지 수수료까지 넣어 봅니다.</p></div>
+    <div class="card"><div class="l">국가재정</div><p><a href="/kr-fiscal-check/">대시보드</a> — 2026년 확정예산의 숫자를 공식 자료로 정리했습니다.</p></div>
+  </div>
+</section>
+
+<section id="life-tools">
+  <div class="kicker">생활 도구</div>
+  <h2>증빙을 모으는 일이 남았다면</h2>
+  <p class="lede">연말정산에서 갈리는 것은 계산이 아니라 서류입니다. 회사에 낼 영수증과 기록을 정리할 때 필요한 것들.</p>
+  <div class="picks">
+    <a class="pick" href="https://link.coupang.com/a/jwpqW27Isu" target="_blank" rel="noopener sponsored">
+      <span class="ico" aria-hidden="true">＋</span>
+      <span><span class="t">탁상용 계산기</span><span class="p">공제 항목을 하나씩 더하고 빼며 확인할 때 책상 위에 두기 좋습니다.</span><span class="go">쿠팡에서 보기 →</span></span>
+    </a>
+    <a class="pick" href="https://link.coupang.com/a/jwpokgRv5w" target="_blank" rel="noopener sponsored">
+      <span class="ico" aria-hidden="true">₩</span>
+      <span><span class="t">가계부 · 생활비 기록장</span><span class="p">월별 지출을 손으로 적으면 연말에 카드·의료비를 되짚기 쉬워집니다.</span><span class="go">쿠팡에서 보기 →</span></span>
+    </a>
+    <a class="pick" href="https://link.coupang.com/a/jwpu8hIEzA" target="_blank" rel="noopener sponsored">
+      <span class="ico" aria-hidden="true">▤</span>
+      <span><span class="t">재테크 · 절세 도서</span><span class="p">공제 구조를 한 번 정리해 두면 매년 2월이 가벼워집니다.</span><span class="go">쿠팡에서 보기 →</span></span>
+    </a>
+  </div>
+  <p class="disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 상품 가격과 재고·배송 정보는 쿠팡 페이지에서 확인하세요.</p>
+</section>
+
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="cols">
+    <div><a class="brand" href="/kr-fiscal-check/">재정 <span>확인소</span></a>
+      <p>국가재정·세수·국가채무를 공식 자료로만 정리한 독립 참고 사이트.</p>
+      <p class="small">문의·정정: <a href="mailto:tehygh@gmail.com">tehygh@gmail.com</a></p></div>
+    <div><strong>자료</strong><br><a href="/kr-fiscal-check/budget.html">세출·세입</a><br><a href="/kr-fiscal-check/debt.html">채무·이자</a><br><a href="/kr-fiscal-check/calculator.html">환산 계산기</a><br><a href="/kr-fiscal-check/sources.html">출처·계산법</a></div>
+    <div><strong>생활 계산기</strong><br><a href="/kr-fiscal-check/loan-prepay-calculator.html">대출 중도상환수수료</a><br><a href="/kr-fiscal-check/vat-calculator.html">부가세 계산기</a><br><a href="/kr-fiscal-check/year-end-settlement-calculator.html">연말정산 환급금</a><br><a href="/kr-fiscal-check/about.html">소개</a><br><a href="/kr-fiscal-check/privacy.html">개인정보</a><br><a href="https://kstar-saju.dynv6.net/">K-STAR 사주</a><br><a href="https://tehygh2.gumroad.com/">Gumroad 스토어</a></div>
+  </div>
+  <p class="small" style="margin-top:22px">정보 제공 목적이며 세무·법률 조언이 아니다. 세율과 기한, 공제 한도는 법령 개정에 따라 달라질 수 있다. © 2026 재정 확인소.</p>
+</div></footer>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  var won=function(n){return Math.round(n).toLocaleString('ko-KR')+'원';};
+  var num=function(id){var v=parseFloat($(id).value);return isFinite(v)&&v>0?v:0;};
+
+  var BR=[[14000000,.06,0],[50000000,.15,1260000],[88000000,.24,5760000],
+          [150000000,.35,15440000],[300000000,.38,19940000],[500000000,.40,25940000],
+          [1000000000,.42,35940000],[Infinity,.45,65940000]];
+
+  function laborDed(g){
+    var d;
+    if(g<=5000000) d=g*0.7;
+    else if(g<=15000000) d=3500000+(g-5000000)*0.4;
+    else if(g<=45000000) d=7500000+(g-15000000)*0.15;
+    else if(g<=100000000) d=12000000+(g-45000000)*0.05;
+    else d=14750000+(g-100000000)*0.02;
+    return Math.min(d,20000000,g);
+  }
+  function taxOn(base){
+    for(var i=0;i<BR.length;i++){ if(base<=BR[i][0]) return Math.max(0,base*BR[i][1]-BR[i][2]); }
+    return 0;
+  }
+  function creditLimit(g){
+    if(g<=33000000) return 740000;
+    if(g<=70000000) return Math.max(660000, 740000-(g-33000000)*0.008);
+    if(g<=120000000) return Math.max(500000, 660000-(g-70000000)*0.5);
+    return Math.max(200000, 500000-(g-120000000)*0.5);
+  }
+  function cardDed(g,spent){
+    if(spent<=g*0.25) return 0;
+    var cap = g<=70000000?3000000:(g<=120000000?2500000:2000000);
+    return Math.min((spent-g*0.25)*0.15, cap);
+  }
+  function run(g,people,ins,spent,pension,irp){
+    var baseDed = 1500000*people + (g<=50000000?1000000:0) + ins;
+    var cd = cardDed(g,spent);
+    var taxable = Math.max(0,(g-laborDed(g))-(baseDed+cd));
+    var calc = taxOn(taxable);
+    var lc = Math.min(creditLimit(g), calc<=1300000 ? calc*0.55 : 715000+(calc-1300000)*0.3);
+    var pc = Math.min(pension, irp?9000000:6000000) * (g<=55000000?0.15:0.12);
+    var std = 130000;
+    var decided = Math.max(0, calc-lc-pc-std);
+    return {labor:laborDed(g), income:g-laborDed(g), baseDed:baseDed, card:cd, taxable:taxable,
+            calc:calc, lc:lc, pc:pc, std:std, decided:decided, local:decided*0.1};
+  }
+
+  function render(){
+    var g=num('gross'), people=parseInt($('people').value,10),
+        ins=num('ins'), spent=num('card'), pension=num('pension'),
+        irp=$('irp').checked, paidIn=num('paid');
+    var r=run(g,people,ins,spent,pension,irp);
+    var paidTax = run(g,people,ins,0,0,false);
+    var paid = paidIn>0 ? paidIn : paidTax.decided+paidTax.local;
+    var total = r.decided+r.local;
+    var refund = paid-total;
+
+    $('r-labor').textContent=won(r.labor);
+    $('r-income').textContent=won(r.income);
+    $('r-basic').textContent=won(1500000*people+(g<=50000000?1000000:0));
+    $('r-ins').textContent=won(ins);
+    $('r-card').textContent=won(r.card);
+    $('r-base').textContent=won(r.taxable);
+    $('r-calc').textContent=won(r.calc);
+    $('r-lc').textContent='−'+won(r.lc);
+    $('r-pc').textContent='−'+won(r.pc);
+    $('r-std').textContent='−'+won(r.std);
+    $('r-dec').textContent=won(r.decided);
+    $('r-local').textContent=won(r.local);
+    $('r-paid').textContent=won(paid)+(paidIn>0?'':' (추정)');
+
+    var big=$('refund');
+    if(refund>=0){ big.textContent=won(refund); big.classList.remove('neg'); }
+    else { big.textContent=won(-refund)+' 추가납부'; big.classList.add('neg'); }
+
+    var note=$('note');
+    if(g<=0){
+      big.textContent='—';
+      note.textContent='총급여액을 넣으면 계산이 시작됩니다.';
+      return;
+    }
+    if(refund>=0){
+      note.innerHTML='2026년 귀속 간이 계산입니다. 회사가 뗀 세금보다 결정세액이 <b>'+won(refund)+'</b> 적어 환급으로 잡혔습니다. '+
+        (paidIn>0?'기납부세액은 입력값을 썼습니다.':'기납부세액은 기본공제·4대보험만 반영한 추정치입니다 — 원천징수영수증 값을 넣으면 더 정확합니다.');
+    } else {
+      note.innerHTML='2026년 귀속 간이 계산입니다. 회사가 뗀 세금보다 결정세액이 <b>'+won(-refund)+'</b> 많아 추가납부로 잡혔습니다. '+
+        '부양가족 변동이나 이직, 성과급으로 총급여 구간이 올라간 해에 흔합니다.';
+    }
+  }
+
+  ['gross','people','ins','card','pension','irp','paid'].forEach(function(id){
+    var el=$(id); if(!el) return;
+    el.addEventListener('input',render); el.addEventListener('change',render);
+  });
+  var insEdited=false;
+  $('ins').addEventListener('input',function(){ insEdited=true; });
+  $('gross').addEventListener('input',function(){
+    if(insEdited) return;
+    var g=num('gross');
+    $('ins').value = Math.round(g*0.094/10000)*10000;
+  });
+  render();
+})();
+</script>
+</body>
+</html>
