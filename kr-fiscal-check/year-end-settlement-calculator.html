@@ -349,16 +349,18 @@
     }
   }
 
-  ['gross','people','ins','card','pension','irp','paid'].forEach(function(id){
+  var insEdited=false;
+  ['people','card','pension','irp','paid'].forEach(function(id){
     var el=$(id); if(!el) return;
     el.addEventListener('input',render); el.addEventListener('change',render);
   });
-  var insEdited=false;
-  $('ins').addEventListener('input',function(){ insEdited=true; });
+  $('ins').addEventListener('input',function(){ insEdited=true; render(); });
   $('gross').addEventListener('input',function(){
-    if(insEdited) return;
-    var g=num('gross');
-    $('ins').value = Math.round(g*0.094/10000)*10000;
+    if(!insEdited){
+      var g=num('gross');
+      $('ins').value = Math.round(g*0.094/10000)*10000;
+    }
+    render();
   });
   render();
 })();
