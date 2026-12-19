@@ -208,6 +208,8 @@
   var spread = order.slice(0, 3).map(function (idx) {
     return { card: CARDS[idx], reversed: rand() < 0.38 };
   });
+  // 세 장이 모두 역방향으로 나오는 날은 피한다 (가운데 카드를 정방향으로)
+  if (spread[0].reversed && spread[1].reversed && spread[2].reversed) spread[1].reversed = false;
   var picked = -1;
 
   var spreadEl = $('tp-spread');
