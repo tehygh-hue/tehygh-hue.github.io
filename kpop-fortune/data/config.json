@@ -47,7 +47,7 @@
     "hiddenLabel": "???"
   },
   "features": {
-    "checkout": false,
+    "checkout": true,
     "sfx": true,
     "serviceWorker": true,
     "ads": true,
@@ -74,7 +74,7 @@
     "auto": true
   },
   "payments": {
-    "enabled": false,
+    "enabled": true,
     "webhookPath": "/webhook/payment",
     "products": [
       {
