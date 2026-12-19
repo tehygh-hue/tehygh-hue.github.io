@@ -1,4 +1,4 @@
-/* 프리미엄 (베타) — 베타 기간 무료 + 별로 열람 + 후원으로 응원하기
+/* 프리미엄 (베타) — 프리미엄 30일 ₩4,900 + 별로 열람 + 후원으로 응원하기
  * 가격표·환불·구독 UI는 '정식 오픈 예정' 접기 영역으로 옮겼고, KPF.api.checkout 호출은
  * 그 안의 비활성 버튼에만 남겨 둡니다(코드 유지, 정식 오픈 때 활성화).
  */
@@ -188,7 +188,7 @@
       '</div>' +
 
       '<div class="card" style="border-color:rgba(251,191,36,.42);background:linear-gradient(150deg,rgba(251,191,36,.15),rgba(185,132,104,.10))">' +
-      '<h2 style="margin:0 0 6px;font-size:17px;letter-spacing:-.02em">' + ui.escapeHtml(T('premium.betaTitle', null, '지금은 베타 · 별로 열어 보세요')) + '</h2>' +
+      '<h2 style="margin:0 0 6px;font-size:17px;letter-spacing:-.02em">' + ui.escapeHtml(T('premium.betaTitle', null, '프리미엄 30일 ₩4,900')) + '</h2>' +
       '<p class="small" style="margin:0;line-height:1.75">' +
       H('premium.betaDesc', null, '프리미엄 콘텐츠를 별(★)로 열 수 있어요. 별은 출석·공유·초대로 모입니다. 30일 이용권을 사면 30일 동안 모두 열립니다.') +
       '</p>' +
