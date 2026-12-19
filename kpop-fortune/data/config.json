@@ -7,7 +7,7 @@
   "feedbackUrl": "",
   "apiBase": "https://kstar-saju-api.kstar-saju.workers.dev",
   "beta": {
-    "freePremium": true,
+    "freePremium": false,
     "label": "베타 기간"
   },
   "starRules": {
