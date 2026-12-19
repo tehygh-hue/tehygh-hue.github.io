@@ -8,7 +8,7 @@
   "apiBase": "https://kstar-saju-api.kstar-saju.workers.dev",
   "beta": {
     "freePremium": false,
-    "label": "베타 기간"
+    "label": "프리미엄 30일 ₩4,900"
   },
   "starRules": {
     "attendance": 1,
