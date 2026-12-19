@@ -9,7 +9,7 @@
  *
  * 이미지·자산이 바뀌면 VERSION을 올려 새 캐시를 만드세요.
  */
-var VERSION = 'kpf-v24';
+var VERSION = 'kpf-v25';
 var DECK_CACHE = 'kpf-tarot-v4';
 var SHELL_CACHE = 'kpf-shell-' + VERSION;
 var PREFIX = '/assets/tarot/';
@@ -19,6 +19,8 @@ var PRECACHE = [
   'index.html',
   'fortune.html',
   'tarot.html',
+  'tarot-pick.html',
+  'birthday-match.html',
   'dex.html',
   'data/config.json',
   'data/i18n-meta.json',
