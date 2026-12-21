@@ -1,33 +1,54 @@
 # tehygh-hue.github.io
 
-Root GitHub Pages site: an independent collection of free, no-sign-up web tools. This repository
-serves the root pages, the AdSense `ads.txt`, and the source copies of the tool sites (which are
-published on their own domains).
+Root GitHub Pages site: an independent collection of free, no-sign-up web tools. The `main`
+branch serves only this hub — the root pages, the AdSense `ads.txt` and the site's own
+verification files. **It no longer carries copies of the tool sites**, so nothing under this
+domain duplicates content published on the `*.dynv6.net` domains.
 
-## Root pages
+## Root pages (served from `main`)
 
 - `index.html` — home: the tool directory, the method summary, a worked example and FAQ
 - `about.html` — who runs the site, sources per calculator, update policy, corrections
+- `contact.html` — how to reach the operator (email), corrections and privacy requests
 - `privacy.html` — no accounts, client-side processing, Google AdSense cookies and opt-out
 - `terms.html` — estimates, licence to use, no professional advice, liability
 - `guides/` — explainers: US paycheck withholding, TDEE and macro targets
+- `404.html` — not-found page with a link back to the hub
 - `sitemap.xml`, `robots.txt`, `ads.txt`, `favicon.svg`
 
-## Tool sites (published on their own domains, synced from this repo)
+## Where the tool site sources live
 
-- `paycheck-lab/` — US take-home pay, debt payoff, mortgage calculators → paycheck-lab.dynv6.net
-- `us-tax-calc/` — single-page federal tax and 401(k) calculator → us-tax-calc.dynv6.net
-- `smartspark-tools/` — personal-finance calculators → smartspark-tools.dynv6.net
-- `us-policy-ledger/` — 2026 US federal budget and debt tracker → us-policy-ledger.dynv6.net
-- `kr-fiscal-check/` — 2026 Korean budget and debt dashboard → kr-fiscal-check.dynv6.net
-- `fitmacro-calc/` — TDEE, macros, fasting, body composition, 1RM → fitmacro-calc.dynv6.net
-- `tiny-web-tools/` — browser-only image, text and developer tools → tiny-web-tools.dynv6.net
-- `pawcalorie/` — dog and cat calculators → pawcalorie.dynv6.net
-- `sprout-printables/` — kids' quizzes, worksheet maker, printables → sprout-printables.dynv6.net
-- `wondersprout-quiz/` — picture quiz for young children → wondersprout-quiz.dynv6.net
-- `coreia-achados/` — Korean products for Brazil, import-tax calculator → coreia-achados.dynv6.net
-- `kpop-fortune/` — K-STAR 사주, 궁합, 타로 → kstar-saju.dynv6.net
+The source of every tool site was moved to the **`source` branch** of this repository
+(2026-12-21). It is not published by GitHub Pages.
 
-`/` and the root pages are served here directly; requests for the sub-directories are redirected by
-GitHub Pages to the matching dynv6 domain, and `dyn12-domain/sync.sh` and `kstar-domain/sync.sh`
-keep those domains in step with this repository.
+```
+git fetch origin source
+git show source:kpop-fortune/index.html
+git worktree add ../sites-source source
+```
+
+| Folder on `source` | Published at |
+| --- | --- |
+| `paycheck-lab/` | paycheck-lab.dynv6.net |
+| `us-tax-calc/` | us-tax-calc.dynv6.net |
+| `us-policy-ledger/` | us-policy-ledger.dynv6.net |
+| `kr-fiscal-check/` | kr-fiscal-check.dynv6.net |
+| `fitmacro-calc/` | fitmacro-calc.dynv6.net |
+| `tiny-web-tools/` | tiny-web-tools.dynv6.net |
+| `sprout-printables/` | sprout-printables.dynv6.net |
+| `kpop-fortune/` | kstar-saju.dynv6.net |
+
+`smartspark-tools`, `pawcalorie`, `coreia-achados` and `wondersprout-quiz` have their own
+repositories and are not sourced from here.
+
+`/fitmacro-calc/`, `/kr-fiscal-check/` and the other site names on this domain are redirected by
+GitHub Pages to the matching dynv6 domain (those repositories carry a custom domain). The old
+`/kpop-fortune/` mirror that used to be served here was removed on 2026-12-21 — its source is on
+the `source` branch only.
+
+## Sync scripts
+
+- `dyn12-domain/sync.py` — builds the `tehygh-hue` hub copy (from `main`) and the 7 site copies
+  (from `source`) into their dynv6 repositories.
+- `kstar-domain/sync.sh` — copies `source:kpop-fortune` into `tehygh-hue/kstar-saju`
+  (kstar-saju.dynv6.net).

@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://tehygh-hue.github.io/us-policy-ledger/sitemap.xml

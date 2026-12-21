@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://tehygh-hue.github.io/kr-fiscal-check/sitemap.xml

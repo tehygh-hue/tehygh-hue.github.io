@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://tehygh-hue.github.io/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://tehygh-hue.github.io/guides/</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://tehygh-hue.github.io/guides/how-us-paycheck-withholding-works.html</loc><lastmod>2026-12-14</lastmod><changefreq>yearly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://tehygh-hue.github.io/guides/tdee-and-macro-targets-explained.html</loc><lastmod>2026-12-14</lastmod><changefreq>yearly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://tehygh-hue.github.io/about.html</loc><lastmod>2026-12-14</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://tehygh-hue.github.io/privacy.html</loc><lastmod>2026-12-14</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://tehygh-hue.github.io/terms.html</loc><lastmod>2026-12-14</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://tehygh-hue.github.io/</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://tehygh-hue.github.io/guides/</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://tehygh-hue.github.io/guides/how-us-paycheck-withholding-works.html</loc><lastmod>2026-12-21</lastmod><changefreq>yearly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://tehygh-hue.github.io/guides/tdee-and-macro-targets-explained.html</loc><lastmod>2026-12-21</lastmod><changefreq>yearly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://tehygh-hue.github.io/about.html</loc><lastmod>2026-12-21</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tehygh-hue.github.io/contact.html</loc><lastmod>2026-12-21</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://tehygh-hue.github.io/privacy.html</loc><lastmod>2026-12-21</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://tehygh-hue.github.io/terms.html</loc><lastmod>2026-12-21</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
 </urlset>
