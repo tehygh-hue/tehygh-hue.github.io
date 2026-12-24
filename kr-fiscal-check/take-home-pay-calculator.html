@@ -355,7 +355,9 @@
            kids:parseInt($('kids').value,10)||0, wh:parseFloat($('wh').value), year:parseInt($('year').value,10),
            emp2:$('emp2').checked};
     var r=model(o);
-    var other=model(Object.assign({},o,{year:o.year===2027?2026:2027}));
+    var otherYear=o.year===2027?2026:2027;
+    var other=model(Object.assign({},o,{year:otherYear}));
+    other.year=otherYear;
     var diff=r.net-other.net;
 
     $('r-pen-rate').textContent='('+(r.penRate*100).toFixed(r.penRate===0.0475?2:1)+'%)';
@@ -388,7 +390,7 @@
 
     $('note').textContent='4대보험 '+won(r.pen+r.health+r.care+r.emp)+', 소득세·지방소득세 '+won(r.tax+r.local)+'을 뺀 월 실수령액입니다. '+
       (o.year===2027?'2027년 요율':'2026년 요율')+'·'+(o.emp2?'고용보험 1.0% 개정안':'고용보험 0.9%')+' 기준, 간이세액표는 2026.2.27. 개정 별표 2입니다.';
-    $('verdict').textContent=(o.year===2027?'2027년 요율':'2026년 요율')+' 기준 월 실수령은 '+won(r.net)+(o.year===2027?'로, 2026년 요율('+won(other.net)+')보다 월 '+(diff>=0?'+':'−')+won(Math.abs(diff))+'입니다.':'입니다.');
+    $('verdict').textContent=(o.year===2027?'2027년 요율':'2026년 요율')+' 기준 월 실수령은 '+won(r.net)+'입니다'+(o.year===2027?' — 2026년 요율('+won(other.net)+')보다 월 '+won(Math.abs(diff))+(diff>=0?' 더 많습니다.':' 적습니다.'):'.');
   }
 
   $('basis').addEventListener('change',function(){
