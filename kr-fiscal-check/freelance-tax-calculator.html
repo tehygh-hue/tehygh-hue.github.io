@@ -42,7 +42,7 @@
  {"@type":"Question","name":"2026년 귀속 단순경비율은 얼마인가요?",
   "acceptedAnswer":{"@type":"Answer","text":"국세청은 신고기간 시작 1개월 전까지 경비율을 고시합니다(시행령 제145조 제3항). 2026년 귀속 경비율은 2027년 3월 무렵 고시 예정이므로, 현재 최신인 2025년 귀속 고시(국세청고시 제2026-14호)로 계산했습니다. 업종코드 940909 컴퓨터프로그래머는 기본율 64.1%·초과율 49.7%, 940926 소프트웨어프리랜서는 64.4%·50.2%, 940100 작가는 58.7%·42.2%입니다."}},
  {"@type":"Question","name":"세전 금액을 모르고 세후 금액만 알면 어떻게 하나요?",
-  "acceptedAnswer":{"@type":"Answer","text":"계산기에서 '세후 실수령액 → 세전 역산'을 고르면 됩니다. 3.3% 기준으로 세후 1,000,000원을 받았다면 세전 지급액은 1,034,126원이고 소득세 31,023원·지방소득세 3,102원이 빠진 금액입니다. 원천징수영수증에 적힌 지급액과 대조해 확인하세요."}},
+  "acceptedAnswer":{"@type":"Answer","text":"계산기에서 '세후 실수령액 → 세전 역산'을 고르면 됩니다. 3.3% 기준으로 세후 1,000,000원을 받았다면 세전 지급액은 1,034,125원이고 소득세 31,023원·지방소득세 3,102원이 빠진 금액입니다. 원천징수영수증에 적힌 지급액과 대조해 확인하세요."}},
  {"@type":"Question","name":"지급액이 1,000원 미만이어도 3.3%를 떼나요?",
   "acceptedAnswer":{"@type":"Answer","text":"소득세법 시행령 제149조의3에 따라 원천징수할 세액이 1,000원 미만인 경우에도 원천징수합니다. 다만 2027년 지급분부터는 일반 인적용역 원천징수세율이 2%로 인하되며 의료보건용역, 보험모집인, 방문판매원, 음료품배달원 등은 3%가 유지됩니다."}}]}
 </script>
@@ -480,10 +480,10 @@
 
     var pre = Math.floor(income*(ratePct/100));
     var preLoc = Math.floor(pre*0.1);
-    var settle = (det + locDet) - (pre + preLoc);
+    var refund = (pre + preLoc) - (det + locDet);
 
-    $('settleBig').textContent=(settle>=0?'+':'−')+won(Math.abs(settle))+(settle>=0?' 환급':' 추가 납부');
-    $('settleBig').className='big '+(settle>=0?'pos':'neg');
+    $('settleBig').textContent=(refund>=0?'+':'−')+won(Math.abs(refund))+(refund>=0?' 환급':' 추가 납부');
+    $('settleBig').className='big '+(refund>=0?'pos':'neg');
     $('r-inc').textContent=won(income);
     $('r-exp').textContent=won(exp)+(method==='standard'?' (기준경비율)':' (단순경비율)');
     $('r-bis').textContent=won(bis);
@@ -495,8 +495,8 @@
     $('r-locdet').textContent=won(locDet);
     $('r-pre').textContent='−'+won(pre);
     $('r-preloc').textContent='−'+won(preLoc);
-    $('r-settle').textContent=(settle>=0?'+':'−')+won(Math.abs(settle));
-    $('r-settle').className='num res '+(settle>=0?'pos':'neg');
+    $('r-settle').textContent=(refund>=0?'+':'−')+won(Math.abs(refund));
+    $('r-settle').className='num res '+(refund>=0?'pos':'neg');
     $('r-eff2').textContent=((det+locDet)/income*100).toFixed(2)+'%';
 
     var notes=[];
@@ -508,7 +508,7 @@
       ' 지방소득세 표준세액공제 7천원은 반영하지 않았습니다.');
     $('taxNote').textContent=notes.join(' ');
 
-    $('verdict').textContent='세전 '+won(income)+'의 '+ratePct+'% 원천징수 기준: 5월 종합소득세 정산은 '+(settle>=0?'환급 '+won(settle):'추가 납부 '+won(Math.abs(settle)))+
+    $('verdict').textContent='세전 '+won(income)+'의 '+ratePct+'% 원천징수 기준: 5월 종합소득세 정산은 '+(refund>=0?'환급 '+won(refund):'추가 납부 '+won(Math.abs(refund)))+
       '입니다. 결정세액 '+won(det)+' + 지방소득세 '+won(locDet)+' − 기납부 '+won(pre+preLoc)+'.';
   }
 
