@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 Disallow: /tools/
 Disallow: /docs/
+
+Sitemap: https://kstar-saju.dynv6.net/sitemap.xml
