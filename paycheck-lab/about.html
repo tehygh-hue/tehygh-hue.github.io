@@ -3,21 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>About Paycheck Lab — Data Sources and Method</title>
-<meta name="description" content="Where Paycheck Lab&#x27;s 2026 tax and loan numbers come from, and what the calculators deliberately leave out.">
+<title>About &amp; method — Paycheck Lab</title>
+<meta name="description" content="Sources, formulas, what the calculators model and what they leave out, update cadence and corrections.">
 <link rel="canonical" href="https://tehygh-hue.github.io/paycheck-lab/about.html">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#1e4ed8">
-<meta property="og:type" content="website">
+<meta property="og:type" content="article">
 <meta property="og:site_name" content="Paycheck Lab">
-<meta property="og:title" content="About Paycheck Lab — Data Sources and Method">
-<meta property="og:description" content="Where Paycheck Lab&#x27;s 2026 tax and loan numbers come from, and what the calculators deliberately leave out.">
+<meta property="og:title" content="About &amp;amp; method — Paycheck Lab">
+<meta property="og:description" content="Sources, formulas, what the calculators model and what they leave out, update cadence and corrections.">
 <meta property="og:url" content="https://tehygh-hue.github.io/paycheck-lab/about.html">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="About Paycheck Lab — Data Sources and Method">
-<meta name="twitter:description" content="Where Paycheck Lab&#x27;s 2026 tax and loan numbers come from, and what the calculators deliberately leave out.">
+<meta name="twitter:title" content="About &amp;amp; method — Paycheck Lab">
+<meta name="twitter:description" content="Sources, formulas, what the calculators model and what they leave out, update cadence and corrections.">
 <link rel="icon" href="/paycheck-lab/favicon.svg" type="image/svg+xml">
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
@@ -177,25 +176,44 @@ footer.site-foot a:hover{color:var(--accent)}
 .prose li{margin-bottom:.35rem}
 .prose table{margin:1rem 0}
 .prose code{background:var(--accent-soft);padding:.1rem .3rem;border-radius:5px;font-size:.88em}
+pre,.example{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88rem;line-height:1.6;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.9rem 1rem;overflow-x:auto;margin:0 0 1rem}
 </style>
-
-
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","name":"About &amp; method","url":"https://tehygh-hue.github.io/paycheck-lab/about.html","description":"Sources, formulas, what the calculators model and what they leave out, update cadence and corrections.","isPartOf":{"@type":"WebSite","name":"Paycheck Lab","url":"https://tehygh-hue.github.io/paycheck-lab/"}}
+</script>
 </head>
 <body>
-<header class="site-head"><div class="bar"><a class="brand" href="/paycheck-lab/"><span class="mark">PL</span><span class="brand-name">Paycheck Lab</span></a><nav class="nav" aria-label="Main"><a href="/paycheck-lab/paycheck-calculator.html">Take-home</a><a href="/paycheck-lab/paycheck-by-state.html">By state</a><a href="/paycheck-lab/debt-payoff-calculator.html">Debt payoff</a><a href="/paycheck-lab/mortgage-calculator.html">Mortgage</a><a href="/paycheck-lab/guides/federal-tax-brackets-2026.html">Guides</a></nav></div></header>
+<header class="site-head"><div class="bar"><a class="brand" href="/paycheck-lab/"><span class="mark">PL</span><span class="brand-name">Paycheck Lab</span></a><nav class="nav" aria-label="Main"><a href="/paycheck-lab/paycheck-calculator.html">Take-home</a><a href="/paycheck-lab/paycheck-by-state.html">By state</a><a href="/paycheck-lab/debt-payoff-calculator.html">Debt payoff</a><a href="/paycheck-lab/mortgage-calculator.html">Mortgage</a><a href="/paycheck-lab/guides/">Guides</a></nav></div></header>
+<main class="wrap">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/paycheck-lab/">Paycheck Lab</a> / About &amp; method</nav>
+<article class="prose" style="padding:1.6rem 0 0">
+<h1>About &amp; method</h1>
+<p style="font-size:1.08rem;color:var(--muted)">Where the numbers come from, how the maths is done, and what this site will not do.</p>
+<p class="byline" style="font-size:.85rem;color:var(--muted)">Updated 29 December 2026</p>
 
-<main class="wrap"><article class="prose" style="padding:2.4rem 0">
-<h1>About Paycheck Lab</h1>
-<p>Paycheck Lab is a small, free set of calculators for US workers: what a salary actually pays after tax, what a
-credit card balance really costs, and what a mortgage will take each month.</p>
-<p>Every number comes from a published source. Federal brackets and the standard deduction use IRS Revenue
-Procedure 2025-32 for tax year 2026; payroll limits use IRS Notice 2025-67; state schedules come from the 2026
-state tables published by the Tax Foundation and each state's revenue department. Where a state changed its law
-for 2026 — Georgia's rate and standard deduction, for example — the current figure is used.</p>
-<p>The site is independent, has no accounts and no paywall. Questions or corrections:
-<a href="mailto:tehygh@gmail.com">tehygh@gmail.com</a>.</p>
-</article></main>
+<p>Paycheck Lab is a small, free set of calculators for US workers: what a salary actually pays after tax, what a credit card balance really costs, and what a mortgage will take each month. Every number comes from a published source, and every formula is written out on this page.</p>
+<h2>Where the numbers come from</h2>
+<ul>
+<li><strong>Federal income tax:</strong> IRS Revenue Procedure 2025-32 for tax year 2026 — the seven brackets, the standard deduction ($16,100 single, $32,200 married filing jointly, $24,150 head of household) and the additional standard deduction for age 65+ or blindness.</li>
+<li><strong>Payroll tax:</strong> IRS Publication 15 (Circular E, 2026) and the Social Security Administration's 2026 wage base of $184,500 — 6.2% Social Security up to the base, 1.45% Medicare on all wages, plus the 0.9% additional Medicare tax above $200,000 single / $250,000 married filing jointly.</li>
+<li><strong>Retirement and health limits:</strong> IRS Notice 2025-67 (401(k) $24,500; catch-up $8,000 at 50+, $11,250 at ages 60–63; IRA $7,500 with a $1,100 catch-up) and Revenue Procedure 2025-19 (HSA $4,400 self-only, $8,750 family).</li>
+<li><strong>State income tax:</strong> the 2026 state schedules published by each state's revenue department and compiled by the Tax Foundation. Where a state changed its law for 2026 — Georgia's rate and standard deduction, for example — the current figure is used.</li>
+<li><strong>Withholding method:</strong> the percentage method tables in IRS Publication 15-T.</li>
+</ul>
+<h2>What the calculators model — and what they leave out</h2>
+<p>The paycheck calculator applies the federal brackets progressively to annual wages after pre-tax 401(k) and HSA contributions and the standard deduction, then state tax, then FICA. It assumes one employer for the whole year so the Social Security wage base is not applied twice. It does not model itemised deductions, tax credits (child tax credit, EITC, education credits), local city or county tax, state disability or paid-leave premiums, or multiple jobs running at once. The 50 state pages use a single filer at $75,000 with no 401(k) so the states can be compared on equal terms; local tax is excluded on purpose.</p>
+<p>Debt and mortgage calculators assume a fixed rate, no fees and no escrow changes. A mortgage payment shown here is principal and interest plus the taxes and insurance you enter — not an amortisation schedule from a lender.</p>
+<h2>How the site is funded</h2>
+<p>Paycheck Lab is free and carries no accounts, no paywall and no email capture. Hosting and domains are paid for by advertising (Google AdSense) and by optional paid playbooks sold through Gumroad. Products never change a calculation or a ranking, and advertising appears only in standard placements, not inside the results.</p>
+<h2>Update cadence and corrections</h2>
+<p>Tax pages are reviewed when the IRS publishes its annual inflation adjustments (usually October–November) and again when Publication 15-T is revised (usually December–January). State pages are refreshed when a state changes its schedule. Each page carries the date it was last really changed.</p>
+<p>If a number is wrong, email <a href="mailto:tehygh@gmail.com">tehygh@gmail.com</a> with the page and the figure you expected. Corrections confirmed against the official source are pushed to the page and noted. See the <a href="/paycheck-lab/contact.html">contact page</a> for what to include.</p>
+<h2>Who runs it</h2>
+<p>Paycheck Lab is an independent, one-person editorial project. It is not affiliated with the IRS, any state revenue department, a payroll company or a lender. It is part of a small family of free tools — FitMacro, Tiny Web Tools, Sprout Printables and others — that share the same privacy-first design: everything runs in your browser.</p>
 
+</article>
+
+</main>
 <footer class="site-foot">
   <div class="cols">
     <div>
@@ -203,15 +221,16 @@ for 2026 — Georgia's rate and standard deduction, for example — the current 
       <p style="color:var(--muted);font-size:.9rem;margin:.4rem 0 0">Take-home pay, debt and mortgage maths for US workers — 2026 tax rules.</p>
       <p style="font-size:.9rem;margin:.7rem 0 0"><a href="mailto:tehygh@gmail.com" style="display:inline">tehygh@gmail.com</a></p>
     </div>
-    <div><h4>Tools</h4><a href="/paycheck-lab/paycheck-calculator.html">Paycheck calculator</a><a href="/paycheck-lab/paycheck-by-state.html">Pay by state</a><a href="/paycheck-lab/salary-to-hourly.html">Salary to hourly</a><a href="/paycheck-lab/debt-payoff-calculator.html">Debt payoff</a><a href="/paycheck-lab/mortgage-calculator.html">Mortgage</a><a href="/paycheck-lab/overtime-pay-calculator.html">Overtime pay</a><a href="/paycheck-lab/pay-raise-calculator.html">Pay raise</a></div>
-    <div><h4>More</h4><a href="/paycheck-lab/paycheck-calculator.html">Take-home</a><a href="/paycheck-lab/paycheck-by-state.html">By state</a><a href="/paycheck-lab/debt-payoff-calculator.html">Debt payoff</a><a href="/paycheck-lab/mortgage-calculator.html">Mortgage</a><a href="/paycheck-lab/guides/federal-tax-brackets-2026.html">Guides</a><a href="/paycheck-lab/guides/federal-tax-brackets-2026.html">2026 tax brackets</a><a href="/paycheck-lab/guides/fica-explained.html">FICA explained</a></div>
     <div><h4>Site</h4>
-      <a href="/paycheck-lab/about.html">About</a>
+      <a href="/paycheck-lab/about.html">About &amp; method</a>
+      <a href="/paycheck-lab/guides/">All guides</a>
       <a href="/paycheck-lab/privacy.html">Privacy policy</a>
       <a href="/paycheck-lab/terms.html">Terms &amp; disclaimer</a>
+      <a href="/paycheck-lab/contact.html">Contact</a>
       <a href="/">All sites</a>
-      <a href="/fitmacro-calc/">FitMacro</a><a href="/tiny-web-tools/">Tiny Web Tools</a><a href="/sprout-printables/">Sprout Printables</a>
     </div>
+    <div><h4>Guides</h4><a href="/paycheck-lab/guides/standard-deduction-vs-itemizing-2026.html">Standard deduction vs itemizing in 2026</a><a href="/paycheck-lab/guides/state-income-tax-2026.html">How state income tax works in 2026</a><a href="/paycheck-lab/guides/w4-withholding-explained.html">Your W-4, withholding and why a refund is not a bonus</a><a href="/paycheck-lab/guides/overtime-pay-rules.html">Overtime pay under the FLSA: how the 1.5× rule really works</a><a href="/paycheck-lab/guides/bonus-and-supplemental-wages-tax.html">How bonuses are taxed in 2026 — and why the bonus check looks smaller</a></div>
+    <div><h4>Tools</h4><a href="/paycheck-lab/paycheck-calculator.html">Take-home</a><a href="/paycheck-lab/paycheck-by-state.html">By state</a><a href="/paycheck-lab/debt-payoff-calculator.html">Debt payoff</a><a href="/paycheck-lab/mortgage-calculator.html">Mortgage</a></div>
   </div>
   <div class="legal">
     <p>&copy; 2026 Paycheck Lab. Paycheck Lab provides estimated calculations for planning. It is not tax, legal or financial advice.</p>

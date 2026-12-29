@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How Big Should a Calorie Deficit Be? Rates, Plateaus and Diet Breaks</title>
+<meta name="description" content="What deficit size is safe and sustainable, how fast weight can come off per week, why progress stalls, and when a diet break helps rather than hurts.">
+<link rel="canonical" href="https://tehygh-hue.github.io/fitmacro-calc/guides/calorie-deficit-rate.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#1e4ed8">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FitMacro">
+<meta property="og:title" content="How Big Should a Calorie Deficit Be? Rates, Plateaus and Diet Breaks">
+<meta property="og:description" content="What deficit size is safe and sustainable, how fast weight can come off per week, why progress stalls, and when a diet break helps rather than hurts.">
+<meta property="og:url" content="https://tehygh-hue.github.io/fitmacro-calc/guides/calorie-deficit-rate.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="How Big Should a Calorie Deficit Be? Rates, Plateaus and Diet Breaks">
+<meta name="twitter:description" content="What deficit size is safe and sustainable, how fast weight can come off per week, why progress stalls, and when a diet break helps rather than hurts.">
+<link rel="icon" href="/fitmacro-calc/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3477111414429095" crossorigin="anonymous"></script>
+<style>
+:root{
+  --bg:#fbf8f5; --card:#ffffff; --ink:#181310; --muted:#6b615a;
+  --line:#eadfd6; --accent:#dd5603; --accent-soft:#ffefe2;
+  --accent-ink:#fff; --radius:16px;
+  --shadow:0 1px 2px rgba(16,20,36,.04), 0 8px 24px -12px rgba(16,20,36,.12);
+  --maxw:1120px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#12100e; --card:#1c1815; --ink:#f4ece7; --muted:#a9998e;
+    --line:#332a24; --accent:#ff9558; --accent-soft:#3a2317;
+    --accent-ink:#0a0a12;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 30px -14px rgba(0,0,0,.7);
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.65 "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{line-height:1.18;letter-spacing:-.02em;margin:0 0 .6rem}
+h1{font-size:clamp(1.85rem,4.2vw,2.9rem);font-weight:800}
+h2{font-size:clamp(1.3rem,2.4vw,1.7rem);font-weight:700;letter-spacing:-.015em}
+h3{font-size:1.08rem;font-weight:700;letter-spacing:-.01em}
+p{margin:0 0 1rem}
+a{color:var(--accent);text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+small{font-size:.86rem;color:var(--muted)}
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+
+/* ---------- header ---------- */
+.site-head{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid var(--line)}
+.site-head .bar{max-width:var(--maxw);margin:0 auto;padding:.7rem 1.15rem;display:flex;align-items:center;gap:1rem}
+.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--ink);font-weight:800;letter-spacing:-.02em}
+.brand .mark{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;
+  background:var(--accent);color:var(--accent-ink);font-size:.8rem;font-weight:800;letter-spacing:0}
+.brand-name{font-size:1.02rem}
+.nav{margin-left:auto;display:flex;gap:.15rem;flex-wrap:wrap;justify-content:flex-end}
+.nav a{color:var(--muted);text-decoration:none;font-size:.9rem;font-weight:600;padding:.4rem .55rem;border-radius:8px}
+.nav a:hover{color:var(--ink);background:var(--accent-soft)}
+.nav a[aria-current="page"]{color:var(--accent);background:var(--accent-soft)}
+@media (max-width:820px){
+  .site-head .bar{flex-wrap:wrap;gap:.4rem;padding:.6rem .9rem}
+  .nav{margin-left:0;width:100%;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{white-space:nowrap}
+}
+
+/* ---------- layout ---------- */
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 1.15rem}
+main{display:block}
+.hero{padding:3.2rem 0 1.6rem;max-width:60rem}
+.hero .eyebrow{display:inline-block;font-size:.76rem;font-weight:700;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--accent);background:var(--accent-soft);
+  padding:.28rem .6rem;border-radius:999px;margin-bottom:.9rem}
+.hero p.lead{font-size:1.08rem;color:var(--muted);max-width:44rem;margin-bottom:1.3rem}
+.hero-actions{display:flex;gap:.6rem;flex-wrap:wrap}
+.section{padding:1.6rem 0}
+.section > h2{margin-top:0}
+.grid{display:grid;gap:1rem}
+.g2{grid-template-columns:repeat(auto-fit,minmax(19rem,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(11.5rem,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.15rem 1.2rem;box-shadow:var(--shadow)}
+.card h3{margin-top:0}
+a.card{display:block;text-decoration:none;color:inherit;transition:border-color .15s ease,transform .15s ease}
+a.card:hover{border-color:var(--accent);transform:translateY(-2px)}
+a.card .kicker{font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+a.card p{margin:.35rem 0 0;color:var(--muted);font-size:.94rem}
+.btn{display:inline-flex;align-items:center;gap:.45rem;background:var(--accent);color:var(--accent-ink);
+  text-decoration:none;font-weight:700;font-size:.95rem;padding:.62rem 1rem;border:1px solid transparent;
+  border-radius:10px;cursor:pointer;font-family:inherit;transition:filter .15s ease}
+.btn:hover{filter:brightness(1.08)}
+.btn.secondary{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.secondary:hover{border-color:var(--accent);filter:none}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+a.card.product{display:flex;flex-direction:column;gap:.2rem}
+a.card.product .price{margin-top:.7rem;font-weight:800;color:var(--accent)}
+a.card.product h3{margin-bottom:.15rem}
+.btn-row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.pill{display:inline-block;font-size:.78rem;font-weight:700;padding:.2rem .55rem;border-radius:999px;
+  background:var(--accent-soft);color:var(--accent)}
+.note{font-size:.86rem;color:var(--muted);background:var(--accent-soft);border-radius:10px;padding:.7rem .85rem}
+.callout{border-left:3px solid var(--accent);padding:.2rem 0 .2rem .9rem;color:var(--muted);margin:1.2rem 0}
+
+/* ---------- forms / tools ---------- */
+.tool{display:grid;gap:1.4rem;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:start}
+@media (max-width:900px){.tool{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.2rem;box-shadow:var(--shadow)}
+.panel h2{font-size:1.05rem;margin-bottom:1rem}
+.field{margin-bottom:.9rem}
+.field:last-child{margin-bottom:0}
+label,.label{display:block;font-size:.86rem;font-weight:700;margin-bottom:.3rem}
+.hint{font-size:.78rem;color:var(--muted);margin-top:.25rem;display:block}
+input[type=number],input[type=text],input[type=search],select,textarea{
+  width:100%;padding:.58rem .7rem;border:1px solid var(--line);border-radius:9px;
+  background:var(--bg);color:var(--ink);font:inherit;font-size:.95rem;font-variant-numeric:tabular-nums}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem}
+@media (max-width:560px){.row,.row3{grid-template-columns:1fr}}
+.seg{display:inline-flex;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{font:inherit;font-size:.86rem;font-weight:600;border:0;background:transparent;color:var(--muted);
+  padding:.4rem .7rem;border-radius:7px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.result{font-variant-numeric:tabular-nums}
+.big-number{font-size:clamp(2rem,5vw,2.8rem);font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:.2rem 0 .1rem}
+.result-line{display:flex;justify-content:space-between;gap:1rem;padding:.5rem 0;border-bottom:1px solid var(--line);font-size:.94rem}
+.result-line:last-child{border-bottom:0}
+.result-line .k{color:var(--muted)}
+.result-line .v{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.result-line.total{font-weight:800}
+.result-line.total .v{font-size:1.05rem}
+.kv-grid{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.kv{background:var(--bg);border-radius:10px;padding:.6rem .7rem}
+.kv .k{display:block;font-size:.76rem;color:var(--muted);font-weight:600}
+.kv .v{font-size:1.05rem;font-weight:800;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--line)}
+th{font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.nums td:not(:first-child),.nums th:not(:first-child){text-align:right}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.85rem 1rem;margin-bottom:.6rem}
+details summary{font-weight:700;cursor:pointer;font-size:.97rem}
+details p{margin:.6rem 0 0;color:var(--muted);font-size:.94rem}
+details[open] summary{margin-bottom:.1rem}
+.breadcrumbs{font-size:.84rem;color:var(--muted);padding-top:1rem}
+.breadcrumbs a{color:var(--muted)}
+hr{border:0;border-top:1px solid var(--line);margin:2rem 0}
+
+/* ---------- footer ---------- */
+footer.site-foot{margin-top:3.5rem;border-top:1px solid var(--line);background:var(--card)}
+footer.site-foot .cols{max-width:var(--maxw);margin:0 auto;padding:2rem 1.15rem 1.2rem;
+  display:grid;gap:1.6rem;grid-template-columns:1.4fr 1fr 1fr 1fr}
+@media (max-width:760px){footer.site-foot .cols{grid-template-columns:1fr 1fr}}
+footer.site-foot h4{font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:.5rem}
+footer.site-foot a{display:block;color:var(--ink);text-decoration:none;font-size:.9rem;padding:.15rem 0}
+footer.site-foot a:hover{color:var(--accent)}
+.legal{max-width:var(--maxw);margin:0 auto;padding:0 1.15rem 2rem;color:var(--muted);font-size:.82rem}
+.prose{max-width:46rem}
+.prose h2{margin-top:2.2rem}
+.prose h3{margin-top:1.6rem}
+.prose ul,.prose ol{padding-left:1.2rem;margin:0 0 1rem}
+.prose li{margin-bottom:.35rem}
+.prose table{margin:1rem 0}
+.prose code{background:var(--accent-soft);padding:.1rem .3rem;border-radius:5px;font-size:.88em}
+pre,.example{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88rem;line-height:1.6;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.9rem 1rem;overflow-x:auto;margin:0 0 1rem}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"How big should a calorie deficit be?","description":"What deficit size is safe and sustainable, how fast weight can come off per week, why progress stalls, and when a diet break helps rather than hurts.","datePublished":"2026-12-29","dateModified":"2026-12-29","author":{"@type":"Organization","name":"FitMacro","url":"https://fitmacro-calc.dynv6.net/"},"publisher":"FitMacro","mainEntityOfPage":{"@type":"WebPage","@id":"https://tehygh-hue.github.io/fitmacro-calc/guides/calorie-deficit-rate.html"},"url":"https://tehygh-hue.github.io/fitmacro-calc/guides/calorie-deficit-rate.html","inLanguage":"en"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many calories should I cut to lose weight?","acceptedAnswer":{"@type":"Answer","text":"A daily deficit of 300–500 kcal suits most people — about 0.5–1% of body weight per week. Never below about 1,200 kcal without medical advice."}},{"@type":"Question","name":"How fast can I lose weight safely?","acceptedAnswer":{"@type":"Answer","text":"About 0.5–1% of body weight per week. Faster loss tends to cost more lean mass and is harder to sustain."}},{"@type":"Question","name":"Why has my weight stopped going down?","acceptedAnswer":{"@type":"Answer","text":"Usually adaptation (a lighter body burns less), water and glycogen shifts, or logging drift. Hold steady for 2–3 weeks, then cut 100–200 kcal or add steps."}},{"@type":"Question","name":"Do diet breaks help weight loss?","acceptedAnswer":{"@type":"Answer","text":"A planned maintenance break does not hurt long-term fat loss and can help adherence and training — one trial found better fat loss with breaks than continuous dieting."}}]}
+</script>
+</head>
+<body>
+<header class="site-head"><div class="bar"><a class="brand" href="/fitmacro-calc/"><span class="mark">FM</span><span class="brand-name">FitMacro</span></a><nav class="nav" aria-label="Main"><a href="/fitmacro-calc/tdee-calculator.html">TDEE</a><a href="/fitmacro-calc/macro-calculator.html">Macros</a><a href="/fitmacro-calc/fasting-timer.html">Fasting</a><a href="/fitmacro-calc/one-rep-max-calculator.html">1RM</a><a href="/fitmacro-calc/guides/" aria-current="page">Guides</a></nav></div></header>
+<main class="wrap">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/fitmacro-calc/">FitMacro</a> / How big should a calorie deficit be?</nav>
+<article class="prose" style="padding:1.6rem 0 0">
+<h1>How big should a calorie deficit be?</h1>
+<p style="font-size:1.08rem;color:var(--muted)">The arithmetic of fat loss is simple; the body is not. Here is what rate of loss the evidence supports, how to choose a deficit, and what to do when the scale stops moving.</p>
+<p class="byline" style="font-size:.85rem;color:var(--muted)">Updated 29 December 2026</p>
+
+<h2>What a calorie deficit is worth</h2>
+<p>A kilogram of body fat stores roughly 7,700 kcal; a pound roughly 3,500. A daily deficit of 500 kcal is about <strong>2,100 kcal a week</strong>, or about 0.27 kg (0.6 lb) of fat a week before any water or lean-tissue change. That conversion is an approximation — the energy cost of an hour of walking goes down as you get lighter, and a deficit lowers the calories you burn at rest — but it is the right starting point.</p>
+<h2>Recommended rate: 0.5–1% of body weight per week</h2>
+<p>Clinical and sports-nutrition guidance generally places sustainable fat loss at <strong>0.5–1% of body weight per week</strong> — about 0.5 kg for a 70 kg person, up to 1 kg for a 100 kg person. Losing faster than that tends to cost more lean mass and makes adherence harder. Very low-calorie diets (below about 800 kcal) exist in medical programs but belong under clinician supervision.</p>
+<div class="table-wrap"><table class="nums"><thead><tr><th>Body weight</th><th>0.5% / week</th><th>1% / week</th><th>Daily deficit for 0.5–1%</th></tr></thead><tbody>
+<tr><td>60 kg</td><td>0.30 kg</td><td>0.60 kg</td><td>~330–660 kcal</td></tr>
+<tr><td>80 kg</td><td>0.40 kg</td><td>0.80 kg</td><td>~440–880 kcal</td></tr>
+<tr><td>100 kg</td><td>0.50 kg</td><td>1.00 kg</td><td>~550–1,100 kcal</td></tr>
+</tbody></table></div>
+<p>For most people a <strong>300–500 kcal daily deficit</strong> is the sweet spot: fast enough to see progress in a few weeks, small enough to keep protein high, training intact and hunger manageable.</p>
+<h2>How to set your intake</h2>
+<ol>
+<li>Estimate your <a href="/fitmacro-calc/tdee-calculator.html">TDEE</a> with the <a href="/fitmacro-calc/guides/activity-multipliers-explained.html">lower activity multiplier</a> when unsure.</li>
+<li>Subtract 300–500 kcal, but do not drop below your resting energy for long, and never below about 1,200 kcal without medical advice.</li>
+<li>Set protein at 1.8–2.7 g/kg, keep fat around 0.6–1 g/kg for hormones and satiety, and fill the rest with carbohydrate.</li>
+<li>Hold it steady for two to three weeks before changing anything.</li>
+</ol>
+<h2>Why the scale stops moving</h2>
+<ul>
+<li><strong>Water and glycogen.</strong> A new workout, more salt or more carbohydrate adds 1–2 kg of water in days. The fat loss continues underneath.</li>
+<li><strong>Adaptation.</strong> As you get lighter, you burn fewer calories — the TDEE equation does not know. A deficit that was 500 is now 350.</li>
+<li><strong>Logging drift.</strong> Studies consistently find self-reported intake under-reported by about 20%, mostly oils, dressings, drinks and portion sizes.</li>
+<li><strong>Creative tracking.</strong> "One bite" of a child's food, a handful of nuts, a shared drink — small entries that never reach the app.</li>
+</ul>
+<p>The fix is a check-in, not a crash: weigh and log three days honestly, compare the weekly average trend over 3–4 weeks, and if it is flat, cut 100–200 kcal or add 2,000 steps a day.</p>
+<h2>Diet breaks and refeeds</h2>
+<p>A planned week or two at maintenance calories (a "diet break") does not hurt fat loss in the long run. A trial in <em>International Journal of Obesity</em> (Byrne et al., 2018) found that men who took a two-week maintenance break every two weeks lost more fat after 16 weeks than those on a continuous diet. A break lowers diet fatigue, lets training recover and gives a psychological reset. It is a tool for adherence, not a metabolic trick.</p>
+<h2>What a plateau is not</h2>
+<p>One week without movement is not a plateau — it is noise. Two to three weeks at the same weekly average weight is a plateau worth acting on. And weight is only one measure: waist, clothes and progress photos often change while the scale stays still.</p>
+<h2>When to talk to a professional</h2>
+<p>Pregnancy and breastfeeding, a history of eating disorders, diabetes medication, thyroid disease or any medical condition affecting weight should be managed with a doctor or registered dietitian. A web calculator cannot replace that.</p>
+
+</article>
+<section class="section"><h2>Questions people ask</h2>
+<details><summary>How many calories should I cut to lose weight?</summary><p>A daily deficit of 300–500 kcal suits most people — about 0.5–1% of body weight per week. Never below about 1,200 kcal without medical advice.</p></details>
+<details><summary>How fast can I lose weight safely?</summary><p>About 0.5–1% of body weight per week. Faster loss tends to cost more lean mass and is harder to sustain.</p></details>
+<details><summary>Why has my weight stopped going down?</summary><p>Usually adaptation (a lighter body burns less), water and glycogen shifts, or logging drift. Hold steady for 2–3 weeks, then cut 100–200 kcal or add steps.</p></details>
+<details><summary>Do diet breaks help weight loss?</summary><p>A planned maintenance break does not hurt long-term fat loss and can help adherence and training — one trial found better fat loss with breaks than continuous dieting.</p></details>
+</section>
+</main>
+<footer class="site-foot">
+  <div class="cols">
+    <div>
+      <a class="brand" href="/fitmacro-calc/" style="margin-bottom:.6rem"><span class="mark">FM</span><span class="brand-name">FitMacro</span></a>
+      <p style="color:var(--muted);font-size:.9rem;margin:.4rem 0 0">Calorie, macro and fasting calculators built on published formulas.</p>
+      <p style="font-size:.9rem;margin:.7rem 0 0"><a href="mailto:tehygh@gmail.com" style="display:inline">tehygh@gmail.com</a></p>
+    </div>
+    <div><h4>Site</h4>
+      <a href="/fitmacro-calc/about.html">About &amp; method</a>
+      <a href="/fitmacro-calc/guides/">All guides</a>
+      <a href="/fitmacro-calc/privacy.html">Privacy policy</a>
+      <a href="/fitmacro-calc/terms.html">Terms &amp; disclaimer</a>
+      <a href="/fitmacro-calc/contact.html">Contact</a>
+      <a href="/">All sites</a>
+    </div>
+    <div><h4>Guides</h4><a href="/fitmacro-calc/guides/bmr-equations-compared.html">BMR equations compared: Mifflin-St Jeor, Katch-McArdle and Harris-Benedict</a><a href="/fitmacro-calc/guides/activity-multipliers-explained.html">TDEE activity multipliers explained: what 1.2 to 1.9 really means</a><a href="/fitmacro-calc/guides/protein-intake-evidence.html">How much protein per day? The ranges the evidence actually supports</a><a href="/fitmacro-calc/guides/calorie-deficit-rate.html">How big should a calorie deficit be?</a><a href="/fitmacro-calc/guides/bmi-limitations.html">BMI: what it measures, where it fails, and what to use instead</a></div>
+    <div><h4>Tools</h4><a href="/fitmacro-calc/tdee-calculator.html">TDEE</a><a href="/fitmacro-calc/macro-calculator.html">Macros</a><a href="/fitmacro-calc/fasting-timer.html">Fasting</a><a href="/fitmacro-calc/one-rep-max-calculator.html">1RM</a></div>
+  </div>
+  <div class="legal">
+    <p>&copy; 2026 FitMacro. FitMacro provides estimates from published formulas. It is not medical advice or a substitute for a clinician.</p>
+  </div>
+</footer>
+</body>
+</html>

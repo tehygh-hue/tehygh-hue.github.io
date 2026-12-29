@@ -3,24 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>About Tiny Web Tools — How It Works</title>
-<meta name="description" content="The APIs and open-source components behind Tiny Web Tools, and why everything runs locally.">
+<title>About &amp; method — Tiny Web Tools</title>
+<meta name="description" content="Sources, formulas, what the calculators model and what they leave out, update cadence and corrections.">
 <link rel="canonical" href="https://tehygh-hue.github.io/tiny-web-tools/about.html">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<meta name="theme-color" content="#4b45d6">
-<meta property="og:type" content="website">
+<meta name="theme-color" content="#1e4ed8">
+<meta property="og:type" content="article">
 <meta property="og:site_name" content="Tiny Web Tools">
-<meta property="og:title" content="About Tiny Web Tools — How It Works">
-<meta property="og:description" content="The APIs and open-source components behind Tiny Web Tools, and why everything runs locally.">
+<meta property="og:title" content="About &amp;amp; method — Tiny Web Tools">
+<meta property="og:description" content="Sources, formulas, what the calculators model and what they leave out, update cadence and corrections.">
 <meta property="og:url" content="https://tehygh-hue.github.io/tiny-web-tools/about.html">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="About Tiny Web Tools — How It Works">
-<meta name="twitter:description" content="The APIs and open-source components behind Tiny Web Tools, and why everything runs locally.">
+<meta name="twitter:title" content="About &amp;amp; method — Tiny Web Tools">
+<meta name="twitter:description" content="Sources, formulas, what the calculators model and what they leave out, update cadence and corrections.">
 <link rel="icon" href="/tiny-web-tools/favicon.svg" type="image/svg+xml">
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3477111414429095" crossorigin="anonymous"></script>
 <style>
 :root{
@@ -177,23 +176,43 @@ footer.site-foot a:hover{color:var(--accent)}
 .prose li{margin-bottom:.35rem}
 .prose table{margin:1rem 0}
 .prose code{background:var(--accent-soft);padding:.1rem .3rem;border-radius:5px;font-size:.88em}
+pre,.example{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88rem;line-height:1.6;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.9rem 1rem;overflow-x:auto;margin:0 0 1rem}
 </style>
-
-
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","name":"About &amp; method","url":"https://tehygh-hue.github.io/tiny-web-tools/about.html","description":"Sources, formulas, what the calculators model and what they leave out, update cadence and corrections.","isPartOf":{"@type":"WebSite","name":"Tiny Web Tools","url":"https://tehygh-hue.github.io/tiny-web-tools/"}}
+</script>
 </head>
 <body>
-<header class="site-head"><div class="bar"><a class="brand" href="/tiny-web-tools/"><span class="mark">TW</span><span class="brand-name">Tiny Web Tools</span></a><nav class="nav" aria-label="Main"><a href="/tiny-web-tools/image-compressor.html">Image</a><a href="/tiny-web-tools/qr-code-generator.html">QR code</a><a href="/tiny-web-tools/json-formatter.html">JSON</a><a href="/tiny-web-tools/word-counter.html">Text</a><a href="/tiny-web-tools/youtube-money-calculator.html">YouTube</a></nav></div></header>
+<header class="site-head"><div class="bar"><a class="brand" href="/tiny-web-tools/"><span class="mark">TW</span><span class="brand-name">Tiny Web Tools</span></a><nav class="nav" aria-label="Main"><a href="/tiny-web-tools/image-compressor.html">Image</a><a href="/tiny-web-tools/qr-code-generator.html">QR code</a><a href="/tiny-web-tools/json-formatter.html">JSON</a><a href="/tiny-web-tools/word-counter.html">Text</a><a href="/tiny-web-tools/youtube-money-calculator.html">YouTube</a><a href="/tiny-web-tools/guides/">Guides</a></nav></div></header>
+<main class="wrap">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/tiny-web-tools/">Tiny Web Tools</a> / About &amp; method</nav>
+<article class="prose" style="padding:1.6rem 0 0">
+<h1>About &amp; method</h1>
+<p style="font-size:1.08rem;color:var(--muted)">Where the numbers come from, how the maths is done, and what this site will not do.</p>
+<p class="byline" style="font-size:.85rem;color:var(--muted)">Updated 29 December 2026</p>
 
-<main class="wrap"><article class="prose" style="padding:2.4rem 0">
-<h1>About Tiny Web Tools</h1>
-<p>A small set of utilities that do one thing each, run entirely in the browser, and ask for nothing: no account,
-no upload, no queue.</p>
-<p>The image tools use the Canvas API, the QR generator is the MIT-licensed qrcode-generator by Kazuhiko Arase, the
-JSON formatter is JSON.parse with a position-aware error message, and the password generator uses
-crypto.getRandomValues.</p>
-<p>Independent, no paywall. Questions or corrections: <a href="mailto:tehygh@gmail.com">tehygh@gmail.com</a>.</p>
-</article></main>
+<p>Tiny Web Tools is a small set of utilities that do one thing each, run entirely in the browser, and ask for nothing: no account, no upload, no queue. This page lists the techniques behind every tool and the sources for them.</p>
+<h2>How the tools work</h2>
+<ul>
+<li><strong>Image compressor, resizer and converter:</strong> the file is read from disk with the File API, drawn to an HTML <code>&lt;canvas&gt;</code> and re-encoded with the browser's own encoder (JPEG, PNG, WebP; AVIF where supported). Nothing is uploaded, so the limits are what your browser can decode — JPEG, PNG, WebP, GIF and, in most current browsers, AVIF.</li>
+<li><strong>QR code generator:</strong> the MIT-licensed qrcode-generator library by Kazuhiko Arase, following ISO/IEC 18004. The code is generated in your browser and offered as a PNG download.</li>
+<li><strong>JSON formatter:</strong> the browser's <code>JSON.parse</code> with a position-aware error message and pretty-printing via <code>JSON.stringify</code> (RFC 8259).</li>
+<li><strong>Password generator:</strong> <code>crypto.getRandomValues</code> — the browser's cryptographically secure random source — with an entropy-based crack-time estimate following NIST SP 800-63B guidance.</li>
+<li><strong>Word counter:</strong> counts words, characters, sentences and reading time locally in your browser.</li>
+<li><strong>YouTube revenue calculator:</strong> converts views and RPM into monthly and yearly earnings; RPM is not CPM — see the guides.</li>
+</ul>
+<h2>What the tools do not do</h2>
+<p>They do not upload, store, log or share anything you type or drop into them. Closing the tab destroys the data. They do not sync between devices and there is no account to keep. The output is offered as-is — verify anything important, and keep your originals before compressing or converting.</p>
+<h2>How the site is funded</h2>
+<p>Tiny Web Tools is free and has no accounts, no paywall and no email capture. Hosting and domains are paid for by advertising (Google AdSense) and by optional paid guides sold through Gumroad. Products never change a tool's behaviour or a recommendation. Blocking ad scripts does not break any tool.</p>
+<h2>Corrections and update cadence</h2>
+<p>Tool pages and guides are reviewed as browser support and standards change. Each page shows the date it was last really changed. If something is wrong or a file will not convert, email <a href="mailto:tehygh@gmail.com">tehygh@gmail.com</a> with the page and the file type; confirmed problems are fixed and noted. See the <a href="/tiny-web-tools/contact.html">contact page</a>.</p>
+<h2>Who runs it</h2>
+<p>Tiny Web Tools is an independent, one-person editorial project. It is part of a family of free browser-only tools — Paycheck Lab, FitMacro, Sprout Printables and others — that share the same privacy-first design.</p>
 
+</article>
+
+</main>
 <footer class="site-foot">
   <div class="cols">
     <div>
@@ -201,15 +220,16 @@ crypto.getRandomValues.</p>
       <p style="color:var(--muted);font-size:.9rem;margin:.4rem 0 0">Small, fast utilities that never upload your files anywhere.</p>
       <p style="font-size:.9rem;margin:.7rem 0 0"><a href="mailto:tehygh@gmail.com" style="display:inline">tehygh@gmail.com</a></p>
     </div>
-    <div><h4>Tools</h4><a href="/tiny-web-tools/image-compressor.html">Image compressor</a><a href="/tiny-web-tools/image-resizer.html">Image resizer</a><a href="/tiny-web-tools/image-converter.html">Image converter</a><a href="/tiny-web-tools/qr-code-generator.html">QR code generator</a><a href="/tiny-web-tools/json-formatter.html">JSON formatter</a><a href="/tiny-web-tools/word-counter.html">Word counter</a></div>
-    <div><h4>More</h4><a href="/tiny-web-tools/image-compressor.html">Image</a><a href="/tiny-web-tools/qr-code-generator.html">QR code</a><a href="/tiny-web-tools/json-formatter.html">JSON</a><a href="/tiny-web-tools/word-counter.html">Text</a><a href="/tiny-web-tools/youtube-money-calculator.html">YouTube</a><a href="/tiny-web-tools/guides/compress-image-to-100kb.html">Compress to 100 KB</a><a href="/tiny-web-tools/guides/youtube-rpm-explained.html">YouTube RPM</a></div>
     <div><h4>Site</h4>
-      <a href="/tiny-web-tools/about.html">About</a>
+      <a href="/tiny-web-tools/about.html">About &amp; method</a>
+      <a href="/tiny-web-tools/guides/">All guides</a>
       <a href="/tiny-web-tools/privacy.html">Privacy policy</a>
       <a href="/tiny-web-tools/terms.html">Terms &amp; disclaimer</a>
+      <a href="/tiny-web-tools/contact.html">Contact</a>
       <a href="/">All sites</a>
-      <a href="/paycheck-lab/">Paycheck Lab</a><a href="/fitmacro-calc/">FitMacro</a><a href="/sprout-printables/">Sprout Printables</a>
     </div>
+    <div><h4>Guides</h4><a href="/tiny-web-tools/guides/image-formats-compared.html">JPEG vs PNG vs WebP vs AVIF: which format to use</a><a href="/tiny-web-tools/guides/how-image-compression-works.html">How image compression actually works</a><a href="/tiny-web-tools/guides/qr-code-safety.html">QR code safety: what a QR code can contain and how to check it</a><a href="/tiny-web-tools/guides/password-strength-entropy.html">How to choose a strong password (length beats symbols)</a><a href="/tiny-web-tools/guides/json-errors-explained.html">Common JSON errors and how to fix them</a></div>
+    <div><h4>Tools</h4><a href="/tiny-web-tools/image-compressor.html">Image</a><a href="/tiny-web-tools/qr-code-generator.html">QR code</a><a href="/tiny-web-tools/json-formatter.html">JSON</a><a href="/tiny-web-tools/word-counter.html">Text</a><a href="/tiny-web-tools/youtube-money-calculator.html">YouTube</a></div>
   </div>
   <div class="legal">
     <p>&copy; 2026 Tiny Web Tools. Tiny Web Tools processes files in your browser. It is provided as-is, without warranty.</p>

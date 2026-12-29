@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>About — US Tax Calc</title>
+<meta name="description" content="Where the US Tax Calc numbers come from, what the calculator models and leaves out, and how the site is run.">
+<link rel="canonical" href="https://tehygh-hue.github.io/us-tax-calc/about.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0b0f14">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="US Tax Calc">
+<meta property="og:title" content="About — US Tax Calc">
+<meta property="og:description" content="Where the US Tax Calc numbers come from, what the calculator models and leaves out, and how the site is run.">
+<meta property="og:url" content="https://tehygh-hue.github.io/us-tax-calc/about.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="About — US Tax Calc">
+<meta name="twitter:description" content="Where the US Tax Calc numbers come from, what the calculator models and leaves out, and how the site is run.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f172a'/%3E%3Ctext x='16' y='22' font-family='system-ui,sans-serif' font-size='17' font-weight='700' fill='%232ee6a8' text-anchor='middle'%3E%24%3C/text%3E%3C/svg%3E">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3477111414429095" crossorigin="anonymous"></script>
+<style>
+  :root{color-scheme:dark;--bg:#0b0f14;--panel:#121821;--ink:#e9eef6;--ink2:#c3cddb;--muted:#8b9aae;--line:#22303f;--accent:#2ee6a8;--radius:14px}
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif}
+  .wrap{max-width:52rem;margin:0 auto;padding:2.5rem 1.25rem 3.5rem}
+  a{color:var(--accent)}
+  h1{font-size:1.9rem;line-height:1.2;margin:.2rem 0 .4rem}
+  h2{font-size:1.15rem;margin:1.9rem 0 .5rem}
+  h3{font-size:1.02rem;margin:1.4rem 0 .4rem}
+  p,li{color:var(--ink2)}
+  .lede{color:var(--muted);font-size:1.05rem}
+  .byline{color:var(--muted);font-size:.85rem;margin:0 0 1.5rem}
+  nav.crumbs{font-size:.9rem;color:var(--muted);margin-bottom:1rem}
+  table{border-collapse:collapse;width:100%;font-size:.93rem;margin:1rem 0}
+  th,td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-size:.78rem;letter-spacing:.05em;text-transform:uppercase}
+  .nums td:not(:first-child),.nums th:not(:first-child){text-align:right}
+  details{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:.8rem 1rem;margin-bottom:.6rem}
+  details summary{cursor:pointer;font-weight:600}
+  details p{margin:.6rem 0 0}
+  pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88rem;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:.9rem 1rem;overflow-x:auto}
+  footer{margin-top:2.5rem;padding-top:1.1rem;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted)}
+  footer a{margin-right:1rem}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"AboutPage","name":"About US Tax Calc","url":"https://tehygh-hue.github.io/us-tax-calc/about.html","description":"Where the US Tax Calc numbers come from, what the calculator models and leaves out, and how the site is run."}
+</script>
+</head>
+<body>
+<div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/us-tax-calc/">Home</a> › <a href="/us-tax-calc/guides/">Guides</a> › About</nav>
+<h1>About US Tax Calc</h1>
+<p class="lede">Sources, method and limits of the take-home pay calculator.</p>
+<p class="byline">Updated 29 December 2026 · US Tax Calc</p>
+
+<h2>What this site is</h2>
+<p>US Tax Calc is a single free calculator that shows what a salary actually pays after federal income tax, FICA and state tax — and what a 401(k), an HSA or tax-loss harvesting changes. It runs entirely in your browser and does not collect what you type.</p>
+<h2>Where the numbers come from</h2>
+<ul>
+<li><strong>Federal brackets and standard deduction:</strong> IRS Revenue Procedure 2025-32 for tax year 2026 ($16,100 single, $32,200 married filing jointly, $24,150 head of household).</li>
+<li><strong>Payroll tax:</strong> IRS Publication 15 (2026) and the Social Security Administration's 2026 wage base of $184,500 — 6.2% Social Security up to the base, 1.45% Medicare on all wages, plus 0.9% additional Medicare tax over $200,000 single / $250,000 joint.</li>
+<li><strong>Retirement and health limits:</strong> IRS Notice 2025-67 (401(k) $24,500; catch-up $8,000 at 50+, $11,250 at ages 60–63; IRA $7,500 with a $1,100 catch-up) and Revenue Procedure 2025-19 (HSA $4,400 self-only, $8,750 family).</li>
+<li><strong>Capital losses:</strong> up to $3,000 of net capital loss can offset ordinary income a year ($1,500 married filing separately); the rest carries forward.</li>
+</ul>
+<h2>What the calculator models</h2>
+<p>It annualises the salary you enter, subtracts pre-tax 401(k) and HSA contributions and the standard deduction, applies the 2026 brackets progressively, subtracts the tax-loss-harvesting allowance you enter, adds FICA, then applies the state effective rate you choose. It shows monthly, biweekly and weekly take-home plus the marginal and effective rates.</p>
+<h2>What it leaves out</h2>
+<p>Itemised deductions, credits (child tax credit, earned income tax credit, education credits), local city or county tax, state disability and paid-leave premiums, multiple jobs at once, and income other than wages. State tax is modelled as one effective rate because state rules differ too much for one formula. The result is an estimate for planning, not tax advice.</p>
+<h2>How the site is funded and corrected</h2>
+<p>The site is free, with no accounts, no sign-up and no email capture. Hosting and domains are paid for by advertising (Google AdSense) and by optional paid playbooks sold through Gumroad; products never change a calculation. Tax pages are reviewed when the IRS publishes its inflation adjustments and when Publication 15-T is revised. If a figure is wrong, email <a href="mailto:tehygh@gmail.com">tehygh@gmail.com</a> with the page and the official source. See the <a href="/us-tax-calc/contact.html">contact page</a>.</p>
+<h2>Who runs it</h2>
+<p>US Tax Calc is an independent, one-person editorial project and is not affiliated with the IRS, any state revenue department or a financial institution. It is part of a family of free browser-only tools — Paycheck Lab, FitMacro, Tiny Web Tools, Sprout Printables and others.</p>
+
+
+<footer>
+  <a href="/us-tax-calc/">Home</a><a href="/us-tax-calc/guides/">Guides</a><a href="/us-tax-calc/about.html">About</a><a href="/us-tax-calc/contact.html">Contact</a><a href="/us-tax-calc/privacy.html">Privacy</a><a href="/us-tax-calc/terms.html">Terms</a>
+  <p>© 2026 US Tax Calc · Educational estimate only, not tax, legal or financial advice.</p>
+</footer>
+</div>
+</body>
+</html>

@@ -3,24 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>About FitMacro — Formulas and Sources</title>
-<meta name="description" content="The equations behind FitMacro: Mifflin-St Jeor, US Navy body fat, Epley/Brzycki/Lombardi 1RM and activity multipliers.">
+<title>About &amp; method — FitMacro</title>
+<meta name="description" content="Sources, formulas, what the calculators model and what they leave out, update cadence and corrections.">
 <link rel="canonical" href="https://tehygh-hue.github.io/fitmacro-calc/about.html">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<meta name="theme-color" content="#dd5603">
-<meta property="og:type" content="website">
+<meta name="theme-color" content="#1e4ed8">
+<meta property="og:type" content="article">
 <meta property="og:site_name" content="FitMacro">
-<meta property="og:title" content="About FitMacro — Formulas and Sources">
-<meta property="og:description" content="The equations behind FitMacro: Mifflin-St Jeor, US Navy body fat, Epley/Brzycki/Lombardi 1RM and activity multipliers.">
+<meta property="og:title" content="About &amp;amp; method — FitMacro">
+<meta property="og:description" content="Sources, formulas, what the calculators model and what they leave out, update cadence and corrections.">
 <meta property="og:url" content="https://tehygh-hue.github.io/fitmacro-calc/about.html">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="About FitMacro — Formulas and Sources">
-<meta name="twitter:description" content="The equations behind FitMacro: Mifflin-St Jeor, US Navy body fat, Epley/Brzycki/Lombardi 1RM and activity multipliers.">
+<meta name="twitter:title" content="About &amp;amp; method — FitMacro">
+<meta name="twitter:description" content="Sources, formulas, what the calculators model and what they leave out, update cadence and corrections.">
 <link rel="icon" href="/fitmacro-calc/favicon.svg" type="image/svg+xml">
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3477111414429095" crossorigin="anonymous"></script>
 <style>
 :root{
@@ -177,24 +176,44 @@ footer.site-foot a:hover{color:var(--accent)}
 .prose li{margin-bottom:.35rem}
 .prose table{margin:1rem 0}
 .prose code{background:var(--accent-soft);padding:.1rem .3rem;border-radius:5px;font-size:.88em}
+pre,.example{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88rem;line-height:1.6;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.9rem 1rem;overflow-x:auto;margin:0 0 1rem}
 </style>
-
-
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","name":"About &amp; method","url":"https://tehygh-hue.github.io/fitmacro-calc/about.html","description":"Sources, formulas, what the calculators model and what they leave out, update cadence and corrections.","isPartOf":{"@type":"WebSite","name":"FitMacro","url":"https://tehygh-hue.github.io/fitmacro-calc/"}}
+</script>
 </head>
 <body>
-<header class="site-head"><div class="bar"><a class="brand" href="/fitmacro-calc/"><span class="mark">FM</span><span class="brand-name">FitMacro</span></a><nav class="nav" aria-label="Main"><a href="/fitmacro-calc/tdee-calculator.html">TDEE</a><a href="/fitmacro-calc/macro-calculator.html">Macros</a><a href="/fitmacro-calc/fasting-timer.html">Fasting</a><a href="/fitmacro-calc/one-rep-max-calculator.html">1RM</a><a href="/fitmacro-calc/guides/how-to-calculate-tdee.html">Guides</a></nav></div></header>
+<header class="site-head"><div class="bar"><a class="brand" href="/fitmacro-calc/"><span class="mark">FM</span><span class="brand-name">FitMacro</span></a><nav class="nav" aria-label="Main"><a href="/fitmacro-calc/tdee-calculator.html">TDEE</a><a href="/fitmacro-calc/macro-calculator.html">Macros</a><a href="/fitmacro-calc/fasting-timer.html">Fasting</a><a href="/fitmacro-calc/one-rep-max-calculator.html">1RM</a><a href="/fitmacro-calc/guides/">Guides</a></nav></div></header>
+<main class="wrap">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/fitmacro-calc/">FitMacro</a> / About &amp; method</nav>
+<article class="prose" style="padding:1.6rem 0 0">
+<h1>About &amp; method</h1>
+<p style="font-size:1.08rem;color:var(--muted)">Where the numbers come from, how the maths is done, and what this site will not do.</p>
+<p class="byline" style="font-size:.85rem;color:var(--muted)">Updated 29 December 2026</p>
 
-<main class="wrap"><article class="prose" style="padding:2.4rem 0">
-<h1>About FitMacro</h1>
-<p>FitMacro is a set of free calculators for people who want the numbers behind a training plan without a
-subscription: energy expenditure, macros, protein, fasting windows, body composition and strength.</p>
-<p>The maths is not proprietary. BMR uses the Mifflin-St Jeor equation (1990), the most widely recommended
-predictive equation for adults. Body fat uses the US Navy circumference formula. One-rep max uses Epley, Brzycki
-and Lombardi, averaged. TDEE applies standard activity multipliers, and protein ranges follow the
-1.6–2.2 g/kg band supported by the resistance-training literature.</p>
-<p>Independent, no accounts, no paywall. Questions or corrections: <a href="mailto:tehygh@gmail.com">tehygh@gmail.com</a>.</p>
-</article></main>
+<p>FitMacro is a set of free calculators for people who want the numbers behind a training plan without a subscription: energy expenditure, macros, protein, fasting windows, body composition and strength. The maths is not proprietary — every equation is published and cited here.</p>
+<h2>Formulas and where they come from</h2>
+<ul>
+<li><strong>BMR:</strong> Mifflin-St Jeor (Mifflin et al., <em>American Journal of Clinical Nutrition</em>, 1990) — men 10×kg + 6.25×cm − 5×age + 5; women 10×kg + 6.25×cm − 5×age − 161. Katch-McArdle (370 + 21.6 × lean kg) is offered where body fat is known.</li>
+<li><strong>TDEE:</strong> BMR multiplied by a physical activity factor from 1.2 (sedentary) to 1.9 (extra active).</li>
+<li><strong>Macros:</strong> protein set from body weight (1.6–2.2 g/kg for most training goals), fat and carbohydrate from their energy densities — 4 kcal per gram of protein and carbohydrate, 9 kcal per gram of fat.</li>
+<li><strong>Body fat:</strong> the US Navy circumference formula (men: 86.010×log10(abdomen − neck) − 70.041×log10(height) + 36.76; women: 163.205×log10(waist + hip − neck) − 97.684×log10(height) − 78.387).</li>
+<li><strong>BMI:</strong> weight (kg) ÷ height (m)², with the CDC adult categories.</li>
+<li><strong>One-rep max:</strong> the average of the Epley, Brzycki and Lombardi formulas, reliable in the 3–8 rep range.</li>
+<li><strong>Water intake:</strong> roughly 30–35 ml per kg of body weight, adjusted for training and climate, within the ranges published by EFSA and the US Institute of Medicine.</li>
+</ul>
+<h2>What the calculators model — and what they leave out</h2>
+<p>The estimates are population averages with a typical error of about 10% for resting energy and a few percentage points for body fat. They cannot see your medical history, medication, thyroid status, body composition measured in a lab, or how your own metabolism responds. Nothing here is a measurement, and none of it is medical advice.</p>
+<h2>How the site is funded</h2>
+<p>FitMacro is free, has no accounts, no sign-up and no email capture. Hosting and domains are paid for by advertising (Google AdSense) and by optional paid guides sold through Gumroad. Products never change a calculation or a recommendation.</p>
+<h2>Update cadence and corrections</h2>
+<p>Formula and source pages are reviewed when a major review or guideline changes the range. Each guide shows the date it was last really changed. If a number is wrong, email <a href="mailto:tehygh@gmail.com">tehygh@gmail.com</a> with the page and the source; confirmed corrections are made and noted. See the <a href="/fitmacro-calc/contact.html">contact page</a>.</p>
+<h2>Who runs it</h2>
+<p>FitMacro is an independent, one-person editorial project and is not affiliated with any medical association, gym chain or supplement company. It belongs to a small family of free browser-only tools — Paycheck Lab, Tiny Web Tools, Sprout Printables and others — that share the same privacy-first design.</p>
 
+</article>
+
+</main>
 <footer class="site-foot">
   <div class="cols">
     <div>
@@ -202,15 +221,16 @@ and Lombardi, averaged. TDEE applies standard activity multipliers, and protein 
       <p style="color:var(--muted);font-size:.9rem;margin:.4rem 0 0">Calorie, macro and fasting calculators built on published formulas.</p>
       <p style="font-size:.9rem;margin:.7rem 0 0"><a href="mailto:tehygh@gmail.com" style="display:inline">tehygh@gmail.com</a></p>
     </div>
-    <div><h4>Tools</h4><a href="/fitmacro-calc/tdee-calculator.html">TDEE calculator</a><a href="/fitmacro-calc/macro-calculator.html">Macro calculator</a><a href="/fitmacro-calc/bmi-calculator.html">BMI calculator</a><a href="/fitmacro-calc/body-fat-calculator.html">Body fat</a><a href="/fitmacro-calc/protein-calculator.html">Protein</a><a href="/fitmacro-calc/water-intake-calculator.html">Water intake</a></div>
-    <div><h4>More</h4><a href="/fitmacro-calc/tdee-calculator.html">TDEE</a><a href="/fitmacro-calc/macro-calculator.html">Macros</a><a href="/fitmacro-calc/fasting-timer.html">Fasting</a><a href="/fitmacro-calc/one-rep-max-calculator.html">1RM</a><a href="/fitmacro-calc/guides/how-to-calculate-tdee.html">Guides</a><a href="/fitmacro-calc/guides/how-to-calculate-tdee.html">How to calculate TDEE</a><a href="/fitmacro-calc/guides/calorie-deficit-explained.html">Calorie deficit guide</a></div>
     <div><h4>Site</h4>
-      <a href="/fitmacro-calc/about.html">About</a>
+      <a href="/fitmacro-calc/about.html">About &amp; method</a>
+      <a href="/fitmacro-calc/guides/">All guides</a>
       <a href="/fitmacro-calc/privacy.html">Privacy policy</a>
       <a href="/fitmacro-calc/terms.html">Terms &amp; disclaimer</a>
+      <a href="/fitmacro-calc/contact.html">Contact</a>
       <a href="/">All sites</a>
-      <a href="/paycheck-lab/">Paycheck Lab</a><a href="/tiny-web-tools/">Tiny Web Tools</a><a href="/sprout-printables/">Sprout Printables</a>
     </div>
+    <div><h4>Guides</h4><a href="/fitmacro-calc/guides/bmr-equations-compared.html">BMR equations compared: Mifflin-St Jeor, Katch-McArdle and Harris-Benedict</a><a href="/fitmacro-calc/guides/activity-multipliers-explained.html">TDEE activity multipliers explained: what 1.2 to 1.9 really means</a><a href="/fitmacro-calc/guides/protein-intake-evidence.html">How much protein per day? The ranges the evidence actually supports</a><a href="/fitmacro-calc/guides/calorie-deficit-rate.html">How big should a calorie deficit be?</a><a href="/fitmacro-calc/guides/bmi-limitations.html">BMI: what it measures, where it fails, and what to use instead</a></div>
+    <div><h4>Tools</h4><a href="/fitmacro-calc/tdee-calculator.html">TDEE</a><a href="/fitmacro-calc/macro-calculator.html">Macros</a><a href="/fitmacro-calc/fasting-timer.html">Fasting</a><a href="/fitmacro-calc/one-rep-max-calculator.html">1RM</a></div>
   </div>
   <div class="legal">
     <p>&copy; 2026 FitMacro. FitMacro provides estimates from published formulas. It is not medical advice or a substitute for a clinician.</p>
